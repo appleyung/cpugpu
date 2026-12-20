@@ -1,6 +1,5 @@
 import urllib.request
 import json
-import os
 import re
 import csv
 import io
@@ -31,11 +30,9 @@ def is_gpu_name(name):
     return any(k in n for k in ["rtx", "gtx", "gt ", "quadro", "tesla", "a100", "a40", "h100", "h200", "l40", "radeon", "rx ", "instinct", "arc a", "arc b", "arc pro"])
 
 def main():
-    # 清空舊的錯誤快取，重新建立乾淨分類
     data = {"cpu": {}, "gpu": {}}
     raw_base = "".join(map(chr, [104,116,116,112,115,58,47,47,114,97,119,46,103,105,116,104,117,98,117,115,101,114,99,111,110,116,101,110,116,46,99,111,109,47]))
 
-    # 1. 抓取全量 AMD 與 Intel CPU 規格庫
     cpu_paths = [
         "felixsteinke/cpu-spec-dataset/main/dataset/amd-cpus.csv",
         "felixsteinke/cpu-spec-dataset/main/dataset/intel-cpus.csv",
@@ -55,11 +52,9 @@ def main():
                     cores = int(re.sub(r'[^\d]', '', get_col(r, ["core"])) or 8)
                     score = cores * 2600
                 data["cpu"][name] = max(data["cpu"].get(name, 0), score)
-            print(f"CPU 來源成功 ({p.split('/')[-1]}): 累計 {len(data['cpu'])} 筆")
         except Exception as e:
-            print(f"CPU 來源略過 ({p.split('/')[-1]}): {e}")
+            print(f"CPU 來源略過 ({p}): {e}")
 
-    # 2. 抓取全量 NVIDIA / AMD / Intel 獨立顯示卡資料庫
     gpu_paths = [
         "mlco2/impact/master/data/gpus.csv",
         "j2qk3b/gpu-db/master/gpus.csv",
@@ -77,13 +72,13 @@ def main():
                 if score <= 0:
                     score = 18000 if any(x in name.lower() for x in ["4090", "5090", "h100", "a100", "7900"]) else 12000
                 data["gpu"][name] = max(data["gpu"].get(name, 0), score)
-            print(f"GPU 來源成功 ({p.split('/')[-1]}): 累計 {len(data['gpu'])} 筆")
         except Exception as e:
-            print(f"GPU 來源略過 ({p.split('/')[-1]}): {e}")
+            print(f"GPU 來源略過 ({p}): {e}")
 
     with open(CACHE_FILE, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
-    print(f"寫入完成！乾淨 CPU: {len(data['cpu'])} 筆, 乾淨 GPU: {len(data['gpu'])} 筆")
+    print(f"抓檔完成：CPU {len(data['cpu'])} 筆, GPU {len(data['gpu'])} 筆")
 
 if __name__ == "__main__":
     main()
+
