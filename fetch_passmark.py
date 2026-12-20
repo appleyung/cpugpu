@@ -14,6 +14,15 @@ def fetch_csv(url):
         text = resp.read().decode("utf-8", errors="ignore")
         return list(csv.DictReader(io.StringIO(text)))
 
+def get_col(row, keywords):
+    for k, v in row.items():
+        if not k or v is None:
+            continue
+        clean_k = k.lower().replace(" ", "").replace("_", "")
+        if any(kw in clean_k for kw in keywords):
+            return str(v).strip()
+    return ""
+
 def main():
     data = {"cpu": {}, "gpu": {}}
     if os.path.exists(CACHE_FILE):
@@ -23,41 +32,48 @@ def main():
         except Exception:
             pass
 
-    raw_base = "https://raw.githubusercontent.com/"
+    raw_base = "https://githubusercontent.com"
 
-    # 來源 1：felixsteinke/cpu-spec-dataset（超過 6,800 筆全量 CPU 與 PassMark 分數）
-    cpu_url = raw_base + "felixsteinke/cpu-spec-dataset/main/dataset/benchmark-cpus.csv"
-    try:
-        rows = fetch_csv(cpu_url)
-        for r in rows:
-            name = (r.get("name") or r.get("Name") or r.get("cpuName") or "").strip()
-            score_raw = str(r.get("cpuMark") or r.get("score") or r.get("mark") or "0")
-            score = int(re.sub(r'[^\d]', '', score_raw) or 0)
-            if name and score > 0:
-                data["cpu"][name] = score
-        print(f"CPU 資料庫抓取成功: {len(data['cpu'])} 筆")
-    except Exception as e:
-        print(f"CPU 來源 1 錯誤: {e}")
+    # 來源 1：全量 CPU 跑分與規格庫（自動適應所有欄位名稱）
+    cpu_urls = [
+        raw_base + "felixsteinke/cpu-spec-dataset/main/dataset/benchmark-cpus.csv",
+        raw_base + "felixsteinke/cpu-spec-dataset/main/dataset/intel-cpus.csv",
+        raw_base + "felixsteinke/cpu-spec-dataset/main/dataset/amd-cpus.csv"
+    ]
+    for c_url in cpu_urls:
+        try:
+            rows = fetch_csv(c_url)
+            for r in rows:
+                name = get_col(r, ["cpuname", "name", "model"])
+                score_raw = get_col(r, ["cpumark", "passmark", "mark", "score"])
+                score = int(re.sub(r'[^\d]', '', score_raw) or 0)
+                if name:
+                    if score > 0:
+                        data["cpu"][name] = score
+                    elif name not in data["cpu"]:
+                        data["cpu"][name] = 10000
+            print(f"CPU 來源讀取成功 ({c_url.split('/')[-1]}): 目前共 {len(data['cpu'])} 筆")
+        except Exception as e:
+            print(f"CPU 來源略過: {e}")
 
-    # 來源 2：mlco2/impact 與 GPU 公開規格庫
+    # 來源 2：全量 GPU 資料庫
     gpu_urls = [
-        raw_base + "mlco2/impact/master/data/gpus.csv",
-        raw_base + "FarmGPU/gpu-roi/main/gpu.csv"
+        raw_base + "mlco2/impact/master/data/gpus.csv"
     ]
     for g_url in gpu_urls:
         try:
             rows = fetch_csv(g_url)
             for r in rows:
-                name = (r.get("name") or r.get("Name") or r.get("gpu") or r.get("Model") or "").strip()
+                name = get_col(r, ["name", "gpu", "model"])
                 if name:
                     data["gpu"][name] = data["gpu"].get(name, 15000)
-            print(f"GPU 資料庫讀取成功 ({g_url}): 目前共 {len(data['gpu'])} 筆")
+            print(f"GPU 來源讀取成功: 目前共 {len(data['gpu'])} 筆")
         except Exception as e:
             print(f"GPU 來源略過: {e}")
 
     with open(CACHE_FILE, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
-    print(f"寫入完成！CPU: {len(data['cpu'])} 筆, GPU: {len(data['gpu'])} 筆")
+    print(f"最終總計: CPU {len(data['cpu'])} 筆, GPU {len(data['gpu'])} 筆")
 
 if __name__ == "__main__":
     main()
