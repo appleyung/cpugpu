@@ -199,13 +199,52 @@ function renderList() {
     return true;
   }).slice(0, 120);
 
-  document.getElementById('listBody').innerHTML = list.map(it => {
+  function renderList() {
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+  const tf = document.getElementById('typeFilter').value;
+  const tbody = document.getElementById('listBody');
+  tbody.innerHTML = '';
+  const list = allItems.filter(it => {
+    if (tf !== 'ALL' && it.type !== tf) return false;
+    if (q && !it.cols.join(' ').toLowerCase().includes(q)) return false;
+    return true;
+  }).slice(0, 120);
+
+  list.forEach(it => {
+    const tr = document.createElement('tr');
+    const td1 = document.createElement('td');
+    const badge = document.createElement('span');
+    badge.className = 'badge ' + (it.type === 'CPU' ? 'badge-cpu' : 'badge-gpu');
+    badge.textContent = it.type;
+    const strong = document.createElement('strong');
+    strong.textContent = it.cols[0];
+    td1.appendChild(badge);
+    td1.appendChild(strong);
+
+    const td2 = document.createElement('td');
+    td2.textContent = (it.cols[1] || '').split('\n').pop();
+
+    const td3 = document.createElement('td');
+    td3.textContent = it.score.toLocaleString();
+
+    const td4 = document.createElement('td');
+    td4.textContent = '12B: ' + (it.cols[9] || '-') + '\n26B: ' + (it.cols[10] || '-') + '\n35B: ' + (it.cols[11] || '-');
+
+    const td5 = document.createElement('td');
+    const btn = document.createElement('button');
     const added = selected.some(s => s && s.id === it.id);
-    const bw = (it.cols[1] || '').split('\n').pop();
-    const bClass = it.type === 'CPU' ? 'badge-cpu' : 'badge-gpu';
-    const aiTxt = '12B: ' + (it.cols[9] || '-') + '<br>26B: ' + (it.cols[10] || '-') + '<br>35B: ' + (it.cols[11] || '-');
-    const btn = '<button class="add-btn" ' + (added ? 'disabled' : '') + ' onclick="addToCompare(' + it.id + ')">' + (added ? '已加入' : '+ 比較') + '</button>';
-return '' + it.type + '' + it.cols[0] + '' + bw + '' + it.score.toLocaleString() + '' + aiTxt + '' + btn + '';
-}).join('');
+    btn.className = 'add-btn';
+    btn.disabled = added;
+    btn.textContent = added ? '已加入' : '+ 比較';
+    btn.onclick = () => addToCompare(it.id);
+    td5.appendChild(btn);
+
+    tr.append(td1, td2, td3, td4, td5);
+    tbody.appendChild(tr);
+  });
 }
+
 init();
+</script>
+</body>
+</html>
