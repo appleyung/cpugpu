@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CPU & GPU 效能與本地 AI 推論速度比較器</title>
+  <title>CPU & GPU 效能與本地 AI 速度比較器</title>
   <style>
     :root {
       --bg: #0f172a; --card: #1e293b; --border: #334155;
@@ -11,36 +11,35 @@
       --cpu: #10b981; --gpu: #8b5cf6; --ai1: #f59e0b; --ai2: #ec4899; --ai3: #06b6d4;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); padding: 16px; line-height: 1.5; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); padding: 16px; line-height: 1.5; }
     .container { max-width: 1200px; margin: 0 auto; }
     header { text-align: center; margin-bottom: 20px; }
-    header h1 { font-size: 1.5rem; margin-bottom: 6px; color: var(--accent); }
+    header h1 { font-size: 1.4rem; margin-bottom: 6px; color: var(--accent); }
     header p { font-size: 0.85rem; color: var(--muted); }
     .panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 20px; }
-    .panel-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .panel-title { font-size: 1rem; font-weight: 700; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
     .slots-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
     @media (max-width: 768px) { .slots-grid { grid-template-columns: 1fr; } }
-    .slot-box { background: var(--bg); border: 1px dashed var(--border); border-radius: 8px; padding: 10px; position: relative; }
+    .slot-box { background: var(--bg); border: 1px dashed var(--border); border-radius: 8px; padding: 10px; }
     .slot-box.filled { border-style: solid; border-color: var(--accent); }
     .slot-header { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
     .clear-btn { background: none; border: none; color: #f87171; cursor: pointer; font-size: 0.8rem; }
-    .slot-name { font-weight: 700; font-size: 0.95rem; color: var(--text); }
+    .slot-name { font-weight: 700; font-size: 0.9rem; }
     .compare-table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
-    th { background: #0f172a; color: var(--muted); width: 18%; white-space: nowrap; }
-    td { width: 27.3%; white-space: pre-line; }
-    .bar-bg { background: #0f172a; height: 8px; border-radius: 4px; overflow: hidden; margin-top: 4px; }
-    .bar-fill { height: 100%; border-radius: 4px; transition: width 0.3s; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { border: 1px solid var(--border); padding: 8px; text-align: left; vertical-align: top; }
+    th { background: #0f172a; color: var(--muted); white-space: nowrap; }
+    td { white-space: pre-line; }
+    .bar-bg { background: #0f172a; height: 7px; border-radius: 4px; overflow: hidden; margin-top: 4px; }
+    .bar-fill { height: 100%; border-radius: 4px; }
     .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
-    input, select { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 10px 12px; border-radius: 8px; font-size: 0.9rem; }
+    input, select { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 10px; border-radius: 8px; font-size: 0.9rem; }
     input { flex: 1; min-width: 200px; }
-    .badge { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 0.72rem; font-weight: 700; margin-right: 6px; }
+    .badge { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 0.7rem; font-weight: 700; margin-right: 5px; }
     .badge-cpu { background: rgba(16,185,129,0.2); color: var(--cpu); }
     .badge-gpu { background: rgba(139,92,246,0.2); color: var(--gpu); }
     .add-btn { background: var(--accent); color: #0f172a; border: none; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.8rem; cursor: pointer; }
-    .add-btn:disabled { background: var(--border); color: var(--muted); cursor: not-allowed; }
-    .list-row:hover { background: rgba(56,189,248,0.08); }
+    .add-btn:disabled { background: var(--border); color: var(--muted); }
   </style>
 </head>
 <body>
@@ -49,7 +48,6 @@
     <h1>⚡ CPU & GPU 效能與本地 AI 速度比較系統</h1>
     <p id="statusText">正在載入最新全自動資料庫...</p>
   </header>
-
   <div class="panel">
     <div class="panel-title">
       <span>📊 三型號並排橫向比較器</span>
@@ -58,11 +56,10 @@
     <div class="slots-grid" id="slotsGrid"></div>
     <div class="compare-table-wrap" id="compareWrap"></div>
   </div>
-
   <div class="panel">
     <div class="panel-title"><span>🔍 全庫搜尋與篩選（點擊「+ 比較」加入上方）</span></div>
     <div class="controls">
-      <input type="text" id="searchInput" placeholder="輸入型號關鍵字（如 5090、9800X3D、M4、A100...）" oninput="renderList()" />
+      <input type="text" id="searchInput" placeholder="搜尋型號（如 5090、9800X3D、i9、M4...）" oninput="renderList()" />
       <select id="typeFilter" onchange="renderList()">
         <option value="ALL">全部硬體 (CPU + GPU)</option>
         <option value="CPU">僅顯示處理器 (CPU)</option>
@@ -74,9 +71,9 @@
         <thead>
           <tr>
             <th>型號名稱</th>
-            <th>關鍵規格 / 頻寬</th>
-            <th>PassMark 跑分</th>
-            <th>Gemma4 12B / 26B / Qwen4 35B</th>
+            <th>規格 / 頻寬</th>
+            <th>跑分</th>
+            <th>AI 速度 (12B / 26B / 35B)</th>
             <th>操作</th>
           </tr>
         </thead>
@@ -85,7 +82,6 @@
     </div>
   </div>
 </div>
-
 <script>
 let allItems = [];
 let selected = [null, null, null];
@@ -107,133 +103,109 @@ function parseCSV(text) {
   return rows;
 }
 
-function extractNum(str) {
-  const m = String(str || '').replace(/,/g, '').match(/[\d.]+/);
+function num(s) {
+  const m = String(s || '').replace(/,/g, '').match(/[\d.]+/);
   return m ? parseFloat(m[0]) : 0;
 }
 
 async function init() {
   try {
     const res = await fetch('data.csv?t=' + Date.now());
+    if (!res.ok) throw new Error('HTTP ' + res.status);
     const text = await res.text();
-    const rows = parseCSV(text).filter(r => r.length >= 10);
-    const dataRows = rows.slice(1);
-    allItems = dataRows.map((r, idx) => {
-      const cpuScore = extractNum(r[6]);
-      const isCPU = cpuScore > 0 && !isNaN(Number(String(r[6]).replace(/,/g, '').trim()));
+    const rows = parseCSV(text).filter(r => r.length >= 10).slice(1);
+    allItems = rows.map((r, id) => {
+      const cScore = num(r[6]);
+      const isCPU = cScore > 0 && !isNaN(Number(String(r[6]).replace(/,/g, '').trim()));
       return {
-        id: idx,
+        id,
         type: isCPU ? 'CPU' : 'GPU',
         cols: r,
-        score: isCPU ? cpuScore : extractNum(r[8]),
-        ai12: extractNum(r[9]),
-        ai26: extractNum(r[10]),
-        ai35: extractNum(r[11])
+        score: isCPU ? cScore : num(r[8]),
+        ai12: num(r[9]),
+        ai26: num(r[10]),
+        ai35: num(r[11])
       };
     });
-    document.getElementById('statusText').textContent = `已同步最新資料庫：共 ${allItems.length} 款硬體（含自動更新 AI 推論速度）`;
+    document.getElementById('statusText').textContent = '已同步最新資料庫：共 ' + allItems.length + ' 款硬體';
     renderSlots();
     renderList();
   } catch (e) {
-    document.getElementById('statusText').textContent = '載入 data.csv 失敗，請確認 Actions 已執行完成。';
+    document.getElementById('statusText').textContent = '載入異常：' + e.message;
   }
 }
 
 function addToCompare(id) {
   const item = allItems.find(x => x.id === id);
   if (!item || selected.some(s => s && s.id === id)) return;
-  const emptyIdx = selected.findIndex(s => s === null);
-  if (emptyIdx !== -1) selected[emptyIdx] = item;
+  const idx = selected.findIndex(s => s === null);
+  if (idx !== -1) selected[idx] = item;
   else { selected.shift(); selected.push(item); }
   renderSlots();
   renderList();
 }
 
-function removeSlot(idx) {
-  selected[idx] = null;
-  renderSlots();
-  renderList();
-}
-
-function clearAllSlots() {
-  selected = [null, null, null];
-  renderSlots();
-  renderList();
-}
+function removeSlot(i) { selected[i] = null; renderSlots(); renderList(); }
+function clearAllSlots() { selected = [null, null, null]; renderSlots(); renderList(); }
 
 function renderSlots() {
-  const grid = document.getElementById('slotsGrid');
-  grid.innerHTML = selected.map((item, i) => `
-    <div class="slot-box ${item ? 'filled' : ''}">
-      <div class="slot-header">
-        <span>比較槽 #${i + 1}</span>
-        ${item ? `<button class="clear-btn" onclick="removeSlot(${i})">移除</button>` : ''}
-      </div>
-      <div class="slot-name">${item ? `<span class="badge ${item.type === 'CPU' ? 'badge-cpu' : 'badge-gpu'}">${item.type}</span>${item.cols[0].split('\n')[0]}` : '<span style="color:var(--muted);font-weight:400;">請從下方列表點擊「+ 比較」</span>'}</div>
-    </div>
-  `).join('');
+  document.getElementById('slotsGrid').innerHTML = selected.map((item, i) => {
+    const btn = item ? '<button class="clear-btn" onclick="removeSlot(' + i + ')">移除</button>' : '';
+    const title = item
+      ? '<span class="badge ' + (item.type === 'CPU' ? 'badge-cpu' : 'badge-gpu') + '">' + item.type + '</span>' + item.cols[0].split('\n')[0]
+      : '<span style="color:var(--muted);font-weight:400;">請從下方點擊「+ 比較」</span>';
+    return '<div class="slot-box ' + (item ? 'filled' : '') + '"><div class="slot-header"><span>比較槽 #' + (i + 1) + '</span>' + btn + '</div><div class="slot-name">' + title + '</div></div>';
+  }).join('');
 
   const active = selected.filter(Boolean);
   const wrap = document.getElementById('compareWrap');
   if (!active.length) { wrap.innerHTML = ''; return; }
 
-  const maxScore = Math.max(...active.map(x => x.score), 1);
-  const max12 = Math.max(...active.map(x => x.ai12), 1);
-  const max26 = Math.max(...active.map(x => x.ai26), 1);
-  const max35 = Math.max(...active.map(x => x.ai35), 1);
+  const mScore = Math.max(...active.map(x => x.score), 1);
+  const m12 = Math.max(...active.map(x => x.ai12), 1);
+  const m26 = Math.max(...active.map(x => x.ai26), 1);
+  const m35 = Math.max(...active.map(x => x.ai35), 1);
 
-  const labels = [
-    "型號名稱", "PCIe / 顯存 / 頻寬", "架構代號", "核心數 / 品牌",
-    "快取 / 供電插頭", "功耗 (TDP/TBP)", "CPU分 / 定位", "內顯 / 核心時脈",
-    "顯核 / G3D 跑分", "Gemma4 12B Q4", "Gemma4 26B-A4B Q4", "Qwen4 35B-A3B Q4"
-  ];
-
+  const labels = ["型號名稱", "PCIe / 顯存 / 頻寬", "架構代號", "核心數 / 品牌", "快取 / 供電插頭", "功耗", "CPU分 / 定位", "內顯 / 核心時脈", "顯核 / G3D 跑分", "Gemma4 12B Q4", "Gemma4 26B-A4B", "Qwen4 35B-A3B"];
   let html = '<table><tbody>';
-  labels.forEach((label, rIdx) => {
-    html += `<tr><th>${label}</th>`;
-    selected.forEach(item => {
-      if (!item) { html += '<td style="color:var(--muted)">-</td>'; return; }
-      let cell = item.cols[rIdx] || '-';
+  for (let r = 0; r < labels.length; r++) {
+    html += '<tr><th>' + labels[r] + '</th>';
+    for (let c = 0; c < 3; c++) {
+      const it = selected[c];
+      if (!it) { html += '<td style="color:var(--muted)">-</td>'; continue; }
       let bar = '';
-      if ((rIdx === 6 && item.type === 'CPU') || (rIdx === 8 && item.type === 'GPU')) {
-        const pct = Math.min(100, (item.score / maxScore) * 100);
-        bar = `<div class="bar-bg"><div class="bar-fill" style="width:${pct}%;background:var(--accent)"></div></div>`;
-      } else if (rIdx === 9) {
-        bar = `<div class="bar-bg"><div class="bar-fill" style="width:${(item.ai12/max12)*100}%;background:var(--ai1)"></div></div>`;
-      } else if (rIdx === 10) {
-        bar = `<div class="bar-bg"><div class="bar-fill" style="width:${(item.ai26/max26)*100}%;background:var(--ai2)"></div></div>`;
-      } else if (rIdx === 11) {
-        bar = `<div class="bar-bg"><div class="bar-fill" style="width:${(item.ai35/max35)*100}%;background:var(--ai3)"></div></div>`;
+      if ((r === 6 && it.type === 'CPU') || (r === 8 && it.type === 'GPU')) {
+        bar = '<div class="bar-bg"><div class="bar-fill" style="width:' + Math.min(100, (it.score / mScore) * 100) + '%;background:var(--accent)"></div></div>';
+      } else if (r === 9) {
+        bar = '<div class="bar-bg"><div class="bar-fill" style="width:' + ((it.ai12 / m12) * 100) + '%;background:var(--ai1)"></div></div>';
+      } else if (r === 10) {
+        bar = '<div class="bar-bg"><div class="bar-fill" style="width:' + ((it.ai26 / m26) * 100) + '%;background:var(--ai2)"></div></div>';
+      } else if (r === 11) {
+        bar = '<div class="bar-bg"><div class="bar-fill" style="width:' + ((it.ai35 / m35) * 100) + '%;background:var(--ai3)"></div></div>';
       }
-      html += `<td>${cell}${bar}</td>`;
-    });
+      html += '<td>' + (it.cols[r] || '-') + bar + '</td>';
+    }
     html += '</tr>';
-  });
-  html += '</tbody></table>';
-  wrap.innerHTML = html;
+  }
+  wrap.innerHTML = html + '</tbody></table>';
 }
 
 function renderList() {
   const q = document.getElementById('searchInput').value.toLowerCase().trim();
   const tf = document.getElementById('typeFilter').value;
-  const filtered = allItems.filter(item => {
-    if (tf !== 'ALL' && item.type !== tf) return false;
-    if (q && !item.cols.join(' ').toLowerCase().includes(q)) return false;
+  const list = allItems.filter(it => {
+    if (tf !== 'ALL' && it.type !== tf) return false;
+    if (q && !it.cols.join(' ').toLowerCase().includes(q)) return false;
     return true;
   }).slice(0, 120);
 
-  document.getElementById('listBody').innerHTML = filtered.map(item => {
-    const isAdded = selected.some(s => s && s.id === item.id);
-    const bwLine = (item.cols[1] || '').split('\n').pop();
-    return `
-      <tr class="list-row">
-        <td><span class="badge ${item.type === 'CPU' ? 'badge-cpu' : 'badge-gpu'}">${item.type}</span><strong>${item.cols[0]}</strong></td>
-        <td>${bwLine}</td>
-${item.score.toLocaleString()}
-12B: \({item.cols[9] || '-'}<br>26B: \){item.cols || '-'}
-35B: ${item.cols || '-'}
-<button class="add-btn" \({isAdded ? 'disabled' : ''} onclick="addToCompare(\){item.id})">${isAdded ? '已加入' : '+ 比較'}
-`;
+  document.getElementById('listBody').innerHTML = list.map(it => {
+    const added = selected.some(s => s && s.id === it.id);
+    const bw = (it.cols[1] || '').split('\n').pop();
+    const bClass = it.type === 'CPU' ? 'badge-cpu' : 'badge-gpu';
+    const aiTxt = '12B: ' + (it.cols[9] || '-') + '<br>26B: ' + (it.cols[10] || '-') + '<br>35B: ' + (it.cols[11] || '-');
+    const btn = '<button class="add-btn" ' + (added ? 'disabled' : '') + ' onclick="addToCompare(' + it.id + ')">' + (added ? '已加入' : '+ 比較') + '</button>';
+return '' + it.type + '' + it.cols[0] + '' + bw + '' + it.score.toLocaleString() + '' + aiTxt + '' + btn + '';
 }).join('');
 }
 init();
