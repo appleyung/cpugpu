@@ -7,8 +7,9 @@ PASSMARK_FILE = "cache_passmark.json"
 SPECS_FILE = "cache_specs.json"
 OUTPUT_CSV = "data.csv"
 
+# 第2欄(核心數與時脈) 與 第5欄(PCIe通道數量) 已依需求交換
 CSV_HEADERS = [
-    "名", "PCIe通道數量", "架構平台 / 記憶體與頻寬", "代號", "核心數與時脈",
+    "名", "核心數與時脈", "架構平台 / 記憶體與頻寬", "代號", "PCIe通道數量",
     "L1 / L2 / L3 快取", "功耗", "CPU分", "顯核（時脈）",
     "顯核分數", "Gemma4 12B Q4 (t/s)", "Gemma4 26B-A4B Q4 (t/s)", "Qwen4 35B-A3B Q4 (t/s)"
 ]
@@ -36,20 +37,17 @@ def infer_cpu_meta(name):
         return "16總/16可用 (PCIe 4.0)", "1ccd(APU)\n96 GB/s", "zen5", "28W", "Radeon 880M/890M", 3200, 96.0
     if "ryzen" in n and any(k in n for k in ["75", "76", "77", "78", "79", "85", "86", "87", "88", "89", "95", "96", "97", "98", "99"]):
         igpu = "無" if "f" in n.split()[-1] else "Radeon(2200mhz)"
-        iscore = 0 if igpu == "無" else 600
-        return "28總/24可用 (PCIe 5.0)", "桌上型/行動平台\n96 GB/s", "zen4/zen5", "65W–120W", igpu, iscore, 96.0
+        return "28總/24可用 (PCIe 5.0)", "桌上型/行動平台\n96 GB/s", "zen4/zen5", "65W–120W", igpu, (0 if igpu == "無" else 600), 96.0
     if "ryzen" in n:
         igpu = "Vega 內顯" if any(x in n for x in ["g", "u", "h"]) else "無"
-        iscore = 1200 if igpu != "無" else 0
-        return "24總/20可用 (PCIe 4.0)", "1ccd/2ccd\n51.2 GB/s", "zen3", "65W", igpu, iscore, 51.2
+        return "24總/20可用 (PCIe 4.0)", "1ccd/2ccd\n51.2 GB/s", "zen3", "65W", igpu, (1200 if igpu != "無" else 0), 51.2
     if "core ultra" in n:
         return "20總/20可用 (PCIe 5.0)", "Tile模組\n119.5 GB/s", "ultra 100/200", "28W–65W", "Intel Arc 內顯", 2600, 119.5
     if "xeon" in n:
         return "80總/80可用 (PCIe 5.0)", "工作站/伺服器\n307.2 GB/s", "Xeon Scalable/W", "225W", "無", 0, 307.2
     if any(k in n for k in ["12", "13", "14"]) and ("i3-" in n or "i5-" in n or "i7-" in n or "i9-" in n):
         igpu = "無" if n.endswith("f") or n.endswith("kf") else "UHD 770"
-        iscore = 0 if igpu == "無" else 850
-        return "20總/20可用 (16 PCIe 5.0)", "單晶片\n89.6 GB/s", "12–14 代", "65W–125W", igpu, iscore, 89.6
+        return "20總/20可用 (16 PCIe 5.0)", "單晶片\n89.6 GB/s", "12–14 代", "65W–125W", igpu, (0 if igpu == "無" else 850), 89.6
     if "apple m" in n:
         bw = 400.0 if "max" in n else (200.0 if "pro" in n else 120.0)
         return "統一記憶體匯流排", f"SoC(Apple Silicon)\n{bw} GB/s", "Apple M 系列", "20W–40W", "Apple GPU", 8500, bw
@@ -122,20 +120,21 @@ def main():
         col_pcie, col_mem, col_c, col_f, col_h, col_i, bw = infer_cpu_meta(name)
         cores = sp.get("cores") or sp.get("Cores") or "多核心"
         clock = sp.get("boost_clock") or sp.get("Clock") or "自動加速"
-        col_d = f"{cores}核\n{clock}" if str(cores).isdigit() else f"{cores}\n{clock}"
-        col_e = "L1 依核心配置\nL2 依架構配置\nL3 依型號配置"
+        col_cores = f"{cores}核\n{clock}" if str(cores).isdigit() else f"{cores}\n{clock}"
+        col_cache = "L1 依核心配置\nL2 依架構配置\nL3 依型號配置"
         if sp.get("tdp") or sp.get("TDP"):
             col_f = f"{sp.get('tdp') or sp.get('TDP')}W"
         ai12, ai26, ai35 = calc_ai_cpu(bw)
+        # 順序：名 | 核心數與時脈(第2欄) | 架構平台/頻寬 | 代號 | PCIe通道數量(第5欄) | 快取 | 功耗 | CPU分 | 顯核 | 顯核分 | 3個AI速度
         cpu_rows_out.append({
             "score": int(score),
-            "row": [name, col_pcie, col_mem, col_c, col_d, col_e, col_f, str(score), col_h, str(col_i), ai12, ai26, ai35]
+            "row": [name, col_cores, col_mem, col_c, col_pcie, col_cache, col_f, str(score), col_h, str(col_i), ai12, ai26, ai35]
         })
 
     gpu_rows_out = []
     for name, score in pm_data.get("gpu", {}).items():
         sp = gpu_spec_map.get(normalize_name(name), {})
-        col_pcie, col_mem, col_c, col_d, col_e, col_f, col_g, col_h, vram, bw = infer_gpu_meta(name)
+        col_pcie, col_mem, col_c, col_brand, col_power_plug, col_f, col_tier, col_h, vram, bw = infer_gpu_meta(name)
         if sp.get("memory_size") and sp.get("memory_bandwidth"):
             try:
                 vram = float(re.sub(r'[^\d.]', '', str(sp["memory_size"])))
@@ -144,9 +143,10 @@ def main():
             except Exception:
                 pass
         ai12, ai26, ai35 = calc_ai_gpu(vram, bw)
+        # 順序：名 | 品牌代號(第2欄) | 顯存/頻寬 | 架構代號 | PCIe通道數量(第5欄) | 供電插頭 | 功耗 | 定位 | 核心時脈 | G3D分 | 3個AI速度
         gpu_rows_out.append({
             "score": int(score),
-            "row": [name, col_pcie, col_mem, col_c, col_d, col_e, col_f, col_g, col_h, str(score), ai12, ai26, ai35]
+            "row": [name, col_brand, col_mem, col_c, col_pcie, col_power_plug, col_f, col_tier, col_h, str(score), ai12, ai26, ai35]
         })
 
     cpu_rows_out.sort(key=lambda x: x["score"])
@@ -164,3 +164,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
