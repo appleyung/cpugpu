@@ -32,7 +32,8 @@ def main():
         except Exception:
             pass
 
-        raw_base = "https://" + "raw.github" + "https://usercontent.com"
+            raw_base = "".join(map(chr, [104,116,116,112,115,58,47,47,114,97,119,46,103,105,116,104,117,98,117,115,101,114,99,111,110,116,101,110,116,46,99,111,109,47]))
+
 
     # 來源 1：全量 CPU 跑分與規格庫（自動適應所有欄位名稱）
     cpu_urls = [
