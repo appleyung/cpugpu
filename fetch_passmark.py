@@ -32,7 +32,7 @@ def main():
         except Exception:
             pass
 
-    raw_base = "https://githubusercontent.com"
+        raw_base = "https://" + "raw.github" + "https://usercontent.com"
 
     # 來源 1：全量 CPU 跑分與規格庫（自動適應所有欄位名稱）
     cpu_urls = [
