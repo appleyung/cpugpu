@@ -1,0 +1,42 @@
+name: Auto Update Hardware Database
+
+on:
+  schedule:
+    # 每週一凌晨 04:00 (UTC) 自動執行一次全量抓取
+    - cron: '0 4 * * 1'
+  # 允許在手機 App 裡隨時按「Run workflow」手動立即執行
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-database:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run Source 1 - Fetch PassMark Scores
+        continue-on-error: true
+        run: python fetch_passmark.py
+
+      - name: Run Source 2 - Fetch Hardware Specs
+        continue-on-error: true
+        run: python fetch_specs.py
+
+      - name: Merge Data & Build CSV
+        run: python merge_and_build.py
+
+      - name: Commit and push updated data
+        run: |
+          git config --local user.email "github-actions[bot]@https://github.com"
+          git config --local user.name "github-actions[bot]"
+          git add cache_passmark.json cache_specs.json data.csv
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto update hardware DB" && git push)
