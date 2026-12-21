@@ -101,8 +101,15 @@ const CONFIG = {
   ),
   types: new Array(
     { id: "ALL", label: "全部硬體" },
-    { id: "CPU", label: "處理器 (CPU)" },
-    { id: "GPU", label: "顯示卡 (GPU)" }
+    { id: "CPU", label: "CPU" },
+    { id: "IGPU", label: "顯核" },
+    { id: "GPU", label: "GPU" }
+  ),
+  platforms: new Array(
+    { id: "ALL", label: "全部消費級" },
+    { id: "DESKTOP", label: "個人電腦" },
+    { id: "MOBILE", label: "移動平台" },
+    { id: "SERVER", label: "顯示伺服器" }
   ),
   brands: new Array(
     { id: "ALL", label: "全部品牌", color: "#64748b" },
@@ -132,10 +139,9 @@ const CONFIG = {
     { id: "cores", label: "核心數量" }
   )
 };
-
 const state = {
   items: new Array(), filtered: new Array(), visibleCount: CONFIG.pageSize,
-  type: "ALL", brand: "ALL", arch: "ALL", maxTdp: 9999, minAi12: 0,
+  type: "ALL", platform: "ALL", brand: "ALL", arch: "ALL", maxTdp: 9999, minAi12: 0,
   query: "", sortBy: "score", sortDesc: true, selectedIds: new Array()
 };
 
@@ -163,7 +169,7 @@ function buildSkeleton() {
   const sRow = el("div", "search-row");
   const sInp = el("input", "search-input");
   sInp.id = "searchInput"; sInp.type = "search";
-  sInp.placeholder = "搜尋型號、架構代號（如 9800X3D、5090、Ultra 9、M4...）";
+  sInp.placeholder = "搜尋型號、插槽、架構代號（如 7900XTX、1660、AM5、5090...）";
   const advBtn = el("button", "btn-outline", "進階篩選");
   advBtn.id = "advToggleBtn"; advBtn.type = "button";
   sRow.append(sInp, advBtn);
@@ -176,6 +182,9 @@ function buildSkeleton() {
   const bWrap = el("div"); bWrap.id = "brandPills"; bWrap.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;";
   rBrand.append(el("span", "pill-label", "品牌"), bWrap);
 
+  const rPlat = el("div", "pill-row");
+  const pWrap = el("div"); pWrap.id = "platPills"; pWrap.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;";
+  rPlat.append(el("span", "pill-label", "平台"), pWrap);
   const advPanel = el("div", "adv-panel"); advPanel.id = "advPanel";
   const f1 = el("div", "adv-field");
   const archSel = el("select", "select-box"); archSel.id = "archSelect";
@@ -205,7 +214,7 @@ function buildSkeleton() {
   const dirBtn = el("button", "btn-outline", "降冪 ↓"); dirBtn.id = "sortDirBtn"; dirBtn.type = "button";
   sCtrl.append(el("span", "", "排序："), sortSel, dirBtn);
   sortBar.append(resCnt, sCtrl);
-  fCard.append(sRow, rType, rBrand, advPanel, sortBar);
+  fCard.append(sRow, rType, rBrand, rPlat, advPanel, sortBar);
 
   const grid = el("section", "cards-grid"); grid.id = "cardsGrid";
   const moreWrap = el("div", "load-more-wrap");
@@ -222,7 +231,6 @@ function buildSkeleton() {
   dockActs.append(clrBtn, opnBtn);
   dockIn.append(dockItems, dockActs);
   dock.appendChild(dockIn);
-
   const modal = el("div", "modal-backdrop"); modal.id = "compareModal";
   const mCard = el("div", "modal-card");
   const mHead = el("div", "modal-head");
@@ -265,12 +273,11 @@ function extractNum(str) {
 
 function detectBrand(name, col1) {
   const text = (name + " " + col1).toLowerCase();
-  if (text.includes("amd") || text.includes("ryzen") || text.includes("epyc") || text.includes("threadripper") || text.includes("radeon") || text.includes("instinct")) return "AMD";
+  if (text.includes("amd") || text.includes("ryzen") || text.includes("epyc") || text.includes("threadripper") || text.includes("radeon") || text.includes("instinct") || text.includes("phenom") || text.includes("athlon") || text.includes("fx-")) return "AMD";
   if (text.includes("nvidia") || text.includes("rtx") || text.includes("gtx") || text.includes("quadro") || text.includes("tesla") || text.includes("h100") || text.includes("a100")) return "NVIDIA";
   if (text.includes("intel") || text.includes("core ") || text.includes("xeon") || text.includes("pentium") || text.includes("celeron") || text.includes("arc ")) return "INTEL";
   return "OTHER";
 }
-
 async function loadDatabase() {
   try {
     const res = await fetch(CONFIG.csvUrl + "?t=" + Date.now());
@@ -279,15 +286,25 @@ async function loadDatabase() {
     const rows = parseCSV(raw).filter(r => r.length >= 10).slice(1);
     const archSet = new Set();
     state.items = rows.map((cols, idx) => {
+      const nameStr = String(cols.at(0) || "");
+      const platStr = String(cols.at(2) || "");
+      const igpuStr = String(cols.at(8) || "").trim();
       const cpuCol = String(cols.at(7) || "").replace(/,/g, "").trim();
       const cScore = extractNum(cpuCol);
-      const isCPU = cScore > 0 && !isNaN(Number(cpuCol));
+      const isCpuName = /core |ryzen|xeon|epyc|threadripper|athlon|phenom|fx-|pentium|celeron|processor/i.test(nameStr);
+      const isCPU = (cScore > 0 && !isNaN(Number(cpuCol))) || isCpuName;
+      const g3dScore = extractNum(cols.at(9));
+      const hasIgpu = isCPU && ((igpuStr !== "" && igpuStr !== "無" && !igpuStr.startsWith("無")) || g3dScore > 0 || isCpuName);
+      const fullTxt = (nameStr + " " + platStr).toLowerCase();
+      let plat = "DESKTOP";
+      if (/伺服器|工作站|xeon|epyc|threadripper|instinct|h100|h200|a100|v100|quadro|tesla|mi300/.test(fullTxt)) plat = "SERVER";
+      else if (/移動平台|laptop|mobile|max-q|apple m/.test(fullTxt)) plat = "MOBILE";
       const arch = String(cols.at(3) || "其他").trim();
       if (arch) archSet.add(arch);
       return {
-        id: idx, type: isCPU ? "CPU" : "GPU",
-        brand: detectBrand(cols.at(0) || "", cols.at(1) || ""), arch, cols,
-        score: isCPU ? cScore : extractNum(cols.at(9)),
+        id: idx, type: isCPU ? "CPU" : "GPU", hasIgpu, plat,
+        brand: detectBrand(nameStr, cols.at(1) || ""), arch, cols,
+        score: isCPU ? (cScore || g3dScore) : g3dScore,
         tdp: extractNum(cols.at(6)), cores: extractNum(cols.at(1)),
         ai12: extractNum(cols.at(10)), ai26: extractNum(cols.at(11)), ai35: extractNum(cols.at(12))
       };
@@ -303,7 +320,14 @@ async function loadDatabase() {
 function applyFiltersAndSort() {
   const q = state.query.toLowerCase().trim();
   state.filtered = state.items.filter(item => {
-    if (state.type !== "ALL" && item.type !== state.type) return false;
+    if (state.platform === "SERVER") { if (item.plat !== "SERVER") return false; }
+    else {
+      if (item.plat === "SERVER") return false;
+      if (state.platform !== "ALL" && item.plat !== state.platform) return false;
+    }
+    if (state.type === "CPU" && item.type !== "CPU") return false;
+    if (state.type === "IGPU" && !item.hasIgpu) return false;
+    if (state.type === "GPU" && item.type !== "GPU") return false;
     if (state.brand !== "ALL" && item.brand !== state.brand) return false;
     if (state.arch !== "ALL" && item.arch !== state.arch) return false;
     if (item.tdp > 0 && item.tdp > state.maxTdp) return false;
@@ -336,8 +360,15 @@ function renderFilterPills() {
     btn.onclick = () => { state.brand = b.id; renderFilterPills(); applyFiltersAndSort(); };
     brandWrap.appendChild(btn);
   });
+  const platWrap = document.getElementById("platPills");
+  platWrap.innerHTML = "";
+  CONFIG.platforms.forEach(p => {
+    const btn = el("button", "pill" + (state.platform === p.id ? " active" : ""), p.label);
+    btn.type = "button";
+    btn.onclick = () => { state.platform = p.id; renderFilterPills(); applyFiltersAndSort(); };
+    platWrap.appendChild(btn);
+  });
 }
-
 function renderCards() {
   const grid = document.getElementById("cardsGrid");
   grid.innerHTML = "";
@@ -350,7 +381,8 @@ function renderCards() {
     const badges = el("div", "badges");
     const brandObj = CONFIG.brands.find(b => b.id === item.brand) || CONFIG.brands.at(4);
     const bTag = el("span", "badge", item.brand); bTag.style.background = brandObj.color; bTag.style.color = "#fff";
-    const tTag = el("span", "badge", item.type); tTag.style.background = "var(--bg-subtle)"; tTag.style.color = "var(--text-sub)";
+    const tLabel = item.hasIgpu ? "CPU + 顯核" : item.type;
+    const tTag = el("span", "badge", tLabel); tTag.style.background = "var(--bg-subtle)"; tTag.style.color = "var(--text-sub)";
     badges.append(bTag, tTag);
     left.append(badges, el("h3", "hw-title", item.cols.at(0) || ""));
     const cmpBtn = el("button", "cmp-btn" + (isSel ? " active" : ""), isSel ? "✓ 已選取" : "+ 加入比較");
@@ -397,7 +429,6 @@ function toggleCompare(id) {
   }
   renderCards(); renderDock();
 }
-
 function renderDock() {
   const dock = document.getElementById("compareDock");
   const wrap = document.getElementById("dockItems");
@@ -461,7 +492,7 @@ function bindEvents() {
   document.getElementById("tdpSelect").onchange = e => { state.maxTdp = Number(e.target.value); applyFiltersAndSort(); };
   document.getElementById("aiMinSelect").onchange = e => { state.minAi12 = Number(e.target.value); applyFiltersAndSort(); };
   document.getElementById("resetFiltersBtn").onclick = () => {
-    state.type = "ALL"; state.brand = "ALL"; state.arch = "ALL"; state.maxTdp = 9999; state.minAi12 = 0; state.query = "";
+    state.type = "ALL"; state.platform = "ALL"; state.brand = "ALL"; state.arch = "ALL"; state.maxTdp = 9999; state.minAi12 = 0; state.query = "";
     document.getElementById("searchInput").value = ""; document.getElementById("archSelect").value = "ALL";
     document.getElementById("tdpSelect").value = "9999"; document.getElementById("aiMinSelect").value = "0";
     renderFilterPills(); applyFiltersAndSort();
@@ -470,12 +501,9 @@ function bindEvents() {
   document.getElementById("sortDirBtn").onclick = e => { state.sortDesc = !state.sortDesc; e.target.textContent = state.sortDesc ? "降冪 ↓" : "升冪 ↑"; applyFiltersAndSort(); };
   document.getElementById("loadMoreBtn").onclick = () => { state.visibleCount += CONFIG.pageSize; renderCards(); };
   document.getElementById("clearCompareBtn").onclick = () => { state.selectedIds = new Array(); renderCards(); renderDock(); };
-  const modal = document.getElementById("compareModal");
-  document.getElementById("openModalBtn").onclick = () => { renderMatrix(); modal.classList.add("open"); };
-  document.getElementById("closeModalBtn").onclick = () => modal.classList.remove("open");
+  document.getElementById("openModalBtn").onclick = () => { renderMatrix(); document.getElementById("compareModal").classList.add("open"); };
+  document.getElementById("closeModalBtn").onclick = () => { document.getElementById("compareModal").classList.remove("open"); };
   document.getElementById("diffOnlyCheck").onchange = () => renderMatrix();
-  modal.onclick = e => { if (e.target === modal) modal.classList.remove("open"); };
-  document.onkeydown = e => { if (e.key === "Escape") modal.classList.remove("open"); };
 }
 
 buildSkeleton();
