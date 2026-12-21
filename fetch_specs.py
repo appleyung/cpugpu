@@ -35,12 +35,25 @@ def fmt_clk(val):
     num = float(m.group(1))
     if "mhz" in val.lower() or num > 100:
         num = num / 1000.0
-    return f"{num:.2f} GHz".rstrip("0").rstrip(".") + (" GHz" if "." not in f"{num:.2f}".rstrip("0").rstrip(".") else "")
+    return f"{num:.2f}".rstrip("0").rstrip(".") + " GHz"
 
 def fetch_csv(url):
     req = urllib.request.Request(url, headers=HEADERS)
     with urllib.request.urlopen(req, timeout=30) as resp:
         return list(csv.DictReader(io.StringIO(resp.read().decode("utf-8", errors="ignore"))))
+
+def parse_gpu_row(r):
+    name = pick(r, ["gpuname", "name", "model", "gpu"])
+    if not name:
+        return "", {}
+    return norm_key(name), {
+        "name": name,
+        "vram": pick(r, ["memorysize", "vram", "memory"]),
+        "bandwidth": pick(r, ["memorybandwidth", "bandwidth"]),
+        "tdp": pick(r, ["tdp", "power", "boardpower"]),
+        "codename": pick(r, ["architecture", "codename", "gpu"])
+    }
+
 def parse_cpu_row(r):
     name = pick(r, ["cpuname", "name", "model", "processor"])
     if not name:
@@ -57,18 +70,6 @@ def parse_cpu_row(r):
         "codename": pick(r, ["codename", "microarchitecture", "architecture"])
     }
 
-def parse_gpu_row(r):
-    name = pick(r, ["gpuname", "name", "model", "gpu"])
-    if not name:
-        return "", {}
-    return norm_key(name), {
-        "name": name,
-        "vram": pick(r, ["memorysize", "vram", "memory"]),
-        "bandwidth": pick(r, ["memorybandwidth", "bandwidth"]),
-        "tdp": pick(r, ["tdp", "power", "boardpower"]),
-        "codename": pick(r, ["architecture", "codename", "gpu"])
-    }
-
 def merge_record(store, key, item):
     if not key:
         return
@@ -78,31 +79,22 @@ def merge_record(store, key, item):
         for k, v in item.items():
             if v and not store[key].get(k):
                 store[key][k] = v
+
 def main():
     base = "https://githubusercontent.com"
+    gpu_urls = [
+        base + "mlco2/impact/master/data/gpus.csv",
+        base + "felixsteinke/cpu-spec-dataset/main/dataset/gpus.csv"
+    ]
     cpu_urls = [
         base + "felixsteinke/cpu-spec-dataset/main/dataset/amd-cpus.csv",
         base + "felixsteinke/cpu-spec-dataset/main/dataset/intel-cpus.csv",
         base + "felixsteinke/cpu-spec-dataset/main/dataset/benchmark-cpus.csv"
     ]
-    gpu_urls = [
-        base + "mlco2/impact/master/data/gpus.csv",
-        base + "j2qk3b/gpu-db/master/gpus.csv"
-    ]
 
-    old = json.load(open(CACHE_FILE, "r", encoding="utf-8")) if os.path.exists(CACHE_FILE) else {"cpu": [], "gpu": []}
-    cpu_store = {norm_key(x.get("name", "")): x for x in old.get("cpu", []) if x.get("name")}
+    old = json.load(open(CACHE_FILE, "r", encoding="utf-8")) if os.path.exists(CACHE_FILE) else {"gpu": [], "cpu": []}
     gpu_store = {norm_key(x.get("name", "")): x for x in old.get("gpu", []) if x.get("name")}
-
-    for u in cpu_urls:
-        try:
-            rows = fetch_csv(u)
-            for r in rows:
-                k, item = parse_cpu_row(r)
-                merge_record(cpu_store, k, item)
-            print(f"CPU 來源成功 ({u.split('/')[-1]}): {len(rows)} 筆")
-        except Exception as e:
-            print(f"CPU 來源略過 ({u.split('/')[-1]}): {e}")
+    cpu_store = {norm_key(x.get("name", "")): x for x in old.get("cpu", []) if x.get("name")}
 
     for u in gpu_urls:
         try:
@@ -114,10 +106,20 @@ def main():
         except Exception as e:
             print(f"GPU 來源略過 ({u.split('/')[-1]}): {e}")
 
-    out = {"cpu": list(cpu_store.values()), "gpu": list(gpu_store.values())}
+    for u in cpu_urls:
+        try:
+            rows = fetch_csv(u)
+            for r in rows:
+                k, item = parse_cpu_row(r)
+                merge_record(cpu_store, k, item)
+            print(f"CPU 來源成功 ({u.split('/')[-1]}): {len(rows)} 筆")
+        except Exception as e:
+            print(f"CPU 來源略過 ({u.split('/')[-1]}): {e}")
+
+    out = {"gpu": list(gpu_store.values()), "cpu": list(cpu_store.values())}
     with open(CACHE_FILE, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=2)
-    print(f"cache_specs.json 累計完成：CPU {len(out['cpu'])} 筆, GPU {len(out['gpu'])} 筆")
+    print(f"cache_specs.json 更新完成：GPU {len(out['gpu'])} 筆, CPU {len(out['cpu'])} 筆")
 
 if __name__ == "__main__":
     main()
