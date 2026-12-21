@@ -38,6 +38,13 @@ def getv(row, keys):
                         return val
     return ""
 
+def lookup_igpu_score(igpu_str, cpu_name, pm_gpu_norm):
+    if not igpu_str or igpu_str in ["-", "無"]: return 0
+    base = re.sub(r'\(.*?\)', '', igpu_str).strip()
+    for cand in [f"{base} {cpu_name}", base]:
+        k = norm(cand)
+        if k in pm_gpu_norm: return int(pm_gpu_norm[k])
+    return 0
 def detect_brand(name):
     n = name.lower()
     if any(k in n for k in ["apple", "arm "]): return "Apple"
@@ -48,7 +55,7 @@ def detect_brand(name):
 
 def detect_platform_tag(name, raw_plat=""):
     txt = (name + " " + raw_plat).lower()
-    if any(k in txt for k in ["epyc", "xeon", "threadripper", "instinct", "h100", "h200", "b200", "a100", "v100", "quadro", "tesla", "server", "workstation", "dual cpu", "quad cpu"]): return "伺服器"
+    if any(k in txt for k in ["epyc", "xeon", "threadripper", "instinct", "h100", "h200", "b200", "a100", "v100", "quadro", "tesla", "server", "workstation"]): return "伺服器"
     if any(k in txt for k in ["laptop", "mobile", "max-q", "apple m"]) or re.search(r'\d{4,5}(hx|hs|h|u|p)\b', txt): return "移動平台"
     return "個人電腦"
 
@@ -64,6 +71,7 @@ def fmt_ai(bench_val, bw, eff, div_gb, vram=0, min_vram=0):
     if bw <= 0: return "-"
     warn = " (VRAM不足需分載RAM)" if (0 < vram < min_vram) else ""
     return f"{(bw * eff / div_gb):.1f} t/s (計算){warn}"
+
 def load_all_caches():
     cmap, gmap = {}, {}
     for fn in CPU_CACHES:
@@ -79,13 +87,10 @@ def load_all_caches():
     if os.path.exists(APPLE_CACHE):
         ap = json.load(open(APPLE_CACHE, "r", encoding="utf-8"))
         for r in ap.get("cpu", []):
-            k = norm(getv(r, ["name"]))
-            if k: cmap[k] = r
+            if norm(getv(r, ["name"])): cmap[norm(getv(r, ["name"]))] = r
         for r in ap.get("gpu", []):
-            k = norm(getv(r, ["name"]))
-            if k: gmap[k] = r
+            if norm(getv(r, ["name"])): gmap[norm(getv(r, ["name"]))] = r
     return cmap, gmap
-
 def build_gpu_row(name, score, sp):
     brand, plat = detect_brand(name), detect_platform_tag(name, getv(sp, ["platform", "segment"]))
     arch, pcie = getv(sp, ["codename", "architecture"]) or "-", getv(sp, ["pcie", "businterface"]) or "-"
@@ -99,7 +104,7 @@ def build_gpu_row(name, score, sp):
     s26, s35 = fmt_ai(getv(sp, ["bench26b"]), bw, 0.80, 2.8, vram, 16), fmt_ai(getv(sp, ["bench35b"]), bw, 0.80, 2.2, vram, 24)
     return (int(score), [name, "GPU", brand, tier, "-", f"{plat} | {plug}", mem_bw, arch, pcie, "-", tdp, "-", cclk, str(score), s12, s09, s26, s35, getv(sp, ["source"]) or "PassMark"])
 
-def build_cpu_row(clean_name, score, sp):
+def build_cpu_row(clean_name, score, sp, pm_gpu_norm):
     brand, plat = detect_brand(clean_name), detect_platform_tag(clean_name, getv(sp, ["platform", "segment"]))
     socket, arch = getv(sp, ["socket", "package"]) or "-", getv(sp, ["codename", "microarchitecture"]) or "-"
     pcie = getv(sp, ["pcie", "pcielanes"]) or "-"
@@ -116,35 +121,30 @@ def build_cpu_row(clean_name, score, sp):
     max_m, m_type, m_spd, bw = getv(sp, ["maxmemory"]), getv(sp, ["memorytype"]), getv(sp, ["memoryspeed"]), safe_float(getv(sp, ["bandwidth"]))
     ram_top = " ".join([p for p in [f"最大 {max_m}" if max_m else "", m_type, f"({m_spd})" if m_spd else ""] if p])
     mem_bw = f"{ram_top}\n{bw:.1f} GB/s" if (ram_top and bw > 0) else (f"{bw:.1f} GB/s" if bw > 0 else (ram_top or "-"))
-    igpu, iscore = getv(sp, ["igpu", "graphics"]) or "-", int(safe_float(getv(sp, ["igpuscore", "g3d"])))
+    igpu = getv(sp, ["igpu", "graphics"]) or "-"
+    iscore = int(safe_float(getv(sp, ["igpuscore", "g3d"]))) or lookup_igpu_score(igpu, clean_name, pm_gpu_norm)
     s12, s09 = fmt_ai(getv(sp, ["bench12b"]), bw, 0.65, 8.0), fmt_ai(getv(sp, ["bench9b"]), bw, 0.65, 6.0)
     s26, s35 = fmt_ai(getv(sp, ["bench26b"]), bw, 0.65, 2.8), fmt_ai(getv(sp, ["bench35b"]), bw, 0.65, 2.2)
     return (int(score), [clean_name, "CPU", brand, f"{c_str}\n{k_str}", mod_arch, f"{plat} | {socket}", mem_bw, arch, pcie, cache_str, tdp, str(score), igpu, str(iscore), s12, s09, s26, s35, getv(sp, ["source"]) or "PassMark"])
 
 def run_build():
     pm = json.load(open(PASSMARK_FILE, "r", encoding="utf-8")) if os.path.exists(PASSMARK_FILE) else {"cpu": {}, "gpu": {}}
+    pm_gpu_norm = {norm(k): v for k, v in pm.get("gpu", {}).items() if norm(k)}
     cmap, gmap = load_all_caches()
     gout, cout, seen_g, seen_c = [], [], set(), set()
     for name, score in pm.get("gpu", {}).items():
-        k = norm(name); seen_g.add(k); sp = gmap.get(k, {})
-        if not sp and "/" in name:
-            for sub in name.split("/"):
-                cand = sub.strip() if "radeon" in sub.lower() else ("AMD Radeon " + sub.strip())
-                if norm(cand) in gmap: sp = gmap[norm(cand)]; break
-        if not sp: sp = gmap.get(norm(re.sub(r'\b(dual slot|oem|mobile|laptop)\b', '', name, flags=re.I)), {})
-        gout.append(build_gpu_row(name, score, sp))
+        k = norm(name); seen_g.add(k); gout.append(build_gpu_row(name, score, gmap.get(k, {})))
     for k, sp in gmap.items():
         if k not in seen_g and getv(sp, ["name"]): gout.append(build_gpu_row(getv(sp, ["name"]), 0, sp))
     for name, score in pm.get("cpu", {}).items():
         clean = re.sub(r'\s+0\s*mhz\b', '', name, flags=re.I).strip()
-        k = norm(clean); seen_c.add(k); cout.append(build_cpu_row(clean, score, cmap.get(k, {})))
+        k = norm(clean); seen_c.add(k); cout.append(build_cpu_row(clean, score, cmap.get(k, {}), pm_gpu_norm))
     for k, sp in cmap.items():
-        if k not in seen_c and getv(sp, ["name"]): cout.append(build_cpu_row(getv(sp, ["name"]), 0, sp))
+        if k not in seen_c and getv(sp, ["name"]): cout.append(build_cpu_row(getv(sp, ["name"]), 0, sp, pm_gpu_norm))
     gout.sort(key=lambda x: x[0]); cout.sort(key=lambda x: x[0])
     with open(OUTPUT_CSV, "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f); w.writerow(CSV_HEADERS)
         for _, r in gout + cout: w.writerow(r)
-    print(f"雙向聯集19欄建庫完成：GPU {len(gout)} 筆 + CPU {len(cout)} 筆（總計 {len(gout)+len(cout)} 筆）")
+    print(f"雙向聯集19欄建庫完成：GPU {len(gout)} 筆 + CPU {len(cout)} 筆")
 
-if __name__ == "__main__":
-    run_build()
+if __name__ == "__main__": run_build()
