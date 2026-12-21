@@ -132,18 +132,18 @@ def build_cpu_row(clean_name, score, sp, pm_gpu_norm):
 
 def run_build():
     pm = json.load(open(PASSMARK_FILE, "r", encoding="utf-8")) if os.path.exists(PASSMARK_FILE) else {"cpu": {}, "gpu": {}}
-    pm_gpu_norm = {norm(k): v for k, v in pm.get("gpu", {}).items() if norm(k)}
+    pm_gpu_raw = pm.get("gpu", {})
     cmap, gmap = load_all_caches()
     gout, cout, seen_g, seen_c = [], [], set(), set()
-    for name, score in pm.get("gpu", {}).items():
+    for name, score in pm_gpu_raw.items():
         k = norm(name); seen_g.add(k); gout.append(build_gpu_row(name, score, gmap.get(k, {})))
     for k, sp in gmap.items():
         if k not in seen_g and getv(sp, ["name"]): gout.append(build_gpu_row(getv(sp, ["name"]), 0, sp))
     for name, score in pm.get("cpu", {}).items():
         clean = re.sub(r'\s+0\s*mhz\b', '', name, flags=re.I).strip()
-        k = norm(clean); seen_c.add(k); cout.append(build_cpu_row(clean, score, cmap.get(k, {}), pm_gpu_norm))
+        k = norm(clean); seen_c.add(k); cout.append(build_cpu_row(clean, score, cmap.get(k, {}), pm_gpu_raw))
     for k, sp in cmap.items():
-        if k not in seen_c and getv(sp, ["name"]): cout.append(build_cpu_row(getv(sp, ["name"]), 0, sp, pm_gpu_norm))
+        if k not in seen_c and getv(sp, ["name"]): cout.append(build_cpu_row(getv(sp, ["name"]), 0, sp, pm_gpu_raw))
     gout.sort(key=lambda x: x[0]); cout.sort(key=lambda x: x[0])
     with open(OUTPUT_CSV, "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f); w.writerow(CSV_HEADERS)
