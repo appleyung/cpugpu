@@ -94,13 +94,17 @@ def run_build():
     for name, score in pm.get("cpu", {}).items():
         nk = norm(name); sp = cmap.get(nk, {}); pcie, mem, arch, tdp, igpu, iscore, bw = cpu_meta(name)
         cn, tn = re.sub(r'[^\d]', '', getv(sp, ["cores", "numcores"])), re.sub(r'[^\d]', '', getv(sp, ["threads", "numthreads"]))
+        if not cn and re.search(r'(\d+)\s*core\b', name.lower()): cn = re.search(r'(\d+)\s*core\b', name.lower()).group(1)
+        if "apple" in name.lower(): tn = cn
         bclk, mclk = getv(sp, ["baseclock", "clock"]), getv(sp, ["boostclock", "turboclock"])
+        if not mclk and "apple m" in name.lower(): mclk = "4.60 GHz" if "m5" in name.lower() else ("4.41 GHz" if "m4" in name.lower() else ("4.05 GHz" if "m3" in name.lower() else ("3.49 GHz" if "m2" in name.lower() else "3.20 GHz")))
+        clean_name = re.sub(r'\s+0\s*mhz\b', '', name, flags=re.I).strip()
         c_str, k_str = (f"{cn}核/{tn}線程" if (cn and tn) else (f"{cn}核" if cn else "多核心")), (f"{bclk}–{mclk}" if (bclk and mclk) else (mclk or bclk or "動態加速"))
         l2, l3 = getv(sp, ["l2cache", "l2"]) or "依架構", getv(sp, ["l3cache", "l3", "cache"]) or "依型號"
         if nk in LATEST_SPECS: c_str, k_str, l2, l3, arch = LATEST_SPECS[nk]
         elif getv(sp, ["codename", "microarchitecture", "architecture"]): arch = getv(sp, ["codename", "microarchitecture", "architecture"])
         if safe_float(getv(sp, ["tdp", "power"])) > 0: tdp = f"{int(safe_float(getv(sp, ['tdp', 'power'])))}W"
-        cout.append((int(score), [name, f"{c_str}\n{k_str}", mem, arch, pcie, f"L1 依核心\nL2: {l2}\nL3: {l3}", tdp, str(score), igpu, str(iscore), f"{(bw*0.65/8.0):.1f} t/s", f"{(bw*0.65/2.8):.1f} t/s", f"{(bw*0.65/2.2):.1f} t/s"]))
+        cout.append((int(score), [clean_name, f"{c_str}\n{k_str}", mem, arch, pcie, f"L1 依核心\nL2: {l2}\nL3: {l3}", tdp, str(score), igpu, str(iscore), f"{(bw*0.65/8.0):.1f} t/s", f"{(bw*0.65/2.8):.1f} t/s", f"{(bw*0.65/2.2):.1f} t/s"]))
     gout.sort(key=lambda x: x[0]); cout.sort(key=lambda x: x[0])
     with open(OUTPUT_CSV, "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f); w.writerow(CSV_HEADERS)
