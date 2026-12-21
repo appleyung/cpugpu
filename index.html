@@ -1,13 +1,458 @@
-    allItems = rows.map((r, id) => {
-      const cScore = num(r.at(7));
-      const isCPU = cScore > 0 && !isNaN(Number(String(r.at(7)).replace(/,/g, '').trim()));
-      return {
-        id,
-        type: isCPU ? 'CPU' : 'GPU',
-        cols: r,
-        score: isCPU ? cScore : num(r.at(9)),
-        ai12: num(r.at(10)),
-        ai26: num(r.at(11)),
-        ai35: num(r.at(12))
-      };
-    });
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SiliconBench Pro | 企業級 CPU & GPU 效能與本地 AI 推論評估平台</title>
+  <style>
+    :root {
+      --bg-page: #f8fafc; --bg-surface: #ffffff; --bg-subtle: #f1f5f9;
+      --border: #e2e8f0; --text-main: #0f172a; --text-sub: #475569; --text-muted: #94a3b8;
+      --primary: #2563eb; --amd: #ed1c24; --nvidia: #76b900; --intel: #0068b5; --apple: #334155;
+      --ai-12b: #d97706; --ai-26b: #db2777; --ai-35b: #0891b2;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.16);
+      --radius: 12px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-page: #090d16; --bg-surface: #111827; --bg-subtle: #1e293b;
+        --border: #334155; --text-main: #f8fafc; --text-sub: #cbd5e1; --text-muted: #64748b;
+        --primary: #3b82f6; --apple: #94a3b8;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg-page); color: var(--text-main); line-height: 1.5; padding-bottom: 96px; }
+    button, input, select { font-family: inherit; }
+    .topbar { position: sticky; top: 0; z-index: 40; background: var(--bg-surface); border-bottom: 1px solid var(--border); padding: 12px 16px; box-shadow: var(--shadow-sm); }
+    .topbar-inner { max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .brand-logo { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.15rem; }
+    .brand-tag { font-size: 0.72rem; background: var(--primary); color: #fff; padding: 2px 7px; border-radius: 99px; font-weight: 700; }
+    .status-pill { font-size: 0.78rem; color: var(--text-sub); background: var(--bg-subtle); padding: 4px 10px; border-radius: 99px; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 16px; }
+    .filter-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 16px; box-shadow: var(--shadow-sm); }
+    .search-row { display: flex; gap: 8px; margin-bottom: 12px; }
+    .search-input { flex: 1; background: var(--bg-subtle); border: 1px solid var(--border); color: var(--text-main); padding: 10px 14px; border-radius: 8px; font-size: 0.95rem; }
+    .btn-outline { background: var(--bg-surface); border: 1px solid var(--border); color: var(--text-main); padding: 0 14px; border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer; min-height: 40px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; align-items: center; }
+    .pill-label { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); min-width: 44px; }
+    .pill { background: var(--bg-subtle); border: 1px solid transparent; color: var(--text-sub); padding: 6px 12px; border-radius: 99px; font-size: 0.82rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; min-height: 34px; }
+    .pill.active { background: var(--primary); color: #ffffff; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .sort-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 0.85rem; }
+    .sort-controls { display: flex; gap: 8px; align-items: center; }
+    .select-box { background: var(--bg-subtle); color: var(--text-main); border: 1px solid var(--border); padding: 6px 10px; border-radius: 8px; font-size: 0.85rem; min-height: 36px; width: 100%; }
+    .adv-panel { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border); grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+    .adv-panel.open { display: grid; }
+    .adv-field label { display: block; font-size: 0.75rem; color: var(--text-sub); margin-bottom: 4px; font-weight: 600; }
+    .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    @media (max-width: 1024px) { .cards-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) { .cards-grid { grid-template-columns: 1fr; } }
+    .hw-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--shadow-sm); }
+    .hw-card.selected { border: 2px solid var(--primary); }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 4px; }
+    .badge { font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 5px; }
+    .hw-title { font-size: 0.96rem; font-weight: 700; color: var(--text-main); word-break: break-word; }
+    .cmp-btn { background: var(--bg-subtle); color: var(--text-main); border: 1px solid var(--border); padding: 6px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; cursor: pointer; white-space: nowrap; min-height: 34px; }
+    .cmp-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .metrics-box { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--bg-subtle); padding: 10px; border-radius: 8px; margin-bottom: 10px; }
+    .metric-lbl { font-size: 0.72rem; color: var(--text-muted); }
+    .metric-val { font-size: 0.88rem; font-weight: 700; white-space: pre-line; }
+    .meta-tags { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.75rem; color: var(--text-sub); margin-bottom: 10px; }
+    .meta-tag { background: var(--bg-page); border: 1px solid var(--border); padding: 2px 8px; border-radius: 6px; }
+    .ai-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .ai-chip { background: var(--bg-page); border: 1px solid var(--border); border-radius: 6px; padding: 5px 6px; text-align: center; }
+    .ai-chip-name { font-size: 0.66rem; color: var(--text-muted); display: block; }
+    .ai-chip-val { font-size: 0.78rem; font-weight: 800; }
+    .load-more-wrap { text-align: center; margin-top: 20px; }
+    .compare-dock { position: fixed; bottom: 0; left: 0; right: 0; z-index: 50; background: var(--bg-surface); border-top: 1px solid var(--border); padding: 10px 16px; box-shadow: var(--shadow-lg); display: none; }
+    .compare-dock.visible { display: block; }
+    .dock-inner { max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .dock-items { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .dock-chip { background: var(--bg-subtle); border: 1px solid var(--border); padding: 4px 10px; border-radius: 99px; font-size: 0.78rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+    .dock-rm { background: none; border: none; color: #ef4444; font-weight: 800; cursor: pointer; }
+    .btn-primary { background: var(--primary); color: #fff; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 700; font-size: 0.88rem; cursor: pointer; min-height: 38px; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(15, 23, 42, 0.75); display: none; align-items: center; justify-content: center; padding: 12px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 14px; width: 100%; max-width: 1100px; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden; }
+    .modal-head { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .modal-body { overflow: auto; padding: 12px; }
+    .matrix-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 600px; }
+    .matrix-table th, .matrix-table td { border: 1px solid var(--border); padding: 10px; text-align: left; vertical-align: top; }
+    .matrix-table th { position: sticky; left: 0; background: var(--bg-subtle); color: var(--text-sub); font-weight: 700; width: 140px; z-index: 2; }
+    .matrix-table td { white-space: pre-line; width: 28%; }
+    .bar-track { background: var(--bg-subtle); height: 6px; border-radius: 99px; overflow: hidden; margin-top: 6px; }
+    .bar-fill { height: 100%; border-radius: 99px; }
+  </style>
+</head>
+<body>
+<div id="appRoot"></div>
+<script>
+const CONFIG = {
+  csvUrl: "data.csv",
+  pageSize: 60,
+  maxCompare: 3,
+  columnLabels: [
+    "型號名稱", "核心數與時脈 / 品牌", "架構平台 / 記憶體與頻寬", "代號 / 微架構",
+    "PCIe 通道數量", "快取 / 供電插頭", "功耗 (TDP/TBP)", "CPU 跑分 / 定位",
+    "內顯 / 核心時脈", "顯核 / G3D 跑分", "Gemma4 12B Q4", "Gemma4 26B-A4B Q4", "Qwen4 35B-A3B Q4"
+  ],
+  types: [
+    { id: "ALL", label: "全部硬體" },
+    { id: "CPU", label: "處理器 (CPU)" },
+    { id: "GPU", label: "顯示卡 (GPU)" }
+  ],
+  brands: [
+    { id: "ALL", label: "全部品牌", color: "#64748b" },
+    { id: "AMD", label: "AMD", color: "#ed1c24" },
+    { id: "NVIDIA", label: "NVIDIA", color: "#76b900" },
+    { id: "INTEL", label: "Intel", color: "#0068b5" },
+    { id: "OTHER", label: "Apple / 其他", color: "#475569" }
+  ],
+  tdpOptions: [
+    { val: "9999", label: "不限功耗" },
+    { val: "65", label: "65W 以下（省電/筆電）" },
+    { val: "150", label: "150W 以下（主流）" },
+    { val: "300", label: "300W 以下（高階）" }
+  ],
+  aiOptions: [
+    { val: "0", label: "不限速度" },
+    { val: "15", label: "15 t/s 以上（流暢閱讀）" },
+    { val: "40", label: "40 t/s 以上（高速生成）" },
+    { val: "80", label: "80 t/s 以上（旗艦算力）" }
+  ],
+  sortOptions: [
+    { id: "score", label: "PassMark 效能跑分" },
+    { id: "ai12", label: "Gemma4 12B 速度" },
+    { id: "ai26", label: "Gemma4 26B-A4B 速度" },
+{ id: "ai35", label: "Qwen4 35B-A3B 速度" },
+{ id: "tdp", label: "TDP 功耗瓦數" },
+{ id: "cores", label: "核心數量" }
+]
+};
+const state = {
+items: new Array(), filtered: new Array(), visibleCount: CONFIG.pageSize,
+type: "ALL", brand: "ALL", arch: "ALL", maxTdp: 9999, minAi12: 0,
+query: "", sortBy: "score", sortDesc: true, selectedIds: new Array()
+};
+function el(tag, className, text) {
+const node = document.createElement(tag);
+if (className) node.className = className;
+if (text !== undefined && text !== null) node.textContent = text;
+return node;
+}
+function buildSkeleton() {
+const root = document.getElementById("appRoot");
+const topbar = el("header", "topbar");
+const topInner = el("div", "topbar-inner");
+const logo = el("div", "brand-logo");
+logo.append(el("span", "", "SiliconBench"), el("span", "brand-tag", "PRO"));
+const status = el("div", "status-pill", "正在同步全自動硬體資料庫...");
+status.id = "statusText";
+topInner.append(logo, status);
+topbar.appendChild(topInner);
+const main = el("main", "container");
+const fCard = el("section", "filter-card");
+const sRow = el("div", "search-row");
+const sInp = el("input", "search-input");
+sInp.id = "searchInput";
+sInp.type = "search";
+sInp.placeholder = "搜尋型號、架構代號（如 9800X3D、5090、Ultra 9、M4...）";
+const advBtn = el("button", "btn-outline", "進階篩選");
+advBtn.id = "advToggleBtn";
+advBtn.type = "button";
+sRow.append(sInp, advBtn);
+const rType = el("div", "pill-row");
+const tWrap = el("div"); tWrap.id = "typePills"; tWrap.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;";
+rType.append(el("span", "pill-label", "類型"), tWrap);
+const rBrand = el("div", "pill-row");
+const bWrap = el("div"); bWrap.id = "brandPills"; bWrap.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;";
+rBrand.append(el("span", "pill-label", "品牌"), bWrap);
+const advPanel = el("div", "adv-panel");
+advPanel.id = "advPanel";
+const f1 = el("div", "adv-field");
+const archSel = el("select", "select-box"); archSel.id = "archSelect";
+const optAll = el("option", "", "全部架構"); optAll.value = "ALL"; archSel.appendChild(optAll);
+f1.append(el("label", "", "架構 / 世代代號"), archSel);
+const f2 = el("div", "adv-field");
+const tdpSel = el("select", "select-box"); tdpSel.id = "tdpSelect";
+CONFIG.tdpOptions.forEach(o => { const op = el("option", "", o.label); op.value = o.val; tdpSel.appendChild(op); });
+f2.append(el("label", "", "TDP 功耗上限"), tdpSel);
+const f3 = el("div", "adv-field");
+const aiSel = el("select", "select-box"); aiSel.id = "aiMinSelect";
+CONFIG.aiOptions.forEach(o => { const op = el("option", "", o.label); op.value = o.val; aiSel.appendChild(op); });
+f3.append(el("label", "", "Gemma4 12B Q4 最低速度"), aiSel);
+const f4 = el("div", "adv-field");
+f4.style.cssText = "display:flex;align-items:flex-end;";
+const rstBtn = el("button", "btn-outline", "重設所有條件");
+rstBtn.id = "resetFiltersBtn"; rstBtn.type = "button"; rstBtn.style.width = "100%";
+f4.appendChild(rstBtn);
+advPanel.append(f1, f2, f3, f4);
+const sortBar = el("div", "sort-bar");
+const resCnt = el("span", "", "載入中..."); resCnt.id = "resultCount";
+const sCtrl = el("div", "sort-controls");
+const sortSel = el("select", "select-box"); sortSel.id = "sortField"; sortSel.style.width = "auto";
+const dirBtn = el("button", "btn-outline", "降冪 ↓"); dirBtn.id = "sortDirBtn"; dirBtn.type = "button";
+sCtrl.append(el("span", "", "排序："), sortSel, dirBtn);
+sortBar.append(resCnt, sCtrl);
+fCard.append(sRow, rType, rBrand, advPanel, sortBar);
+const grid = el("section", "cards-grid"); grid.id = "cardsGrid";
+const moreWrap = el("div", "load-more-wrap");
+const moreBtn = el("button", "btn-outline", "載入更多型號"); moreBtn.id = "loadMoreBtn"; moreBtn.type = "button";
+moreWrap.appendChild(moreBtn);
+main.append(fCard, grid, moreWrap);
+const dock = el("div", "compare-dock"); dock.id = "compareDock";
+const dockIn = el("div", "dock-inner");
+const dockItems = el("div", "dock-items"); dockItems.id = "dockItems";
+const dockActs = el("div"); dockActs.style.cssText = "display:flex;gap:8px;";
+const clrBtn = el("button", "btn-outline", "清空"); clrBtn.id = "clearCompareBtn"; clrBtn.type = "button";
+const opnBtn = el("button", "btn-primary", "並排比較 (0/3)"); opnBtn.id = "openModalBtn"; opnBtn.type = "button";
+dockActs.append(clrBtn, opnBtn);
+dockIn.append(dockItems, dockActs);
+dock.appendChild(dockIn);
+const modal = el("div", "modal-backdrop"); modal.id = "compareModal";
+const mCard = el("div", "modal-card");
+const mHead = el("div", "modal-head");
+const mTitle = el("strong", "", "📊 多型號規格與 AI 推論速度並排矩陣");
+const mRight = el("div"); mRight.style.cssText = "display:flex;gap:10px;align-items:center;";
+const diffLbl = el("label"); diffLbl.style.cssText = "font-size:0.82rem;display:flex;align-items:center;gap:4px;cursor:pointer;";
+const diffChk = el("input"); diffChk.id = "diffOnlyCheck"; diffChk.type = "checkbox";
+diffLbl.append(diffChk, document.createTextNode("僅顯示差異項"));
+const clsBtn = el("button", "btn-outline", "關閉 ✕"); clsBtn.id = "closeModalBtn"; clsBtn.type = "button";
+mRight.append(diffLbl, clsBtn);
+mHead.append(mTitle, mRight);
+const mBody = el("div", "modal-body"); mBody.id = "matrixWrap";
+mCard.append(mHead, mBody);
+modal.appendChild(mCard);
+root.append(topbar, main, dock, modal);
+}
+function parseCSV(text) {
+const rows = new Array();
+let row = new Array(), val = "", inQuotes = false;
+for (let i = 0; i < text.length; i++) {
+const ch = text.charAt(i), next = text.charAt(i + 1);
+if (ch === '"' && inQuotes && next === '"') { val += '"'; i++; }
+else if (ch === '"') { inQuotes = !inQuotes; }
+else if (ch === "," && !inQuotes) { row.push(val); val = ""; }
+else if ((ch === "\n" || (ch === "\r" && next === "\n")) && !inQuotes) {
+if (ch === "\r") i++;
+row.push(val); rows.push(row); row = new Array(); val = "";
+} else { val += ch; }
+}
+if (val || row.length) { row.push(val); rows.push(row); }
+return rows;
+}
+function extractNum(str) {
+const m = String(str || "").replace(/,/g, "").match(/[\d.]+/);
+return m ? parseFloat(m.at(0)) : 0;
+}
+function detectBrand(name, col1) {
+const text = (name + " " + col1).toLowerCase();
+if (text.includes("amd") || text.includes("ryzen") || text.includes("epyc") || text.includes("threadripper") || text.includes("radeon") || text.includes("instinct")) return "AMD";
+if (text.includes("nvidia") || text.includes("rtx") || text.includes("gtx") || text.includes("quadro") || text.includes("tesla") || text.includes("h100") || text.includes("a100")) return "NVIDIA";
+if (text.includes("intel") || text.includes("core ") || text.includes("xeon") || text.includes("pentium") || text.includes("celeron") || text.includes("arc ")) return "INTEL";
+return "OTHER";
+}
+async function loadDatabase() {
+try {
+const res = await fetch(CONFIG.csvUrl + "?t=" + Date.now());
+if (!res.ok) throw new Error("HTTP " + res.status);
+const raw = await res.text();
+const rows = parseCSV(raw).filter(r => r.length >= 10).slice(1);
+const archSet = new Set();
+state.items = rows.map((cols, idx) => {
+const cpuCol = String(cols.at(7) || "").replace(/,/g, "").trim();
+const cScore = extractNum(cpuCol);
+const isCPU = cScore > 0 && !isNaN(Number(cpuCol));
+const arch = String(cols.at(3) || "其他").trim();
+if (arch) archSet.add(arch);
+return {
+id: idx, type: isCPU ? "CPU" : "GPU",
+brand: detectBrand(cols.at(0) || "", cols.at(1) || ""), arch, cols,
+score: isCPU ? cScore : extractNum(cols.at(9)),
+tdp: extractNum(cols.at(6)), cores: extractNum(cols.at(1)),
+ai12: extractNum(cols.at(10)), ai26: extractNum(cols.at(11)), ai35: extractNum(cols.at(12))
+};
+});
+const archSel = document.getElementById("archSelect");
+Array.from(archSet).sort().forEach(a => { const opt = el("option", "", a); opt.value = a; archSel.appendChild(opt); });
+document.getElementById("statusText").textContent = "已同步最新資料庫：共 " + state.items.length + " 款硬體";
+applyFiltersAndSort();
+} catch (err) {
+document.getElementById("statusText").textContent = "資料庫載入失敗：" + err.message;
+}
+}
+function applyFiltersAndSort() {
+const q = state.query.toLowerCase().trim();
+state.filtered = state.items.filter(item => {
+if (state.type !== "ALL" && item.type !== state.type) return false;
+if (state.brand !== "ALL" && item.brand !== state.brand) return false;
+if (state.arch !== "ALL" && item.arch !== state.arch) return false;
+if (item.tdp > 0 && item.tdp > state.maxTdp) return false;
+if (item.ai12 < state.minAi12) return false;
+if (q && !item.cols.join(" ").toLowerCase().includes(q)) return false;
+return true;
+});
+const key = state.sortBy, dir = state.sortDesc ? -1 : 1;
+state.filtered.sort((a, b) => (a[key] - b[key]) * dir);
+state.visibleCount = CONFIG.pageSize;
+renderCards();
+}
+function renderFilterPills() {
+const typeWrap = document.getElementById("typePills");
+typeWrap.innerHTML = "";
+CONFIG.types.forEach(t => {
+const btn = el("button", "pill" + (state.type === t.id ? " active" : ""), t.label);
+btn.type = "button";
+btn.onclick = () => { state.type = t.id; renderFilterPills(); applyFiltersAndSort(); };
+typeWrap.appendChild(btn);
+});
+const brandWrap = document.getElementById("brandPills");
+brandWrap.innerHTML = "";
+CONFIG.brands.forEach(b => {
+const btn = el("button", "pill" + (state.brand === b.id ? " active" : ""));
+btn.type = "button";
+const dot = el("span", "dot"); dot.style.background = b.color;
+btn.append(dot, document.createTextNode(b.label));
+btn.onclick = () => { state.brand = b.id; renderFilterPills(); applyFiltersAndSort(); };
+brandWrap.appendChild(btn);
+});
+}
+function renderCards() {
+const grid = document.getElementById("cardsGrid");
+grid.innerHTML = "";
+document.getElementById("resultCount").textContent = "符合條件：共 " + state.filtered.length + " 款硬體";
+state.filtered.slice(0, state.visibleCount).forEach(item => {
+const isSel = state.selectedIds.includes(item.id);
+const card = el("article", "hw-card" + (isSel ? " selected" : ""));
+const top = el("div", "card-top");
+const left = el("div");
+const badges = el("div", "badges");
+const brandObj = CONFIG.brands.find(b => b.id === item.brand) || CONFIG.brands.at(4);
+const bTag = el("span", "badge", item.brand); bTag.style.background = brandObj.color; bTag.style.color = "#fff";
+const tTag = el("span", "badge", item.type); tTag.style.background = "var(--bg-subtle)"; tTag.style.color = "var(--text-sub)";
+badges.append(bTag, tTag);
+left.append(badges, el("h3", "hw-title", item.cols.at(0) || ""));
+const cmpBtn = el("button", "cmp-btn" + (isSel ? " active" : ""), isSel ? "✓ 已選取" : "+ 加入比較");
+cmpBtn.type = "button"; cmpBtn.onclick = () => toggleCompare(item.id);
+top.append(left, cmpBtn);
+const mBox = el("div", "metrics-box");
+const m1 = el("div");
+m1.append(el("div", "metric-lbl", item.type === "CPU" ? "核心數與時脈" : "陣營與定位"), el("div", "metric-val", item.cols.at(1) || "-"));
+const m2 = el("div");
+m2.append(el("div", "metric-lbl", "PassMark 效能跑分"), el("div", "metric-val", item.score.toLocaleString()));
+mBox.append(m1, m2);
+const tags = el("div", "meta-tags");
+const bwText = (item.cols.at(2) || "").split("\n").pop();
+if (bwText) tags.appendChild(el("span", "meta-tag", "頻寬: " + bwText));
+if (item.cols.at(4)) tags.appendChild(el("span", "meta-tag", "PCIe: " + item.cols.at(4)));
+if (item.cols.at(6)) tags.appendChild(el("span", "meta-tag", "功耗: " + item.cols.at(6)));
+const aiStrip = el("div", "ai-strip");
+[
+{ name: "Gemma4 12B", val: item.cols.at(10), color: "var(--ai-12b)" },
+{ name: "Gemma4 26B", val: item.cols.at(11), color: "var(--ai-26b)" },
+{ name: "Qwen4 35B", val: item.cols.at(12), color: "var(--ai-35b)" }
+].forEach(m => {
+const chip = el("div", "ai-chip");
+const v = el("span", "ai-chip-val", String(m.val || "-").split(" (").at(0));
+v.style.color = m.color;
+chip.append(el("span", "ai-chip-name", m.name), v);
+aiStrip.appendChild(chip);
+});
+card.append(top, mBox, tags, aiStrip);
+grid.appendChild(card);
+});
+document.getElementById("loadMoreBtn").style.display = state.visibleCount < state.filtered.length ? "inline-block" : "none";
+}
+function toggleCompare(id) {
+const idx = state.selectedIds.indexOf(id);
+if (idx !== -1) state.selectedIds.splice(idx, 1);
+else {
+if (state.selectedIds.length >= CONFIG.maxCompare) state.selectedIds.shift();
+state.selectedIds.push(id);
+}
+renderCards(); renderDock();
+}
+function renderDock() {
+const dock = document.getElementById("compareDock");
+const wrap = document.getElementById("dockItems");
+wrap.innerHTML = "";
+if (!state.selectedIds.length) { dock.classList.remove("visible"); return; }
+dock.classList.add("visible");
+state.selectedIds.forEach(id => {
+const item = state.items.find(x => x.id === id);
+if (!item) return;
+const chip = el("span", "dock-chip");
+chip.appendChild(document.createTextNode((item.cols.at(0) || "").slice(0, 22)));
+const rm = el("button", "dock-rm", "✕"); rm.type = "button"; rm.onclick = () => toggleCompare(id);
+chip.appendChild(rm); wrap.appendChild(chip);
+});
+document.getElementById("openModalBtn").textContent = "並排比較 (" + state.selectedIds.length + "/" + CONFIG.maxCompare + ")";
+}
+function renderMatrix() {
+const wrap = document.getElementById("matrixWrap");
+wrap.innerHTML = "";
+const selectedItems = state.selectedIds.map(id => state.items.find(x => x.id === id)).filter(Boolean);
+if (!selectedItems.length) return;
+const diffOnly = document.getElementById("diffOnlyCheck").checked;
+const maxScore = Math.max(...selectedItems.map(x => x.score), 1);
+const max12 = Math.max(...selectedItems.map(x => x.ai12), 1);
+const max26 = Math.max(...selectedItems.map(x => x.ai26), 1);
+const max35 = Math.max(...selectedItems.map(x => x.ai35), 1);
+const table = el("table", "matrix-table");
+const tbody = el("tbody");
+CONFIG.columnLabels.forEach((label, rowIdx) => {
+const vals = selectedItems.map(it => String(it.cols.at(rowIdx) || "-"));
+if (diffOnly && rowIdx > 0 && new Set(vals).size <= 1) return;
+const tr = el("tr"); tr.appendChild(el("th", "", label));
+selectedItems.forEach(it => {
+const td = el("td", "", it.cols.at(rowIdx) || "-");
+let pct = 0, barColor = "";
+if ((rowIdx === 7 && it.type === "CPU") || (rowIdx === 9 && it.type === "GPU")) { pct = (it.score / maxScore) * 100; barColor = "var(--primary)"; }
+else if (rowIdx === 10) { pct = (it.ai12 / max12) * 100; barColor = "var(--ai-12b)"; }
+else if (rowIdx === 11) { pct = (it.ai26 / max26) * 100; barColor = "var(--ai-26b)"; }
+else if (rowIdx === 12) { pct = (it.ai35 / max35) * 100; barColor = "var(--ai-35b)"; }
+if (barColor) {
+const track = el("div", "bar-track");
+const fill = el("div", "bar-fill");
+fill.style.width = Math.min(100, Math.max(3, pct)) + "%"; fill.style.background = barColor;
+track.appendChild(fill); td.appendChild(track);
+}
+tr.appendChild(td);
+});
+tbody.appendChild(tr);
+});
+table.appendChild(tbody); wrap.appendChild(table);
+}
+function bindEvents() {
+const sortSel = document.getElementById("sortField");
+CONFIG.sortOptions.forEach(opt => { const o = el("option", "", opt.label); o.value = opt.id; sortSel.appendChild(o); });
+let timer = null;
+document.getElementById("searchInput").oninput = e => { clearTimeout(timer); timer = setTimeout(() => { state.query = e.target.value; applyFiltersAndSort(); }, 180); };
+document.getElementById("advToggleBtn").onclick = () => { document.getElementById("advPanel").classList.toggle("open"); };
+document.getElementById("archSelect").onchange = e => { state.arch = e.target.value; applyFiltersAndSort(); };
+document.getElementById("tdpSelect").onchange = e => { state.maxTdp = Number(e.target.value); applyFiltersAndSort(); };
+document.getElementById("aiMinSelect").onchange = e => { state.minAi12 = Number(e.target.value); applyFiltersAndSort(); };
+document.getElementById("resetFiltersBtn").onclick = () => {
+state.type = "ALL"; state.brand = "ALL"; state.arch = "ALL"; state.maxTdp = 9999; state.minAi12 = 0; state.query = "";
+document.getElementById("searchInput").value = ""; document.getElementById("archSelect").value = "ALL";
+document.getElementById("tdpSelect").value = "9999"; document.getElementById("aiMinSelect").value = "0";
+renderFilterPills(); applyFiltersAndSort();
+};
+sortSel.onchange = e => { state.sortBy = e.target.value; applyFiltersAndSort(); };
+document.getElementById("sortDirBtn").onclick = e => { state.sortDesc = !state.sortDesc; e.target.textContent = state.sortDesc ? "降冪 ↓" : "升冪 ↑"; applyFiltersAndSort(); };
+document.getElementById("loadMoreBtn").onclick = () => { state.visibleCount += CONFIG.pageSize; renderCards(); };
+document.getElementById("clearCompareBtn").onclick = () => { state.selectedIds = new Array(); renderCards(); renderDock(); };
+const modal = document.getElementById("compareModal");
+document.getElementById("openModalBtn").onclick = () => { renderMatrix(); modal.classList.add("open"); };
+document.getElementById("closeModalBtn").onclick = () => modal.classList.remove("open");
+document.getElementById("diffOnlyCheck").onchange = () => renderMatrix();
+modal.onclick = e => { if (e.target === modal) modal.classList.remove("open"); };
+document.onkeydown = e => { if (e.key === "Escape") modal.classList.remove("open"); };
+}
+buildSkeleton();
+renderFilterPills();
+bindEvents();
+loadDatabase();
