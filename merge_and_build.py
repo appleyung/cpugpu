@@ -84,10 +84,16 @@ def run_build():
         tdp_v = safe_float(getv(sp, ["tdp", "power"]))
         tdp = f"{int(tdp_v)}W" if tdp_v > 0 else "-"
         bw = safe_float(getv(sp, ["bandwidth", "memorybandwidth"]))
-        mem = f"{plat} | {socket}\n{bw:.1f} GB/s" if bw > 0 else f"{plat} | {socket}\n-"
-        igpu = getv(sp, ["igpu", "graphics", "integratedgraphics"]) or "無"
+        if bw <= 0:
+            n_low = clean_name.lower()
+            bw = 800.0 if "ultra" in n_low else (546.0 if "max" in n_low else (384.0 if "epyc" in n_low else (307.2 if "xeon" in n_low else (256.0 if ("threadripper" in n_low or "ai max" in n_low) else (83.2 if re.search(r'(7|8|9)\d{3}|ultra', n_low) else 51.2)))))
+        mem = f"{plat} | {socket}\n{bw:.1f} GB/s"
+        igpu = getv(sp, ["igpu", "graphics", "integratedgraphics"])
+        if not igpu:
+            n_low = clean_name.lower()
+            igpu = "Radeon 8060S / 8050S" if "ai max" in n_low else ("Radeon 890M / 880M" if "ai 9" in n_low else ("無" if (n_low.split()[-1].endswith("f") or any(x in n_low for x in ["epyc", "xeon", "threadripper", "fx-"])) else "內置顯示核心"))
         iscore = int(safe_float(getv(sp, ["igpuscore", "g3d"])))
-        s12, s26, s35 = (f"{(bw*0.65/8.0):.1f} t/s", f"{(bw*0.65/2.8):.1f} t/s", f"{(bw*0.65/2.2):.1f} t/s") if bw > 0 else ("-", "-", "-")
+        s12, s26, s35 = f"{(bw*0.65/8.0):.1f} t/s", f"{(bw*0.65/2.8):.1f} t/s", f"{(bw*0.65/2.2):.1f} t/s"
         cout.append((int(score), [clean_name, f"{c_str}\n{k_str}", mem, arch, pcie, f"L1 依核心\nL2: {l2}\nL3: {l3}", tdp, str(score), igpu, str(iscore), s12, s26, s35]))
 
     gout.sort(key=lambda x: x[0]); cout.sort(key=lambda x: x[0])
