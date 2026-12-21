@@ -376,49 +376,43 @@ function renderCards() {
   state.filtered.slice(0, state.visibleCount).forEach(item => {
     const isSel = state.selectedIds.includes(item.id);
     const card = el("article", "hw-card" + (isSel ? " selected" : ""));
-    const top = el("div", "card-top");
-    const left = el("div");
-    const badges = el("div", "badges");
+    const top = el("div", "card-top"), left = el("div"), badges = el("div", "badges");
     const brandObj = CONFIG.brands.find(b => b.id === item.brand) || CONFIG.brands.at(4);
     const bTag = el("span", "badge", item.brand); bTag.style.background = brandObj.color; bTag.style.color = "#fff";
-    const tLabel = item.hasIgpu ? "CPU + 顯核" : item.type;
-    const tTag = el("span", "badge", tLabel); tTag.style.background = "var(--bg-subtle)"; tTag.style.color = "var(--text-sub)";
-    badges.append(bTag, tTag);
+    const tTag = el("span", "badge", item.hasIgpu ? "CPU + 顯核" : item.type); tTag.style.background = "var(--bg-subtle)"; tTag.style.color = "var(--text-sub)";
+    const aTag = el("span", "badge", item.arch); aTag.style.background = "var(--bg-subtle)"; aTag.style.color = "var(--primary)";
+    badges.append(bTag, tTag, aTag);
     left.append(badges, el("h3", "hw-title", item.cols.at(0) || ""));
     const cmpBtn = el("button", "cmp-btn" + (isSel ? " active" : ""), isSel ? "✓ 已選取" : "+ 加入比較");
     cmpBtn.type = "button"; cmpBtn.onclick = () => toggleCompare(item.id);
     top.append(left, cmpBtn);
 
-    const mBox = el("div", "metrics-box");
-    const m1 = el("div");
+    const mBox = el("div", "metrics-box"), m1 = el("div"), m2 = el("div");
     m1.append(el("div", "metric-lbl", item.type === "CPU" ? "核心數與時脈" : "陣營與定位"), el("div", "metric-val", item.cols.at(1) || "-"));
-    const m2 = el("div");
     m2.append(el("div", "metric-lbl", "PassMark 效能跑分"), el("div", "metric-val", item.score.toLocaleString()));
     mBox.append(m1, m2);
 
-    const tags = el("div", "meta-tags");
-    const bwText = (item.cols.at(2) || "").split("\n").pop();
-    if (bwText) tags.appendChild(el("span", "meta-tag", "頻寬: " + bwText));
+    const tags = el("div", "meta-tags"), col2Lines = String(item.cols.at(2) || "").split("\n");
+    if (col2Lines[0]) tags.appendChild(el("span", "meta-tag", "平台/插槽: " + col2Lines[0]));
+    if (col2Lines[1]) tags.appendChild(el("span", "meta-tag", "頻寬: " + col2Lines[1]));
     if (item.cols.at(4)) tags.appendChild(el("span", "meta-tag", "PCIe: " + item.cols.at(4)));
+    if (item.cols.at(5)) tags.appendChild(el("span", "meta-tag", String(item.cols.at(5)).replace(/\n/g, " ")));
     if (item.cols.at(6)) tags.appendChild(el("span", "meta-tag", "功耗: " + item.cols.at(6)));
+    if (item.cols.at(8) && item.cols.at(8) !== "無") {
+      const igInfo = String(item.cols.at(8)).replace(/\n/g, " ") + (extractNum(item.cols.at(9)) > 0 ? " (分:" + item.cols.at(9) + ")" : "");
+      tags.appendChild(el("span", "meta-tag", (item.type === "CPU" ? "顯核: " : "規格: ") + igInfo));
+    }
 
     const aiStrip = el("div", "ai-strip");
-    new Array(
-      { name: "Gemma4 12B", val: item.cols.at(10), color: "var(--ai-12b)" },
-      { name: "Gemma4 26B", val: item.cols.at(11), color: "var(--ai-26b)" },
-      { name: "Qwen4 35B", val: item.cols.at(12), color: "var(--ai-35b)" }
-    ).forEach(m => {
-      const chip = el("div", "ai-chip");
-      const v = el("span", "ai-chip-val", String(m.val || "-").split(" (").at(0));
-      v.style.color = m.color;
-      chip.append(el("span", "ai-chip-name", m.name), v);
-      aiStrip.appendChild(chip);
+    new Array({ name: "Gemma4 12B", val: item.cols.at(10), color: "var(--ai-12b)" }, { name: "Gemma4 26B", val: item.cols.at(11), color: "var(--ai-26b)" }, { name: "Qwen4 35B", val: item.cols.at(12), color: "var(--ai-35b)" }).forEach(m => {
+      const chip = el("div", "ai-chip"), v = el("span", "ai-chip-val", String(m.val || "-").split(" (").at(0));
+      v.style.color = m.color; chip.append(el("span", "ai-chip-name", m.name), v); aiStrip.appendChild(chip);
     });
-    card.append(top, mBox, tags, aiStrip);
-    grid.appendChild(card);
+    card.append(top, mBox, tags, aiStrip); grid.appendChild(card);
   });
   document.getElementById("loadMoreBtn").style.display = state.visibleCount < state.filtered.length ? "inline-block" : "none";
 }
+
 
 function toggleCompare(id) {
   const idx = state.selectedIds.indexOf(id);
