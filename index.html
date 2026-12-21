@@ -170,10 +170,11 @@ function buildSkeleton() {
   const sRow = el("div", "search-row");
   const sInp = el("input", "search-input");
   sInp.id = "searchInput"; sInp.type = "search";
-  sInp.placeholder = "搜尋型號、插槽、架構代號（如 7900XTX、1660、AM5、5090...）";
-  const advBtn = el("button", "btn-outline", "進階篩選");
-  advBtn.id = "advToggleBtn"; advBtn.type = "button";
-  sRow.append(sInp, advBtn);
+  sInp.placeholder = "搜尋型號/插槽/代號...";
+  const sortSel = el("select", "select-box"); sortSel.id = "sortField";
+  const dirBtn = el("button", "btn-outline", "↓"); dirBtn.id = "sortDirBtn"; dirBtn.type = "button";
+  const advBtn = el("button", "btn-outline", "進階"); advBtn.id = "advToggleBtn"; advBtn.type = "button";
+  sRow.append(sInp, sortSel, dirBtn, advBtn);
 
   const rType = el("div", "pill-row");
   const tWrap = el("div"); tWrap.id = "typePills"; tWrap.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;";
