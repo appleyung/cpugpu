@@ -1,5 +1,4 @@
 {
-  "cpu": [],
   "gpu": [
     {
       "name": "H100 SXM",
@@ -540,5 +539,6 @@
       "memory": "48",
       "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/support-guide/NVIDIA-L40-Datasheet-January-2023.pdf"
     }
-  ]
+  ],
+  "cpu": []
 }
