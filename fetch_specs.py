@@ -83,13 +83,11 @@ def main():
     cpu_urls = [
         base + "felixsteinke/cpu-spec-dataset/main/dataset/amd-cpus.csv",
         base + "felixsteinke/cpu-spec-dataset/main/dataset/intel-cpus.csv",
-        base + "felixsteinke/cpu-spec-dataset/main/dataset/benchmark-cpus.csv",
-        base + "openbenchmarking/cpu-specs/master/cpus.csv"
+        base + "felixsteinke/cpu-spec-dataset/main/dataset/benchmark-cpus.csv"
     ]
     gpu_urls = [
         base + "mlco2/impact/master/data/gpus.csv",
-        base + "j2qk3b/gpu-db/master/gpus.csv",
-        base + "void-linux/void-packages/master/common/shlibs"
+        base + "j2qk3b/gpu-db/master/gpus.csv"
     ]
 
     old = json.load(open(CACHE_FILE, "r", encoding="utf-8")) if os.path.exists(CACHE_FILE) else {"cpu": [], "gpu": []}
@@ -106,7 +104,7 @@ def main():
         except Exception as e:
             print(f"CPU 來源略過 ({u.split('/')[-1]}): {e}")
 
-    for u in gpu_urls[:2]:
+    for u in gpu_urls:
         try:
             rows = fetch_csv(u)
             for r in rows:
