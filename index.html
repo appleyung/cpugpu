@@ -107,11 +107,13 @@ const CONFIG = {
     { id: "GPU", label: "GPU" }
   ),
   platforms: new Array(
-    { id: "ALL", label: "消費級" },
+    { id: "CONSUMER", label: "消費級" },
+    { id: "ALL", label: "全部" },
     { id: "DESKTOP", label: "個人" },
     { id: "MOBILE", label: "移動" },
     { id: "SERVER", label: "伺服器" }
   ),
+
   brands: new Array(
     { id: "ALL", label: "全部", color: "#64748b" },
     { id: "AMD", label: "AMD", color: "#ed1c24" },
@@ -142,7 +144,7 @@ sortOptions: new Array(
 };
 const state = {
 items: new Array(), filtered: new Array(), visibleCount: CONFIG.pageSize,
-type: "ALL", platform: "ALL", brand: "ALL", arch: "ALL", maxTdp: 9999, minAi12: 0,
+type: "ALL",  platform: "CONSUMER", brand: "ALL", arch: "ALL", maxTdp: 9999, minAi12: 0,
 query: "", sortBy: "score", sortDesc: true, selectedIds: new Array()
 };
 function el(tag, className, text) {
@@ -302,11 +304,11 @@ document.getElementById("statusText").textContent = "載入失敗：" + err.mess
 function applyFiltersAndSort() {
 const q = state.query.toLowerCase().trim();
 state.filtered = state.items.filter(item => {
-if (state.platform === "SERVER") { if (item.plat !== "SERVER") return false; }
-else {
-if (item.plat === "SERVER") return false;
-if (state.platform !== "ALL" && item.plat !== state.platform) return false;
-}
+    if (state.platform === "CONSUMER" && item.plat === "SERVER") return false;
+    if (state.platform === "DESKTOP" && item.plat !== "DESKTOP") return false;
+    if (state.platform === "MOBILE" && item.plat !== "MOBILE") return false;
+    if (state.platform === "SERVER" && item.plat !== "SERVER") return false;
+
 if (state.type === "CPU" && item.type !== "CPU") return false;
 if (state.type === "IGPU" && !item.hasIgpu) return false;
 if (state.type === "GPU" && item.type !== "GPU") return false;
@@ -460,7 +462,7 @@ document.getElementById("archSelect").onchange = e => { state.arch = e.target.va
 document.getElementById("tdpSelect").onchange = e => { state.maxTdp = Number(e.target.value); applyFiltersAndSort(); };
 document.getElementById("aiMinSelect").onchange = e => { state.minAi12 = Number(e.target.value); applyFiltersAndSort(); };
 document.getElementById("resetFiltersBtn").onclick = () => {
-state.type = "ALL"; state.platform = "ALL"; state.brand = "ALL"; state.arch = "ALL"; state.maxTdp = 9999; state.minAi12 = 0; state.query = "";
+state.type = "ALL";     state.platform = "CONSUMER"; state.brand = "ALL"; state.arch = "ALL"; state.maxTdp = 9999; state.minAi12 = 0; state.query = "";
 document.getElementById("searchInput").value = ""; document.getElementById("archSelect").value = "ALL";
 document.getElementById("tdpSelect").value = "9999"; document.getElementById("aiMinSelect").value = "0";
 renderFilterPills(); applyFiltersAndSort();
