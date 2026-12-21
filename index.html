@@ -135,9 +135,11 @@ function renderCards() {
     badges.append(bTag, tTag, aTag, sTag); left.append(badges, el("h3", "hw-title", item.cols.at(0) || ""));
     const cmpBtn = el("button", "cmp-btn" + (isSel ? " active" : ""), isSel ? "✓ 已選取" : "+ 比較"); cmpBtn.type = "button"; cmpBtn.onclick = () => toggleCompare(item.id);
     top.append(left, cmpBtn);
-    const mBox = el("div", "metrics-box"), m1 = el("div"), m2 = el("div");
+    const mBox = el("div", "metrics-box"), m1 = el("div"), m2 = el("div"), g3d = extractNum(item.cols.at(13));
     m1.append(el("div", "metric-lbl", item.type === "CPU" ? "核心數與時脈" : "顯卡定位"), el("div", "metric-val", item.cols.at(3) || "-"));
-    m2.append(el("div", "metric-lbl", "PassMark 效能跑分"), el("div", "metric-val", item.score.toLocaleString())); mBox.append(m1, m2);
+    m2.append(el("div", "metric-lbl", "PassMark 效能跑分"), el("div", "metric-val", item.score.toLocaleString()));
+    if (item.type === "CPU" && g3d > 0) { const igSub = el("div", "metric-lbl", "顯核：" + g3d.toLocaleString() + " 分"); igSub.style.marginTop = "4px"; m2.appendChild(igSub); }
+    mBox.append(m1, m2);
     const tags = el("div", "meta-tags"), memL = String(item.cols.at(6) || "").split("\n");
     if (item.cols.at(4) && item.cols.at(4) !== "-") tags.appendChild(el("span", "meta-tag", "模組: " + item.cols.at(4)));
     if (item.cols.at(5)) tags.appendChild(el("span", "meta-tag", (item.type === "CPU" ? "平台/插槽: " : "平台/供電: ") + item.cols.at(5)));
@@ -146,7 +148,7 @@ function renderCards() {
     if (item.cols.at(8) && item.cols.at(8) !== "-") tags.appendChild(el("span", "meta-tag", "PCIe: " + item.cols.at(8)));
     if (item.cols.at(9) && item.cols.at(9) !== "-") tags.appendChild(el("span", "meta-tag", item.cols.at(9)));
     if (item.cols.at(10) && item.cols.at(10) !== "-") tags.appendChild(el("span", "meta-tag", "功耗: " + item.cols.at(10)));
-    if (item.cols.at(12) && item.cols.at(12) !== "-" && item.cols.at(12) !== "無") tags.appendChild(el("span", "meta-tag", (item.type === "CPU" ? "顯核: " : "規格: ") + item.cols.at(12) + (extractNum(item.cols.at(13)) > 0 ? " (分:" + item.cols.at(13) + ")" : "")));
+    if (item.cols.at(12) && item.cols.at(12) !== "-" && item.cols.at(12) !== "無") tags.appendChild(el("span", "meta-tag", (item.type === "CPU" ? "顯核: " : "規格: ") + item.cols.at(12)));
     const aiStrip = el("div", "ai-strip");
     new Array({ name: "Gemma4 12B", val: item.cols.at(14), color: "var(--ai-12b)" }, { name: "Qwen3.5 9B", val: item.cols.at(15), color: "#10b981" }, { name: "Gemma4 26B", val: item.cols.at(16), color: "var(--ai-26b)" }, { name: "Qwen4 35B", val: item.cols.at(17), color: "var(--ai-35b)" }).forEach(m => {
       const chip = el("div", "ai-chip"), v = el("span", "ai-chip-val", String(m.val || "-").split(" (VRAM").at(0));
