@@ -29,9 +29,7 @@
     "codename": "Sempron",
     "igpu": "AMD Radeon™ R3 Graphics (400 MHz)",
     "memorytype": "DDR3",
-    "source": "GitHub",
-    "memoryspeed": "1600 MT/s",
-    "bandwidth": "25.6"
+    "source": "GitHub"
   },
   {
     "name": "AMD 3015Ce",
@@ -477,9 +475,7 @@
     "pcie": "PCIe® 4.0",
     "igpu": "Discrete Graphics Card Required",
     "memorytype": "DDR4",
-    "source": "GitHub",
-    "memoryspeed": "3200 MT/s",
-    "bandwidth": "204.8"
+    "source": "GitHub"
   },
   {
     "name": "AMD Ryzen™ Threadripper™ 3960X",
@@ -606,9 +602,7 @@
     "socket": "FT3b",
     "codename": "E-Series",
     "igpu": "AMD Radeon™ R2 Graphics",
-    "source": "GitHub",
-    "memoryspeed": "1866 MT/s",
-    "bandwidth": "29.9"
+    "source": "GitHub"
   },
   {
     "name": "E1-2500 with Radeon™ HD 8240",
@@ -621,9 +615,7 @@
     "socket": "FT3",
     "codename": "E-Series",
     "igpu": "AMD Radeon™ HD 8240",
-    "source": "GitHub",
-    "memoryspeed": "1600 MT/s",
-    "bandwidth": "25.6"
+    "source": "GitHub"
   },
   {
     "name": "E1-2100 with Radeon™ HD 8210",
@@ -636,9 +628,7 @@
     "socket": "FT3",
     "codename": "E-Series",
     "igpu": "AMD Radeon™ HD 8210",
-    "source": "GitHub",
-    "memoryspeed": "1600 MT/s",
-    "bandwidth": "25.6"
+    "source": "GitHub"
   },
   {
     "name": "E1-2200 with Radeon™ HD 8210",
@@ -651,9 +641,7 @@
     "socket": "FT3",
     "codename": "E-Series",
     "igpu": "AMD Radeon™ HD 8210",
-    "source": "GitHub",
-    "memoryspeed": "1600 MT/s",
-    "bandwidth": "25.6"
+    "source": "GitHub"
   },
   {
     "name": "E1 Micro-6200T with Radeon™ R2 Graphics",
@@ -666,9 +654,7 @@
     "socket": "FT3b",
     "codename": "E-Series",
     "igpu": "AMD Radeon™ R2 Graphics",
-    "source": "GitHub",
-    "memoryspeed": "1866 MT/s",
-    "bandwidth": "29.9"
+    "source": "GitHub"
   },
   {
     "name": "E2-7110 with Radeon™ R2 Graphics",
@@ -698,9 +684,7 @@
     "socket": "FT3",
     "codename": "E-Series",
     "igpu": "AMD Radeon™ HD 8280",
-    "source": "GitHub",
-    "memoryspeed": "1600 MT/s",
-    "bandwidth": "25.6"
+    "source": "GitHub"
   },
   {
     "name": "E2-6110 with Radeon™ R2 Graphics",
@@ -731,9 +715,7 @@
     "codename": "E-Series",
     "igpu": "AMD Radeon™ R2 Graphics (400 MHz)",
     "memorytype": "DDR3L",
-    "source": "GitHub",
-    "memoryspeed": "2400 MT/s",
-    "bandwidth": "38.4"
+    "source": "GitHub"
   },
   {
     "name": "E2-3800 with Radeon™ HD 8280",
@@ -1182,9 +1164,7 @@
     "socket": "AM3",
     "codename": "Phenom",
     "igpu": "Discrete Graphics Card Required",
-    "source": "GitHub",
-    "memoryspeed": "1866 MT/s",
-    "bandwidth": "29.9"
+    "source": "GitHub"
   },
   {
     "name": "AMD Phenom™ II 965",
@@ -1197,9 +1177,7 @@
     "socket": "AM3",
     "codename": "Phenom",
     "igpu": "Discrete Graphics Card Required",
-    "source": "GitHub",
-    "memoryspeed": "1866 MT/s",
-    "bandwidth": "29.9"
+    "source": "GitHub"
   },
   {
     "name": "B95",
@@ -1209,9 +1187,7 @@
     "socket": "AM3",
     "codename": "Phenom",
     "igpu": "Discrete Graphics Card Required",
-    "source": "GitHub",
-    "memoryspeed": "1866 MT/s",
-    "bandwidth": "29.9"
+    "source": "GitHub"
   },
   {
     "name": "AMD Phenom™ II 1075T",
@@ -1227,9 +1203,7 @@
     "codename": "Phenom",
     "igpu": "Discrete Graphics Card Required",
     "memorytype": "DDR3",
-    "source": "GitHub",
-    "memoryspeed": "1866 MT/s",
-    "bandwidth": "29.9"
+    "source": "GitHub"
   },
   {
     "name": "AMD Phenom™ II 840",
@@ -1244,9 +1218,7 @@
     "codename": "Phenom",
     "igpu": "Discrete Graphics Card Required",
     "memorytype": "DDR3",
-    "source": "GitHub",
-    "memoryspeed": "1866 MT/s",
-    "bandwidth": "29.9"
+    "source": "GitHub"
   },
   {
     "name": "P650",
@@ -1292,9 +1264,7 @@
     "codename": "Phenom",
     "igpu": "Discrete Graphics Card Required",
     "memorytype": "DDR3",
-    "source": "GitHub",
-    "memoryspeed": "1866 MT/s",
-    "bandwidth": "29.9"
+    "source": "GitHub"
   },
   {
     "name": "N660",
@@ -1324,9 +1294,7 @@
     "socket": "AM3",
     "codename": "Phenom",
     "igpu": "Discrete Graphics Card Required",
-    "source": "GitHub",
-    "memoryspeed": "1866 MT/s",
-    "bandwidth": "29.9"
+    "source": "GitHub"
   },
   {
     "name": "X940",
@@ -1354,9 +1322,7 @@
     "socket": "AM3",
     "codename": "Phenom",
     "igpu": "Discrete Graphics Card Required",
-    "source": "GitHub",
-    "memoryspeed": "1866 MT/s",
-    "bandwidth": "29.9"
+    "source": "GitHub"
   },
   {
     "name": "AMD Phenom™ II 975",
@@ -1372,9 +1338,7 @@
     "codename": "Phenom",
     "igpu": "Discrete Graphics Card Required",
     "memorytype": "DDR3",
-    "source": "GitHub",
-    "memoryspeed": "1866 MT/s",
-    "bandwidth": "29.9"
+    "source": "GitHub"
   },
   {
     "name": "AMD Phenom™ II 1045T",
@@ -1387,9 +1351,7 @@
     "socket": "AM3",
     "codename": "Phenom",
     "igpu": "Discrete Graphics Card Required",
-    "source": "GitHub",
-    "memoryspeed": "1866 MT/s",
-    "bandwidth": "29.9"
+    "source": "GitHub"
   },
   {
     "name": "AMD Phenom™ II 570",
@@ -1403,9 +1365,7 @@
     "codename": "Phenom",
     "igpu": "Discrete Graphics Card Required",
     "memorytype": "DDR3",
-    "source": "GitHub",
-    "memoryspeed": "1866 MT/s",
-    "bandwidth": "29.9"
+    "source": "GitHub"
   },
   {
     "name": "AMD Phenom™ II 850",
@@ -1419,9 +1379,7 @@
     "socket": "AM3",
     "codename": "Phenom",
     "igpu": "Discrete Graphics Card Required",
-    "source": "GitHub",
-    "memoryspeed": "1866 MT/s",
-    "bandwidth": "29.9"
+    "source": "GitHub"
   },
   {
     "name": "P860",
@@ -1449,9 +1407,7 @@
     "socket": "AM3",
     "codename": "Phenom",
     "igpu": "Discrete Graphics Card Required",
-    "source": "GitHub",
-    "memoryspeed": "1866 MT/s",
-    "bandwidth": "29.9"
+    "source": "GitHub"
   },
   {
     "name": "B59",
@@ -1464,9 +1420,7 @@
     "socket": "AM3",
     "codename": "Phenom",
     "igpu": "Discrete Graphics Card Required",
-    "source": "GitHub",
-    "memoryspeed": "1866 MT/s",
-    "bandwidth": "29.9"
+    "source": "GitHub"
   },
   {
     "name": "B75",
@@ -1479,9 +1433,7 @@
     "socket": "AM3",
     "codename": "Phenom",
     "igpu": "Discrete Graphics Card Required",
-    "source": "GitHub",
-    "memoryspeed": "1866 MT/s",
-    "bandwidth": "29.9"
+    "source": "GitHub"
   },
   {
     "name": "N640",
@@ -1510,9 +1462,7 @@
     "socket": "AM3",
     "codename": "Phenom",
     "igpu": "Discrete Graphics Card Required",
-    "source": "GitHub",
-    "memoryspeed": "1866 MT/s",
-    "bandwidth": "29.9"
+    "source": "GitHub"
   },
   {
     "name": "B97",
@@ -1525,9 +1475,7 @@
     "socket": "AM3",
     "codename": "Phenom",
     "igpu": "Discrete Graphics Card Required",
-    "source": "GitHub",
-    "memoryspeed": "1866 MT/s",
-    "bandwidth": "29.9"
+    "source": "GitHub"
   },
   {
     "name": "B60",
@@ -1540,9 +1488,7 @@
     "socket": "AM3",
     "codename": "Phenom",
     "igpu": "Discrete Graphics Card Required",
-    "source": "GitHub",
-    "memoryspeed": "1866 MT/s",
-    "bandwidth": "29.9"
+    "source": "GitHub"
   },
   {
     "name": "N960",
@@ -1585,9 +1531,7 @@
     "socket": "AM3",
     "codename": "Phenom",
     "igpu": "Discrete Graphics Card Required",
-    "source": "GitHub",
-    "memoryspeed": "1866 MT/s",
-    "bandwidth": "29.9"
+    "source": "GitHub"
   },
   {
     "name": "6th Gen FX-8800P APU",
@@ -1679,9 +1623,7 @@
     "codename": "FX-Series",
     "igpu": "Discrete Graphics Card Required",
     "memorytype": "DDR3",
-    "source": "GitHub",
-    "memoryspeed": "1866 MT/s",
-    "bandwidth": "29.9"
+    "source": "GitHub"
   },
   {
     "name": "FX-7600P with Radeon™ R7 Graphics",
@@ -1859,9 +1801,7 @@
     "socket": "AM3+",
     "codename": "FX-Series",
     "igpu": "Discrete Graphics Card Required",
-    "source": "GitHub",
-    "memoryspeed": "1866 MT/s",
-    "bandwidth": "29.9"
+    "source": "GitHub"
   },
   {
     "name": "FX-6200",
@@ -2099,9 +2039,7 @@
     "socket": "AM3+",
     "codename": "FX-Series",
     "igpu": "Discrete Graphics Card Required",
-    "source": "GitHub",
-    "memoryspeed": "1866 MT/s",
-    "bandwidth": "29.9"
+    "source": "GitHub"
   },
   {
     "name": "FX-8120",
@@ -2117,9 +2055,7 @@
     "socket": "AM3+",
     "codename": "FX-Series",
     "igpu": "Discrete Graphics Card Required",
-    "source": "GitHub",
-    "memoryspeed": "1866 MT/s",
-    "bandwidth": "29.9"
+    "source": "GitHub"
   },
   {
     "name": "FX-8320E",
@@ -2153,9 +2089,7 @@
     "codename": "Athlon",
     "igpu": "Discrete Graphics Card Required",
     "memorytype": "DDR3",
-    "source": "GitHub",
-    "memoryspeed": "1866 MT/s",
-    "bandwidth": "29.9"
+    "source": "GitHub"
   },
   {
     "name": "AMD Athlon™ 460",
@@ -2170,9 +2104,7 @@
     "codename": "Athlon",
     "igpu": "Discrete Graphics Card Required",
     "memorytype": "DDR3",
-    "source": "GitHub",
-    "memoryspeed": "1866 MT/s",
-    "bandwidth": "29.9"
+    "source": "GitHub"
   },
   {
     "name": "AMD Athlon™ 425e",
@@ -2187,9 +2119,7 @@
     "codename": "Athlon",
     "igpu": "Discrete Graphics Card Required",
     "memorytype": "DDR3",
-    "source": "GitHub",
-    "memoryspeed": "1866 MT/s",
-    "bandwidth": "29.9"
+    "source": "GitHub"
   },
   {
     "name": "AMD Athlon™ Silver 7120U",
@@ -2389,9 +2319,7 @@
     "codename": "Athlon",
     "igpu": "Discrete Graphics Card Required",
     "memorytype": "DDR3",
-    "source": "GitHub",
-    "memoryspeed": "1866 MT/s",
-    "bandwidth": "29.9"
+    "source": "GitHub"
   },
   {
     "name": "AMD Athlon™ 638",
@@ -2536,9 +2464,7 @@
     "socket": "FM2",
     "codename": "Athlon",
     "igpu": "Discrete Graphics Card Required",
-    "source": "GitHub",
-    "memoryspeed": "2133 MT/s",
-    "bandwidth": "34.1"
+    "source": "GitHub"
   },
   {
     "name": "AMD Athlon™ 750",
@@ -2569,9 +2495,7 @@
     "socket": "FM2",
     "codename": "Athlon",
     "igpu": "Discrete Graphics Card Required",
-    "source": "GitHub",
-    "memoryspeed": "2133 MT/s",
-    "bandwidth": "34.1"
+    "source": "GitHub"
   },
   {
     "name": "870K with Near Silent Thermal Solution",
@@ -2676,9 +2600,7 @@
     "socket": "FM2",
     "codename": "Athlon",
     "igpu": "Discrete Graphics Card Required",
-    "source": "GitHub",
-    "memoryspeed": "2133 MT/s",
-    "bandwidth": "34.1"
+    "source": "GitHub"
   },
   {
     "name": "845 with Near Silent Thermal Solution",
@@ -2784,9 +2706,7 @@
     "socket": "FP5",
     "codename": "Athlon",
     "igpu": "AMD Radeon™ Graphics (2 CUs, 1100 MHz)",
-    "source": "GitHub",
-    "memoryspeed": "3200 MT/s",
-    "bandwidth": "51.2"
+    "source": "GitHub"
   },
   {
     "name": "AMD Athlon™ 3000G",
@@ -2893,9 +2813,7 @@
     "socket": "FP5",
     "codename": "Athlon",
     "igpu": "AMD Radeon™ Graphics (3 CUs, 1100 MHz)",
-    "source": "GitHub",
-    "memoryspeed": "3200 MT/s",
-    "bandwidth": "51.2"
+    "source": "GitHub"
   },
   {
     "name": "6th Gen AMD PRO A10-8730B APU",
@@ -3745,9 +3663,7 @@
     "socket": "FP4",
     "codename": "A-Series",
     "igpu": "AMD Radeon™ R5 Graphics (4 CUs, 800 MHz)",
-    "source": "GitHub",
-    "memoryspeed": "2400 MT/s",
-    "bandwidth": "38.4"
+    "source": "GitHub"
   },
   {
     "name": "A6-6420B with Radeon™ HD 8470D",
@@ -3985,9 +3901,7 @@
     "codename": "A-Series",
     "igpu": "AMD Radeon™ R3 Graphics (600 MHz)",
     "memorytype": "DDR3L",
-    "source": "GitHub",
-    "memoryspeed": "1866 MT/s",
-    "bandwidth": "29.9"
+    "source": "GitHub"
   },
   {
     "name": "A10-7850K with Radeon™ R7 Series",
@@ -4278,9 +4192,7 @@
     "socket": "FT3",
     "codename": "A-Series",
     "igpu": "AMD Radeon™ HD 8400",
-    "source": "GitHub",
-    "memoryspeed": "1600 MT/s",
-    "bandwidth": "25.6"
+    "source": "GitHub"
   },
   {
     "name": "7th Gen A12-9700P APU",
@@ -4310,9 +4222,7 @@
     "codename": "A-Series",
     "igpu": "AMD Radeon™ R3 Graphics",
     "memorytype": "DDR3L",
-    "source": "GitHub",
-    "memoryspeed": "1866 MT/s",
-    "bandwidth": "29.9"
+    "source": "GitHub"
   },
   {
     "name": "A6-7000 with Radeon™ R4 Graphics",
@@ -4326,9 +4236,7 @@
     "socket": "FT3",
     "codename": "A-Series",
     "igpu": "AMD Radeon™ R4 Graphics (3 CUs, 533 MHz)",
-    "source": "GitHub",
-    "memoryspeed": "1600 MT/s",
-    "bandwidth": "25.6"
+    "source": "GitHub"
   },
   {
     "name": "7th Gen A6-9220C APU",
@@ -4576,9 +4484,7 @@
     "codename": "A-Series",
     "igpu": "AMD Radeon™ R6 Graphics",
     "memorytype": "DDR3L",
-    "source": "GitHub",
-    "memoryspeed": "1866 MT/s",
-    "bandwidth": "29.9"
+    "source": "GitHub"
   },
   {
     "name": "7th Gen A12-9730P APU",
@@ -4845,9 +4751,7 @@
     "socket": "FP3",
     "codename": "A-Series",
     "igpu": "AMD Radeon™ R6 Graphics (6 CUs, 553 MHz)",
-    "source": "GitHub",
-    "memoryspeed": "2133 MT/s",
-    "bandwidth": "34.1"
+    "source": "GitHub"
   },
   {
     "name": "A8-7670K with Radeon™ R7 Graphics and Near Silent Thermal Solution",
@@ -5206,9 +5110,7 @@
     "pcie": "PCIe® 3.0",
     "igpu": "AMD Radeon™ Graphics (6 CUs, 1800 MHz)",
     "memorytype": "DDR4",
-    "source": "GitHub",
-    "memoryspeed": "4267 MT/s",
-    "bandwidth": "68.3"
+    "source": "GitHub"
   },
   {
     "name": "AMD Ryzen™ 5 PRO 7645",
@@ -5290,9 +5192,7 @@
     "pcie": "PCIe® 3.0",
     "igpu": "AMD Radeon™ Graphics (7 CUs, 2000 MHz)",
     "memorytype": "DDR4",
-    "source": "GitHub",
-    "memoryspeed": "4267 MT/s",
-    "bandwidth": "68.3"
+    "source": "GitHub"
   },
   {
     "name": "AMD Ryzen™ 5 PRO 7545U",
@@ -5354,9 +5254,7 @@
     "pcie": "PCIe® 3.0",
     "igpu": "AMD Radeon™ Graphics (8 CUs, 2000 MHz)",
     "memorytype": "DDR4",
-    "source": "GitHub",
-    "memoryspeed": "4267 MT/s",
-    "bandwidth": "68.3"
+    "source": "GitHub"
   },
   {
     "name": "AMD Ryzen™ 5 PRO 7540U",
@@ -5797,9 +5695,7 @@
     "pcie": "PCIe® 3.0",
     "igpu": "AMD Radeon™ Graphics (6 CUs, 1600 MHz)",
     "memorytype": "DDR4",
-    "source": "GitHub",
-    "memoryspeed": "4267 MT/s",
-    "bandwidth": "68.3"
+    "source": "GitHub"
   },
   {
     "name": "AMD Ryzen™ 7 PRO 5875U",
@@ -5816,9 +5712,7 @@
     "pcie": "PCIe® 3.0",
     "igpu": "AMD Radeon™ Graphics (8 CUs, 2000 MHz)",
     "memorytype": "DDR4",
-    "source": "GitHub",
-    "memoryspeed": "4267 MT/s",
-    "bandwidth": "68.3"
+    "source": "GitHub"
   },
   {
     "name": "AMD Ryzen™ 5 PRO 5675U",
@@ -5835,9 +5729,7 @@
     "pcie": "PCIe® 3.0",
     "igpu": "AMD Radeon™ Graphics (7 CUs, 1800 MHz)",
     "memorytype": "DDR4",
-    "source": "GitHub",
-    "memoryspeed": "4267 MT/s",
-    "bandwidth": "68.3"
+    "source": "GitHub"
   },
   {
     "name": "AMD Ryzen™ 5 PRO 5650GE",
@@ -8022,9 +7914,7 @@
     "pcie": "PCIe® 3.0",
     "igpu": "AMD Radeon™ Graphics (6 CUs, 1800 MHz)",
     "memorytype": "DDR4",
-    "source": "GitHub",
-    "memoryspeed": "4267 MT/s",
-    "bandwidth": "68.3"
+    "source": "GitHub"
   },
   {
     "name": "AMD Ryzen™ 5 7640U",
@@ -8398,9 +8288,7 @@
     "pcie": "PCIe® 3.0",
     "igpu": "AMD Radeon™ Graphics (7 CUs, 2000 MHz)",
     "memorytype": "DDR4",
-    "source": "GitHub",
-    "memoryspeed": "4267 MT/s",
-    "bandwidth": "68.3"
+    "source": "GitHub"
   },
   {
     "name": "AMD Ryzen™ 7 7840U",
@@ -8501,9 +8389,7 @@
     "pcie": "PCIe® 3.0",
     "igpu": "AMD Radeon™ Graphics (8 CUs, 2000 MHz)",
     "memorytype": "DDR4",
-    "source": "GitHub",
-    "memoryspeed": "4267 MT/s",
-    "bandwidth": "68.3"
+    "source": "GitHub"
   },
   {
     "name": "AMD Ryzen™ 9 7945HX",
@@ -8570,9 +8456,7 @@
     "pcie": "PCIe® 3.0",
     "igpu": "AMD Radeon™ Graphics (7 CUs, 1800 MHz)",
     "memorytype": "DDR4",
-    "source": "GitHub",
-    "memoryspeed": "4267 MT/s",
-    "bandwidth": "68.3"
+    "source": "GitHub"
   },
   {
     "name": "AMD Ryzen™ 5 7540U",
@@ -8881,7 +8765,7 @@
     "pcie": "PCIe® 4.0",
     "igpu": "AMD Radeon™ 860M (8 CUs, 3000 MHz)",
     "memorytype": "DDR5",
-    "source": "GitHub"
+    "source": "GitHub + Wikipedia"
   },
   {
     "name": "AMD Ryzen™ AI 9 HX 375",
@@ -9490,9 +9374,7 @@
     "pcie": "PCIe® 3.0",
     "igpu": "AMD Radeon™ Graphics (6 CUs)",
     "memorytype": "DDR4",
-    "source": "GitHub",
-    "memoryspeed": "4267 MT/s",
-    "bandwidth": "68.3"
+    "source": "GitHub"
   },
   {
     "name": "AMD Ryzen™ 3 5300G (OEM Only)",
@@ -9548,7 +9430,7 @@
     "memorytype": "DDR4",
     "memoryspeed": "3200 MT/s",
     "bandwidth": "51.2",
-    "source": "GitHub"
+    "source": "GitHub + Wikipedia"
   },
   {
     "name": "AMD Ryzen™ 7 5700U",
@@ -9655,9 +9537,7 @@
     "pcie": "PCIe® 3.0",
     "igpu": "AMD Radeon™ Graphics (7 CUs, 1800 MHz)",
     "memorytype": "DDR4",
-    "source": "GitHub",
-    "memoryspeed": "4267 MT/s",
-    "bandwidth": "68.3"
+    "source": "GitHub"
   },
   {
     "name": "AMD Ryzen™ 9 5900X",
@@ -9823,9 +9703,7 @@
     "pcie": "PCIe® 3.0",
     "igpu": "AMD Radeon™ Graphics (8 CUs, 2000 MHz)",
     "memorytype": "DDR4",
-    "source": "GitHub",
-    "memoryspeed": "4267 MT/s",
-    "bandwidth": "68.3"
+    "source": "GitHub"
   },
   {
     "name": "AMD Ryzen™ 9 5980HS",
@@ -9897,9 +9775,7 @@
     "pcie": "PCIe® 4.0",
     "igpu": "Discrete Graphics Card Required",
     "memorytype": "DDR4",
-    "source": "GitHub",
-    "memoryspeed": "3200 MT/s",
-    "bandwidth": "51.2"
+    "source": "GitHub"
   },
   {
     "name": "AMD Ryzen™ 3 5300U",
@@ -9989,9 +9865,7 @@
     "pcie": "PCIe® 4.0",
     "igpu": "Discrete Graphics Card Required",
     "memorytype": "DDR4",
-    "source": "GitHub",
-    "memoryspeed": "3200 MT/s",
-    "bandwidth": "51.2"
+    "source": "GitHub"
   },
   {
     "name": "AMD Ryzen™ 7 5705GE",
@@ -10047,9 +9921,7 @@
     "pcie": "PCIe® 3.0",
     "igpu": "AMD Radeon™ Graphics (7 CUs)",
     "memorytype": "DDR4",
-    "source": "GitHub",
-    "memoryspeed": "4267 MT/s",
-    "bandwidth": "68.3"
+    "source": "GitHub"
   },
   {
     "name": "AMD Ryzen™ 5 5600GE",
@@ -10125,9 +9997,7 @@
     "pcie": "PCIe® 4.0",
     "igpu": "Discrete Graphics Card Required",
     "memorytype": "DDR4",
-    "source": "GitHub",
-    "memoryspeed": "3200 MT/s",
-    "bandwidth": "51.2"
+    "source": "GitHub"
   },
   {
     "name": "AMD Ryzen™ 7 5825C",
@@ -10145,9 +10015,7 @@
     "pcie": "PCIe® 3.0",
     "igpu": "AMD Radeon™ Graphics (8 CUs)",
     "memorytype": "DDR4",
-    "source": "GitHub",
-    "memoryspeed": "4267 MT/s",
-    "bandwidth": "68.3"
+    "source": "GitHub"
   },
   {
     "name": "AMD Ryzen™ 9 5950X",
@@ -10184,9 +10052,7 @@
     "pcie": "PCIe® 3.0",
     "igpu": "Radeon™ Graphics (7 CUs, 1900 MHz)",
     "memorytype": "DDR4",
-    "source": "GitHub",
-    "memoryspeed": "3200 MT/s",
-    "bandwidth": "51.2"
+    "source": "GitHub"
   },
   {
     "name": "AMD Ryzen™ 3 5125C",
@@ -10204,9 +10070,7 @@
     "pcie": "PCIe® 3.0",
     "igpu": "AMD Radeon™ Graphics (3 CUs)",
     "memorytype": "DDR4",
-    "source": "GitHub",
-    "memoryspeed": "4267 MT/s",
-    "bandwidth": "68.3"
+    "source": "GitHub"
   },
   {
     "name": "AMD Ryzen™ 3 5425U",
@@ -10223,9 +10087,7 @@
     "pcie": "PCIe® 3.0",
     "igpu": "AMD Radeon™ Graphics (6 CUs, 1600 MHz)",
     "memorytype": "DDR4",
-    "source": "GitHub + Wikipedia",
-    "memoryspeed": "4267 MT/s",
-    "bandwidth": "68.3"
+    "source": "GitHub + Wikipedia"
   },
   {
     "name": "AMD Ryzen™ 5 5500F",
@@ -10337,9 +10199,7 @@
     "pcie": "PCIe® 4.0",
     "igpu": "Discrete Graphics Card Required",
     "memorytype": "DDR4",
-    "source": "GitHub + Wikipedia",
-    "memoryspeed": "3200 MT/s",
-    "bandwidth": "51.2"
+    "source": "GitHub + Wikipedia"
   },
   {
     "name": "AMD Ryzen™ 5 5500",
@@ -10359,7 +10219,7 @@
     "memorytype": "DDR4",
     "memoryspeed": "3200 MT/s",
     "bandwidth": "51.2",
-    "source": "GitHub"
+    "source": "GitHub + Wikipedia"
   },
   {
     "name": "AMD Ryzen™ 7 5700GE",
@@ -10394,9 +10254,7 @@
     "pcie": "PCIe® 3.0",
     "igpu": "AMD Radeon™  Graphics (6 CUs, 1600 MHz)",
     "memorytype": "DDR4",
-    "source": "GitHub",
-    "memoryspeed": "4267 MT/s",
-    "bandwidth": "68.3"
+    "source": "GitHub"
   },
   {
     "name": "AMD Ryzen™ 5 5600GT",
@@ -10452,9 +10310,7 @@
     "pcie": "PCIe® 4.0",
     "igpu": "Discrete Graphics Card Required",
     "memorytype": "DDR4",
-    "source": "GitHub + Wikipedia",
-    "memoryspeed": "3200 MT/s",
-    "bandwidth": "51.2"
+    "source": "GitHub + Wikipedia"
   },
   {
     "name": "AMD Ryzen™ 7 5705G",
@@ -12145,9 +12001,7 @@
     "socket": "FP5",
     "codename": "Ryzen",
     "igpu": "AMD Radeon™ Graphics (8 CUs, 1200 MHz)",
-    "source": "GitHub",
-    "memoryspeed": "3200 MT/s",
-    "bandwidth": "51.2"
+    "source": "GitHub"
   },
   {
     "name": "AMD Ryzen™ 3 3100U",
@@ -12372,9 +12226,7 @@
     "pcie": "PCIe® 3.0",
     "igpu": "Radeon™ RX Vega 11 Graphics (11 CUs, 1400 MHz)",
     "memorytype": "DDR4",
-    "source": "GitHub",
-    "memoryspeed": "3200 MT/s",
-    "bandwidth": "51.2"
+    "source": "GitHub"
   },
   {
     "name": "AMD Ryzen™ 9 3900XT",
@@ -12427,9 +12279,7 @@
     "socket": "FP5",
     "codename": "Ryzen",
     "igpu": "AMD Radeon™ Graphics (3 CUs, 1200 MHz)",
-    "source": "GitHub",
-    "memoryspeed": "3200 MT/s",
-    "bandwidth": "51.2"
+    "source": "GitHub"
   },
   {
     "name": "AMD Ryzen™ 5 3500 Processor (OEM Only)",
@@ -12631,9 +12481,7 @@
     "socket": "FP5",
     "codename": "Ryzen",
     "igpu": "AMD Radeon™ Graphics (10 CUs, 1400 MHz)",
-    "source": "GitHub",
-    "memoryspeed": "3200 MT/s",
-    "bandwidth": "51.2"
+    "source": "GitHub"
   },
   {
     "name": "AMD Ryzen™ 9 3950X",
@@ -12651,9 +12499,7 @@
     "pcie": "PCIe® 4.0",
     "igpu": "Discrete Graphics Card Required",
     "memorytype": "DDR4",
-    "source": "GitHub + Wikipedia",
-    "memoryspeed": "3200 MT/s",
-    "bandwidth": "51.2"
+    "source": "GitHub + Wikipedia"
   },
   {
     "name": "AMD Ryzen™ 5 3400GE (OEM Only)",
@@ -16882,6 +16728,146 @@
   },
   {
     "name": "AMD Ryzen 5 3580U",
+    "source": "Wikipedia"
+  },
+  {
+    "name": "AMD Threadripper 1000",
+    "source": "Wikipedia"
+  },
+  {
+    "name": "AMD Ryzen 1000",
+    "source": "Wikipedia"
+  },
+  {
+    "name": "AMD Threadripper 2000",
+    "source": "Wikipedia"
+  },
+  {
+    "name": "AMD Ryzen 2000",
+    "source": "Wikipedia"
+  },
+  {
+    "name": "AMD Ryzen 2000G",
+    "source": "Wikipedia"
+  },
+  {
+    "name": "AMD Threadripper PRO 3000",
+    "source": "Wikipedia"
+  },
+  {
+    "name": "AMD Threadripper 3000",
+    "source": "Wikipedia"
+  },
+  {
+    "name": "AMD Ryzen 3000",
+    "source": "Wikipedia"
+  },
+  {
+    "name": "AMD Ryzen 3000G",
+    "source": "Wikipedia"
+  },
+  {
+    "name": "AMD Ryzen 4000",
+    "source": "Wikipedia"
+  },
+  {
+    "name": "AMD Ryzen 4000G",
+    "source": "Wikipedia"
+  },
+  {
+    "name": "AMD Threadripper PRO 5000",
+    "source": "Wikipedia"
+  },
+  {
+    "name": "AMD Ryzen 5000",
+    "source": "Wikipedia"
+  },
+  {
+    "name": "AMD Ryzen 5000G",
+    "source": "Wikipedia"
+  },
+  {
+    "name": "AMD Ryzen 3 5100",
+    "source": "Wikipedia"
+  },
+  {
+    "name": "AMD Ryzen 6000",
+    "source": "Wikipedia"
+  },
+  {
+    "name": "AMD Threadripper PRO 7000",
+    "source": "Wikipedia"
+  },
+  {
+    "name": "AMD Threadripper 7000",
+    "source": "Wikipedia"
+  },
+  {
+    "name": "AMD Ryzen 7000",
+    "igpu": "AMD Radeon Graphics (2 CUs, 2200 MHz)",
+    "source": "Wikipedia"
+  },
+  {
+    "name": "AMD Ryzen 7045",
+    "igpu": "AMD Radeon Graphics (2 CUs, 2200 MHz)",
+    "source": "Wikipedia"
+  },
+  {
+    "name": "AMD Ryzen 7040",
+    "igpu": "AMD Radeon Graphics (2 CUs, 2200 MHz)",
+    "source": "Wikipedia"
+  },
+  {
+    "name": "AMD Ryzen 7035",
+    "igpu": "AMD Radeon Graphics (2 CUs, 2200 MHz)",
+    "source": "Wikipedia"
+  },
+  {
+    "name": "AMD Ryzen 7030",
+    "igpu": "AMD Radeon Graphics (2 CUs, 2200 MHz)",
+    "source": "Wikipedia"
+  },
+  {
+    "name": "AMD Ryzen 7020",
+    "igpu": "AMD Radeon Graphics (2 CUs, 2200 MHz)",
+    "source": "Wikipedia"
+  },
+  {
+    "name": "AMD Ryzen 8000",
+    "igpu": "AMD Radeon Graphics (2 CUs, 2200 MHz)",
+    "source": "Wikipedia"
+  },
+  {
+    "name": "AMD Ryzen 8000G",
+    "igpu": "AMD Radeon Graphics (2 CUs, 2200 MHz)",
+    "source": "Wikipedia"
+  },
+  {
+    "name": "AMD Ryzen 8045HS",
+    "igpu": "AMD Radeon Graphics (2 CUs, 2200 MHz)",
+    "source": "Wikipedia"
+  },
+  {
+    "name": "AMD Ryzen 8045HX",
+    "igpu": "AMD Radeon Graphics (2 CUs, 2200 MHz)",
+    "source": "Wikipedia"
+  },
+  {
+    "name": "AMD Ryzen 9000",
+    "igpu": "AMD Radeon Graphics (2 CUs, 2200 MHz)",
+    "source": "Wikipedia"
+  },
+  {
+    "name": "AMD Ryzen 9000HX",
+    "igpu": "AMD Radeon Graphics (2 CUs, 2200 MHz)",
+    "source": "Wikipedia"
+  },
+  {
+    "name": "AMD Ryzen AI 300",
+    "source": "Wikipedia"
+  },
+  {
+    "name": "AMD Ryzen 200",
     "source": "Wikipedia"
   }
 ]

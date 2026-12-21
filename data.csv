@@ -5847,8 +5847,7 @@ Sempron™ 3850 APU with Radeon™ R3 Series,CPU,AMD,"4核/4線程
 1.3 GHz",1 CCD,個人電腦 | AM1,"DDR3 (1600 MT/s)
 12.8 GB/s",Sempron,-,L1: 256 KB | L2: 2 MB | L3: 256 KB,25W,0,AMD Radeon™ R3 Graphics (450 MHz),0,1.0 t/s (計算),1.4 t/s (計算),3.0 t/s (計算),3.8 t/s (計算),GitHub
 Sempron™ 2650 APU with Radeon™ R3 Series,CPU,AMD,"2核/2線程
-1.45 GHz",1 CCD,個人電腦 | AM1,"DDR3 (1600 MT/s)
-25.6 GB/s",Sempron,-,L1: 128 KB | L2: 1 MB | L3: 128 KB,25W,0,AMD Radeon™ R3 Graphics (400 MHz),0,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
+1.45 GHz",1 CCD,個人電腦 | AM1,DDR3,Sempron,-,L1: 128 KB | L2: 1 MB | L3: 128 KB,25W,0,AMD Radeon™ R3 Graphics (400 MHz),0,-,-,-,-,GitHub
 AMD 3015Ce,CPU,AMD,"2核/4線程
 1.2 GHz–Up to 2.3 GHz",1 CCD,個人電腦 | FT5,"DDR4 (1600 MT/s)
 12.8 GB/s",AMD,PCIe® 3.0,L2: 1 MB | L3: 4 MB,6W,0,"Radeon™  Graphics (3 CUs, 600 MHz)",0,1.0 t/s (計算),1.4 t/s (計算),3.0 t/s (計算),3.8 t/s (計算),GitHub
@@ -5859,43 +5858,34 @@ AMD 3020e,CPU,AMD,"2核/2線程
 1.2 GHz–Up to 2.6 GHz",1 CCD,個人電腦 | -,"DDR4 (2400 MT/s)
 38.4 GB/s",AMD,PCIe® 3.0,L2: 1 MB | L3: 4 MB,6W,0,"AMD Radeon™ Graphics (3 CUs, 1000 MHz)",0,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
 7th Gen E2-9010 APU,CPU,Other,"2核
-2 GHz–Up to 2.2 GHz",1 CCD,個人電腦 | -,DDR4,E-Series,PCIe® 3.0 x8,L2: 1 MB | L3: 1 MB,15W,0,"AMD Radeon™ R5 Graphics (2 CUs, 600 MHz)",6500,-,-,-,-,GitHub
+2 GHz–Up to 2.2 GHz",1 CCD,個人電腦 | -,DDR4,E-Series,PCIe® 3.0 x8,L2: 1 MB | L3: 1 MB,15W,0,"AMD Radeon™ R5 Graphics (2 CUs, 600 MHz)",0,-,-,-,-,GitHub
 E1-6010 with Radeon™ R2 Graphics,CPU,AMD,"2核/2線程
-1.35 GHz",1 CCD,個人電腦 | FT3b,"(1866 MT/s)
-29.9 GB/s",E-Series,-,L2: 1 MB | L3: 1 MB,10W,0,AMD Radeon™ R2 Graphics,6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+1.35 GHz",1 CCD,個人電腦 | FT3b,-,E-Series,-,L2: 1 MB | L3: 1 MB,10W,0,AMD Radeon™ R2 Graphics,0,-,-,-,-,GitHub
 E1-2500 with Radeon™ HD 8240,CPU,AMD,"2核/2線程
-1.4 GHz",1 CCD,個人電腦 | FT3,"(1600 MT/s)
-25.6 GB/s",E-Series,-,L2: 1 MB | L3: 1 MB,15W,0,AMD Radeon™ HD 8240,6500,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
+1.4 GHz",1 CCD,個人電腦 | FT3,-,E-Series,-,L2: 1 MB | L3: 1 MB,15W,0,AMD Radeon™ HD 8240,0,-,-,-,-,GitHub
 E1-2100 with Radeon™ HD 8210,CPU,AMD,"2核/2線程
-1 GHz",1 CCD,個人電腦 | FT3,"(1600 MT/s)
-25.6 GB/s",E-Series,-,L2: 1 MB | L3: 1 MB,9W,0,AMD Radeon™ HD 8210,6500,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
+1 GHz",1 CCD,個人電腦 | FT3,-,E-Series,-,L2: 1 MB | L3: 1 MB,9W,0,AMD Radeon™ HD 8210,0,-,-,-,-,GitHub
 E1-2200 with Radeon™ HD 8210,CPU,AMD,"2核/2線程
-1 GHz",1 CCD,個人電腦 | FT3,"(1600 MT/s)
-25.6 GB/s",E-Series,-,L2: 1 MB | L3: 1 MB,9W,0,AMD Radeon™ HD 8210,6500,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
+1 GHz",1 CCD,個人電腦 | FT3,-,E-Series,-,L2: 1 MB | L3: 1 MB,9W,0,AMD Radeon™ HD 8210,0,-,-,-,-,GitHub
 E1 Micro-6200T with Radeon™ R2 Graphics,CPU,AMD,"2核/2線程
-1.4 GHz",1 CCD,個人電腦 | FT3b,"(1866 MT/s)
-29.9 GB/s",E-Series,-,L2: 1 MB | L3: 1 MB,3W,0,AMD Radeon™ R2 Graphics,6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+1.4 GHz",1 CCD,個人電腦 | FT3b,-,E-Series,-,L2: 1 MB | L3: 1 MB,3W,0,AMD Radeon™ R2 Graphics,0,-,-,-,-,GitHub
 E2-7110 with Radeon™ R2 Graphics,CPU,AMD,"4核/4線程
 1.8 GHz–Up to 1.8 GHz",1 CCD,個人電腦 | FT3b,"DDR3L (1600 MT/s)
-12.8 GB/s",E-Series,-,L2: 2 MB | L3: 2 MB,65W,0,AMD Radeon™ R2 Graphics (600 MHz),6500,1.0 t/s (計算),1.4 t/s (計算),3.0 t/s (計算),3.8 t/s (計算),GitHub
+12.8 GB/s",E-Series,-,L2: 2 MB | L3: 2 MB,65W,0,AMD Radeon™ R2 Graphics (600 MHz),0,1.0 t/s (計算),1.4 t/s (計算),3.0 t/s (計算),3.8 t/s (計算),GitHub
 E2-3000 with Radeon™ HD 8280,CPU,AMD,"2核/2線程
-1.65 GHz",1 CCD,個人電腦 | FT3,"(1600 MT/s)
-25.6 GB/s",E-Series,-,L2: 1 MB | L3: 1 MB,15W,0,AMD Radeon™ HD 8280,6500,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
+1.65 GHz",1 CCD,個人電腦 | FT3,-,E-Series,-,L2: 1 MB | L3: 1 MB,15W,0,AMD Radeon™ HD 8280,0,-,-,-,-,GitHub
 E2-6110 with Radeon™ R2 Graphics,CPU,AMD,"4核/4線程
 1.5 GHz",1 CCD,個人電腦 | FT3b,"DDR3 (1600 MT/s)
-12.8 GB/s",E-Series,-,L2: 2 MB | L3: 2 MB,15W,0,AMD Radeon™ R2 Graphics,6500,1.0 t/s (計算),1.4 t/s (計算),3.0 t/s (計算),3.8 t/s (計算),GitHub
+12.8 GB/s",E-Series,-,L2: 2 MB | L3: 2 MB,15W,0,AMD Radeon™ R2 Graphics,0,1.0 t/s (計算),1.4 t/s (計算),3.0 t/s (計算),3.8 t/s (計算),GitHub
 E1-7010 with Radeon™ R2 Graphics,CPU,AMD,"2核/2線程
-1.5 GHz–Up to 1.5 GHz",1 CCD,個人電腦 | FP4,"DDR3L (2400 MT/s)
-38.4 GB/s",E-Series,-,L2: 1 MB | L3: 1 MB,10W,0,AMD Radeon™ R2 Graphics (400 MHz),6500,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
+1.5 GHz–Up to 1.5 GHz",1 CCD,個人電腦 | FP4,DDR3L,E-Series,-,L2: 1 MB | L3: 1 MB,10W,0,AMD Radeon™ R2 Graphics (400 MHz),0,-,-,-,-,GitHub
 E2-3800 with Radeon™ HD 8280,CPU,AMD,"4核/4線程
 1.3 GHz",1 CCD,個人電腦 | FT3,"DDR3 (1600 MT/s)
-12.8 GB/s",E-Series,-,L1: 128 KB | L2: 2 MB | L3: 128 KB,15W,0,AMD Radeon™ HD 8280 (450 MHz),6500,1.0 t/s (計算),1.4 t/s (計算),3.0 t/s (計算),3.8 t/s (計算),GitHub
+12.8 GB/s",E-Series,-,L1: 128 KB | L2: 2 MB | L3: 128 KB,15W,0,AMD Radeon™ HD 8280 (450 MHz),0,1.0 t/s (計算),1.4 t/s (計算),3.0 t/s (計算),3.8 t/s (計算),GitHub
 B57,CPU,Other,"2核/2線程
-3.2 GHz",1 CCD,個人電腦 | AM3,"(1866 MT/s)
-29.9 GB/s",Phenom,-,L2: 1 MB | L3: 1 MB,80W,0,Discrete Graphics Card Required,6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+3.2 GHz",1 CCD,個人電腦 | AM3,-,Phenom,-,L2: 1 MB | L3: 1 MB,80W,0,Discrete Graphics Card Required,0,-,-,-,-,GitHub
 B95,CPU,Other,"-
-3 GHz",-,個人電腦 | AM3,"(1866 MT/s)
-29.9 GB/s",Phenom,-,L2: 2 MB | L3: 2 MB,95W,0,Discrete Graphics Card Required,0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+3 GHz",-,個人電腦 | AM3,-,Phenom,-,L2: 2 MB | L3: 2 MB,95W,0,Discrete Graphics Card Required,0,-,-,-,-,GitHub
 P650,CPU,Other,"2核/2線程
 2.6 GHz",1 CCD,個人電腦 | S1,DDR3,Phenom,-,L1: 256 KB | L2: 2 MB | L3: 256 KB,35W,0,Discrete Graphics Card Required,0,-,-,-,-,GitHub
 N870,CPU,Other,"3核/3線程
@@ -5905,40 +5895,34 @@ N660,CPU,Other,"2核/2線程
 X940,CPU,Other,"4核/4線程
 2.4 GHz",1 CCD,個人電腦 | S1,DDR3,Phenom,-,L1: 512 KB | L2: 2 MB | L3: 512 KB,45W,0,Discrete Graphics Card Required,0,-,-,-,-,GitHub
 B77,CPU,Other,"3核/3線程
-3.2 GHz",1 CCD,個人電腦 | AM3,"(1866 MT/s)
-29.9 GB/s",Phenom,-,L2: 1.5 MB | L3: 1.5 MB,95W,0,Discrete Graphics Card Required,0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+3.2 GHz",1 CCD,個人電腦 | AM3,-,Phenom,-,L2: 1.5 MB | L3: 1.5 MB,95W,0,Discrete Graphics Card Required,0,-,-,-,-,GitHub
 P860,CPU,Other,"3核/3線程
 2 GHz",1 CCD,個人電腦 | AM2+,DDR3,Phenom,-,L1: 384 KB | L2: 1.5 MB | L3: 384 KB,35W,0,Discrete Graphics Card Required,0,-,-,-,-,GitHub
 B99,CPU,Other,"4核/4線程
-3.3 GHz",1 CCD,個人電腦 | AM3,"(1866 MT/s)
-29.9 GB/s",Phenom,-,L2: 2 MB | L3: 2 MB,95W,0,Discrete Graphics Card Required,0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+3.3 GHz",1 CCD,個人電腦 | AM3,-,Phenom,-,L2: 2 MB | L3: 2 MB,95W,0,Discrete Graphics Card Required,0,-,-,-,-,GitHub
 B59,CPU,Other,"2核/2線程
-3.4 GHz",1 CCD,個人電腦 | AM3,"(1866 MT/s)
-29.9 GB/s",Phenom,-,L2: 1 MB | L3: 1 MB,80W,0,Discrete Graphics Card Required,0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+3.4 GHz",1 CCD,個人電腦 | AM3,-,Phenom,-,L2: 1 MB | L3: 1 MB,80W,0,Discrete Graphics Card Required,0,-,-,-,-,GitHub
 B75,CPU,Other,"3核/3線程
-3 GHz",1 CCD,個人電腦 | AM3,"(1866 MT/s)
-29.9 GB/s",Phenom,-,L2: 1.5 MB | L3: 1.5 MB,95W,0,Discrete Graphics Card Required,0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+3 GHz",1 CCD,個人電腦 | AM3,-,Phenom,-,L2: 1.5 MB | L3: 1.5 MB,95W,0,Discrete Graphics Card Required,0,-,-,-,-,GitHub
 N640,CPU,Other,"2核/2線程
 2.8 GHz",1 CCD,個人電腦 | S1,-,Phenom,-,L1: 256 KB | L2: 2 MB | L3: 256 KB,35W,0,Discrete Graphics Card Required,0,-,-,-,-,GitHub
 B97,CPU,Other,"4核/4線程
-3.2 GHz",1 CCD,個人電腦 | AM3,"(1866 MT/s)
-29.9 GB/s",Phenom,-,L2: 2 MB | L3: 2 MB,95W,0,Discrete Graphics Card Required,0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+3.2 GHz",1 CCD,個人電腦 | AM3,-,Phenom,-,L2: 2 MB | L3: 2 MB,95W,0,Discrete Graphics Card Required,0,-,-,-,-,GitHub
 B60,CPU,Other,"2核/2線程
-3.5 GHz",1 CCD,個人電腦 | AM3,"(1866 MT/s)
-29.9 GB/s",Phenom,-,L2: 1 MB | L3: 1 MB,80W,0,Discrete Graphics Card Required,6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+3.5 GHz",1 CCD,個人電腦 | AM3,-,Phenom,-,L2: 1 MB | L3: 1 MB,80W,0,Discrete Graphics Card Required,0,-,-,-,-,GitHub
 N960,CPU,Other,"4核/4線程
 1.8 GHz",1 CCD,個人電腦 | S1,DDR3,Phenom,-,L1: 512 KB | L2: 2 MB | L3: 512 KB,35W,0,Discrete Graphics Card Required,0,-,-,-,-,GitHub
 N970,CPU,Other,"4核/4線程
 2.2 GHz",1 CCD,個人電腦 | S1,DDR3,Phenom,-,L1: 512 KB | L2: 2 MB | L3: 512 KB,35W,0,Discrete Graphics Card Required,0,-,-,-,-,GitHub
 7th Gen FX™ 9800P APU,CPU,Other,"4核
 2.7 GHz–Up to 3.6 GHz",1 CCD,移動平台 | FP4,"DDR4 (1866 MT/s)
-29.9 GB/s",FX-Series,-,L2: 2 MB | L3: 2 MB,15W,0,"AMD Radeon™ R7 Graphics (8 CUs, 758 MHz)",6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+29.9 GB/s",FX-Series,-,L2: 2 MB | L3: 2 MB,15W,0,"AMD Radeon™ R7 Graphics (8 CUs, 758 MHz)",0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 FX 6100,CPU,Other,"6核/6線程
 3.3 GHz–Up to 3.9 GHz",1 CCD,個人電腦 | AM3+,"DDR3 (1866 MT/s)
 29.9 GB/s",FX-Series,-,L1: 288 KB | L2: 6 MB | L3: 8 MB,95W,0,Discrete Graphics Card Required,0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 7th Gen FX™ 9830P APU,CPU,Other,"4核
 3 GHz–Up to 3.7 GHz",1 CCD,移動平台 | FP4,"DDR4 (2400 MT/s)
-38.4 GB/s",FX-Series,-,L2: 2 MB | L3: 2 MB,35W,0,"AMD Radeon™ R7 Graphics (8 CUs, 900 MHz)",6500,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
+38.4 GB/s",FX-Series,-,L2: 2 MB | L3: 2 MB,35W,0,"AMD Radeon™ R7 Graphics (8 CUs, 900 MHz)",0,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
 870K with Near Silent Thermal Solution,CPU,Other,"4核/4線程
 3.9 GHz–Up to 4.1 GHz",1 CCD,個人電腦 | FM2+,"DDR3 (2133 MT/s)
 34.1 GB/s",Athlon,PCIe® 3.0,L1: 128 KB | L2: 4 MB | L3: 128 KB,95W,0,Discrete Graphics Card Required,0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
@@ -5953,88 +5937,86 @@ FX 6100,CPU,Other,"6核/6線程
 34.1 GB/s",Athlon,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,95W,0,Discrete Graphics Card Required,0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 7th Gen AMD PRO A12-9800 APU,CPU,AMD,"4核
 3.8 GHz–Up to 4.2 GHz",1 CCD,個人電腦 | AM4,"DDR4 (2400 MT/s)
-38.4 GB/s",PRO A-Series,PCIe® 3.0,L2: 2 MB | L3: 2 MB,65W,0,"R7 (8 CUs, 1108 MHz)",6500,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
+38.4 GB/s",PRO A-Series,PCIe® 3.0,L2: 2 MB | L3: 2 MB,65W,0,"R7 (8 CUs, 1108 MHz)",0,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
 A8 PRO-7150B with Radeon™ R5 Graphics,CPU,AMD,"4核/4線程
 1.9 GHz–Up to 3.2 GHz",1 CCD,個人電腦 | FP3,"DDR3 (1600 MT/s)
-25.6 GB/s",PRO A-Series,-,L2: 4 MB | L3: 4 MB,100W,0,"AMD Radeon™ R5 Graphics (6 CUs, 533 MHz)",6500,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
+25.6 GB/s",PRO A-Series,-,L2: 4 MB | L3: 4 MB,100W,0,"AMD Radeon™ R5 Graphics (6 CUs, 533 MHz)",0,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
 A4 PRO-3340B with Radeon™ HD 8240 Graphics,CPU,AMD,"4核/4線程
 2.2 GHz",1 CCD,個人電腦 | FT3,"DDR3 (1600 MT/s)
-12.8 GB/s",PRO A-Series,-,L2: 2 MB | L3: 2 MB,25W,0,"AMD Radeon™ HD 8240 Graphics (2 CUs, 400 MHz)",6500,1.0 t/s (計算),1.4 t/s (計算),3.0 t/s (計算),3.8 t/s (計算),GitHub
+12.8 GB/s",PRO A-Series,-,L2: 2 MB | L3: 2 MB,25W,0,"AMD Radeon™ HD 8240 Graphics (2 CUs, 400 MHz)",0,1.0 t/s (計算),1.4 t/s (計算),3.0 t/s (計算),3.8 t/s (計算),GitHub
 A6 PRO-7400B with Radeon™ R5 Graphics,CPU,AMD,"2核/2線程
 3.5 GHz–Up to 3.9 GHz",1 CCD,個人電腦 | FM2+,"DDR3 (1866 MT/s)
-29.9 GB/s",PRO A-Series,-,L2: 1 MB | L3: 1 MB,65W,0,"AMD Radeon™ R5 Graphics (4 CUs, 756 MHz)",6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+29.9 GB/s",PRO A-Series,-,L2: 1 MB | L3: 1 MB,65W,0,"AMD Radeon™ R5 Graphics (4 CUs, 756 MHz)",0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 6th Gen AMD PRO A12-8830B APU,CPU,AMD,"4核
 2.5 GHz–Up to 3.4 GHz",1 CCD,個人電腦 | FP4,"DDR4 (1866 MT/s)
-29.9 GB/s",PRO A-Series,-,L2: 2 MB | L3: 2 MB,-,0,"R7 (6 CUs, 758 MHz)",6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+29.9 GB/s",PRO A-Series,-,L2: 2 MB | L3: 2 MB,-,0,"R7 (6 CUs, 758 MHz)",0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 7th Gen AMD PRO A12-9830B APU,CPU,AMD,"4核
 3 GHz–Up to 3.7 GHz",1 CCD,個人電腦 | FP4,"DDR4 (2400 MT/s)
-38.4 GB/s",PRO A-Series,-,L2: 2 MB | L3: 2 MB,35W,0,"R7 (8 CUs, 900 MHz)",6500,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
+38.4 GB/s",PRO A-Series,-,L2: 2 MB | L3: 2 MB,35W,0,"R7 (8 CUs, 900 MHz)",0,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
 6th Gen AMD PRO A12-8800B APU,CPU,AMD,"4核/4線程
 2.1 GHz–Up to 3.4 GHz",1 CCD,個人電腦 | FP4,"DDR3 (2133 MT/s)
-34.1 GB/s",PRO A-Series,-,L2: 2 MB | L3: 2 MB,15W,0,"AMD Radeon™ R7 Graphics (8 CUs, 800 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",PRO A-Series,-,L2: 2 MB | L3: 2 MB,15W,0,"AMD Radeon™ R7 Graphics (8 CUs, 800 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 A8 PRO-7600B with Radeon™ R7 Graphics,CPU,AMD,"4核/4線程
 3.1 GHz–Up to 3.8 GHz",1 CCD,個人電腦 | FM2+,"DDR3 (2133 MT/s)
-34.1 GB/s",PRO A-Series,-,L2: 4 MB | L3: 4 MB,65W,0,"AMD Radeon™ R7 Graphics (6 CUs, 720 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",PRO A-Series,-,L2: 4 MB | L3: 4 MB,65W,0,"AMD Radeon™ R7 Graphics (6 CUs, 720 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 7th Gen AMD PRO A12-9800E APU,CPU,AMD,"4核
 3.1 GHz–Up to 3.8 GHz",1 CCD,個人電腦 | AM4,"DDR4 (2400 MT/s)
-38.4 GB/s",PRO A-Series,PCIe® 3.0,L2: 2 MB | L3: 2 MB,35W,0,"R7 (8 CUs, 900 MHz)",6500,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
+38.4 GB/s",PRO A-Series,PCIe® 3.0,L2: 2 MB | L3: 2 MB,35W,0,"R7 (8 CUs, 900 MHz)",0,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
 7th Gen AMD PRO A12-9800B APU,CPU,AMD,"4核
 2.7 GHz–Up to 3.6 GHz",1 CCD,個人電腦 | FP4,"DDR4 (1866 MT/s)
-29.9 GB/s",PRO A-Series,-,L2: 2 MB | L3: 2 MB,15W,0,"R7 (8 CUs, 758 MHz)",6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+29.9 GB/s",PRO A-Series,-,L2: 2 MB | L3: 2 MB,15W,0,"R7 (8 CUs, 758 MHz)",0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 A10 PRO-7850B with Radeon™ R7 Graphics,CPU,AMD,"4核/4線程
 3.7 GHz–Up to 4 GHz",1 CCD,個人電腦 | FM2+,"DDR3 (2133 MT/s)
-34.1 GB/s",PRO A-Series,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,95W,0,"AMD Radeon™ R7 Graphics (8 CUs, 720 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",PRO A-Series,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,95W,0,"AMD Radeon™ R7 Graphics (8 CUs, 720 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 6th Gen AMD PRO A12-8870 APU,CPU,AMD,"4核
 3.7 GHz–Up to 4.2 GHz",1 CCD,個人電腦 | AM4,"DDR4 (2400 MT/s)
-38.4 GB/s",PRO A-Series,PCIe® 3.0,L2: 2 MB | L3: 2 MB,65W,0,"R7 (8 CUs, 1108 MHz)",6500,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
+38.4 GB/s",PRO A-Series,PCIe® 3.0,L2: 2 MB | L3: 2 MB,65W,0,"R7 (8 CUs, 1108 MHz)",0,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
 A10 PRO-7350B with Radeon™ R6 Graphics,CPU,AMD,"4核/4線程
 2.1 GHz–Up to 3.3 GHz",1 CCD,個人電腦 | FP3,"DDR3 (1600 MT/s)
-25.6 GB/s",PRO A-Series,-,L2: 4 MB | L3: 4 MB,19W,0,"AMD Radeon™ R6 Graphics (6 CUs, 553 MHz)",6500,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
+25.6 GB/s",PRO A-Series,-,L2: 4 MB | L3: 4 MB,19W,0,"AMD Radeon™ R6 Graphics (6 CUs, 553 MHz)",0,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
 A10 PRO-7800B with Radeon™ R7 Graphics,CPU,AMD,"4核/4線程
 3.5 GHz–Up to 3.9 GHz",1 CCD,個人電腦 | FM2+,"DDR3 (2133 MT/s)
-34.1 GB/s",PRO A-Series,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,65W,0,"AMD Radeon™ R7 Graphics (8 CUs, 720 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",PRO A-Series,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,65W,0,"AMD Radeon™ R7 Graphics (8 CUs, 720 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 A4 PRO-7300B with Radeon™ HD 8470D,CPU,AMD,"2核/2線程
 3.8 GHz–Up to 4 GHz",1 CCD,個人電腦 | FM2,"DDR3 (1600 MT/s)
-25.6 GB/s",PRO A-Series,-,L1: 96 KB | L2: 1 MB | L3: 96 KB,65W,0,AMD Radeon™ HD 8470D (800 MHz),6500,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
+25.6 GB/s",PRO A-Series,-,L1: 96 KB | L2: 1 MB | L3: 96 KB,65W,0,AMD Radeon™ HD 8470D (800 MHz),0,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
 A6 PRO-7050B with Radeon™ R4 Graphics,CPU,AMD,"2核/2線程
 2.2 GHz–Up to 3 GHz",1 CCD,個人電腦 | FP3,"DDR3 (1600 MT/s)
-25.6 GB/s",PRO A-Series,-,L2: 1 MB | L3: 1 MB,100W,0,"AMD Radeon™ R4 Graphics (3 CUs, 533 MHz)",6500,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
+25.6 GB/s",PRO A-Series,-,L2: 1 MB | L3: 1 MB,100W,0,"AMD Radeon™ R4 Graphics (3 CUs, 533 MHz)",0,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
 A4 PRO-3350B with Radeon™ R4 Graphics,CPU,AMD,"4核/4線程
 2 GHz–Up to 2.4 GHz",1 CCD,個人電腦 | FT3b,"DDR3 (1600 MT/s)
-12.8 GB/s",PRO A-Series,-,L2: 2 MB | L3: 2 MB,15W,0,"AMD Radeon™ R4 Graphics (2 CUs, 800 MHz)",6500,1.0 t/s (計算),1.4 t/s (計算),3.0 t/s (計算),3.8 t/s (計算),GitHub
+12.8 GB/s",PRO A-Series,-,L2: 2 MB | L3: 2 MB,15W,0,"AMD Radeon™ R4 Graphics (2 CUs, 800 MHz)",0,1.0 t/s (計算),1.4 t/s (計算),3.0 t/s (計算),3.8 t/s (計算),GitHub
 6th Gen AMD PRO A12-8870E APU,CPU,AMD,"4核
 2.9 GHz–Up to 3.8 GHz",1 CCD,個人電腦 | AM4,"DDR4 (2400 MT/s)
-38.4 GB/s",PRO A-Series,PCIe® 3.0,L2: 2 MB | L3: 2 MB,35W,0,"R7 (8 CUs, 900 MHz)",6500,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
+38.4 GB/s",PRO A-Series,PCIe® 3.0,L2: 2 MB | L3: 2 MB,35W,0,"R7 (8 CUs, 900 MHz)",0,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
 A4 PRO-7350B with Radeon™ R5 Graphics,CPU,AMD,"2核/2線程
 3.4 GHz–Up to 3.8 GHz",1 CCD,個人電腦 | FM2+,"DDR3 (1866 MT/s)
-29.9 GB/s",PRO A-Series,-,L2: 1 MB | L3: 1 MB,65W,0,"AMD Radeon™ R5 Graphics (3 CUs, 514 MHz)",6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+29.9 GB/s",PRO A-Series,-,L2: 1 MB | L3: 1 MB,65W,0,"AMD Radeon™ R5 Graphics (3 CUs, 514 MHz)",0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 7th Gen A9-9425 APU,CPU,Other,"2核
 3.1 GHz–Up to 3.7 GHz",1 CCD,個人電腦 | -,"DDR4 (2133 MT/s)
-17.1 GB/s",A-Series,PCIe® 3.0,L2: 1 MB | L3: 1 MB,15W,0,"AMD Radeon™ R5 Graphics (3 CUs, 900 MHz)",6500,1.4 t/s (計算),1.9 t/s (計算),4.0 t/s (計算),5.1 t/s (計算),GitHub
+17.1 GB/s",A-Series,PCIe® 3.0,L2: 1 MB | L3: 1 MB,15W,0,"AMD Radeon™ R5 Graphics (3 CUs, 900 MHz)",0,1.4 t/s (計算),1.9 t/s (計算),4.0 t/s (計算),5.1 t/s (計算),GitHub
 7th Gen A9-9410 APU,CPU,Other,"2核
 2.9 GHz–Up to 3.5 GHz",1 CCD,個人電腦 | -,"DDR4 (2133 MT/s)
-17.1 GB/s",A-Series,-,L2: 1 MB | L3: 1 MB,10W,0,"AMD Radeon™ R5 Graphics (3 CUs, 800 MHz)",6500,1.4 t/s (計算),1.9 t/s (計算),4.0 t/s (計算),5.1 t/s (計算),GitHub
+17.1 GB/s",A-Series,-,L2: 1 MB | L3: 1 MB,10W,0,"AMD Radeon™ R5 Graphics (3 CUs, 800 MHz)",0,1.4 t/s (計算),1.9 t/s (計算),4.0 t/s (計算),5.1 t/s (計算),GitHub
 7th Gen A12-9800 APU,CPU,Other,"4核
 3.8 GHz–Up to 4.2 GHz",1 CCD,個人電腦 | AM4,"DDR4 (2400 MT/s)
 38.4 GB/s",A-Series,PCIe® 3.0 x8,L2: 2 MB | L3: 2 MB,65W,0,"Radeon™ R7 Series (8 CUs, 1108 MHz)",0,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
 7th Gen A12-9700P APU,CPU,Other,"4核
 2.5 GHz–Up to 3.4 GHz",1 CCD,移動平台 | FP4,"DDR4 (1866 MT/s)
-29.9 GB/s",A-Series,-,L2: 2 MB | L3: 2 MB,15W,0,"AMD Radeon™ R7 Graphics (6 CUs, 758 MHz)",6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+29.9 GB/s",A-Series,-,L2: 2 MB | L3: 2 MB,15W,0,"AMD Radeon™ R7 Graphics (6 CUs, 758 MHz)",0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 A4 Micro-6400T with Radeon™ R3 Graphics,CPU,AMD,"4核/4線程
-1.6 GHz",1 CCD,個人電腦 | FT3b,"DDR3L (1866 MT/s)
-29.9 GB/s",A-Series,-,L2: 2 MB | L3: 2 MB,4W,0,AMD Radeon™ R3 Graphics,0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+1.6 GHz",1 CCD,個人電腦 | FT3b,DDR3L,A-Series,-,L2: 2 MB | L3: 2 MB,4W,0,AMD Radeon™ R3 Graphics,0,-,-,-,-,GitHub
 7th Gen A12-9800E APU,CPU,Other,"4核
 3.1 GHz–Up to 3.8 GHz",1 CCD,個人電腦 | AM4,"DDR4 (2400 MT/s)
 38.4 GB/s",A-Series,PCIe® 3.0 x8,L2: 2 MB | L3: 2 MB,35W,0,"Radeon™ R7 Series (8 CUs, 900 MHz)",0,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
 A10 Micro-6700T with Radeon™ R6 Graphics,CPU,AMD,"4核/4線程
-2.2 GHz",1 CCD,個人電腦 | FT3b,"DDR3L (1866 MT/s)
-29.9 GB/s",A-Series,-,L2: 2 MB | L3: 2 MB,4W,0,AMD Radeon™ R6 Graphics,6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+2.2 GHz",1 CCD,個人電腦 | FT3b,DDR3L,A-Series,-,L2: 2 MB | L3: 2 MB,4W,0,AMD Radeon™ R6 Graphics,0,-,-,-,-,GitHub
 7th Gen A12-9730P APU,CPU,Other,"4核
 2.8 GHz–Up to 3.5 GHz",1 CCD,移動平台 | FP4,"DDR4 (2400 MT/s)
-38.4 GB/s",A-Series,-,L2: 2 MB | L3: 2 MB,35W,0,"AMD Radeon™ R7 Graphics (6 CUs, 900 MHz)",6500,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
+38.4 GB/s",A-Series,-,L2: 2 MB | L3: 2 MB,35W,0,"AMD Radeon™ R7 Graphics (6 CUs, 900 MHz)",0,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
 7th Gen A9-9420 APU,CPU,Other,"2核
 3 GHz–Up to 3.6 GHz",1 CCD,個人電腦 | -,"DDR4 (2133 MT/s)
-34.1 GB/s",A-Series,PCIe® 3.0,L2: 1 MB | L3: 1 MB,15W,0,"AMD Radeon™ R5 Graphics (3 CUs, 847 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",A-Series,PCIe® 3.0,L2: 1 MB | L3: 1 MB,15W,0,"AMD Radeon™ R5 Graphics (3 CUs, 847 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 AMD Opteron™ 6204,CPU,AMD,"4核/4線程
 3.3 GHz",1 CCD,個人電腦 | -,"DDR3 (2000 MT/s)
 32.0 GB/s",-,-,L2: - | L3: 16 MB,115W,0,-,0,2.6 t/s (計算),3.5 t/s (計算),7.4 t/s (計算),9.5 t/s (計算),GitHub
@@ -6222,8 +6204,110 @@ AMD Threadripper PRO 9995WX,CPU,AMD,"96核/192線程
 -",12 CCD,伺服器 | -,-,-,-,L2: - | L3: -,-,0,-,0,-,-,-,-,Wikipedia
 AMD Threadripper 9980X,CPU,AMD,"64核/128線程
 -",8 CCD,伺服器 | -,-,-,-,L2: - | L3: -,-,0,-,0,-,-,-,-,Wikipedia
+AMD Threadripper 1000,CPU,AMD,"-
+-",-,伺服器 | -,-,-,-,L2: - | L3: -,-,0,-,0,-,-,-,-,Wikipedia
+AMD Ryzen 1000,CPU,AMD,"-
+-",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,0,-,0,-,-,-,-,Wikipedia
+AMD Threadripper 2000,CPU,AMD,"-
+-",-,伺服器 | -,-,-,-,L2: - | L3: -,-,0,-,0,-,-,-,-,Wikipedia
+AMD Ryzen 2000,CPU,AMD,"-
+-",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,0,-,0,-,-,-,-,Wikipedia
+AMD Ryzen 2000G,CPU,AMD,"-
+-",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,0,-,0,-,-,-,-,Wikipedia
+AMD Threadripper PRO 3000,CPU,AMD,"-
+-",-,伺服器 | -,-,-,-,L2: - | L3: -,-,0,-,0,-,-,-,-,Wikipedia
+AMD Threadripper 3000,CPU,AMD,"-
+-",-,伺服器 | -,-,-,-,L2: - | L3: -,-,0,-,0,-,-,-,-,Wikipedia
+AMD Ryzen 3000,CPU,AMD,"-
+-",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,0,-,0,-,-,-,-,Wikipedia
+AMD Ryzen 3000G,CPU,AMD,"-
+-",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,0,-,0,-,-,-,-,Wikipedia
+AMD Ryzen 4000,CPU,AMD,"-
+-",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,0,-,0,-,-,-,-,Wikipedia
+AMD Ryzen 4000G,CPU,AMD,"-
+-",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,0,-,0,-,-,-,-,Wikipedia
+AMD Threadripper PRO 5000,CPU,AMD,"-
+-",-,伺服器 | -,-,-,-,L2: - | L3: -,-,0,-,0,-,-,-,-,Wikipedia
+AMD Ryzen 5000,CPU,AMD,"-
+-",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,0,-,0,-,-,-,-,Wikipedia
+AMD Ryzen 5000G,CPU,AMD,"-
+-",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,0,-,0,-,-,-,-,Wikipedia
+AMD Ryzen 3 5100,CPU,AMD,"-
+-",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,0,-,0,-,-,-,-,Wikipedia
+AMD Ryzen 6000,CPU,AMD,"-
+-",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,0,-,0,-,-,-,-,Wikipedia
+AMD Threadripper PRO 7000,CPU,AMD,"-
+-",-,伺服器 | -,-,-,-,L2: - | L3: -,-,0,-,0,-,-,-,-,Wikipedia
+AMD Threadripper 7000,CPU,AMD,"-
+-",-,伺服器 | -,-,-,-,L2: - | L3: -,-,0,-,0,-,-,-,-,Wikipedia
+AMD Ryzen 7000,CPU,AMD,"-
+-",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,0,"AMD Radeon Graphics (2 CUs, 2200 MHz)",0,-,-,-,-,Wikipedia
+AMD Ryzen 7045,CPU,AMD,"-
+-",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,0,"AMD Radeon Graphics (2 CUs, 2200 MHz)",0,-,-,-,-,Wikipedia
+AMD Ryzen 7040,CPU,AMD,"-
+-",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,0,"AMD Radeon Graphics (2 CUs, 2200 MHz)",0,-,-,-,-,Wikipedia
+AMD Ryzen 7035,CPU,AMD,"-
+-",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,0,"AMD Radeon Graphics (2 CUs, 2200 MHz)",0,-,-,-,-,Wikipedia
+AMD Ryzen 7030,CPU,AMD,"-
+-",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,0,"AMD Radeon Graphics (2 CUs, 2200 MHz)",0,-,-,-,-,Wikipedia
+AMD Ryzen 7020,CPU,AMD,"-
+-",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,0,"AMD Radeon Graphics (2 CUs, 2200 MHz)",0,-,-,-,-,Wikipedia
+AMD Ryzen 8000,CPU,AMD,"-
+-",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,0,"AMD Radeon Graphics (2 CUs, 2200 MHz)",0,-,-,-,-,Wikipedia
+AMD Ryzen 8000G,CPU,AMD,"-
+-",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,0,"AMD Radeon Graphics (2 CUs, 2200 MHz)",0,-,-,-,-,Wikipedia
+AMD Ryzen 8045HS,CPU,AMD,"-
+-",-,移動平台 | -,-,-,-,L2: - | L3: -,-,0,"AMD Radeon Graphics (2 CUs, 2200 MHz)",0,-,-,-,-,Wikipedia
+AMD Ryzen 8045HX,CPU,AMD,"-
+-",-,移動平台 | -,-,-,-,L2: - | L3: -,-,0,"AMD Radeon Graphics (2 CUs, 2200 MHz)",0,-,-,-,-,Wikipedia
+AMD Ryzen 9000,CPU,AMD,"-
+-",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,0,"AMD Radeon Graphics (2 CUs, 2200 MHz)",0,-,-,-,-,Wikipedia
+AMD Ryzen 9000HX,CPU,AMD,"-
+-",-,移動平台 | -,-,-,-,L2: - | L3: -,-,0,"AMD Radeon Graphics (2 CUs, 2200 MHz)",0,-,-,-,-,Wikipedia
+AMD Ryzen AI 300,CPU,AMD,"-
+-",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,0,-,0,-,-,-,-,Wikipedia
+AMD Ryzen 200,CPU,AMD,"-
+-",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,0,-,0,-,-,-,-,Wikipedia
 NVIDIA Grace Neo verse V2 72-core CPU,CPU,NVIDIA,"16核
 -",-,個人電腦 | -,-,ARM Neoverse / Blackwell,-,L2: - | L3: -,200W,0,-,0,-,-,-,-,Wikipedia
+"NVIDIA Tegra Note 7 , Surface 2",CPU,NVIDIA,"9核
+-",-,個人電腦 | -,-,ARM Neoverse / Blackwell,-,L2: - | L3: -,-,0,-,0,-,-,-,-,Wikipedia
+NVIDIA Tegra 4i NVIDIA,CPU,NVIDIA,"15核
+-",-,個人電腦 | -,-,ARM Neoverse / Blackwell,-,L2: - | L3: -,-,0,-,0,-,-,-,-,Wikipedia
+NVIDIA Tegra K1 based design derived fro,CPU,NVIDIA,"57核
+-",-,個人電腦 | -,-,ARM Neoverse / Blackwell,-,L2: - | L3: -,-,0,-,0,-,-,-,-,Wikipedia
+NVIDIA Tegra T210 dfll table] ARM Corte,CPU,Apple,"-
+-",-,個人電腦 | -,"LPDDR3
+25.6 GB/s",ARM Neoverse / Blackwell,-,L2: - | L3: -,-,0,-,0,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),Wikipedia
+NVIDIA Tegra T210b01 dfll table] ARM Corte,CPU,Apple,"-
+-",-,個人電腦 | -,"LPDDR4
+34.1 GB/s",ARM Neoverse / Blackwell,-,L2: - | L3: -,-,0,-,0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),Wikipedia
+NVIDIA Tegra X2 GPU Support In Nouveau],CPU,NVIDIA,"-
+-",-,個人電腦 | -,"LPDDR4
+59.7 GB/s",ARM Neoverse / Blackwell,-,L2: - | L3: -,-,0,-,0,4.9 t/s (計算),6.5 t/s (計算),13.9 t/s (計算),17.6 t/s (計算),Wikipedia
+"NVIDIA Tegra SoC, named after the comic b",CPU,NVIDIA,"8核
+-",-,個人電腦 | -,-,ARM Neoverse / Blackwell,-,L2: - | L3: -,20W,0,-,0,-,-,-,-,Wikipedia
+NVIDIA Orin&nbsp;AGX 64&nbsp;GB,CPU,NVIDIA,"-
+-",-,個人電腦 | -,"LPDDR5
+204.8 GB/s",ARM Neoverse / Blackwell,-,L2: - | L3: -,-,0,-,0,16.6 t/s (計算),22.2 t/s (計算),47.5 t/s (計算),60.5 t/s (計算),Wikipedia
+NVIDIA Orin&nbsp;NX 16&nbsp;GB,CPU,NVIDIA,"-
+-",-,個人電腦 | -,102.4 GB/s,ARM Neoverse / Blackwell,-,L2: - | L3: -,-,0,-,0,8.3 t/s (計算),11.1 t/s (計算),23.8 t/s (計算),30.3 t/s (計算),Wikipedia
+NVIDIA Orin&nbsp;Nano 8&nbsp;GB,CPU,NVIDIA,"-
+-",-,個人電腦 | -,68.0 GB/s,ARM Neoverse / Blackwell,-,L2: - | L3: -,-,0,-,0,5.5 t/s (計算),7.4 t/s (計算),15.8 t/s (計算),20.1 t/s (計算),Wikipedia
+NVIDIA Orin&nbsp;Nano 4&nbsp;GB,CPU,NVIDIA,"-
+-",-,個人電腦 | -,34.0 GB/s,ARM Neoverse / Blackwell,-,L2: - | L3: -,-,0,-,0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.0 t/s (計算),Wikipedia
+NVIDIA Orin&nbsp;Nano&nbsp;Super 8&n,CPU,NVIDIA,"-
+-",-,個人電腦 | -,"LPDDR5
+102.4 GB/s",ARM Neoverse / Blackwell,-,L2: - | L3: -,-,0,-,0,8.3 t/s (計算),11.1 t/s (計算),23.8 t/s (計算),30.3 t/s (計算),Wikipedia
+NVIDIA Grace === The Grace Hopper,CPU,NVIDIA,"-
+-",-,個人電腦 | -,"LPDDR5X
+102.4 GB/s",ARM Neoverse / Blackwell,-,L2: - | L3: -,-,0,-,0,8.3 t/s (計算),11.1 t/s (計算),23.8 t/s (計算),30.3 t/s (計算),Wikipedia
+NVIDIA Grace - 72x ARM Neoverse V,CPU,Apple,"2核
+-",-,個人電腦 | -,"LPDDR5X
+500.0 GB/s",ARM Neoverse / Blackwell,-,L2: - | L3: -,-,0,-,0,40.6 t/s (計算),54.2 t/s (計算),116.1 t/s (計算),147.7 t/s (計算),Wikipedia
+NVIDIA Tegra processor (or System on a chip,CPU,NVIDIA,"128核
+-",-,個人電腦 | -,"LPDDR4
+25.6 GB/s",ARM Neoverse / Blackwell,-,L2: - | L3: -,-,0,-,0,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),Wikipedia
 Intel® Core™ Ultra 5 Processor 125HL,CPU,Intel,"14核/18線程
 4.5 GHz–4.5 GHz",1 Compute Tile,個人電腦 | -,"最大 96 GB DDR5 (5600 MT/s)
 89.6 GB/s",Meteor Lake,4.0,L2: - | L3: 18 MB Intel® Smart Cache,45W,0,-,0,7.3 t/s (計算),9.7 t/s (計算),20.8 t/s (計算),26.5 t/s (計算),GitHub
@@ -9569,8 +9653,7 @@ Pentium Dual-Core T4500 @ 2.30GHz,CPU,Intel,"-
 AMD Athlon X2 250,CPU,AMD,"-
 -",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,956,-,0,-,-,-,-,PassMark
 AMD A6-7000,CPU,AMD,"2核/2線程
-2.2 GHz–Up to 3 GHz",1 CCD,個人電腦 | FT3,"(1600 MT/s)
-25.6 GB/s",A-Series,-,L2: 1 MB | L3: 1 MB,17W,957,"AMD Radeon™ R4 Graphics (3 CUs, 533 MHz)",6500,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
+2.2 GHz–Up to 3 GHz",1 CCD,個人電腦 | FT3,-,A-Series,-,L2: 1 MB | L3: 1 MB,17W,957,"AMD Radeon™ R4 Graphics (3 CUs, 533 MHz)",0,-,-,-,-,GitHub
 Intel Celeron 3205U @ 1.50GHz,CPU,Intel,"2核/2線程
 1.50 GHz",-,移動平台 | -,"最大 16 GB DDR3L (1600 MT/s)
 25.6 GB/s",Broadwell,2.0,L2: - | L3: 2 MB,15W,958,-,0,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
@@ -9908,7 +9991,7 @@ AMD A4-9120,CPU,AMD,"-
 -",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,1199,-,0,-,-,-,-,PassMark
 AMD A6-5350M APU,CPU,AMD,"2核/2線程
 2.9 GHz–Up to 3.5 GHz",-,個人電腦 | FS1r2,"DDR3 (1600 MT/s)
-25.6 GB/s",A-Series,-,L2: 2 MB | L3: 2 MB,35W,1201,AMD Radeon™ HD 8450G (533 MHz),6500,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
+25.6 GB/s",A-Series,-,L2: 2 MB | L3: 2 MB,35W,1201,AMD Radeon™ HD 8450G (533 MHz),0,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
 AMD Athlon II X2 250e,CPU,AMD,"-
 -",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,1202,-,0,-,-,-,-,PassMark
 Intel Pentium E6700 @ 3.20GHz,CPU,Intel,"2核
@@ -10035,7 +10118,7 @@ Intel Core i3-2350M @ 2.30GHz,CPU,Intel,"2核/4線程
 2.30 GHz",-,個人電腦 | -,最大 16 GB DDR3,Sandy Bridge,2.0,L2: - | L3: 3 MB Intel® Smart Cache,35W,1275,-,0,-,-,-,-,GitHub
 AMD A4-5000 APU,CPU,AMD,"4核/4線程
 1.5 GHz",1 CCD,個人電腦 | FT3,"(1600 MT/s)
-12.8 GB/s",A-Series,-,L1: 256 KB | L2: 2 MB | L3: 256 KB,15W,1278,AMD Radeon™ HD 8330 (500 MHz),6500,1.0 t/s (計算),1.4 t/s (計算),3.0 t/s (計算),3.8 t/s (計算),GitHub
+12.8 GB/s",A-Series,-,L1: 256 KB | L2: 2 MB | L3: 256 KB,15W,1278,AMD Radeon™ HD 8330 (500 MHz),0,1.0 t/s (計算),1.4 t/s (計算),3.0 t/s (計算),3.8 t/s (計算),GitHub
 Intel Pentium G6950 @ 2.80GHz,CPU,Intel,"2核/2線程
 2.80 GHz",-,個人電腦 | -,最大 38 GB DDR3,Clarkdale,2.0,L2: - | L3: 3 MB Intel® Smart Cache,73W,1278,-,0,-,-,-,-,GitHub
 Intel Xeon X5260 @ 3.33GHz,CPU,Intel,"2核
@@ -10067,7 +10150,7 @@ Intel Core i3-3227U @ 1.90GHz,CPU,Intel,"2核/4線程
 25.6 GB/s",Ivy Bridge,2.0,L2: - | L3: 3 MB Intel® Smart Cache,17W,1299,-,0,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
 AMD A4-5100 APU,CPU,AMD,"4核/4線程
 1.55 GHz",1 CCD,個人電腦 | FT3,"(1600 MT/s)
-12.8 GB/s",A-Series,-,L1: 256 KB | L2: 2 MB | L3: 256 KB,15W,1301,AMD Radeon™ HD 8330 (500 MHz),6500,1.0 t/s (計算),1.4 t/s (計算),3.0 t/s (計算),3.8 t/s (計算),GitHub
+12.8 GB/s",A-Series,-,L1: 256 KB | L2: 2 MB | L3: 256 KB,15W,1301,AMD Radeon™ HD 8330 (500 MHz),0,1.0 t/s (計算),1.4 t/s (計算),3.0 t/s (計算),3.8 t/s (計算),GitHub
 Intel Core2 Duo E8700 @ 3.50GHz,CPU,Intel,"-
 -",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,1302,-,0,-,-,-,-,PassMark
 AMD A6-9230,CPU,AMD,"-
@@ -10249,7 +10332,7 @@ Intel Pentium 2030M @ 2.50GHz,CPU,Intel,"2核/2線程
 25.6 GB/s",Ivy Bridge,2.0,L2: - | L3: 2 MB Intel® Smart Cache,35W,1441,-,0,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
 AMD A4-6300 APU,CPU,AMD,"2核/2線程
 3.7 GHz–Up to 3.9 GHz",1 CCD,個人電腦 | FM2,"DDR3 (1600 MT/s)
-25.6 GB/s",A-Series,-,L1: 96 KB | L2: 1 MB | L3: 96 KB,65W,1443,AMD Radeon™ HD 8370D (760 MHz),6500,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
+25.6 GB/s",A-Series,-,L1: 96 KB | L2: 1 MB | L3: 96 KB,65W,1443,AMD Radeon™ HD 8370D (760 MHz),0,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
 Intel Pentium 4410Y @ 1.50GHz,CPU,Intel,"-
 -",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,1443,-,0,-,-,-,-,PassMark
 AMD Phenom 8750 Triple-Core,CPU,AMD,"-
@@ -10257,8 +10340,7 @@ AMD Phenom 8750 Triple-Core,CPU,AMD,"-
 Intel Xeon E5240 @ 3.00GHz,CPU,Intel,"2核
 3.00 GHz",-,伺服器 | -,-,Wolfdale,-,L2: - | L3: 6 MB L2 Cache,65W,1448,-,0,-,-,-,-,GitHub
 AMD A6-8500P,CPU,AMD,"2核/2線程
-1.6 GHz–Up to 3 GHz",1 CCD,移動平台 | FP4,"(2400 MT/s)
-38.4 GB/s",A-Series,-,L2: 1 MB | L3: 1 MB,15W,1449,"AMD Radeon™ R5 Graphics (4 CUs, 800 MHz)",6500,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
+1.6 GHz–Up to 3 GHz",1 CCD,移動平台 | FP4,-,A-Series,-,L2: 1 MB | L3: 1 MB,15W,1449,"AMD Radeon™ R5 Graphics (4 CUs, 800 MHz)",0,-,-,-,-,GitHub
 Intel Pentium G2020T @ 2.50GHz,CPU,Intel,"2核/2線程
 2.50 GHz",-,個人電腦 | -,最大 32 GB DDR3,Ivy Bridge,2.0,L2: - | L3: 3 MB Intel® Smart Cache,35W,1450,-,0,-,-,-,-,GitHub
 AMD Phenom II X3 700e,CPU,AMD,"-
@@ -10306,12 +10388,11 @@ AMD Athlon II X3 425e,CPU,AMD,"-
 -",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,1493,-,0,-,-,-,-,PassMark
 AMD A6-6400K APU,CPU,AMD,"2核/2線程
 3.9 GHz–Up to 4.1 GHz",1 CCD,個人電腦 | FM2,"DDR3 (1866 MT/s)
-29.9 GB/s",A-Series,-,L1: 96 KB | L2: 1 MB | L3: 96 KB,65W,1495,AMD Radeon™ HD 8470D (800 MHz),6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+29.9 GB/s",A-Series,-,L1: 96 KB | L2: 1 MB | L3: 96 KB,65W,1495,AMD Radeon™ HD 8470D (800 MHz),0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 [Dual CPU] Intel Xeon 5120 @ 1.86GHz,CPU,Intel,"-
 -",-,伺服器 | -,-,-,-,L2: - | L3: -,-,1495,-,0,-,-,-,-,PassMark
 AMD A4-6210 APU,CPU,AMD,"4核/4線程
-1.8 GHz",1 CCD,個人電腦 | FT3b,"DDR3L (1866 MT/s)
-29.9 GB/s",A-Series,-,L1: 128 KB | L2: 2 MB | L3: 128 KB,15W,1496,AMD Radeon™ R3 Graphics (600 MHz),0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+1.8 GHz",1 CCD,個人電腦 | FT3b,DDR3L,A-Series,-,L1: 128 KB | L2: 2 MB | L3: 128 KB,15W,1496,AMD Radeon™ R3 Graphics (600 MHz),0,-,-,-,-,GitHub
 Intel Pentium G850 @ 2.90GHz,CPU,Intel,"2核/2線程
 2.90 GHz",-,個人電腦 | -,最大 32 GB DDR3,Sandy Bridge,2.0,L2: - | L3: 3 MB Intel® Smart Cache,65W,1497,-,0,-,-,-,-,GitHub
 Intel Pentium G860 @ 3.00GHz,CPU,Intel,"2核/2線程
@@ -10324,7 +10405,7 @@ Intel Core i3-4120U @ 2.00GHz,CPU,Intel,"2核/4線程
 25.6 GB/s",Haswell,2.0,L2: - | L3: 3 MB,15W,1504,-,0,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
 AMD A10-6790B APU,CPU,AMD,"4核/4線程
 4 GHz–Up to 4.3 GHz",1 CCD,個人電腦 | FM2,"DDR3 (1866 MT/s)
-29.9 GB/s",A-Series,-,L1: 192 KB | L2: 4 MB | L3: 192 KB,45W,1515,AMD Radeon™ HD 8670D (844 MHz),6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+29.9 GB/s",A-Series,-,L1: 192 KB | L2: 4 MB | L3: 192 KB,45W,1515,AMD Radeon™ HD 8670D (844 MHz),0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 AMD Athlon X3 425,CPU,AMD,"-
 -",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,1516,-,0,-,-,-,-,PassMark
 AMD Phenom II X3 705e,CPU,AMD,"-
@@ -10341,7 +10422,7 @@ Intel Core i7-2610UE @ 1.50GHz,CPU,Intel,"2核/4線程
 1.50 GHz–2.40 GHz",-,個人電腦 | -,最大 6 GB DDR3,Sandy Bridge,2.0,L2: - | L3: 4 MB Intel® Smart Cache,17W,1527,-,0,-,-,-,-,GitHub
 AMD A4-6320 APU,CPU,AMD,"2核/2線程
 3.8 GHz–Up to 4 GHz",1 CCD,個人電腦 | FM2,"DDR3 (1600 MT/s)
-25.6 GB/s",A-Series,-,L1: 96 KB | L2: 1 MB | L3: 96 KB,65W,1532,AMD Radeon™ HD 8370D (760 MHz),6500,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
+25.6 GB/s",A-Series,-,L1: 96 KB | L2: 1 MB | L3: 96 KB,65W,1532,AMD Radeon™ HD 8370D (760 MHz),0,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
 Intel Celeron G1620T @ 2.40GHz,CPU,Intel,"2核/2線程
 2.40 GHz",-,個人電腦 | -,最大 32 GB DDR3,Ivy Bridge,2.0,L2: - | L3: 2 MB Intel® Smart Cache,35W,1532,-,0,-,-,-,-,GitHub
 Intel Celeron N4020 @ 1.10GHz,CPU,Intel,"2核/2線程
@@ -10354,14 +10435,14 @@ Intel Celeron N4020C @ 1.10GHz,CPU,Intel,"-
 -",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,1535,-,0,-,-,-,-,PassMark
 AMD A4-7300 APU,CPU,AMD,"2核/2線程
 3.8 GHz–Up to 4 GHz",1 CCD,個人電腦 | FM2,"DDR3 (1600 MT/s)
-25.6 GB/s",A-Series,-,L1: 96 KB | L2: 1 MB | L3: 96 KB,65W,1543,AMD Radeon™ HD 8470D (800 MHz),6500,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
+25.6 GB/s",A-Series,-,L1: 96 KB | L2: 1 MB | L3: 96 KB,65W,1543,AMD Radeon™ HD 8470D (800 MHz),0,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
 Intel Core i7-640LM @ 2.13GHz,CPU,Intel,"2核/4線程
 2.13 GHz–2.93 GHz",-,個人電腦 | -,最大 8 GB DDR3,Arrandale,2.0,L2: - | L3: 4 MB Intel® Smart Cache,25W,1543,-,0,-,-,-,-,GitHub
 Intel Xeon E5335 @ 2.00GHz,CPU,Intel,"4核
 2.00 GHz",-,伺服器 | -,-,Clovertown,-,L2: - | L3: 8 MB L2 Cache,80W,1549,-,0,-,-,-,-,GitHub
 AMD A6-6420B APU,CPU,AMD,"2核/2線程
 4 GHz–Up to 4.2 GHz",1 CCD,個人電腦 | FM2,"DDR3 (1866 MT/s)
-29.9 GB/s",A-Series,-,L1: 96 KB | L2: 1 MB | L3: 96 KB,65W,1550,AMD Radeon™ HD 8470D (800 MHz),6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+29.9 GB/s",A-Series,-,L1: 96 KB | L2: 1 MB | L3: 96 KB,65W,1550,AMD Radeon™ HD 8470D (800 MHz),0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 Intel Core i5-4202Y @ 1.60GHz,CPU,Intel,"2核/4線程
 1.60 GHz–2.00 GHz",-,個人電腦 | -,"最大 16 GB DDR3L (1600 MT/s)
 25.6 GB/s",Haswell,2.0,L2: - | L3: 3 MB Intel® Smart Cache,11W,1552,-,0,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
@@ -10397,7 +10478,7 @@ Intel Core i3-2120T @ 2.60GHz,CPU,Intel,"2核/4線程
 2.60 GHz",-,個人電腦 | -,最大 32 GB DDR3,Sandy Bridge,2.0,L2: - | L3: 3 MB Intel® Smart Cache,35W,1572,-,0,-,-,-,-,GitHub
 AMD A6-6400B APU,CPU,AMD,"2核/2線程
 3.9 GHz–Up to 4.1 GHz",1 CCD,個人電腦 | FM2,"DDR3 (1866 MT/s)
-29.9 GB/s",A-Series,-,L1: 96 KB | L2: 1 MB | L3: 96 KB,65W,1573,AMD Radeon™ HD 8470D (800 MHz),6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+29.9 GB/s",A-Series,-,L1: 96 KB | L2: 1 MB | L3: 96 KB,65W,1573,AMD Radeon™ HD 8470D (800 MHz),0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 Intel Celeron G1840T @ 2.50GHz,CPU,Intel,"2核/2線程
 2.50 GHz",-,個人電腦 | -,最大 32 GB DDR3,Haswell,Up to 3.0,L2: - | L3: 2 MB,35W,1576,-,0,-,-,-,-,GitHub
 Intel Pentium 4415Y @ 1.60GHz,CPU,Intel,"-
@@ -10408,7 +10489,7 @@ AMD PRO A6-8500B,CPU,AMD,"-
 -",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,1592,-,0,-,-,-,-,PassMark
 AMD A6-6420K APU,CPU,AMD,"2核/2線程
 4 GHz–Up to 4.2 GHz",1 CCD,個人電腦 | FM2,"DDR3 (1866 MT/s)
-29.9 GB/s",A-Series,-,L1: 96 KB | L2: 1 MB | L3: 96 KB,65W,1593,AMD Radeon™ HD 8470D (800 MHz),6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+29.9 GB/s",A-Series,-,L1: 96 KB | L2: 1 MB | L3: 96 KB,65W,1593,AMD Radeon™ HD 8470D (800 MHz),0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 [Dual CPU] Intel Xeon 3.73GHz,CPU,Intel,"-
 -",-,伺服器 | -,-,-,-,L2: - | L3: -,-,1595,-,0,-,-,-,-,PassMark
 Intel Celeron G1620 @ 2.70GHz,CPU,Intel,"2核/2線程
@@ -10481,7 +10562,7 @@ Intel Core i3-4030Y @ 1.60GHz,CPU,Intel,"2核/4線程
 25.6 GB/s",Haswell,2.0,L2: - | L3: 3 MB Intel® Smart Cache,11W,1654,-,0,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
 AMD A8-7100 APU,CPU,AMD,"4核/4線程
 1.8 GHz–Up to 3 GHz",1 CCD,個人電腦 | FP3,"DDR3 (1600 MT/s)
-25.6 GB/s",A-Series,-,L2: 4 MB | L3: 4 MB,20W,1655,"AMD Radeon™ R5 Graphics (4 CUs, 514 MHz)",6500,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
+25.6 GB/s",A-Series,-,L2: 4 MB | L3: 4 MB,20W,1655,"AMD Radeon™ R5 Graphics (4 CUs, 514 MHz)",0,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
 AMD Phenom X4 Quad-Core GP-9930,CPU,AMD,"-
 -",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,1656,-,0,-,-,-,-,PassMark
 AMD Phenom 9350e Quad-Core,CPU,AMD,"-
@@ -10498,7 +10579,7 @@ Intel Celeron G1820 @ 2.70GHz,CPU,Intel,"2核/2線程
 2.70 GHz",-,個人電腦 | -,最大 32 GB DDR3,Haswell,Up to 3.0,L2: - | L3: 2 MB Intel® Smart Cache,53W,1666,-,0,-,-,-,-,GitHub
 AMD A6-5200 APU,CPU,AMD,"4核/4線程
 2 GHz",1 CCD,個人電腦 | FT3,"DDR3 (1600 MT/s)
-12.8 GB/s",A-Series,-,L1: 256 KB | L2: 2 MB | L3: 256 KB,25W,1668,AMD Radeon™ HD 8400 (600 MHz),6500,1.0 t/s (計算),1.4 t/s (計算),3.0 t/s (計算),3.8 t/s (計算),GitHub
+12.8 GB/s",A-Series,-,L1: 256 KB | L2: 2 MB | L3: 256 KB,25W,1668,AMD Radeon™ HD 8400 (600 MHz),0,1.0 t/s (計算),1.4 t/s (計算),3.0 t/s (計算),3.8 t/s (計算),GitHub
 Intel Core i3-4010U @ 1.70GHz,CPU,Intel,"2核/4線程
 1.70 GHz",-,移動平台 | -,"最大 16 GB DDR3L (1600 MT/s)
 25.6 GB/s",Haswell,2.0,L2: - | L3: 3 MB Intel® Smart Cache,15W,1668,-,0,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
@@ -10506,7 +10587,7 @@ AMD Phenom II X920 Quad-Core,CPU,AMD,"-
 -",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,1669,-,0,-,-,-,-,PassMark
 AMD A6-6310 APU,CPU,AMD,"4核/4線程
 2.4 GHz–Up to 2.4 GHz",1 CCD,個人電腦 | FT3b,"DDR3L (1865 MT/s)
-14.9 GB/s",A-Series,-,L1: 128 KB | L2: 2 MB | L3: 128 KB,15W,1670,AMD Radeon™ R4 Graphics (800 MHz),6500,1.2 t/s (計算),1.6 t/s (計算),3.5 t/s (計算),4.4 t/s (計算),GitHub
+14.9 GB/s",A-Series,-,L1: 128 KB | L2: 2 MB | L3: 128 KB,15W,1670,AMD Radeon™ R4 Graphics (800 MHz),0,1.2 t/s (計算),1.6 t/s (計算),3.5 t/s (計算),4.4 t/s (計算),GitHub
 Celeron Dual-Core Q8300 @ 2.50GHz,CPU,Intel,"-
 -",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,1670,-,0,-,-,-,-,PassMark
 AMD Phenom II X3 B73,CPU,AMD,"-
@@ -10517,7 +10598,7 @@ Intel Core i7-720QM @ 1.60GHz,CPU,Intel,"4核/8線程
 1.60 GHz–2.80 GHz",-,個人電腦 | -,最大 21 GB DDR3,Clarksfield,2,L2: - | L3: 6 MB Intel® Smart Cache,45W,1680,-,0,-,-,-,-,GitHub
 AMD A6-7400K APU,CPU,AMD,"2核/2線程
 3.5 GHz–Up to 3.9 GHz",1 CCD,個人電腦 | FM2+,"DDR3 (1866 MT/s)
-29.9 GB/s",A-Series,-,L1: 128 KB | L2: 1 MB | L3: 128 KB,65W,1686,"AMD Radeon™ R5 Graphics (4 CUs, 758 MHz)",6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+29.9 GB/s",A-Series,-,L1: 128 KB | L2: 1 MB | L3: 128 KB,65W,1686,"AMD Radeon™ R5 Graphics (4 CUs, 758 MHz)",0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 AMD A8-3550MX APU,CPU,AMD,"-
 -",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,1687,-,0,-,-,-,-,PassMark
 Intel Pentium G2020 @ 2.90GHz,CPU,Intel,"2核/2線程
@@ -10571,7 +10652,7 @@ AMD PRO A4-3350B APU,CPU,AMD,"-
 -",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,1742,-,0,-,-,-,-,PassMark
 AMD A6-7310 APU,CPU,AMD,"4核/4線程
 2 GHz–Up to 2.4 GHz",1 CCD,個人電腦 | FP4,"DDR3L (1866 MT/s)
-14.9 GB/s",A-Series,-,L2: 2 MB | L3: 2 MB,15W,1746,AMD Radeon™ R4 Graphics (800 MHz),6500,1.2 t/s (計算),1.6 t/s (計算),3.5 t/s (計算),4.4 t/s (計算),GitHub
+14.9 GB/s",A-Series,-,L2: 2 MB | L3: 2 MB,15W,1746,AMD Radeon™ R4 Graphics (800 MHz),0,1.2 t/s (計算),1.6 t/s (計算),3.5 t/s (計算),4.4 t/s (計算),GitHub
 Intel Celeron 4305UE @ 2.00GHz,CPU,Intel,"2核/2線程
 2.00 GHz",-,個人電腦 | -,"最大 64 GB DDR4 (2133 MT/s)
 34.1 GB/s",Whiskey Lake,3.0,L2: - | L3: 2 MB Intel® Smart Cache,15W,1747,-,0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
@@ -10582,8 +10663,7 @@ AMD A6-7480,CPU,AMD,"-
 Intel Xeon E5405 @ 2.00GHz,CPU,Intel,"4核
 2.00 GHz",-,伺服器 | -,-,Harpertown,-,L2: - | L3: 12 MB L2 Cache,80W,1753,-,0,-,-,-,-,GitHub
 AMD A10-7300 APU,CPU,AMD,"4核/4線程
-1.9 GHz–Up to 3.2 GHz",1 CCD,個人電腦 | FP3,"(2133 MT/s)
-34.1 GB/s",A-Series,-,L2: 4 MB | L3: 4 MB,20W,1755,"AMD Radeon™ R6 Graphics (6 CUs, 553 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+1.9 GHz–Up to 3.2 GHz",1 CCD,個人電腦 | FP3,-,A-Series,-,L2: 4 MB | L3: 4 MB,20W,1755,"AMD Radeon™ R6 Graphics (6 CUs, 553 MHz)",0,-,-,-,-,GitHub
 Intel Celeron 3965U @ 2.20GHz,CPU,Intel,"2核/2線程
 2.20 GHz",-,移動平台 | -,"最大 32 GB DDR4 (2133 MT/s)
 34.1 GB/s",Kaby Lake,2.0,L2: - | L3: 2 MB Intel® Smart Cache,15W,1755,-,0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
@@ -10596,7 +10676,7 @@ AMD A6-8550,CPU,AMD,"-
 -",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,1762,-,0,-,-,-,-,PassMark
 AMD A8-6410 APU,CPU,AMD,"4核/4線程
 2 GHz–Up to 2.4 GHz",1 CCD,個人電腦 | FT3b,"DDR3L (1866 MT/s)
-14.9 GB/s",A-Series,-,L2: 2 MB | L3: 2 MB,15W,1765,AMD Radeon™ R5 Graphics (847 MHz),6500,1.2 t/s (計算),1.6 t/s (計算),3.5 t/s (計算),4.4 t/s (計算),GitHub
+14.9 GB/s",A-Series,-,L2: 2 MB | L3: 2 MB,15W,1765,AMD Radeon™ R5 Graphics (847 MHz),0,1.2 t/s (計算),1.6 t/s (計算),3.5 t/s (計算),4.4 t/s (計算),GitHub
 AMD Phenom II N830 3+1,CPU,AMD,"-
 -",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,1768,-,0,-,-,-,-,PassMark
 Intel Xeon L5408 @ 2.13GHz,CPU,Intel,"4核
@@ -10632,7 +10712,7 @@ AMD Phenom II X940 Quad-Core,CPU,AMD,"-
 -",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,1797,-,0,-,-,-,-,PassMark
 AMD A6-7470K,CPU,AMD,"2核
 3.7 GHz–Up to 4 GHz",1 CCD,個人電腦 | FM2+,"DDR3 (2133 MT/s)
-34.1 GB/s",A-Series,-,L1: 256 KB | L2: 1 MB | L3: 256 KB,65W,1799,"AMD Radeon™ R5 Graphics (4 CUs, 800 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",A-Series,-,L1: 256 KB | L2: 1 MB | L3: 256 KB,65W,1799,"AMD Radeon™ R5 Graphics (4 CUs, 800 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 AMD A8-5557M APU,CPU,AMD,"-
 -",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,1804,-,0,-,-,-,-,PassMark
 Intel Core i3-4000M @ 2.40GHz,CPU,Intel,"2核/4線程
@@ -10658,7 +10738,7 @@ AMD Athlon X4 620,CPU,AMD,"-
 -",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,1810,-,0,-,-,-,-,PassMark
 AMD A8-7410 APU,CPU,AMD,"4核/4線程
 2.2 GHz–Up to 2.5 GHz",1 CCD,個人電腦 | FP4,"DDR3L (1866 MT/s)
-14.9 GB/s",A-Series,-,L2: 2 MB | L3: 2 MB,15W,1811,AMD Radeon™ R5 Graphics (847 MHz),6500,1.2 t/s (計算),1.6 t/s (計算),3.5 t/s (計算),4.4 t/s (計算),GitHub
+14.9 GB/s",A-Series,-,L2: 2 MB | L3: 2 MB,15W,1811,AMD Radeon™ R5 Graphics (847 MHz),0,1.2 t/s (計算),1.6 t/s (計算),3.5 t/s (計算),4.4 t/s (計算),GitHub
 Intel Pentium G3250T @ 2.80GHz,CPU,Intel,"2核/2線程
 2.80 GHz",-,個人電腦 | -,最大 32 GB DDR3,Haswell,Up to 3.0,L2: - | L3: 3 MB Intel® Smart Cache,35W,1812,-,0,-,-,-,-,GitHub
 Intel Core2 Quad Q8200 @ 2.33GHz,CPU,Intel,"4核
@@ -10789,7 +10869,7 @@ AMD Phenom 9850B Quad-Core,CPU,AMD,"-
 -",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,1946,-,0,-,-,-,-,PassMark
 AMD FX-7500 APU,CPU,AMD,"4核/4線程
 2.1 GHz–Up to 3.3 GHz",1 CCD,個人電腦 | FP3,"DDR3 (1600 MT/s)
-25.6 GB/s",FX-Series,-,L2: 4 MB | L3: 4 MB,20W,1949,"AMD Radeon™ R7 Graphics (6 CUs, 553 MHz)",6500,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
+25.6 GB/s",FX-Series,-,L2: 4 MB | L3: 4 MB,20W,1949,"AMD Radeon™ R7 Graphics (6 CUs, 553 MHz)",0,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
 Intel Core i3-4025U @ 1.90GHz,CPU,Intel,"2核/4線程
 1.90 GHz",-,移動平台 | -,"最大 16 GB DDR3L (1600 MT/s)
 25.6 GB/s",Haswell,2.0,L2: - | L3: 3 MB Intel® Smart Cache,15W,1954,-,0,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
@@ -10830,7 +10910,7 @@ Intel Core i7-620M @ 2.67GHz,CPU,Intel,"2核/4線程
 2.66 GHz–3.33 GHz",-,個人電腦 | -,最大 8 GB DDR3,Arrandale,2.0,L2: - | L3: 4 MB Intel® Smart Cache,35W,1979,-,0,-,-,-,-,GitHub
 AMD A8-6500T APU,CPU,AMD,"4核/4線程
 2.1 GHz–Up to 3.1 GHz",1 CCD,個人電腦 | FM2,"DDR3 (1866 MT/s)
-29.9 GB/s",A-Series,-,L1: 192 KB | L2: 4 MB | L3: 192 KB,45W,1983,AMD Radeon™ HD 8550D (720 MHz),6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+29.9 GB/s",A-Series,-,L1: 192 KB | L2: 4 MB | L3: 192 KB,45W,1983,AMD Radeon™ HD 8550D (720 MHz),0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 AMD Athlon 5370 APU,CPU,AMD,"4核/4線程
 2.2 GHz",1 CCD,個人電腦 | AM1,"DDR3 (1600 MT/s)
 12.8 GB/s",Athlon,-,L1: 256 KB | L2: 2 MB | L3: 256 KB,25W,1987,AMD Radeon™ R3 Graphics (600 MHz),0,1.0 t/s (計算),1.4 t/s (計算),3.0 t/s (計算),3.8 t/s (計算),GitHub
@@ -10975,7 +11055,7 @@ AMD Athlon X4 640,CPU,AMD,"-
 -",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,2115,-,0,-,-,-,-,PassMark
 AMD A8-6500B APU,CPU,AMD,"4核/4線程
 3.5 GHz–Up to 4.1 GHz",1 CCD,個人電腦 | FM2,"DDR3 (1866 MT/s)
-29.9 GB/s",A-Series,-,L1: 192 KB | L2: 4 MB | L3: 192 KB,65W,2118,AMD Radeon™ HD 8570D (800 MHz),6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+29.9 GB/s",A-Series,-,L1: 192 KB | L2: 4 MB | L3: 192 KB,65W,2118,AMD Radeon™ HD 8570D (800 MHz),0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 AMD Phenom II X4 820,CPU,AMD,"-
 -",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,2118,-,0,-,-,-,-,PassMark
 Intel Core i7-3517U @ 1.90GHz,CPU,Intel,"2核/4線程
@@ -10999,7 +11079,7 @@ Intel Core i3-5010U @ 2.10GHz,CPU,Intel,"2核/4線程
 25.6 GB/s",Broadwell,2.0,L2: - | L3: 3 MB,15W,2140,-,0,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
 AMD A10-7400P,CPU,AMD,"4核/4線程
 2.5 GHz–Up to 3.4 GHz",1 CCD,移動平台 | FP3,"DDR3 (1866 MT/s)
-29.9 GB/s",A-Series,-,L2: 4 MB | L3: 4 MB,35W,2141,"AMD Radeon™ R6 Graphics (6 CUs, 654 MHz)",6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+29.9 GB/s",A-Series,-,L2: 4 MB | L3: 4 MB,35W,2141,"AMD Radeon™ R6 Graphics (6 CUs, 654 MHz)",0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 AMD Phenom II X4 910e,CPU,AMD,"-
 -",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,2141,-,0,-,-,-,-,PassMark
 Intel Xeon L5420 @ 2.50GHz,CPU,Intel,"4核
@@ -11011,7 +11091,7 @@ Intel Celeron G3900 @ 2.80GHz,CPU,Intel,"2核/2線程
 34.1 GB/s",Skylake,3.0,L2: - | L3: 2 MB Intel® Smart Cache,51W,2157,-,0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 AMD A8-7200P,CPU,AMD,"4核/4線程
 2.4 GHz–Up to 3.3 GHz",1 CCD,移動平台 | FP3,"DDR3 (1866 MT/s)
-29.9 GB/s",A-Series,-,L2: 4 MB | L3: 4 MB,100W,2158,"AMD Radeon™ R5 Graphics (4 CUs, 626 MHz)",6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+29.9 GB/s",A-Series,-,L2: 4 MB | L3: 4 MB,100W,2158,"AMD Radeon™ R5 Graphics (4 CUs, 626 MHz)",0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 AMD Phenom II X4 B93,CPU,AMD,"-
 -",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,2159,-,0,-,-,-,-,PassMark
 Intel Pentium N4200 @ 1.10GHz,CPU,Intel,"4核/4線程
@@ -11092,7 +11172,7 @@ Intel Celeron J3455 @ 1.50GHz,CPU,Intel,"4核/4線程
 38.4 GB/s",Apollo Lake,2.0,L2: - | L3: 2 MB,10W,2237,-,0,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
 AMD A10-8700P,CPU,AMD,"4核/4線程
 1.8 GHz–Up to 3.2 GHz",1 CCD,移動平台 | FP4,"DDR3 (2133 MT/s)
-34.1 GB/s",A-Series,-,L2: 2 MB | L3: 2 MB,-,2241,"AMD Radeon™ R6 Graphics (6 CUs, 800 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",A-Series,-,L2: 2 MB | L3: 2 MB,-,2241,"AMD Radeon™ R6 Graphics (6 CUs, 800 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 Intel Core i5-2520M @ 2.50GHz,CPU,Intel,"2核/4線程
 2.50 GHz–3.20 GHz",-,個人電腦 | -,最大 16 GB DDR3,Sandy Bridge,2.0,L2: - | L3: 3 MB Intel® Smart Cache,35W,2241,-,0,-,-,-,-,GitHub
 Intel Core2 Extreme Q6850 @ 3.00GHz,CPU,Intel,"-
@@ -11184,7 +11264,7 @@ Intel Core i5-4210U @ 1.70GHz,CPU,Intel,"2核/4線程
 25.6 GB/s",Haswell,2.0,L2: - | L3: 3 MB Intel® Smart Cache,15W,2310,-,0,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
 AMD A10-6700T APU,CPU,AMD,"4核/4線程
 2.5 GHz–Up to 3.5 GHz",1 CCD,個人電腦 | FM2,"DDR3 (1866 MT/s)
-29.9 GB/s",A-Series,-,L1: 192 KB | L2: 4 MB | L3: 192 KB,45W,2313,AMD Radeon™ HD 8650D (720 MHz),6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+29.9 GB/s",A-Series,-,L1: 192 KB | L2: 4 MB | L3: 192 KB,45W,2313,AMD Radeon™ HD 8650D (720 MHz),0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 Intel Pentium G4400T @ 2.90GHz,CPU,Intel,"2核/2線程
 2.90 GHz",-,個人電腦 | -,"最大 64 GB DDR4 (2133 MT/s)
 34.1 GB/s",Skylake,3.0,L2: - | L3: 3 MB Intel® Smart Cache,35W,2319,-,0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
@@ -11232,7 +11312,7 @@ Intel Core i7-3537U @ 2.00GHz,CPU,Intel,"2核/4線程
 25.6 GB/s",Ivy Bridge,2.0,L2: - | L3: 4 MB Intel® Smart Cache,17W,2358,-,0,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
 AMD A8-6500 APU,CPU,AMD,"4核/4線程
 3.5 GHz–Up to 4.1 GHz",1 CCD,個人電腦 | FM2,"DDR3 (1866 MT/s)
-29.9 GB/s",A-Series,-,L1: 192 KB | L2: 4 MB | L3: 192 KB,65W,2362,AMD Radeon™ HD 8570D (800 MHz),6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+29.9 GB/s",A-Series,-,L1: 192 KB | L2: 4 MB | L3: 192 KB,65W,2362,AMD Radeon™ HD 8570D (800 MHz),0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 Intel Xeon E5440 @ 2.83GHz,CPU,Intel,"4核
 2.83 GHz",-,伺服器 | -,-,Harpertown,-,L2: - | L3: 12 MB L2 Cache,80W,2362,-,0,-,-,-,-,GitHub
 AMD Phenom II X4 960T,CPU,AMD,"-
@@ -11339,7 +11419,7 @@ Intel Xeon X3360 @ 2.83GHz,CPU,Intel,"4核
 2.83 GHz",-,伺服器 | -,-,Yorkfield,-,L2: - | L3: 12 MB L2 Cache,95W,2460,-,0,-,-,-,-,GitHub
 AMD A8-8600P,CPU,AMD,"4核/4線程
 1.6 GHz–Up to 3 GHz",1 CCD,移動平台 | FP4,"DDR3 (2133 MT/s)
-34.1 GB/s",A-Series,-,L2: 2 MB | L3: 2 MB,-,2464,"AMD Radeon™ R6 Graphics (6 CUs, 720 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",A-Series,-,L2: 2 MB | L3: 2 MB,-,2464,"AMD Radeon™ R6 Graphics (6 CUs, 720 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 AMD Phenom II X4 B50,CPU,AMD,"-
 -",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,2466,-,0,-,-,-,-,PassMark
 Intel Core i5-3210M @ 2.50GHz,CPU,Intel,"2核/4線程
@@ -11413,7 +11493,7 @@ AMD A10-9620P,CPU,AMD,"-
 -",-,移動平台 | -,-,-,-,L2: - | L3: -,-,2550,-,0,-,-,-,-,PassMark
 AMD FX-7600P,CPU,AMD,"4核/4線程
 2.7 GHz–Up to 3.6 GHz",1 CCD,移動平台 | FP3,"DDR3 (2133 MT/s)
-34.1 GB/s",FX-Series,-,L2: 4 MB | L3: 4 MB,35W,2557,"AMD Radeon™ R7 Graphics (8 CUs, 686 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",FX-Series,-,L2: 4 MB | L3: 4 MB,35W,2557,"AMD Radeon™ R7 Graphics (8 CUs, 686 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 Intel Core i5-750 @ 2.67GHz,CPU,Intel,"4核/4線程
 2.66 GHz–3.20 GHz",-,個人電腦 | -,最大 21 GB DDR3,Lynnfield,2.0,L2: - | L3: 8 MB Intel® Smart Cache,95W,2559,-,0,-,-,-,-,GitHub
 Intel Xeon X3370 @ 3.00GHz,CPU,Intel,"4核
@@ -11617,7 +11697,7 @@ Intel Celeron J4105 @ 1.50GHz,CPU,Intel,"4核/4線程
 38.4 GB/s",Gemini Lake,2.0,L2: - | L3: 4 MB,10W,2808,-,0,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
 AMD FX-8800P,CPU,AMD,"4核/4線程
 2.1 GHz–Up to 3.4 GHz",1 CCD,移動平台 | FP4,"DDR3 (2133 MT/s)
-34.1 GB/s",FX-Series,-,L2: 2 MB | L3: 2 MB,-,2811,"AMD Radeon™ R7 Graphics (8 CUs, 800 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",FX-Series,-,L2: 2 MB | L3: 2 MB,-,2811,"AMD Radeon™ R7 Graphics (8 CUs, 800 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 Intel Pentium G4500 @ 3.50GHz,CPU,Intel,"2核/2線程
 3.50 GHz",-,個人電腦 | -,"最大 64 GB DDR4 (2133 MT/s)
 34.1 GB/s",Skylake,3.0,L2: - | L3: 3 MB Intel® Smart Cache,51W,2812,-,0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
@@ -11632,7 +11712,7 @@ Intel Core i7-3520M @ 2.90GHz,CPU,Intel,"2核/4線程
 25.6 GB/s",Ivy Bridge,3.0,L2: - | L3: 4 MB Intel® Smart Cache,35W,2849,-,0,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
 AMD FX-7600P APU,CPU,AMD,"4核/4線程
 2.7 GHz–Up to 3.6 GHz",1 CCD,移動平台 | FP3,"DDR3 (2133 MT/s)
-34.1 GB/s",FX-Series,-,L2: 4 MB | L3: 4 MB,35W,2856,"AMD Radeon™ R7 Graphics (8 CUs, 686 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",FX-Series,-,L2: 4 MB | L3: 4 MB,35W,2856,"AMD Radeon™ R7 Graphics (8 CUs, 686 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 Intel Core i3-4150T @ 3.00GHz,CPU,Intel,"2核/4線程
 3.00 GHz",-,個人電腦 | -,"最大 32 GB DDR3 (1600 MT/s)
 25.6 GB/s",Haswell,Up to 3.0,L2: - | L3: 3 MB Intel® Smart Cache,35W,2857,-,0,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
@@ -11651,8 +11731,7 @@ Intel Xeon X5470 @ 3.33GHz,CPU,Intel,"4核
 Intel Core i7-920 @ 2.67GHz,CPU,Intel,"4核/8線程
 2.66 GHz–2.93 GHz",-,個人電腦 | -,最大 24 GB DDR3,Bloomfield,-,L2: - | L3: 8 MB Intel® Smart Cache,130W,2877,-,0,-,-,-,-,GitHub
 AMD Athlon Silver 3050C,CPU,AMD,"2核/2線程
-2.3 GHz–Up to 3.2 GHz",1 CCD,個人電腦 | FP5,"(3200 MT/s)
-51.2 GB/s",Athlon,-,L1: 192 KB | L2: 1 MB | L3: 4 MB,15W,2879,"AMD Radeon™ Graphics (2 CUs, 1100 MHz)",0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub
+2.3 GHz–Up to 3.2 GHz",1 CCD,個人電腦 | FP5,-,Athlon,-,L1: 192 KB | L2: 1 MB | L3: 4 MB,15W,2879,"AMD Radeon™ Graphics (2 CUs, 1100 MHz)",0,-,-,-,-,GitHub
 Intel Celeron G5925 @ 3.60GHz,CPU,Intel,"2核/2線程
 3.60 GHz",-,個人電腦 | -,"最大 128 GB DDR4 (2666 MT/s)
 42.7 GB/s",Comet Lake,3.0,L2: - | L3: 4 MB Intel® Smart Cache,58W,2881,-,0,3.5 t/s (計算),4.6 t/s (計算),9.9 t/s (計算),12.6 t/s (計算),GitHub
@@ -11760,7 +11839,7 @@ AMD Athlon X4 830,CPU,AMD,"-
 -",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,3018,-,0,-,-,-,-,PassMark
 AMD A8-6600K APU,CPU,AMD,"4核/4線程
 3.9 GHz–Up to 4.2 GHz",1 CCD,個人電腦 | FM2,"DDR3 (1866 MT/s)
-29.9 GB/s",A-Series,-,L1: 192 KB | L2: 4 MB | L3: 192 KB,65W,3020,AMD Radeon™ HD 8570D (844 MHz),6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+29.9 GB/s",A-Series,-,L1: 192 KB | L2: 4 MB | L3: 192 KB,65W,3020,AMD Radeon™ HD 8570D (844 MHz),0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 Intel Core i7-930 @ 2.80GHz,CPU,Intel,"4核/8線程
 2.80 GHz–3.06 GHz",-,個人電腦 | -,最大 24 GB DDR3,Bloomfield,-,L2: - | L3: 8 MB Intel® Smart Cache,130W,3024,-,0,-,-,-,-,GitHub
 Intel Core i3-6100H @ 2.70GHz,CPU,Intel,"2核/4線程
@@ -11824,16 +11903,16 @@ AMD Ryzen Embedded R1305G,CPU,AMD,"-
 -",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,3110,-,0,-,-,-,-,PassMark
 AMD A10-6700 APU,CPU,AMD,"4核/4線程
 3.7 GHz–Up to 4.3 GHz",1 CCD,個人電腦 | FM2,"DDR3 (1866 MT/s)
-29.9 GB/s",A-Series,-,L1: 192 KB | L2: 4 MB | L3: 192 KB,65W,3111,AMD Radeon™ HD 8670D (844 MHz),6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+29.9 GB/s",A-Series,-,L1: 192 KB | L2: 4 MB | L3: 192 KB,65W,3111,AMD Radeon™ HD 8670D (844 MHz),0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 AMD A10-6800B APU,CPU,AMD,"4核/4線程
 4.1 GHz–Up to 4.4 GHz",1 CCD,個人電腦 | FM2,"DDR3 (2133 MT/s)
-34.1 GB/s",A-Series,-,L1: 192 KB | L2: 4 MB | L3: 192 KB,45W,3111,AMD Radeon™ HD 8670D (844 MHz),6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",A-Series,-,L1: 192 KB | L2: 4 MB | L3: 192 KB,45W,3111,AMD Radeon™ HD 8670D (844 MHz),0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 AMD A10-6790K APU,CPU,AMD,"4核/4線程
 4 GHz–Up to 4.3 GHz",1 CCD,個人電腦 | FM2,"DDR3 (1866 MT/s)
-29.9 GB/s",A-Series,-,L1: 192 KB | L2: 4 MB | L3: 192 KB,100W,3112,AMD Radeon™ HD 8670D (844 MHz),6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+29.9 GB/s",A-Series,-,L1: 192 KB | L2: 4 MB | L3: 192 KB,100W,3112,AMD Radeon™ HD 8670D (844 MHz),0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 AMD A8-7650K,CPU,AMD,"4核/4線程
 3.3 GHz–Up to 3.8 GHz",1 CCD,個人電腦 | FM2+,"DDR3 (2133 MT/s)
-34.1 GB/s",A-Series,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,95W,3116,"AMD Radeon™ R7 Graphics (6 CUs, 720 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",A-Series,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,95W,3116,"AMD Radeon™ R7 Graphics (6 CUs, 720 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 Intel Xeon W3540 @ 2.93GHz,CPU,Intel,"4核/8線程
 2.93 GHz–3.20 GHz",-,伺服器 | -,最大 24 GB DDR3,Bloomfield,-,L2: - | L3: 8 MB Intel® Smart Cache,130W,3120,-,0,-,-,-,-,GitHub
 Intel Core i5-6360U @ 2.00GHz,CPU,Intel,"2核/4線程
@@ -11864,7 +11943,7 @@ Intel Core i5-4570TE @ 2.70GHz,CPU,Intel,"2核/4線程
 2.00 GHz",-,伺服器 | -,-,Clovertown,-,L2: - | L3: 8 MB L2 Cache,80W,3150,-,0,-,-,-,-,GitHub
 AMD A10-6800K APU,CPU,AMD,"4核/4線程
 4.1 GHz–Up to 4.4 GHz",1 CCD,個人電腦 | FM2,"DDR3 (2133 MT/s)
-34.1 GB/s",A-Series,-,L1: 192 KB | L2: 4 MB | L3: 192 KB,100W,3156,AMD Radeon™ HD 8670D (844 MHz),6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",A-Series,-,L1: 192 KB | L2: 4 MB | L3: 192 KB,100W,3156,AMD Radeon™ HD 8670D (844 MHz),0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 Intel Celeron G6900TE,CPU,Intel,"2核/2線程
 -",-,個人電腦 | -,"最大 128 GB DDR5 (4800 MT/s)
 76.8 GB/s",Alder Lake,5.0 and 4.0,L2: 2.5 MB | L3: 4 MB Intel® Smart Cache,35W,3162,-,0,6.2 t/s (計算),8.3 t/s (計算),17.8 t/s (計算),22.7 t/s (計算),GitHub
@@ -11889,13 +11968,12 @@ Intel Core i5-6260U @ 1.80GHz,CPU,Intel,"2核/4線程
 1.80 GHz–2.90 GHz",-,移動平台 | -,"最大 32 GB DDR4 (2133 MT/s)
 34.1 GB/s",Skylake,3.0,L2: - | L3: 4 MB Intel® Smart Cache,15W,3174,-,0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 AMD Athlon Gold 3150C,CPU,AMD,"2核/4線程
-2.4 GHz–Up to 3.3 GHz",1 CCD,個人電腦 | FP5,"(3200 MT/s)
-51.2 GB/s",Athlon,-,L1: 192 KB | L2: 1 MB | L3: 4 MB,15W,3175,"AMD Radeon™ Graphics (3 CUs, 1100 MHz)",0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub
+2.4 GHz–Up to 3.3 GHz",1 CCD,個人電腦 | FP5,-,Athlon,-,L1: 192 KB | L2: 1 MB | L3: 4 MB,15W,3175,"AMD Radeon™ Graphics (3 CUs, 1100 MHz)",0,-,-,-,-,GitHub
 Intel Core i7-870 @ 2.93GHz,CPU,Intel,"4核/8線程
 2.93 GHz–3.60 GHz",-,個人電腦 | -,最大 21 GB DDR3,Lynnfield,2.0,L2: - | L3: 8 MB Intel® Smart Cache,95W,3176,-,0,-,-,-,-,GitHub
 AMD A10-7860K,CPU,AMD,"4核/4線程
 3.6 GHz–Up to 4 GHz",1 CCD,個人電腦 | FM2+,"DDR3 (2133 MT/s)
-34.1 GB/s",A-Series,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,65W,3183,"AMD Radeon™ R7 Graphics (8 CUs, 757 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",A-Series,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,65W,3183,"AMD Radeon™ R7 Graphics (8 CUs, 757 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 AMD FX-4350 Quad-Core,CPU,AMD,"-
 -",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,3188,-,0,-,-,-,-,PassMark
 Intel Core i7-4600M @ 2.90GHz,CPU,Intel,"2核/4線程
@@ -11903,18 +11981,18 @@ Intel Core i7-4600M @ 2.90GHz,CPU,Intel,"2核/4線程
 25.6 GB/s",Haswell,3,L2: - | L3: 4 MB Intel® Smart Cache,37W,3189,-,0,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
 AMD A10-7700K APU,CPU,AMD,"4核/4線程
 3.4 GHz–Up to 3.8 GHz",1 CCD,個人電腦 | FM2+,"DDR3 (2133 MT/s)
-34.1 GB/s",A-Series,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,-,3194,"AMD Radeon™ R7 Graphics (6 CUs, 720 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",A-Series,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,-,3194,"AMD Radeon™ R7 Graphics (6 CUs, 720 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 Intel Core i5-6300U @ 2.40GHz,CPU,Intel,"2核/4線程
 2.40 GHz–3.00 GHz",-,移動平台 | -,"最大 32 GB DDR4 (2133 MT/s)
 34.1 GB/s",Skylake,3.0,L2: - | L3: 3 MB Intel® Smart Cache,15W,3198,-,0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 AMD A8-7600 APU,CPU,AMD,"4核/4線程
 3.1 GHz–Up to 3.8 GHz",1 CCD,個人電腦 | FM2+,"DDR3 (2133 MT/s)
-34.1 GB/s",A-Series,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,65W,3201,"AMD Radeon™ R7 Graphics (6 CUs, 720 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",A-Series,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,65W,3201,"AMD Radeon™ R7 Graphics (6 CUs, 720 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 AMD A10-8750,CPU,AMD,"-
 -",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,3204,-,0,-,-,-,-,PassMark
 AMD A10-7800 APU,CPU,AMD,"4核/4線程
 3.5 GHz–Up to 3.9 GHz",1 CCD,個人電腦 | FM2+,"DDR3 (2133 MT/s)
-34.1 GB/s",A-Series,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,-,3211,"AMD Radeon™ R7 Graphics (8 CUs, 720 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",A-Series,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,-,3211,"AMD Radeon™ R7 Graphics (8 CUs, 720 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 AMD Athlon Silver 10,CPU,AMD,"2核/2線程
 2.4 GHz–Up to 3.5 GHz",1 CCD,個人電腦 | FT6,LPDDR5,Athlon,PCIe® 3.0,L1: 256 KB | L2: 1 MB | L3: 2 MB,15W,3215,"AMD Radeon™ 610M (2 CUs, 1900 MHz)",0,-,-,-,-,GitHub
 Intel Core i5-4570T @ 2.90GHz,CPU,Intel,"2核/4線程
@@ -11956,8 +12034,7 @@ Intel Xeon X5560 @ 2.80GHz,CPU,Intel,"4核/8線程
 AMD Ryzen Embedded R1600,CPU,AMD,"-
 -",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,3264,-,0,-,-,-,-,PassMark
 AMD Ryzen 3 3250C,CPU,AMD,"2核/4線程
-2.6 GHz–Up to 3.5 GHz",1 CCD,個人電腦 | FP5,"(3200 MT/s)
-51.2 GB/s",Ryzen,-,L1: 192 KB | L2: 1 MB | L3: 4 MB,15W,3265,"AMD Radeon™ Graphics (3 CUs, 1200 MHz)",0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub
+2.6 GHz–Up to 3.5 GHz",1 CCD,個人電腦 | FP5,-,Ryzen,-,L1: 192 KB | L2: 1 MB | L3: 4 MB,15W,3265,"AMD Radeon™ Graphics (3 CUs, 1200 MHz)",0,-,-,-,-,GitHub
 Intel Xeon W3570 @ 3.20GHz,CPU,Intel,"4核/8線程
 3.20 GHz–3.46 GHz",-,伺服器 | -,最大 32 GB DDR3,Bloomfield,-,L2: - | L3: 8 MB Intel® Smart Cache,130W,3267,-,0,-,-,-,-,GitHub
 Intel Xeon W3550 @ 3.07GHz,CPU,Intel,"4核/8線程
@@ -11993,7 +12070,7 @@ Intel Xeon L5609 @ 1.87GHz,CPU,Intel,"4核/4線程
 1.86 GHz–1.86 GHz",-,伺服器 | -,最大 288 GB DDR3,Westmere EP,-,L2: - | L3: 12 MB Intel® Smart Cache,40W,3298,-,0,-,-,-,-,GitHub
 AMD A8-7670K,CPU,AMD,"4核/4線程
 3.6 GHz–Up to 3.9 GHz",1 CCD,個人電腦 | FM2+,"DDR3 (2133 MT/s)
-34.1 GB/s",A-Series,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,95W,3300,"AMD Radeon™ R7 Graphics (6 CUs, 757 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",A-Series,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,95W,3300,"AMD Radeon™ R7 Graphics (6 CUs, 757 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 AMD A8-7500,CPU,AMD,"-
 -",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,3302,-,0,-,-,-,-,PassMark
 Intel Xeon X5570 @ 2.93GHz,CPU,Intel,"4核/8線程
@@ -12051,7 +12128,7 @@ Intel Xeon E5-2407 v2 @ 2.40GHz,CPU,Intel,"4核/4線程
 2.40 GHz–2.40 GHz",-,伺服器 | -,最大 384 GB DDR3,Ivy Bridge EN,3.0,L2: - | L3: 10 MB Intel® Smart Cache,80W,3378,-,0,-,-,-,-,GitHub
 AMD A10-7850K APU,CPU,AMD,"4核/4線程
 3.7 GHz–Up to 4 GHz",1 CCD,個人電腦 | FM2+,"DDR3 (2133 MT/s)
-34.1 GB/s",A-Series,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,95W,3387,"AMD Radeon™ R7 Graphics (8 CUs, 720 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",A-Series,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,95W,3387,"AMD Radeon™ R7 Graphics (8 CUs, 720 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 Intel Celeron 6600HLE @ 2.60GHz,CPU,Intel,"-
 -",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,3388,-,0,-,-,-,-,PassMark
 Intel Core i3-4150 @ 3.50GHz,CPU,Intel,"2核/4線程
@@ -12116,7 +12193,7 @@ Intel Core i7-975 @ 3.33GHz,CPU,Intel,"-
 -",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,3499,-,0,-,-,-,-,PassMark
 AMD A10-7870K,CPU,AMD,"4核/4線程
 3.9 GHz–Up to 4.1 GHz",1 CCD,個人電腦 | FM2+,"DDR3 (2133 MT/s)
-34.1 GB/s",A-Series,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,95W,3508,"AMD Radeon™ R7 Graphics (8 CUs, 866 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",A-Series,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,95W,3508,"AMD Radeon™ R7 Graphics (8 CUs, 866 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 Intel Core i3-1000NG4 @ 1.10GHz,CPU,Intel,"-
 -",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,3510,-,0,-,-,-,-,PassMark
 Intel Core i3-4340 @ 3.60GHz,CPU,Intel,"2核/4線程
@@ -12162,7 +12239,7 @@ Intel Core i7-6660U @ 2.40GHz,CPU,Intel,"2核/4線程
 34.1 GB/s",Skylake,3.0,L2: - | L3: 4 MB Intel® Smart Cache,15W,3586,-,0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 AMD A10-7890K,CPU,AMD,"4核
 4.1 GHz–Up to 4.3 GHz",1 CCD,個人電腦 | FM2+,"DDR3 (2133 MT/s)
-34.1 GB/s",A-Series,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,95W,3608,"AMD Radeon™ R7 Graphics (8 CUs, 866 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",A-Series,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,95W,3608,"AMD Radeon™ R7 Graphics (8 CUs, 866 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 Intel Core i5-7300U @ 2.60GHz,CPU,Intel,"2核/4線程
 2.60 GHz–3.50 GHz",-,移動平台 | -,"最大 32 GB DDR4 (2133 MT/s)
 34.1 GB/s",Kaby Lake,3.0,L2: - | L3: 3 MB Intel® Smart Cache,15W,3612,-,0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
@@ -13167,8 +13244,7 @@ Intel Xeon E3-1225 v6 @ 3.30GHz,CPU,Intel,"4核/4線程
 3.30 GHz–3.70 GHz",-,伺服器 | -,"最大 64 GB DDR4 (2400 MT/s)
 38.4 GB/s",Kaby Lake,3.0,L2: - | L3: 8 MB Intel® Smart Cache,73W,5895,-,0,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
 AMD Ryzen 5 3500C,CPU,AMD,"4核/8線程
-2.1 GHz–Up to 3.7 GHz",1 CCD,個人電腦 | FP5,"(3200 MT/s)
-51.2 GB/s",Ryzen,-,L1: 384 KB | L2: 2 MB | L3: 4 MB,15W,5920,"AMD Radeon™ Graphics (8 CUs, 1200 MHz)",0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub
+2.1 GHz–Up to 3.7 GHz",1 CCD,個人電腦 | FP5,-,Ryzen,-,L1: 384 KB | L2: 2 MB | L3: 4 MB,15W,5920,"AMD Radeon™ Graphics (8 CUs, 1200 MHz)",0,-,-,-,-,GitHub
 Intel Core i5-8365U @ 1.60GHz,CPU,Intel,"4核/8線程
 1.60 GHz–4.10 GHz",-,移動平台 | -,"最大 64 GB DDR4 (2400 MT/s)
 38.4 GB/s",Whiskey Lake,3.0,L2: - | L3: 6 MB Intel® Smart Cache,15W,5923,-,0,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
@@ -13485,8 +13561,7 @@ AMD Ryzen 3 PRO 3200GE,CPU,AMD,"4核/4線程
 3.3 GHz–Up to 3.8 GHz",-,個人電腦 | AM4,"DDR4 (2933 MT/s)
 46.9 GB/s",Ryzen PRO,PCIe® 3.0,L1: 384 KB | L2: 2 MB | L3: 4 MB,35W,6714,"Radeon™ Vega 8 Graphics (8 CUs, 1200 MHz)",0,3.8 t/s (計算),5.1 t/s (計算),10.9 t/s (計算),13.9 t/s (計算),GitHub
 AMD Ryzen 7 3700C,CPU,AMD,"4核/8線程
-2.3 GHz–Up to 4 GHz",1 CCD,個人電腦 | FP5,"(3200 MT/s)
-51.2 GB/s",Ryzen,-,L1: 384 KB | L2: 2 MB | L3: 4 MB,15W,6714,"AMD Radeon™ Graphics (10 CUs, 1400 MHz)",0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub
+2.3 GHz–Up to 4 GHz",1 CCD,個人電腦 | FP5,-,Ryzen,-,L1: 384 KB | L2: 2 MB | L3: 4 MB,15W,6714,"AMD Radeon™ Graphics (10 CUs, 1400 MHz)",0,-,-,-,-,GitHub
 Intel Core i7-6820HQ @ 2.70GHz,CPU,Intel,"4核/8線程
 2.70 GHz–3.60 GHz",-,個人電腦 | -,"最大 64 GB DDR4 (2133 MT/s)
 34.1 GB/s",Skylake,3.0,L2: - | L3: 8 MB Intel® Smart Cache,45W,6720,-,0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
@@ -14210,8 +14285,7 @@ AMD Ryzen™ Threadripper™ 3970X,CPU,AMD,"32核/64線程
 3.7 GHz–Up to 4.5 GHz",4 CCD,伺服器 | sTRX4,"DDR4 (3200 MT/s)
 102.4 GB/s",Ryzen Threadripper,PCIe® 4.0,L1: 2048 KB | L2: 16 MB | L3: 128 MB,280W,8500,Discrete Graphics Card Required,0,8.3 t/s (計算),11.1 t/s (計算),23.8 t/s (計算),30.3 t/s (計算),GitHub
 AMD Ryzen™ Threadripper™ 3990X,CPU,AMD,"64核/128線程
-2.9 GHz–Up to 4.3 GHz",8 CCD,伺服器 | sTRX4,"DDR4 (3200 MT/s)
-204.8 GB/s",Ryzen Threadripper,PCIe® 4.0,L1: 4096 KB | L2: 32 MB | L3: 256 MB,280W,8500,Discrete Graphics Card Required,0,16.6 t/s (計算),22.2 t/s (計算),47.5 t/s (計算),60.5 t/s (計算),GitHub
+2.9 GHz–Up to 4.3 GHz",8 CCD,伺服器 | sTRX4,DDR4,Ryzen Threadripper,PCIe® 4.0,L1: 4096 KB | L2: 32 MB | L3: 256 MB,280W,8500,Discrete Graphics Card Required,0,-,-,-,-,GitHub
 AMD Ryzen™ Threadripper™ 3960X,CPU,AMD,"24核/48線程
 3.8 GHz–Up to 4.5 GHz",3 CCD,伺服器 | sTRX4,"DDR4 (3200 MT/s)
 102.4 GB/s",Ryzen Threadripper,PCIe® 4.0,L1: 1536 KB | L2: 12 MB | L3: 128 MB,280W,8500,Discrete Graphics Card Required,0,8.3 t/s (計算),11.1 t/s (計算),23.8 t/s (計算),30.3 t/s (計算),GitHub
@@ -14291,41 +14365,30 @@ AMD Ryzen™ Threadripper™ PRO 7945WX,CPU,AMD,"12核/24線程
 4.7 GHz–Up to 5.3 GHz",2 CCD,伺服器 | sTR5,"DDR5 (5200 MT/s)
 332.8 GB/s",Ryzen Threadripper PRO,PCIe® 5.0,L1: 768 KB | L2: 12 MB | L3: 64 MB,350W,8500,Discrete Graphics Card Required,0,27.0 t/s (計算),36.1 t/s (計算),77.3 t/s (計算),98.3 t/s (計算),GitHub
 AMD Phenom™ II 965,CPU,AMD,"4核/4線程
-3.4 GHz",1 CCD,個人電腦 | AM3,"(1866 MT/s)
-29.9 GB/s",Phenom,-,L2: 2 MB | L3: 2 MB,80W,8500,Discrete Graphics Card Required,0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+3.4 GHz",1 CCD,個人電腦 | AM3,-,Phenom,-,L2: 2 MB | L3: 2 MB,80W,8500,Discrete Graphics Card Required,0,-,-,-,-,GitHub
 AMD Phenom™ II 1075T,CPU,AMD,"6核/6線程
-3.5 GHz",1 CCD,個人電腦 | AM3,"DDR3 (1866 MT/s)
-29.9 GB/s",Phenom,-,L1: 768 KB | L2: 3 MB | L3: 6 MB,95W,8500,Discrete Graphics Card Required,0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+3.5 GHz",1 CCD,個人電腦 | AM3,DDR3,Phenom,-,L1: 768 KB | L2: 3 MB | L3: 6 MB,95W,8500,Discrete Graphics Card Required,0,-,-,-,-,GitHub
 AMD Phenom™ II 840,CPU,AMD,"4核/4線程
-3.2 GHz",1 CCD,個人電腦 | AM3,"DDR3 (1866 MT/s)
-29.9 GB/s",Phenom,-,L1: 512 KB | L2: 2 MB | L3: 512 KB,95W,8500,Discrete Graphics Card Required,0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+3.2 GHz",1 CCD,個人電腦 | AM3,DDR3,Phenom,-,L1: 512 KB | L2: 2 MB | L3: 512 KB,95W,8500,Discrete Graphics Card Required,0,-,-,-,-,GitHub
 AMD Phenom™ II 980,CPU,AMD,"4核/4線程
-3.7 GHz",1 CCD,個人電腦 | AM3,"DDR3 (1866 MT/s)
-29.9 GB/s",Phenom,-,L1: 512 KB | L2: 2 MB | L3: 6 MB,125W,8500,Discrete Graphics Card Required,0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+3.7 GHz",1 CCD,個人電腦 | AM3,DDR3,Phenom,-,L1: 512 KB | L2: 2 MB | L3: 6 MB,125W,8500,Discrete Graphics Card Required,0,-,-,-,-,GitHub
 AMD Phenom™ II 960T,CPU,AMD,"4核/4線程
-3 GHz–Up to 3.4 GHz",1 CCD,個人電腦 | AM3,"(1866 MT/s)
-29.9 GB/s",Phenom,-,L1: 512 KB | L2: 512 KB | L3: 512 KB,95W,8500,Discrete Graphics Card Required,0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+3 GHz–Up to 3.4 GHz",1 CCD,個人電腦 | AM3,-,Phenom,-,L1: 512 KB | L2: 512 KB | L3: 512 KB,95W,8500,Discrete Graphics Card Required,0,-,-,-,-,GitHub
 AMD Phenom™ II 975,CPU,AMD,"4核/4線程
-3.6 GHz",1 CCD,個人電腦 | AM3,"DDR3 (1866 MT/s)
-29.9 GB/s",Phenom,-,L1: 512 KB | L2: 2 MB | L3: 6 MB,125W,8500,Discrete Graphics Card Required,0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+3.6 GHz",1 CCD,個人電腦 | AM3,DDR3,Phenom,-,L1: 512 KB | L2: 2 MB | L3: 6 MB,125W,8500,Discrete Graphics Card Required,0,-,-,-,-,GitHub
 AMD Phenom™ II 1045T,CPU,AMD,"-
-2.7 GHz–Up to 3.2 GHz",-,個人電腦 | AM3,"(1866 MT/s)
-29.9 GB/s",Phenom,-,L1: 768 KB | L2: 3 MB | L3: 6 MB,95W,8500,Discrete Graphics Card Required,0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+2.7 GHz–Up to 3.2 GHz",-,個人電腦 | AM3,-,Phenom,-,L1: 768 KB | L2: 3 MB | L3: 6 MB,95W,8500,Discrete Graphics Card Required,0,-,-,-,-,GitHub
 AMD Phenom™ II 570,CPU,AMD,"2核/2線程
-4 GHz",1 CCD,個人電腦 | AM3,"DDR3 (1866 MT/s)
-29.9 GB/s",Phenom,-,L2: - | L3: 6 MB,80W,8500,Discrete Graphics Card Required,0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+4 GHz",1 CCD,個人電腦 | AM3,DDR3,Phenom,-,L2: - | L3: 6 MB,80W,8500,Discrete Graphics Card Required,0,-,-,-,-,GitHub
 AMD Phenom™ II 850,CPU,AMD,"4核/4線程
-3.3 GHz",1 CCD,個人電腦 | AM3,"(1866 MT/s)
-29.9 GB/s",Phenom,-,L1: 512 KB | L2: 2 MB | L3: 512 KB,95W,8500,Discrete Graphics Card Required,0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+3.3 GHz",1 CCD,個人電腦 | AM3,-,Phenom,-,L1: 512 KB | L2: 2 MB | L3: 512 KB,95W,8500,Discrete Graphics Card Required,0,-,-,-,-,GitHub
 AMD Phenom™ II 565,CPU,AMD,"2核/2線程
-3.4 GHz",1 CCD,個人電腦 | AM3,"(1866 MT/s)
-29.9 GB/s",Phenom,-,L1: 256 KB | L2: 1 MB | L3: 6 MB,80W,8500,Discrete Graphics Card Required,0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+3.4 GHz",1 CCD,個人電腦 | AM3,-,Phenom,-,L1: 256 KB | L2: 1 MB | L3: 6 MB,80W,8500,Discrete Graphics Card Required,0,-,-,-,-,GitHub
 AMD Phenom™ II 555,CPU,AMD,"2核/2線程
-3.2 GHz",1 CCD,個人電腦 | AM3,"(1866 MT/s)
-29.9 GB/s",Phenom,-,L2: 1 MB | L3: 1 MB,80W,8500,Discrete Graphics Card Required,0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+3.2 GHz",1 CCD,個人電腦 | AM3,-,Phenom,-,L2: 1 MB | L3: 1 MB,80W,8500,Discrete Graphics Card Required,0,-,-,-,-,GitHub
 6th Gen FX-8800P APU,CPU,AMD,"4核/4線程
 2.1 GHz–Up to 3.4 GHz",1 CCD,移動平台 | FP4,"DDR3 (2133 MT/s)
-34.1 GB/s",FX-Series,-,L2: 2 MB | L3: 2 MB,15W,8500,"AMD Radeon™ R7 Graphics (8 CUs, 800 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",FX-Series,-,L2: 2 MB | L3: 2 MB,15W,8500,"AMD Radeon™ R7 Graphics (8 CUs, 800 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 FX-8300,CPU,AMD,"8核/8線程
 3.3 GHz–Up to 4.2 GHz",1 CCD,個人電腦 | AM3+,"DDR3 (1866 MT/s)
 29.9 GB/s",FX-Series,-,L1: 384 KB | L2: 8 MB | L3: 8 MB,95W,8500,Discrete Graphics Card Required,0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
@@ -14336,17 +14399,16 @@ FX-6300,CPU,AMD,"6核/6線程
 3.5 GHz–Up to 3.8 GHz",1 CCD,個人電腦 | AM3+,"DDR3 (1866 MT/s)
 29.9 GB/s",FX-Series,PCIe® 3.0,L1: 288 KB | L2: 6 MB | L3: 8 MB,95W,8500,Discrete Graphics Card Required,0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 FX-8150,CPU,AMD,"8核/8線程
-3.6 GHz–Up to 4.2 GHz",1 CCD,個人電腦 | AM3+,"DDR3 (1866 MT/s)
-29.9 GB/s",FX-Series,-,L1: 384 KB | L2: 8 MB | L3: 8 MB,125W,8500,Discrete Graphics Card Required,0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+3.6 GHz–Up to 4.2 GHz",1 CCD,個人電腦 | AM3+,DDR3,FX-Series,-,L1: 384 KB | L2: 8 MB | L3: 8 MB,125W,8500,Discrete Graphics Card Required,0,-,-,-,-,GitHub
 FX-7600P with Radeon™ R7 Graphics,CPU,AMD,"4核/4線程
 2.7 GHz–Up to 3.6 GHz",1 CCD,移動平台 | FP3,"DDR3 (2133 MT/s)
-34.1 GB/s",FX-Series,-,L2: 4 MB | L3: 4 MB,35W,8500,"AMD Radeon™ R7 Graphics (8 CUs, 686 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",FX-Series,-,L2: 4 MB | L3: 4 MB,35W,8500,"AMD Radeon™ R7 Graphics (8 CUs, 686 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 FX-7500 with Radeon™ R7 Graphics,CPU,AMD,"4核/4線程
 2.1 GHz–Up to 3.3 GHz",1 CCD,個人電腦 | FP3,"DDR3 (1600 MT/s)
-25.6 GB/s",FX-Series,-,L2: 4 MB | L3: 4 MB,20W,8500,"AMD Radeon™ R7 Graphics (6 CUs, 553 MHz)",6500,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
+25.6 GB/s",FX-Series,-,L2: 4 MB | L3: 4 MB,20W,8500,"AMD Radeon™ R7 Graphics (6 CUs, 553 MHz)",0,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
 FX-8800P with Radeon™ R7 Graphics,CPU,AMD,"4核/4線程
 2.1 GHz–Up to 3.4 GHz",1 CCD,移動平台 | FP4,"DDR3 (2133 MT/s)
-34.1 GB/s",FX-Series,-,L2: 2 MB | L3: 2 MB,-,8500,"AMD Radeon™ R7 Graphics (8 CUs, 800 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",FX-Series,-,L2: 2 MB | L3: 2 MB,-,8500,"AMD Radeon™ R7 Graphics (8 CUs, 800 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 FX-4300,CPU,AMD,"4核/4線程
 3.8 GHz–Up to 4 GHz",1 CCD,個人電腦 | AM3+,"DDR3 (1866 MT/s)
 29.9 GB/s",FX-Series,-,L1: 192 KB | L2: 4 MB | L3: 4 MB,95W,8500,Discrete Graphics Card Required,0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
@@ -14366,8 +14428,7 @@ FX-9370,CPU,AMD,"8核/8線程
 4.4 GHz–Up to 4.7 GHz",1 CCD,個人電腦 | AM3+,"DDR3 (1866 MT/s)
 29.9 GB/s",FX-Series,-,L1: 384 KB | L2: 8 MB | L3: 8 MB,220W,8500,Discrete Graphics Card Required,0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 FX-8310,CPU,AMD,"8核/8線程
-3.4 GHz–Up to 4.3 GHz",1 CCD,個人電腦 | AM3+,"(1866 MT/s)
-29.9 GB/s",FX-Series,-,L2: 8 MB | L3: 8 MB,95W,8500,Discrete Graphics Card Required,0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+3.4 GHz–Up to 4.3 GHz",1 CCD,個人電腦 | AM3+,-,FX-Series,-,L2: 8 MB | L3: 8 MB,95W,8500,Discrete Graphics Card Required,0,-,-,-,-,GitHub
 FX-6200,CPU,AMD,"6核/6線程
 3.8 GHz–Up to 4.1 GHz",1 CCD,個人電腦 | AM3+,"DDR3 (1866 MT/s)
 29.9 GB/s",FX-Series,-,L1: 288 KB | L2: 6 MB | L3: 8 MB,125W,8500,Discrete Graphics Card Required,0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
@@ -14396,23 +14457,18 @@ FX-4350,CPU,AMD,"4核/4線程
 4.2 GHz–Up to 4.3 GHz",1 CCD,個人電腦 | AM3+,"DDR3 (1866 MT/s)
 29.9 GB/s",FX-Series,-,L1: 192 KB | L2: 4 MB | L3: 8 MB,125W,8500,Discrete Graphics Card Required,0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 FX-4170,CPU,AMD,"4核/4線程
-4.2 GHz–Up to 4.3 GHz",1 CCD,個人電腦 | AM3+,"(1866 MT/s)
-29.9 GB/s",FX-Series,-,L1: 192 KB | L2: 4 MB | L3: 8 MB,125W,8500,Discrete Graphics Card Required,0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+4.2 GHz–Up to 4.3 GHz",1 CCD,個人電腦 | AM3+,-,FX-Series,-,L1: 192 KB | L2: 4 MB | L3: 8 MB,125W,8500,Discrete Graphics Card Required,0,-,-,-,-,GitHub
 FX-8120,CPU,AMD,"8核/8線程
-3.1 GHz–Up to 4 GHz",1 CCD,個人電腦 | AM3+,"(1866 MT/s)
-29.9 GB/s",FX-Series,-,L1: 384 KB | L2: 8 MB | L3: 8 MB,125W,8500,Discrete Graphics Card Required,0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+3.1 GHz–Up to 4 GHz",1 CCD,個人電腦 | AM3+,-,FX-Series,-,L1: 384 KB | L2: 8 MB | L3: 8 MB,125W,8500,Discrete Graphics Card Required,0,-,-,-,-,GitHub
 FX-8320E,CPU,AMD,"8核/8線程
 3.2 GHz–Up to 4 GHz",1 CCD,個人電腦 | AM3+,"DDR3 (1866 MT/s)
 29.9 GB/s",FX-Series,-,L1: 384 KB | L2: 8 MB | L3: 8 MB,95W,8500,Discrete Graphics Card Required,0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 AMD Athlon™ 255e,CPU,AMD,"2核/2線程
-3.1 GHz",1 CCD,個人電腦 | AM3,"DDR3 (1866 MT/s)
-29.9 GB/s",Athlon,-,L1: 256 KB | L2: 2 MB | L3: 256 KB,45W,8500,Discrete Graphics Card Required,0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+3.1 GHz",1 CCD,個人電腦 | AM3,DDR3,Athlon,-,L1: 256 KB | L2: 2 MB | L3: 256 KB,45W,8500,Discrete Graphics Card Required,0,-,-,-,-,GitHub
 AMD Athlon™ 460,CPU,AMD,"3核/3線程
-3.4 GHz",1 CCD,個人電腦 | AM3,"DDR3 (1866 MT/s)
-29.9 GB/s",Athlon,-,L1: 384 KB | L2: 1.5 MB | L3: 384 KB,95W,8500,Discrete Graphics Card Required,0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+3.4 GHz",1 CCD,個人電腦 | AM3,DDR3,Athlon,-,L1: 384 KB | L2: 1.5 MB | L3: 384 KB,95W,8500,Discrete Graphics Card Required,0,-,-,-,-,GitHub
 AMD Athlon™ 425e,CPU,AMD,"3核/3線程
-2.7 GHz",1 CCD,個人電腦 | AM3,"DDR3 (1866 MT/s)
-29.9 GB/s",Athlon,-,L1: 384 KB | L2: 1.5 MB | L3: 384 KB,45W,8500,Discrete Graphics Card Required,0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+2.7 GHz",1 CCD,個人電腦 | AM3,DDR3,Athlon,-,L1: 384 KB | L2: 1.5 MB | L3: 384 KB,45W,8500,Discrete Graphics Card Required,0,-,-,-,-,GitHub
 AMD Athlon™ Silver 7120U,CPU,AMD,"2核/2線程
 2.4 GHz–Up to 3.5 GHz",-,移動平台 | -,LPDDR5,Athlon,PCIe® 3.0,L1: 256 KB | L2: 1 MB | L3: 2 MB,15W,8500,"AMD Radeon™ 610M (2 CUs, 1900 MHz)",0,-,-,-,-,GitHub
 AMD Athlon™ Gold 7220U,CPU,AMD,"2核/4線程
@@ -14442,8 +14498,7 @@ Athlon™ 5350 APU with Radeon™ R3 Series,CPU,AMD,"4核/4線程
 AMD Athlon™ 631 (65W),CPU,AMD,"4核/4線程
 2.6 GHz",1 CCD,個人電腦 | FM1 uPGA,-,Athlon,-,L2: 4 MB | L3: 4 MB,65W,8500,Discrete Graphics Card Required,0,-,-,-,-,GitHub
 AMD Athlon™ 620e,CPU,AMD,"4核/4線程
-2.7 GHz",1 CCD,個人電腦 | AM3,"DDR3 (1866 MT/s)
-29.9 GB/s",Athlon,-,L2: - | L3: -,45W,8500,Discrete Graphics Card Required,0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+2.7 GHz",1 CCD,個人電腦 | AM3,DDR3,Athlon,-,L2: - | L3: -,45W,8500,Discrete Graphics Card Required,0,-,-,-,-,GitHub
 AMD Athlon™ 638,CPU,AMD,"4核/4線程
 2.7 GHz",1 CCD,個人電腦 | FM1 uPGA,-,Athlon,-,L1: 512 KB | L2: 4 MB | L3: 512 KB,65W,8500,Discrete Graphics Card Required,0,-,-,-,-,GitHub
 AMD Athlon™ 641,CPU,AMD,"4核/4線程
@@ -14464,14 +14519,12 @@ AMD Athlon™ Silver 10,CPU,AMD,"2核/2線程
 AMD Athlon™ Gold 20,CPU,AMD,"2核/4線程
 2.4 GHz–Up to 3.7 GHz",1 CCD,個人電腦 | FT6,LPDDR5,Athlon,PCIe® 3.0,L1: 256 KB | L2: 1 MB | L3: 4 MB,15W,8500,"AMD Radeon™ 610M (2 CUs, 1900 MHz)",0,-,-,-,-,GitHub
 AMD Athlon™ 750K,CPU,AMD,"4核/4線程
-3.4 GHz–Up to 4 GHz",1 CCD,個人電腦 | FM2,"(2133 MT/s)
-34.1 GB/s",Athlon,-,L2: 4 MB | L3: 4 MB,100W,8500,Discrete Graphics Card Required,0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+3.4 GHz–Up to 4 GHz",1 CCD,個人電腦 | FM2,-,Athlon,-,L2: 4 MB | L3: 4 MB,100W,8500,Discrete Graphics Card Required,0,-,-,-,-,GitHub
 AMD Athlon™ 750,CPU,AMD,"4核
 3.4 GHz–Up to 4 GHz",1 CCD,個人電腦 | FM2,"DDR3 (1866 MT/s)
 29.9 GB/s",Athlon,-,L1: 192 KB | L2: 4 MB | L3: 192 KB,65W,8500,Discrete Graphics Card Required,0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 AMD Athlon™ 740,CPU,AMD,"4核/4線程
-3.2 GHz–Up to 3.7 GHz",1 CCD,個人電腦 | FM2,"(2133 MT/s)
-34.1 GB/s",Athlon,-,L2: 4 MB | L3: 4 MB,65W,8500,Discrete Graphics Card Required,0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+3.2 GHz–Up to 3.7 GHz",1 CCD,個人電腦 | FM2,-,Athlon,-,L2: 4 MB | L3: 4 MB,65W,8500,Discrete Graphics Card Required,0,-,-,-,-,GitHub
 AMD Athlon™ 860K,CPU,AMD,"4核/4線程
 3.7 GHz–Up to 4 GHz",1 CCD,個人電腦 | FM2+,"DDR3 (2133 MT/s)
 34.1 GB/s",Athlon,PCIe® 3.0,L1: 128 KB | L2: 4 MB | L3: 128 KB,95W,8500,Discrete Graphics Card Required,0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
@@ -14482,8 +14535,7 @@ AMD Athlon™ 860K,CPU,AMD,"4核/4線程
 3.5 GHz–Up to 3.8 GHz",1 CCD,個人電腦 | AM4,"DDR4 (2400 MT/s)
 38.4 GB/s",Athlon,PCIe® 3.0,L2: 2 MB | L3: 2 MB,-,8500,Discrete Graphics Card Required,0,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
 AMD Athlon™ 760K,CPU,AMD,"4核/4線程
-3.8 GHz–Up to 4.1 GHz",1 CCD,個人電腦 | FM2,"(2133 MT/s)
-34.1 GB/s",Athlon,-,L2: 4 MB | L3: 4 MB,100W,8500,Discrete Graphics Card Required,0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+3.8 GHz–Up to 4.1 GHz",1 CCD,個人電腦 | FM2,-,Athlon,-,L2: 4 MB | L3: 4 MB,100W,8500,Discrete Graphics Card Required,0,-,-,-,-,GitHub
 7th Gen AMD Athlon™ X4 970,CPU,AMD,"4核/4線程
 3.8 GHz–Up to 4 GHz",1 CCD,個人電腦 | AM4,"DDR4 (2400 MT/s)
 38.4 GB/s",Athlon,PCIe® 3.0,L2: 2 MB | L3: 2 MB,65W,8500,Discrete Graphics Card Required,0,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
@@ -14494,8 +14546,7 @@ AMD Athlon™ Gold 3150G (OEM Only),CPU,AMD,"4核/4線程
 3.5 GHz–Up to 3.9 GHz",-,個人電腦 | AM4,"DDR4 (2933 MT/s)
 46.9 GB/s",Athlon,PCIe® 3.0,L1: 384 KB | L2: 2 MB | L3: 4 MB,65W,8500,"Radeon™  Graphics (3 CUs, 1100 MHz)",0,3.8 t/s (計算),5.1 t/s (計算),10.9 t/s (計算),13.9 t/s (計算),GitHub
 AMD Athlon™  Silver 3050C,CPU,AMD,"2核/2線程
-2.3 GHz–Up to 3.2 GHz",1 CCD,個人電腦 | FP5,"(3200 MT/s)
-51.2 GB/s",Athlon,-,L1: 192 KB | L2: 1 MB | L3: 4 MB,15W,8500,"AMD Radeon™ Graphics (2 CUs, 1100 MHz)",0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub
+2.3 GHz–Up to 3.2 GHz",1 CCD,個人電腦 | FP5,-,Athlon,-,L1: 192 KB | L2: 1 MB | L3: 4 MB,15W,8500,"AMD Radeon™ Graphics (2 CUs, 1100 MHz)",0,-,-,-,-,GitHub
 AMD Athlon™ 3000G,CPU,AMD,"2核/4線程
 3.5 GHz",-,個人電腦 | AM4,"(2667 MT/s)
 42.7 GB/s",Athlon,PCIe® 3.0,L1: 192 KB | L2: 1 MB | L3: 4 MB,35W,8500,"Radeon™ Vega 3 Graphics (3 CUs, 1100 MHz)",0,3.5 t/s (計算),4.6 t/s (計算),9.9 t/s (計算),12.6 t/s (計算),GitHub
@@ -14512,239 +14563,234 @@ AMD Athlon™ Silver 3050GE (OEM Only),CPU,AMD,"2核/4線程
 3.4 GHz–Up to 3.4 GHz",-,個人電腦 | AM4,"DDR4 (2667 MT/s)
 42.7 GB/s",Athlon,PCIe® 3.0,L1: 192 KB | L2: 1 MB | L3: 4 MB,35W,8500,"Radeon™  Graphics (3 CUs, 1100 MHz)",0,3.5 t/s (計算),4.6 t/s (計算),9.9 t/s (計算),12.6 t/s (計算),GitHub
 AMD Athlon™ Gold 3150C,CPU,AMD,"2核/4線程
-2.4 GHz–Up to 3.3 GHz",1 CCD,個人電腦 | FP5,"(3200 MT/s)
-51.2 GB/s",Athlon,-,L1: 192 KB | L2: 1 MB | L3: 4 MB,15W,8500,"AMD Radeon™ Graphics (3 CUs, 1100 MHz)",0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub
+2.4 GHz–Up to 3.3 GHz",1 CCD,個人電腦 | FP5,-,Athlon,-,L1: 192 KB | L2: 1 MB | L3: 4 MB,15W,8500,"AMD Radeon™ Graphics (3 CUs, 1100 MHz)",0,-,-,-,-,GitHub
 6th Gen AMD PRO A10-8730B APU,CPU,AMD,"4核
 2.4 GHz–Up to 3.3 GHz",1 CCD,個人電腦 | FP4,"DDR4 (1866 MT/s)
-29.9 GB/s",PRO A-Series,-,L2: 2 MB | L3: 2 MB,-,8500,"R5 (6 CUs, 720 MHz)",6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+29.9 GB/s",PRO A-Series,-,L2: 2 MB | L3: 2 MB,-,8500,"R5 (6 CUs, 720 MHz)",0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 7th Gen AMD PRO A8-9600 APU,CPU,AMD,"4核
 3.1 GHz–Up to 3.4 GHz",1 CCD,個人電腦 | AM4,"DDR4 (2400 MT/s)
-38.4 GB/s",PRO A-Series,PCIe® 3.0,L2: 2 MB | L3: 2 MB,65W,8500,"R7 (6 CUs, 900 MHz)",6500,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
+38.4 GB/s",PRO A-Series,PCIe® 3.0,L2: 2 MB | L3: 2 MB,65W,8500,"R7 (6 CUs, 900 MHz)",0,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
 6th Gen AMD PRO A10-8850B APU,CPU,AMD,"4核/4線程
 3.9 GHz–Up to 4.1 GHz",1 CCD,個人電腦 | FM2+,"DDR3 (2133 MT/s)
-34.1 GB/s",PRO A-Series,-,L2: 4 MB | L3: 4 MB,95W,8500,"AMD Radeon™ R7 Graphics (8 CUs, 800 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",PRO A-Series,-,L2: 4 MB | L3: 4 MB,95W,8500,"AMD Radeon™ R7 Graphics (8 CUs, 800 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 6th Gen AMD PRO A6-8570 APU,CPU,AMD,"2核
 3.5 GHz–Up to 3.8 GHz",1 CCD,個人電腦 | AM4,"DDR4 (2400 MT/s)
-38.4 GB/s",PRO A-Series,PCIe® 3.0,L2: 1 MB | L3: 1 MB,65W,8500,"R5 (6 CUs, 1029 MHz)",6500,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
+38.4 GB/s",PRO A-Series,PCIe® 3.0,L2: 1 MB | L3: 1 MB,65W,8500,"R5 (6 CUs, 1029 MHz)",0,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
 6th Gen AMD PRO A10-8700B APU,CPU,AMD,"4核/4線程
 1.8 GHz–Up to 3.2 GHz",1 CCD,個人電腦 | FP4,"DDR3 (2133 MT/s)
-34.1 GB/s",PRO A-Series,-,L2: 2 MB | L3: 2 MB,15W,8500,"AMD Radeon™ R6 Graphics (6 CUs, 800 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",PRO A-Series,-,L2: 2 MB | L3: 2 MB,15W,8500,"AMD Radeon™ R6 Graphics (6 CUs, 800 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 7th Gen AMD PRO A10-9730B APU,CPU,AMD,"4核
 2.8 GHz–Up to 3.5 GHz",1 CCD,個人電腦 | FP4,"DDR4 (2400 MT/s)
-38.4 GB/s",PRO A-Series,-,L2: 2 MB | L3: 2 MB,35W,8500,"R7 (6 CUs, 900 MHz)",6500,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
+38.4 GB/s",PRO A-Series,-,L2: 2 MB | L3: 2 MB,35W,8500,"R7 (6 CUs, 900 MHz)",0,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
 7th Gen AMD PRO A10-9700B APU,CPU,AMD,"4核
 2.5 GHz–Up to 3.4 GHz",1 CCD,個人電腦 | FP4,"DDR4 (1866 MT/s)
-29.9 GB/s",PRO A-Series,-,L2: 2 MB | L3: 2 MB,15W,8500,"R7 (6 CUs, 758 MHz)",6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+29.9 GB/s",PRO A-Series,-,L2: 2 MB | L3: 2 MB,15W,8500,"R7 (6 CUs, 758 MHz)",0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 7th Gen AMD PRO A10-9700E APU,CPU,AMD,"4核
 3 GHz–Up to 3.5 GHz",1 CCD,個人電腦 | AM4,"DDR4 (2400 MT/s)
-38.4 GB/s",PRO A-Series,PCIe® 3.0,L2: 2 MB | L3: 2 MB,35W,8500,"R7 (6 CUs, 847 MHz)",6500,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
+38.4 GB/s",PRO A-Series,PCIe® 3.0,L2: 2 MB | L3: 2 MB,35W,8500,"R7 (6 CUs, 847 MHz)",0,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
 6th Gen AMD PRO A6-8550B APU,CPU,AMD,"2核/2線程
 3.7 GHz–Up to 4 GHz",1 CCD,個人電腦 | FM2+,"DDR3 (2133 MT/s)
-34.1 GB/s",PRO A-Series,-,L2: 1 MB | L3: 1 MB,65W,8500,"AMD Radeon™ R5 Graphics (4 CUs, 800 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",PRO A-Series,-,L2: 1 MB | L3: 1 MB,65W,8500,"AMD Radeon™ R5 Graphics (4 CUs, 800 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 7th Gen AMD PRO A6-9500B APU,CPU,AMD,"2核
 2.3 GHz–Up to 3.2 GHz",1 CCD,個人電腦 | FP4,"DDR4 (1866 MT/s)
-29.9 GB/s",PRO A-Series,-,L2: 1 MB | L3: 1 MB,15W,8500,"R5 (4 CUs, 800 MHz)",6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+29.9 GB/s",PRO A-Series,-,L2: 1 MB | L3: 1 MB,15W,8500,"R5 (4 CUs, 800 MHz)",0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 6th Gen AMD PRO A6-8530B APU,CPU,AMD,"2核
 2.3 GHz–Up to 3.2 GHz",1 CCD,個人電腦 | FP4,"DDR4 (1866 MT/s)
-29.9 GB/s",PRO A-Series,-,L2: 1 MB | L3: 1 MB,-,8500,"R5 (4 CUs, 800 MHz)",6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+29.9 GB/s",PRO A-Series,-,L2: 1 MB | L3: 1 MB,-,8500,"R5 (4 CUs, 800 MHz)",0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 6th Gen AMD PRO A8-8650B APU,CPU,AMD,"4核/4線程
 3.2 GHz–Up to 3.9 GHz",1 CCD,個人電腦 | FM2+,"DDR3 (2133 MT/s)
-34.1 GB/s",PRO A-Series,-,L2: 4 MB | L3: 4 MB,65W,8500,"AMD Radeon™ R7 Graphics (6 CUs, 757 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",PRO A-Series,-,L2: 4 MB | L3: 4 MB,65W,8500,"AMD Radeon™ R7 Graphics (6 CUs, 757 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 6th Gen AMD PRO A6-8500B APU,CPU,AMD,"2核/4線程
 1.6 GHz–Up to 3 GHz",1 CCD,個人電腦 | FP4,"DDR3 (1600 MT/s)
-25.6 GB/s",PRO A-Series,-,L2: 1 MB | L3: 1 MB,15W,8500,"AMD Radeon™ R5 Graphics (4 CUs, 800 MHz)",6500,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
+25.6 GB/s",PRO A-Series,-,L2: 1 MB | L3: 1 MB,15W,8500,"AMD Radeon™ R5 Graphics (4 CUs, 800 MHz)",0,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
 7th Gen AMD PRO A10-9700 APU,CPU,AMD,"4核
 3.5 GHz–Up to 3.8 GHz",1 CCD,個人電腦 | AM4,"DDR4 (2400 MT/s)
-38.4 GB/s",PRO A-Series,PCIe® 3.0,L2: 2 MB | L3: 2 MB,65W,8500,"R7 (6 CUs, 1029 MHz)",6500,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
+38.4 GB/s",PRO A-Series,PCIe® 3.0,L2: 2 MB | L3: 2 MB,65W,8500,"R7 (6 CUs, 1029 MHz)",0,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
 7th Gen AMD PRO A6-9500E APU,CPU,AMD,"2核
 3 GHz–Up to 3.4 GHz",1 CCD,個人電腦 | AM4,"DDR4 (2400 MT/s)
-38.4 GB/s",PRO A-Series,PCIe® 3.0,L2: 1 MB | L3: 1 MB,35W,8500,"R5 (4 CUs, 800 MHz)",6500,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
+38.4 GB/s",PRO A-Series,PCIe® 3.0,L2: 1 MB | L3: 1 MB,35W,8500,"R5 (4 CUs, 800 MHz)",0,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
 6th Gen AMD PRO A8-8600B APU,CPU,AMD,"4核/4線程
 1.6 GHz–Up to 3 GHz",1 CCD,個人電腦 | FP4,"DDR3 (2133 MT/s)
-34.1 GB/s",PRO A-Series,-,L2: 2 MB | L3: 2 MB,15W,8500,"AMD Radeon™ R6 Graphics (6 CUs, 720 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",PRO A-Series,-,L2: 2 MB | L3: 2 MB,15W,8500,"AMD Radeon™ R6 Graphics (6 CUs, 720 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 7th Gen AMD PRO A6-7350B APU,CPU,AMD,"2核
 3 GHz–Up to 3.6 GHz",1 CCD,個人電腦 | -,"DDR4 (2133 MT/s)
-17.1 GB/s",PRO A-Series,PCIe® 3.0,L2: 1 MB | L3: 1 MB,15W,8500,AMD Radeon™ R5 Graphics (3 CUs),6500,1.4 t/s (計算),1.9 t/s (計算),4.0 t/s (計算),5.1 t/s (計算),GitHub
+17.1 GB/s",PRO A-Series,PCIe® 3.0,L2: 1 MB | L3: 1 MB,15W,8500,AMD Radeon™ R5 Graphics (3 CUs),0,1.4 t/s (計算),1.9 t/s (計算),4.0 t/s (計算),5.1 t/s (計算),GitHub
 7th Gen AMD PRO A6-8350B APU,CPU,AMD,"2核
 3.1 GHz–Up to 3.7 GHz",1 CCD,個人電腦 | -,"DDR4 (2133 MT/s)
-17.1 GB/s",PRO A-Series,PCIe® 3.0,L2: 1 MB | L3: 1 MB,15W,8500,AMD Radeon™ R5 Graphics (3 CUs),6500,1.4 t/s (計算),1.9 t/s (計算),4.0 t/s (計算),5.1 t/s (計算),GitHub
+17.1 GB/s",PRO A-Series,PCIe® 3.0,L2: 1 MB | L3: 1 MB,15W,8500,AMD Radeon™ R5 Graphics (3 CUs),0,1.4 t/s (計算),1.9 t/s (計算),4.0 t/s (計算),5.1 t/s (計算),GitHub
 6th Gen AMD PRO A6-8570E APU,CPU,AMD,"2核
 3 GHz–Up to 3.4 GHz",1 CCD,個人電腦 | AM4,"DDR4 (2400 MT/s)
-38.4 GB/s",PRO A-Series,PCIe® 3.0,L2: 1 MB | L3: 1 MB,35W,8500,"R5 (4 CUs, 800 MHz)",6500,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
+38.4 GB/s",PRO A-Series,PCIe® 3.0,L2: 1 MB | L3: 1 MB,35W,8500,"R5 (4 CUs, 800 MHz)",0,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
 6th Gen AMD PRO A10-8770 APU,CPU,AMD,"4核
 3.5 GHz–Up to 3.8 GHz",1 CCD,個人電腦 | AM4,"DDR4 (2400 MT/s)
-38.4 GB/s",PRO A-Series,PCIe® 3.0,L2: 2 MB | L3: 2 MB,65W,8500,"R7 (6 CUs, 1029 MHz)",6500,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
+38.4 GB/s",PRO A-Series,PCIe® 3.0,L2: 2 MB | L3: 2 MB,65W,8500,"R7 (6 CUs, 1029 MHz)",0,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
 7th Gen AMD PRO A8-9600B APU,CPU,AMD,"4核
 2.4 GHz–Up to 3.3 GHz",1 CCD,個人電腦 | FP4,"DDR4 (1866 MT/s)
-29.9 GB/s",PRO A-Series,-,L2: 2 MB | L3: 2 MB,15W,8500,"R5 (6 CUs, 720 MHz)",6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+29.9 GB/s",PRO A-Series,-,L2: 2 MB | L3: 2 MB,15W,8500,"R5 (6 CUs, 720 MHz)",0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 6th Gen AMD PRO A10-8770E APU,CPU,AMD,"4核
 2.8 GHz–Up to 3.5 GHz",1 CCD,個人電腦 | AM4,"DDR4 (2400 MT/s)
-38.4 GB/s",PRO A-Series,PCIe® 3.0,L2: 2 MB | L3: 2 MB,35W,8500,"R7 (6 CUs, 847 MHz)",6500,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
+38.4 GB/s",PRO A-Series,PCIe® 3.0,L2: 2 MB | L3: 2 MB,35W,8500,"R7 (6 CUs, 847 MHz)",0,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
 7th Gen AMD PRO A8-9630B,CPU,AMD,"4核
 2.6 GHz–Up to 3.3 GHz",1 CCD,個人電腦 | FP4,"DDR4 (2400 MT/s)
-38.4 GB/s",PRO A-Series,-,L2: 2 MB | L3: 2 MB,35W,8500,"R5 (6 CUs, 800 MHz)",6500,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
+38.4 GB/s",PRO A-Series,-,L2: 2 MB | L3: 2 MB,35W,8500,"R5 (6 CUs, 800 MHz)",0,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
 6th Gen AMD PRO A10-8750B APU,CPU,AMD,"4核/4線程
 3.6 GHz–Up to 4 GHz",1 CCD,個人電腦 | FM2+,"DDR3 (2133 MT/s)
-34.1 GB/s",PRO A-Series,-,L2: 4 MB | L3: 4 MB,65W,8500,"AMD Radeon™ R7 Graphics (8 CUs, 757 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",PRO A-Series,-,L2: 4 MB | L3: 4 MB,65W,8500,"AMD Radeon™ R7 Graphics (8 CUs, 757 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 7th Gen AMD PRO A4-4350B APU,CPU,AMD,"2核
 2.5 GHz–Up to 2.9 GHz",1 CCD,個人電腦 | -,"DDR4 (2133 MT/s)
-17.1 GB/s",PRO A-Series,PCIe® 3.0,L2: 1 MB | L3: 1 MB,15W,8500,AMD Radeon™ R4 Graphics (3 CUs),6500,1.4 t/s (計算),1.9 t/s (計算),4.0 t/s (計算),5.1 t/s (計算),GitHub
+17.1 GB/s",PRO A-Series,PCIe® 3.0,L2: 1 MB | L3: 1 MB,15W,8500,AMD Radeon™ R4 Graphics (3 CUs),0,1.4 t/s (計算),1.9 t/s (計算),4.0 t/s (計算),5.1 t/s (計算),GitHub
 7th Gen AMD PRO A6-9500 APU,CPU,AMD,"2核
 3.5 GHz–Up to 3.8 GHz",1 CCD,個人電腦 | AM4,"DDR4 (2400 MT/s)
-38.4 GB/s",PRO A-Series,PCIe® 3.0,L2: 1 MB | L3: 1 MB,65W,8500,"R5 (6 CUs, 1029 MHz)",6500,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
+38.4 GB/s",PRO A-Series,PCIe® 3.0,L2: 1 MB | L3: 1 MB,65W,8500,"R5 (6 CUs, 1029 MHz)",0,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
 7th Gen AMD PRO A4-5350B APU,CPU,AMD,"2核
 3 GHz–Up to 3.6 GHz",1 CCD,個人電腦 | -,"DDR4 (2133 MT/s)
-17.1 GB/s",PRO A-Series,PCIe® 3.0,L2: 1 MB | L3: 1 MB,15W,8500,AMD Radeon™ R5 Graphics (3 CUs),6500,1.4 t/s (計算),1.9 t/s (計算),4.0 t/s (計算),5.1 t/s (計算),GitHub
+17.1 GB/s",PRO A-Series,PCIe® 3.0,L2: 1 MB | L3: 1 MB,15W,8500,AMD Radeon™ R5 Graphics (3 CUs),0,1.4 t/s (計算),1.9 t/s (計算),4.0 t/s (計算),5.1 t/s (計算),GitHub
 6th Gen AMD PRO A4-8350B APU,CPU,AMD,"2核/2線程
 3.5 GHz–Up to 3.9 GHz",1 CCD,個人電腦 | FM2+,"DDR3 (1866 MT/s)
-29.9 GB/s",PRO A-Series,-,L2: 1 MB | L3: 1 MB,65W,8500,"AMD Radeon™ R5 Graphics (4 CUs, 757 MHz)",6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+29.9 GB/s",PRO A-Series,-,L2: 1 MB | L3: 1 MB,65W,8500,"AMD Radeon™ R5 Graphics (4 CUs, 757 MHz)",0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 A8-6600K with Radeon™ HD 8570D,CPU,AMD,"4核/4線程
 3.9 GHz–Up to 4.2 GHz",1 CCD,個人電腦 | FM2,"DDR3 (1866 MT/s)
-29.9 GB/s",A-Series,-,L1: 192 KB | L2: 4 MB | L3: 192 KB,65W,8500,AMD Radeon™ HD 8570D (844 MHz),6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+29.9 GB/s",A-Series,-,L1: 192 KB | L2: 4 MB | L3: 192 KB,65W,8500,AMD Radeon™ HD 8570D (844 MHz),0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 7th Gen A10-9700 APU,CPU,Other,"4核
 3.5 GHz–Up to 3.8 GHz",1 CCD,個人電腦 | AM4,"DDR4 (2400 MT/s)
 38.4 GB/s",A-Series,PCIe® 3.0 x8,L2: 2 MB | L3: 2 MB,65W,8500,"Radeon™ R7 Series (6 CUs, 1029 MHz)",0,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
 A6-7470K with Radeon™ R5 Series,CPU,AMD,"2核
 3.7 GHz–Up to 4 GHz",1 CCD,個人電腦 | FM2+,"DDR3 (2133 MT/s)
-34.1 GB/s",A-Series,-,L1: 256 KB | L2: 1 MB | L3: 256 KB,65W,8500,"AMD Radeon™ R5 Graphics (4 CUs, 800 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",A-Series,-,L1: 256 KB | L2: 1 MB | L3: 256 KB,65W,8500,"AMD Radeon™ R5 Graphics (4 CUs, 800 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 A6-8500P with Radeon™ R5 Graphics,CPU,AMD,"2核/2線程
-1.6 GHz–Up to 3 GHz",1 CCD,移動平台 | FP4,"(2400 MT/s)
-38.4 GB/s",A-Series,-,L2: 1 MB | L3: 1 MB,15W,8500,"AMD Radeon™ R5 Graphics (4 CUs, 800 MHz)",6500,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
+1.6 GHz–Up to 3 GHz",1 CCD,移動平台 | FP4,-,A-Series,-,L2: 1 MB | L3: 1 MB,15W,8500,"AMD Radeon™ R5 Graphics (4 CUs, 800 MHz)",0,-,-,-,-,GitHub
 A6-6420B with Radeon™ HD 8470D,CPU,AMD,"2核/2線程
 4 GHz–Up to 4.2 GHz",1 CCD,個人電腦 | FM2,"DDR3 (1866 MT/s)
-29.9 GB/s",A-Series,-,L1: 96 KB | L2: 1 MB | L3: 96 KB,65W,8500,AMD Radeon™ HD 8470D (800 MHz),6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+29.9 GB/s",A-Series,-,L1: 96 KB | L2: 1 MB | L3: 96 KB,65W,8500,AMD Radeon™ HD 8470D (800 MHz),0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 A6-7310 with Radeon™ R4 Graphics,CPU,AMD,"4核/4線程
 2 GHz–Up to 2.4 GHz",1 CCD,個人電腦 | FP4,"DDR3L (1866 MT/s)
-14.9 GB/s",A-Series,-,L2: 2 MB | L3: 2 MB,15W,8500,AMD Radeon™ R4 Graphics (800 MHz),6500,1.2 t/s (計算),1.6 t/s (計算),3.5 t/s (計算),4.4 t/s (計算),GitHub
+14.9 GB/s",A-Series,-,L2: 2 MB | L3: 2 MB,15W,8500,AMD Radeon™ R4 Graphics (800 MHz),0,1.2 t/s (計算),1.6 t/s (計算),3.5 t/s (計算),4.4 t/s (計算),GitHub
 A8-6410 with Radeon™ R5 Graphics,CPU,AMD,"4核/4線程
 2 GHz–Up to 2.4 GHz",1 CCD,個人電腦 | FT3b,"DDR3L (1866 MT/s)
-14.9 GB/s",A-Series,-,L2: 2 MB | L3: 2 MB,15W,8500,AMD Radeon™ R5 Graphics (847 MHz),6500,1.2 t/s (計算),1.6 t/s (計算),3.5 t/s (計算),4.4 t/s (計算),GitHub
+14.9 GB/s",A-Series,-,L2: 2 MB | L3: 2 MB,15W,8500,AMD Radeon™ R5 Graphics (847 MHz),0,1.2 t/s (計算),1.6 t/s (計算),3.5 t/s (計算),4.4 t/s (計算),GitHub
 7th Gen A6-9500E APU,CPU,Other,"2核
 3 GHz–Up to 3.4 GHz",1 CCD,個人電腦 | AM4,"DDR4 (2400 MT/s)
 38.4 GB/s",A-Series,PCIe® 3.0 x8,L2: 1 MB | L3: 1 MB,35W,8500,"Radeon™ R5 Series (4 CUs, 800 MHz)",0,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
 7th Gen A10-9600P APU,CPU,Other,"4核
 2.4 GHz–Up to 3.3 GHz",1 CCD,移動平台 | FP4,"DDR4 (1866 MT/s)
-29.9 GB/s",A-Series,-,L2: 2 MB | L3: 2 MB,15W,8500,"AMD Radeon™ R5 Graphics (6 CUs, 720 MHz)",6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+29.9 GB/s",A-Series,-,L2: 2 MB | L3: 2 MB,15W,8500,"AMD Radeon™ R5 Graphics (6 CUs, 720 MHz)",0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 A6-6400B with Radeon™ HD 8470D,CPU,AMD,"2核/2線程
 3.9 GHz–Up to 4.1 GHz",1 CCD,個人電腦 | FM2,"DDR3 (1866 MT/s)
-29.9 GB/s",A-Series,-,L1: 96 KB | L2: 1 MB | L3: 96 KB,65W,8500,AMD Radeon™ HD 8470D (800 MHz),6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+29.9 GB/s",A-Series,-,L1: 96 KB | L2: 1 MB | L3: 96 KB,65W,8500,AMD Radeon™ HD 8470D (800 MHz),0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 6th Gen A10-8700P APU,CPU,Other,"4核/4線程
 1.8 GHz–Up to 3.2 GHz",1 CCD,移動平台 | FP4,"DDR3 (2133 MT/s)
-34.1 GB/s",A-Series,-,L2: 2 MB | L3: 2 MB,15W,8500,"AMD Radeon™ R6 Graphics (6 CUs, 800 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",A-Series,-,L2: 2 MB | L3: 2 MB,15W,8500,"AMD Radeon™ R6 Graphics (6 CUs, 800 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 A10-7700K with Radeon™ R7 Series,CPU,AMD,"4核/4線程
 3.4 GHz–Up to 3.8 GHz",1 CCD,個人電腦 | FM2+,"DDR3 (2133 MT/s)
-34.1 GB/s",A-Series,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,-,8500,"AMD Radeon™ R7 Graphics (6 CUs, 720 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",A-Series,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,-,8500,"AMD Radeon™ R7 Graphics (6 CUs, 720 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 A10-6700T with Radeon™ HD 8650D,CPU,AMD,"4核/4線程
 2.5 GHz–Up to 3.5 GHz",1 CCD,個人電腦 | FM2,"DDR3 (1866 MT/s)
-29.9 GB/s",A-Series,-,L1: 192 KB | L2: 4 MB | L3: 192 KB,45W,8500,AMD Radeon™ HD 8650D (720 MHz),6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+29.9 GB/s",A-Series,-,L1: 192 KB | L2: 4 MB | L3: 192 KB,45W,8500,AMD Radeon™ HD 8650D (720 MHz),0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 A6-6310 with Radeon™ R4 Graphics,CPU,AMD,"4核/4線程
 2.4 GHz–Up to 2.4 GHz",1 CCD,個人電腦 | FT3b,"DDR3L (1865 MT/s)
-14.9 GB/s",A-Series,-,L1: 128 KB | L2: 2 MB | L3: 128 KB,15W,8500,AMD Radeon™ R4 Graphics (800 MHz),6500,1.2 t/s (計算),1.6 t/s (計算),3.5 t/s (計算),4.4 t/s (計算),GitHub
+14.9 GB/s",A-Series,-,L1: 128 KB | L2: 2 MB | L3: 128 KB,15W,8500,AMD Radeon™ R4 Graphics (800 MHz),0,1.2 t/s (計算),1.6 t/s (計算),3.5 t/s (計算),4.4 t/s (計算),GitHub
 A4-6320 with Radeon™ HD 8370D,CPU,AMD,"2核/2線程
 3.8 GHz–Up to 4 GHz",1 CCD,個人電腦 | FM2,"DDR3 (1600 MT/s)
-25.6 GB/s",A-Series,-,L1: 96 KB | L2: 1 MB | L3: 96 KB,65W,8500,AMD Radeon™ HD 8370D (760 MHz),6500,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
+25.6 GB/s",A-Series,-,L1: 96 KB | L2: 1 MB | L3: 96 KB,65W,8500,AMD Radeon™ HD 8370D (760 MHz),0,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
 A4-5000 with Radeon™ HD 8330,CPU,AMD,"4核/4線程
 1.5 GHz",1 CCD,個人電腦 | FT3,"(1600 MT/s)
-12.8 GB/s",A-Series,-,L1: 256 KB | L2: 2 MB | L3: 256 KB,15W,8500,AMD Radeon™ HD 8330 (500 MHz),6500,1.0 t/s (計算),1.4 t/s (計算),3.0 t/s (計算),3.8 t/s (計算),GitHub
+12.8 GB/s",A-Series,-,L1: 256 KB | L2: 2 MB | L3: 256 KB,15W,8500,AMD Radeon™ HD 8330 (500 MHz),0,1.0 t/s (計算),1.4 t/s (計算),3.0 t/s (計算),3.8 t/s (計算),GitHub
 A4-6210 with Radeon™ R3 Graphics,CPU,AMD,"4核/4線程
-1.8 GHz",1 CCD,個人電腦 | FT3b,"DDR3L (1866 MT/s)
-29.9 GB/s",A-Series,-,L1: 128 KB | L2: 2 MB | L3: 128 KB,15W,8500,AMD Radeon™ R3 Graphics (600 MHz),0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+1.8 GHz",1 CCD,個人電腦 | FT3b,DDR3L,A-Series,-,L1: 128 KB | L2: 2 MB | L3: 128 KB,15W,8500,AMD Radeon™ R3 Graphics (600 MHz),0,-,-,-,-,GitHub
 A10-7850K with Radeon™ R7 Series,CPU,AMD,"4核/4線程
 3.7 GHz–Up to 4 GHz",1 CCD,個人電腦 | FM2+,"DDR3 (2133 MT/s)
-34.1 GB/s",A-Series,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,95W,8500,"AMD Radeon™ R7 Graphics (8 CUs, 720 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",A-Series,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,95W,8500,"AMD Radeon™ R7 Graphics (8 CUs, 720 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 7th Gen A4-9120C APU,CPU,Other,"2核/2線程
 1.6 GHz–Up to 2.4 GHz",1 CCD,個人電腦 | FT4,"(1866 MT/s)
-14.9 GB/s",A-Series,-,L1: 160 KB | L2: 1 MB | L3: 160 KB,6W,8500,"Radeon™ R4 Graphics (3 CUs, 600 MHz)",6500,1.2 t/s (計算),1.6 t/s (計算),3.5 t/s (計算),4.4 t/s (計算),GitHub
+14.9 GB/s",A-Series,-,L1: 160 KB | L2: 1 MB | L3: 160 KB,6W,8500,"Radeon™ R4 Graphics (3 CUs, 600 MHz)",0,1.2 t/s (計算),1.6 t/s (計算),3.5 t/s (計算),4.4 t/s (計算),GitHub
 A4-7210 with Radeon™ R3 Graphics,CPU,AMD,"4核/4線程
 1.8 GHz–Up to 2.2 GHz",1 CCD,個人電腦 | FT3b,"DDR3L (1600 MT/s)
 12.8 GB/s",A-Series,-,L2: 2 MB | L3: 2 MB,65W,8500,AMD Radeon™ R3 Graphics (686 MHz),0,1.0 t/s (計算),1.4 t/s (計算),3.0 t/s (計算),3.8 t/s (計算),GitHub
 A6-5350M with Radeon™ HD 8450G,CPU,AMD,"2核/2線程
 2.9 GHz–Up to 3.5 GHz",-,個人電腦 | FS1r2,"DDR3 (1600 MT/s)
-25.6 GB/s",A-Series,-,L2: 2 MB | L3: 2 MB,35W,8500,AMD Radeon™ HD 8450G (533 MHz),6500,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
+25.6 GB/s",A-Series,-,L2: 2 MB | L3: 2 MB,35W,8500,AMD Radeon™ HD 8450G (533 MHz),0,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
 A10-7400P with Radeon™ R6 Graphics,CPU,AMD,"4核/4線程
 2.5 GHz–Up to 3.4 GHz",1 CCD,移動平台 | FP3,"DDR3 (1866 MT/s)
-29.9 GB/s",A-Series,-,L2: 4 MB | L3: 4 MB,35W,8500,"AMD Radeon™ R6 Graphics (6 CUs, 654 MHz)",6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+29.9 GB/s",A-Series,-,L2: 4 MB | L3: 4 MB,35W,8500,"AMD Radeon™ R6 Graphics (6 CUs, 654 MHz)",0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 A8-7600 with Radeon™ R7 Series,CPU,AMD,"4核/4線程
 3.1 GHz–Up to 3.8 GHz",1 CCD,個人電腦 | FM2+,"DDR3 (2133 MT/s)
-34.1 GB/s",A-Series,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,65W,8500,"AMD Radeon™ R7 Graphics (6 CUs, 720 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",A-Series,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,65W,8500,"AMD Radeon™ R7 Graphics (6 CUs, 720 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 6th Gen A8-8600P APU,CPU,Other,"4核/4線程
 1.6 GHz–Up to 3 GHz",1 CCD,移動平台 | FP4,"DDR3 (2133 MT/s)
-34.1 GB/s",A-Series,-,L2: 2 MB | L3: 2 MB,15W,8500,"AMD Radeon™ R6 Graphics (6 CUs, 720 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",A-Series,-,L2: 2 MB | L3: 2 MB,15W,8500,"AMD Radeon™ R6 Graphics (6 CUs, 720 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 A6-6420K with Radeon™ HD 8470D,CPU,AMD,"2核/2線程
 4 GHz–Up to 4.2 GHz",1 CCD,個人電腦 | FM2,"DDR3 (1866 MT/s)
-29.9 GB/s",A-Series,-,L1: 96 KB | L2: 1 MB | L3: 96 KB,65W,8500,AMD Radeon™ HD 8470D (800 MHz),6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+29.9 GB/s",A-Series,-,L1: 96 KB | L2: 1 MB | L3: 96 KB,65W,8500,AMD Radeon™ HD 8470D (800 MHz),0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 A8-7650K with Radeon™ R7 Graphics and Near Silent Thermal Solution,CPU,AMD,"4核/4線程
 3.3 GHz–Up to 3.8 GHz",1 CCD,個人電腦 | FM2+,"DDR3 (2133 MT/s)
-34.1 GB/s",A-Series,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,95W,8500,"AMD Radeon™ R7 Graphics (6 CUs, 720 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",A-Series,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,95W,8500,"AMD Radeon™ R7 Graphics (6 CUs, 720 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 A10-7860K with Radeon™ R7 Graphics and Near Silent Thermal Solution,CPU,AMD,"4核/4線程
 3.6 GHz–Up to 4 GHz",1 CCD,個人電腦 | FM2+,"DDR3 (2133 MT/s)
-34.1 GB/s",A-Series,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,65W,8500,"AMD Radeon™ R7 Graphics (8 CUs, 757 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",A-Series,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,65W,8500,"AMD Radeon™ R7 Graphics (8 CUs, 757 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 A10-7870K with Radeon™ R7 Series,CPU,AMD,"4核/4線程
 3.9 GHz–Up to 4.1 GHz",1 CCD,個人電腦 | FM2+,"DDR3 (2133 MT/s)
-34.1 GB/s",A-Series,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,95W,8500,"AMD Radeon™ R7 Graphics (8 CUs, 866 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",A-Series,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,95W,8500,"AMD Radeon™ R7 Graphics (8 CUs, 866 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 A6-6400K with Radeon™ HD 8470D,CPU,AMD,"2核/2線程
 3.9 GHz–Up to 4.1 GHz",1 CCD,個人電腦 | FM2,"DDR3 (1866 MT/s)
-29.9 GB/s",A-Series,-,L1: 96 KB | L2: 1 MB | L3: 96 KB,65W,8500,AMD Radeon™ HD 8470D (800 MHz),6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+29.9 GB/s",A-Series,-,L1: 96 KB | L2: 1 MB | L3: 96 KB,65W,8500,AMD Radeon™ HD 8470D (800 MHz),0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 A6-7400K with Radeon™ R5 Series,CPU,AMD,"2核/2線程
 3.5 GHz–Up to 3.9 GHz",1 CCD,個人電腦 | FM2+,"DDR3 (1866 MT/s)
-29.9 GB/s",A-Series,-,L1: 128 KB | L2: 1 MB | L3: 128 KB,65W,8500,"AMD Radeon™ R5 Graphics (4 CUs, 758 MHz)",6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+29.9 GB/s",A-Series,-,L1: 128 KB | L2: 1 MB | L3: 128 KB,65W,8500,"AMD Radeon™ R5 Graphics (4 CUs, 758 MHz)",0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 A8-7650K with Radeon™ R7 Series,CPU,AMD,"4核/4線程
 3.3 GHz–Up to 3.8 GHz",1 CCD,個人電腦 | FM2+,"DDR3 (2133 MT/s)
-34.1 GB/s",A-Series,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,95W,8500,"AMD Radeon™ R7 Graphics (6 CUs, 720 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",A-Series,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,95W,8500,"AMD Radeon™ R7 Graphics (6 CUs, 720 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 A8-6500B with Radeon™ HD 8570D,CPU,AMD,"4核/4線程
 3.5 GHz–Up to 4.1 GHz",1 CCD,個人電腦 | FM2,"DDR3 (1866 MT/s)
-29.9 GB/s",A-Series,-,L1: 192 KB | L2: 4 MB | L3: 192 KB,65W,8500,AMD Radeon™ HD 8570D (800 MHz),6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+29.9 GB/s",A-Series,-,L1: 192 KB | L2: 4 MB | L3: 192 KB,65W,8500,AMD Radeon™ HD 8570D (800 MHz),0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 A6-5200M with Radeon™ HD 8400,CPU,AMD,"4核/4線程
-2 GHz",1 CCD,個人電腦 | FT3,"(1600 MT/s)
-25.6 GB/s",A-Series,-,L2: 2 MB | L3: 2 MB,25W,8500,AMD Radeon™ HD 8400,6500,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
+2 GHz",1 CCD,個人電腦 | FT3,-,A-Series,-,L2: 2 MB | L3: 2 MB,25W,8500,AMD Radeon™ HD 8400,0,-,-,-,-,GitHub
 A6-7000 with Radeon™ R4 Graphics,CPU,AMD,"2核/2線程
-2.2 GHz–Up to 3 GHz",1 CCD,個人電腦 | FT3,"(1600 MT/s)
-25.6 GB/s",A-Series,-,L2: 1 MB | L3: 1 MB,17W,8500,"AMD Radeon™ R4 Graphics (3 CUs, 533 MHz)",6500,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
+2.2 GHz–Up to 3 GHz",1 CCD,個人電腦 | FT3,-,A-Series,-,L2: 1 MB | L3: 1 MB,17W,8500,"AMD Radeon™ R4 Graphics (3 CUs, 533 MHz)",0,-,-,-,-,GitHub
 7th Gen A6-9220C APU,CPU,Other,"2核/2線程
 1.8 GHz–Up to 2.7 GHz",1 CCD,個人電腦 | FT4,"(1866 MT/s)
-14.9 GB/s",A-Series,-,L1: 160 KB | L2: 1 MB | L3: 160 KB,6W,8500,"Radeon™ R5 Graphics (3 CUs, 720 MHz)",6500,1.2 t/s (計算),1.6 t/s (計算),3.5 t/s (計算),4.4 t/s (計算),GitHub
+14.9 GB/s",A-Series,-,L1: 160 KB | L2: 1 MB | L3: 160 KB,6W,8500,"Radeon™ R5 Graphics (3 CUs, 720 MHz)",0,1.2 t/s (計算),1.6 t/s (計算),3.5 t/s (計算),4.4 t/s (計算),GitHub
 7th Gen A4-9125 APU,CPU,Other,"2核
 2.3 GHz–Up to 2.6 GHz",1 CCD,個人電腦 | -,"(2133 MT/s)
 17.1 GB/s",A-Series,PCIe® 3.0,L2: 1 MB | L3: 1 MB,15W,8500,"AMD Radeon™ R3 Graphics (2 CUs, 686 MHz)",0,1.4 t/s (計算),1.9 t/s (計算),4.0 t/s (計算),5.1 t/s (計算),GitHub
 7th Gen A6-9210 APU,CPU,Other,"2核
 2.4 GHz–Up to 2.8 GHz",1 CCD,個人電腦 | -,"DDR4 (2133 MT/s)
-17.1 GB/s",A-Series,-,L2: 1 MB | L3: 1 MB,15W,8500,"AMD Radeon™ R4 Graphics (3 CUs, 600 MHz)",6500,1.4 t/s (計算),1.9 t/s (計算),4.0 t/s (計算),5.1 t/s (計算),GitHub
+17.1 GB/s",A-Series,-,L2: 1 MB | L3: 1 MB,15W,8500,"AMD Radeon™ R4 Graphics (3 CUs, 600 MHz)",0,1.4 t/s (計算),1.9 t/s (計算),4.0 t/s (計算),5.1 t/s (計算),GitHub
 A8-6500 with Radeon™ HD 8570D,CPU,AMD,"4核/4線程
 3.5 GHz–Up to 4.1 GHz",1 CCD,個人電腦 | FM2,"DDR3 (1866 MT/s)
-29.9 GB/s",A-Series,-,L1: 192 KB | L2: 4 MB | L3: 192 KB,65W,8500,AMD Radeon™ HD 8570D (800 MHz),6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+29.9 GB/s",A-Series,-,L1: 192 KB | L2: 4 MB | L3: 192 KB,65W,8500,AMD Radeon™ HD 8570D (800 MHz),0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 A8-7410 with Radeon™ R5 Graphics,CPU,AMD,"4核/4線程
 2.2 GHz–Up to 2.5 GHz",1 CCD,個人電腦 | FP4,"DDR3L (1866 MT/s)
-14.9 GB/s",A-Series,-,L2: 2 MB | L3: 2 MB,15W,8500,AMD Radeon™ R5 Graphics (847 MHz),6500,1.2 t/s (計算),1.6 t/s (計算),3.5 t/s (計算),4.4 t/s (計算),GitHub
+14.9 GB/s",A-Series,-,L2: 2 MB | L3: 2 MB,15W,8500,AMD Radeon™ R5 Graphics (847 MHz),0,1.2 t/s (計算),1.6 t/s (計算),3.5 t/s (計算),4.4 t/s (計算),GitHub
 A10-8700P with Radeon™ R6 Graphics,CPU,AMD,"4核/4線程
 1.8 GHz–Up to 3.2 GHz",1 CCD,移動平台 | FP4,"DDR3 (2133 MT/s)
-34.1 GB/s",A-Series,-,L2: 2 MB | L3: 2 MB,-,8500,"AMD Radeon™ R6 Graphics (6 CUs, 800 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",A-Series,-,L2: 2 MB | L3: 2 MB,-,8500,"AMD Radeon™ R6 Graphics (6 CUs, 800 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 A10-6800B with Radeon™ HD 8670D,CPU,AMD,"4核/4線程
 4.1 GHz–Up to 4.4 GHz",1 CCD,個人電腦 | FM2,"DDR3 (2133 MT/s)
-34.1 GB/s",A-Series,-,L1: 192 KB | L2: 4 MB | L3: 192 KB,45W,8500,AMD Radeon™ HD 8670D (844 MHz),6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",A-Series,-,L1: 192 KB | L2: 4 MB | L3: 192 KB,45W,8500,AMD Radeon™ HD 8670D (844 MHz),0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 A10-7870K with Radeon™ R7 Graphics and Near Silent Thermal Solution,CPU,AMD,"4核/4線程
 3.9 GHz–Up to 4.1 GHz",1 CCD,個人電腦 | FM2+,"DDR3 (2133 MT/s)
-34.1 GB/s",A-Series,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,95W,8500,"AMD Radeon™ R7 Graphics (8 CUs, 866 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",A-Series,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,95W,8500,"AMD Radeon™ R7 Graphics (8 CUs, 866 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 A10-6790K with Radeon™ HD 8670D,CPU,AMD,"4核/4線程
 4 GHz–Up to 4.3 GHz",1 CCD,個人電腦 | FM2,"DDR3 (1866 MT/s)
-29.9 GB/s",A-Series,-,L1: 192 KB | L2: 4 MB | L3: 192 KB,100W,8500,AMD Radeon™ HD 8670D (844 MHz),6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+29.9 GB/s",A-Series,-,L1: 192 KB | L2: 4 MB | L3: 192 KB,100W,8500,AMD Radeon™ HD 8670D (844 MHz),0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 7th Gen A6-9550 APU,CPU,Other,"2核
 3.8 GHz–Up to 4 GHz",1 CCD,個人電腦 | AM4,"DDR4 (2400 MT/s)
 38.4 GB/s",A-Series,PCIe® 3.0 x8,L2: 1 MB | L3: 1 MB,65W,8500,"Radeon™ R5 Series (6 CUs, 1029 MHz)",0,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
 7th Gen A6-9225 APU,CPU,Other,"2核
 2.6 GHz–Up to 3.1 GHz",1 CCD,個人電腦 | -,"DDR4 (2133 MT/s)
-17.1 GB/s",A-Series,PCIe® 3.0,L2: 1 MB | L3: 1 MB,15W,8500,"AMD Radeon™ R4 Graphics (3 CUs, 686 MHz)",6500,1.4 t/s (計算),1.9 t/s (計算),4.0 t/s (計算),5.1 t/s (計算),GitHub
+17.1 GB/s",A-Series,PCIe® 3.0,L2: 1 MB | L3: 1 MB,15W,8500,"AMD Radeon™ R4 Graphics (3 CUs, 686 MHz)",0,1.4 t/s (計算),1.9 t/s (計算),4.0 t/s (計算),5.1 t/s (計算),GitHub
 A8-8600P with Radeon™ R6 Graphics,CPU,AMD,"4核/4線程
 1.6 GHz–Up to 3 GHz",1 CCD,移動平台 | FP4,"DDR3 (2133 MT/s)
-34.1 GB/s",A-Series,-,L2: 2 MB | L3: 2 MB,-,8500,"AMD Radeon™ R6 Graphics (6 CUs, 720 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",A-Series,-,L2: 2 MB | L3: 2 MB,-,8500,"AMD Radeon™ R6 Graphics (6 CUs, 720 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 7th Gen A10-9630P APU,CPU,Other,"4核
 2.6 GHz–Up to 3.3 GHz",1 CCD,移動平台 | FP4,"DDR4 (2400 MT/s)
-38.4 GB/s",A-Series,-,L2: 2 MB | L3: 2 MB,35W,8500,"AMD Radeon™ R5 Graphics (6 CUs, 800 MHz)",6500,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
+38.4 GB/s",A-Series,-,L2: 2 MB | L3: 2 MB,35W,8500,"AMD Radeon™ R5 Graphics (6 CUs, 800 MHz)",0,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
 A10-6700 with Radeon™ HD 8670D,CPU,AMD,"4核/4線程
 3.7 GHz–Up to 4.3 GHz",1 CCD,個人電腦 | FM2,"DDR3 (1866 MT/s)
-29.9 GB/s",A-Series,-,L1: 192 KB | L2: 4 MB | L3: 192 KB,65W,8500,AMD Radeon™ HD 8670D (844 MHz),6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+29.9 GB/s",A-Series,-,L1: 192 KB | L2: 4 MB | L3: 192 KB,65W,8500,AMD Radeon™ HD 8670D (844 MHz),0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 A10-7860K with Radeon™ R7 Series,CPU,AMD,"4核/4線程
 3.6 GHz–Up to 4 GHz",1 CCD,個人電腦 | FM2+,"DDR3 (2133 MT/s)
-34.1 GB/s",A-Series,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,65W,8500,"AMD Radeon™ R7 Graphics (8 CUs, 757 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",A-Series,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,65W,8500,"AMD Radeon™ R7 Graphics (8 CUs, 757 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 7th Gen A10-9700E APU,CPU,Other,"4核
 3 GHz–Up to 3.5 GHz",1 CCD,個人電腦 | AM4,"DDR4 (2400 MT/s)
 57.6 GB/s",A-Series,PCIe® 3.0 x8,L2: 2 MB | L3: 2 MB,35W,8500,"Radeon™ R7 Series (6 CUs, 847 MHz)",0,4.7 t/s (計算),6.2 t/s (計算),13.4 t/s (計算),17.0 t/s (計算),GitHub
@@ -14753,10 +14799,10 @@ A10-7860K with Radeon™ R7 Series,CPU,AMD,"4核/4線程
 34.1 GB/s",A-Series,PCIe® 3.0,L2: 1 MB | L3: 1 MB,15W,8500,"AMD Radeon™ R3 Graphics (2 CUs, 655 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 A10-7890K with Radeon™ R7 Graphics and Wraith cooler,CPU,AMD,"4核
 4.1 GHz–Up to 4.3 GHz",1 CCD,個人電腦 | FM2+,"DDR3 (2133 MT/s)
-34.1 GB/s",A-Series,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,95W,8500,"AMD Radeon™ R7 Graphics (8 CUs, 866 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",A-Series,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,95W,8500,"AMD Radeon™ R7 Graphics (8 CUs, 866 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 A8-7200P with Radeon™ R5 Graphics,CPU,AMD,"4核/4線程
 2.4 GHz–Up to 3.3 GHz",1 CCD,移動平台 | FP3,"DDR3 (1866 MT/s)
-29.9 GB/s",A-Series,-,L2: 4 MB | L3: 4 MB,100W,8500,"AMD Radeon™ R5 Graphics (4 CUs, 626 MHz)",6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+29.9 GB/s",A-Series,-,L2: 4 MB | L3: 4 MB,100W,8500,"AMD Radeon™ R5 Graphics (4 CUs, 626 MHz)",0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 7th Gen A6-9500 APU,CPU,Other,"2核
 3.5 GHz–Up to 3.8 GHz",1 CCD,個人電腦 | AM4,"DDR4 (2400 MT/s)
 38.4 GB/s",A-Series,PCIe® 3.0 x8,L2: 1 MB | L3: 1 MB,65W,8500,"Radeon™ R5 Series (6 CUs, 1029 MHz)",0,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
@@ -14765,40 +14811,39 @@ A8-7200P with Radeon™ R5 Graphics,CPU,AMD,"4核/4線程
 38.4 GB/s",A-Series,PCIe® 3.0 x8,L2: 2 MB | L3: 2 MB,65W,8500,"Radeon™ R7 Series (6 CUs, 900 MHz)",0,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
 A4-7300 with Radeon™ HD 8470D,CPU,AMD,"2核/2線程
 3.8 GHz–Up to 4 GHz",1 CCD,個人電腦 | FM2,"DDR3 (1600 MT/s)
-25.6 GB/s",A-Series,-,L1: 96 KB | L2: 1 MB | L3: 96 KB,65W,8500,AMD Radeon™ HD 8470D (800 MHz),6500,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
+25.6 GB/s",A-Series,-,L1: 96 KB | L2: 1 MB | L3: 96 KB,65W,8500,AMD Radeon™ HD 8470D (800 MHz),0,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
 A6-5200 with Radeon™ HD 8400,CPU,AMD,"4核/4線程
 2 GHz",1 CCD,個人電腦 | FT3,"DDR3 (1600 MT/s)
-12.8 GB/s",A-Series,-,L1: 256 KB | L2: 2 MB | L3: 256 KB,25W,8500,AMD Radeon™ HD 8400 (600 MHz),6500,1.0 t/s (計算),1.4 t/s (計算),3.0 t/s (計算),3.8 t/s (計算),GitHub
+12.8 GB/s",A-Series,-,L1: 256 KB | L2: 2 MB | L3: 256 KB,25W,8500,AMD Radeon™ HD 8400 (600 MHz),0,1.0 t/s (計算),1.4 t/s (計算),3.0 t/s (計算),3.8 t/s (計算),GitHub
 7th Gen A6-9220 APU,CPU,Other,"2核
 2.5 GHz–Up to 2.9 GHz",1 CCD,個人電腦 | -,"DDR4 (2133 MT/s)
-34.1 GB/s",A-Series,PCIe® 3.0,L2: 1 MB | L3: 1 MB,15W,8500,"AMD Radeon™ R5 Graphics (3 CUs, 655 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",A-Series,PCIe® 3.0,L2: 1 MB | L3: 1 MB,15W,8500,"AMD Radeon™ R5 Graphics (3 CUs, 655 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 A10-6800K with Radeon™ HD 8670D,CPU,AMD,"4核/4線程
 4.1 GHz–Up to 4.4 GHz",1 CCD,個人電腦 | FM2,"DDR3 (2133 MT/s)
-34.1 GB/s",A-Series,-,L1: 192 KB | L2: 4 MB | L3: 192 KB,100W,8500,AMD Radeon™ HD 8670D (844 MHz),6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",A-Series,-,L1: 192 KB | L2: 4 MB | L3: 192 KB,100W,8500,AMD Radeon™ HD 8670D (844 MHz),0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 A4-5100 with Radeon™ HD 8330,CPU,AMD,"4核/4線程
 1.55 GHz",1 CCD,個人電腦 | FT3,"(1600 MT/s)
-12.8 GB/s",A-Series,-,L1: 256 KB | L2: 2 MB | L3: 256 KB,15W,8500,AMD Radeon™ HD 8330 (500 MHz),6500,1.0 t/s (計算),1.4 t/s (計算),3.0 t/s (計算),3.8 t/s (計算),GitHub
+12.8 GB/s",A-Series,-,L1: 256 KB | L2: 2 MB | L3: 256 KB,15W,8500,AMD Radeon™ HD 8330 (500 MHz),0,1.0 t/s (計算),1.4 t/s (計算),3.0 t/s (計算),3.8 t/s (計算),GitHub
 A8-6500T with Radeon™ HD 8550D,CPU,AMD,"4核/4線程
 2.1 GHz–Up to 3.1 GHz",1 CCD,個人電腦 | FM2,"DDR3 (1866 MT/s)
-29.9 GB/s",A-Series,-,L1: 192 KB | L2: 4 MB | L3: 192 KB,45W,8500,AMD Radeon™ HD 8550D (720 MHz),6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+29.9 GB/s",A-Series,-,L1: 192 KB | L2: 4 MB | L3: 192 KB,45W,8500,AMD Radeon™ HD 8550D (720 MHz),0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 A8-7100 with Radeon™ R5 Graphics,CPU,AMD,"4核/4線程
 1.8 GHz–Up to 3 GHz",1 CCD,個人電腦 | FP3,"DDR3 (1600 MT/s)
-25.6 GB/s",A-Series,-,L2: 4 MB | L3: 4 MB,20W,8500,"AMD Radeon™ R5 Graphics (4 CUs, 514 MHz)",6500,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
+25.6 GB/s",A-Series,-,L2: 4 MB | L3: 4 MB,20W,8500,"AMD Radeon™ R5 Graphics (4 CUs, 514 MHz)",0,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
 A10-7300 with Radeon™ R6 Graphics,CPU,AMD,"4核/4線程
-1.9 GHz–Up to 3.2 GHz",1 CCD,個人電腦 | FP3,"(2133 MT/s)
-34.1 GB/s",A-Series,-,L2: 4 MB | L3: 4 MB,20W,8500,"AMD Radeon™ R6 Graphics (6 CUs, 553 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+1.9 GHz–Up to 3.2 GHz",1 CCD,個人電腦 | FP3,-,A-Series,-,L2: 4 MB | L3: 4 MB,20W,8500,"AMD Radeon™ R6 Graphics (6 CUs, 553 MHz)",0,-,-,-,-,GitHub
 A8-7670K with Radeon™ R7 Graphics and Near Silent Thermal Solution,CPU,AMD,"4核/4線程
 3.6 GHz–Up to 3.9 GHz",1 CCD,個人電腦 | FM2+,"DDR3 (2133 MT/s)
-34.1 GB/s",A-Series,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,95W,8500,"AMD Radeon™ R7 Graphics (6 CUs, 757 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",A-Series,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,95W,8500,"AMD Radeon™ R7 Graphics (6 CUs, 757 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 A10-7800 with Radeon™ R7 Series,CPU,AMD,"4核/4線程
 3.5 GHz–Up to 3.9 GHz",1 CCD,個人電腦 | FM2+,"DDR3 (2133 MT/s)
-34.1 GB/s",A-Series,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,-,8500,"AMD Radeon™ R7 Graphics (8 CUs, 720 MHz)",6500,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
+34.1 GB/s",A-Series,-,L1: 256 KB | L2: 4 MB | L3: 256 KB,-,8500,"AMD Radeon™ R7 Graphics (8 CUs, 720 MHz)",0,2.8 t/s (計算),3.7 t/s (計算),7.9 t/s (計算),10.1 t/s (計算),GitHub
 A4-6300 with Radeon™ HD 8370D,CPU,AMD,"2核/2線程
 3.7 GHz–Up to 3.9 GHz",1 CCD,個人電腦 | FM2,"DDR3 (1600 MT/s)
-25.6 GB/s",A-Series,-,L1: 96 KB | L2: 1 MB | L3: 96 KB,65W,8500,AMD Radeon™ HD 8370D (760 MHz),6500,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
+25.6 GB/s",A-Series,-,L1: 96 KB | L2: 1 MB | L3: 96 KB,65W,8500,AMD Radeon™ HD 8370D (760 MHz),0,2.1 t/s (計算),2.8 t/s (計算),5.9 t/s (計算),7.6 t/s (計算),GitHub
 A10-6790B with Radeon™ HD 8670D,CPU,AMD,"4核/4線程
 4 GHz–Up to 4.3 GHz",1 CCD,個人電腦 | FM2,"DDR3 (1866 MT/s)
-29.9 GB/s",A-Series,-,L1: 192 KB | L2: 4 MB | L3: 192 KB,45W,8500,AMD Radeon™ HD 8670D (844 MHz),6500,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
+29.9 GB/s",A-Series,-,L1: 192 KB | L2: 4 MB | L3: 192 KB,45W,8500,AMD Radeon™ HD 8670D (844 MHz),0,2.4 t/s (計算),3.2 t/s (計算),6.9 t/s (計算),8.8 t/s (計算),GitHub
 AMD Ryzen™ AI 7 PRO 360,CPU,AMD,"8核/16線程
 2 GHz–Up to 5 GHz",1 CCD,個人電腦 | FP8,DDR5,Ryzen PRO,PCIe® 4.0,L2: 8 MB | L3: 16 MB,28W,8500,"AMD Radeon™ 880M (12 CUs, 2900 MHz)",0,-,-,-,-,GitHub + Wikipedia
 AMD Ryzen™ AI 9 HX PRO 375,CPU,AMD,"12核/24線程
@@ -14836,8 +14881,7 @@ AMD Ryzen™ 5 PRO 7640U,CPU,AMD,"6核/12線程
 AMD Ryzen™ 7 PRO 7745,CPU,AMD,"8核/16線程
 3.8 GHz–Up to 5.3 GHz",1 CCD,個人電腦 | AM5,DDR5,Ryzen PRO,PCIe® 5.0,L1: 512 KB | L2: 8 MB | L3: 32 MB,65W,8500,"AMD Radeon™ Graphics (2 CUs, 2200 MHz)",0,-,-,-,-,GitHub
 AMD Ryzen™ 3 PRO 7330U,CPU,AMD,"4核/8線程
-2.3 GHz–Up to 4.3 GHz",-,移動平台 | FP6,"DDR4 (4267 MT/s)
-68.3 GB/s",Ryzen PRO,PCIe® 3.0,L1: 256 KB | L2: 2 MB | L3: 8 MB,15W,8500,"AMD Radeon™ Graphics (6 CUs, 1800 MHz)",0,5.5 t/s (計算),7.4 t/s (計算),15.9 t/s (計算),20.2 t/s (計算),GitHub
+2.3 GHz–Up to 4.3 GHz",-,移動平台 | FP6,DDR4,Ryzen PRO,PCIe® 3.0,L1: 256 KB | L2: 2 MB | L3: 8 MB,15W,8500,"AMD Radeon™ Graphics (6 CUs, 1800 MHz)",0,-,-,-,-,GitHub
 AMD Ryzen™ 5 PRO 7645,CPU,AMD,"6核/12線程
 3.8 GHz–Up to 5.1 GHz",1 CCD,個人電腦 | AM5,DDR5,Ryzen PRO,PCIe® 5.0,L1: 384 KB | L2: 6 MB | L3: 32 MB,65W,8500,"AMD Radeon™ Graphics (2 CUs, 2200 MHz)",0,-,-,-,-,GitHub
 AMD Ryzen™ 7 PRO 7735U,CPU,AMD,"8核/16線程
@@ -14847,8 +14891,7 @@ AMD Ryzen™ 3 PRO 7335U,CPU,AMD,"4核/8線程
 AMD Ryzen™ 5 PRO 7445,CPU,AMD,"6核/12線程
 3.3 GHz–Up to 4.3 GHz",1 CCD,個人電腦 | AM5,DDR5,Ryzen PRO,PCIe® 5.0,L1: 384 KB | L2: 6 MB | L3: 16 MB,65W,8500,"AMD Radeon™ Graphics (2 CUs, 2200 MHz)",0,-,-,-,-,GitHub
 AMD Ryzen™ 5 PRO 7530U,CPU,AMD,"6核/12線程
-2 GHz–Up to 4.5 GHz",-,移動平台 | FP6,"DDR4 (4267 MT/s)
-68.3 GB/s",Ryzen PRO,PCIe® 3.0,L1: 384 KB | L2: 3 MB | L3: 16 MB,15W,8500,"AMD Radeon™ Graphics (7 CUs, 2000 MHz)",0,5.5 t/s (計算),7.4 t/s (計算),15.9 t/s (計算),20.2 t/s (計算),GitHub
+2 GHz–Up to 4.5 GHz",-,移動平台 | FP6,DDR4,Ryzen PRO,PCIe® 3.0,L1: 384 KB | L2: 3 MB | L3: 16 MB,15W,8500,"AMD Radeon™ Graphics (7 CUs, 2000 MHz)",0,-,-,-,-,GitHub
 AMD Ryzen™ 5 PRO 7545U,CPU,AMD,"6核/12線程
 3.2 GHz–Up to 4.9 GHz",-,"移動平台 | FP7 , FP7r2",DDR5,Ryzen PRO,PCIe® 4.0,L2: 6 MB | L3: 16 MB,-,8500,"AMD Radeon™ 740M (4 CUs, 2800 MHz)",0,-,-,-,-,GitHub
 AMD Ryzen™ 5 PRO 7640HS,CPU,AMD,"6核/12線程
@@ -14856,8 +14899,7 @@ AMD Ryzen™ 5 PRO 7640HS,CPU,AMD,"6核/12線程
 AMD Ryzen™ 9 PRO 7940HS,CPU,AMD,"8核/16線程
 4 GHz–Up to 5.2 GHz",-,"移動平台 | FP7 , FP7r2",DDR5,Ryzen PRO,PCIe® 4.0,L2: 8 MB | L3: 16 MB,-,8500,"AMD Radeon™ 780M (12 CUs, 2800 MHz)",0,-,-,-,-,GitHub
 AMD Ryzen™ 7 PRO 7730U,CPU,AMD,"8核/16線程
-2 GHz–Up to 4.5 GHz",-,移動平台 | FP6,"DDR4 (4267 MT/s)
-68.3 GB/s",Ryzen PRO,PCIe® 3.0,L1: 512 KB | L2: 4 MB | L3: 16 MB,15W,8500,"AMD Radeon™ Graphics (8 CUs, 2000 MHz)",0,5.5 t/s (計算),7.4 t/s (計算),15.9 t/s (計算),20.2 t/s (計算),GitHub
+2 GHz–Up to 4.5 GHz",-,移動平台 | FP6,DDR4,Ryzen PRO,PCIe® 3.0,L1: 512 KB | L2: 4 MB | L3: 16 MB,15W,8500,"AMD Radeon™ Graphics (8 CUs, 2000 MHz)",0,-,-,-,-,GitHub
 AMD Ryzen™ 5 PRO 7540U,CPU,AMD,"6核/12線程
 3.2 GHz–Up to 4.9 GHz",-,"移動平台 | FP7 , FP7r2",DDR5,Ryzen PRO,PCIe® 4.0,L2: 6 MB | L3: 16 MB,-,8500,"AMD Radeon™ 740M (4 CUs, 2500 MHz)",0,-,-,-,-,GitHub
 AMD Ryzen™ 9 PRO 7945,CPU,AMD,"12核/24線程
@@ -14912,14 +14954,11 @@ AMD Ryzen™ 3 PRO 5350GE,CPU,AMD,"4核/8線程
 3.6 GHz–Up to 4.2 GHz",-,個人電腦 | AM4,"DDR4 (3200 MT/s)
 51.2 GB/s",Ryzen PRO,PCIe® 3.0,L2: 2 MB | L3: 8 MB,35W,8500,"Radeon™  Graphics (6 CUs, 1700 MHz)",0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub
 AMD Ryzen™ 3 PRO 5475U,CPU,AMD,"4核/8線程
-2.7 GHz–Up to 4.1 GHz",-,移動平台 | FP6,"DDR4 (4267 MT/s)
-68.3 GB/s",Ryzen PRO,PCIe® 3.0,L1: 256 KB | L2: 2 MB | L3: 8 MB,15W,8500,"AMD Radeon™ Graphics (6 CUs, 1600 MHz)",0,5.5 t/s (計算),7.4 t/s (計算),15.9 t/s (計算),20.2 t/s (計算),GitHub
+2.7 GHz–Up to 4.1 GHz",-,移動平台 | FP6,DDR4,Ryzen PRO,PCIe® 3.0,L1: 256 KB | L2: 2 MB | L3: 8 MB,15W,8500,"AMD Radeon™ Graphics (6 CUs, 1600 MHz)",0,-,-,-,-,GitHub
 AMD Ryzen™ 7 PRO 5875U,CPU,AMD,"8核/16線程
-2 GHz–Up to 4.5 GHz",-,移動平台 | FP6,"DDR4 (4267 MT/s)
-68.3 GB/s",Ryzen PRO,PCIe® 3.0,L1: 512 KB | L2: 4 MB | L3: 16 MB,15W,8500,"AMD Radeon™ Graphics (8 CUs, 2000 MHz)",0,5.5 t/s (計算),7.4 t/s (計算),15.9 t/s (計算),20.2 t/s (計算),GitHub
+2 GHz–Up to 4.5 GHz",-,移動平台 | FP6,DDR4,Ryzen PRO,PCIe® 3.0,L1: 512 KB | L2: 4 MB | L3: 16 MB,15W,8500,"AMD Radeon™ Graphics (8 CUs, 2000 MHz)",0,-,-,-,-,GitHub
 AMD Ryzen™ 5 PRO 5675U,CPU,AMD,"6核/12線程
-2.3 GHz–Up to 4.3 GHz",-,移動平台 | FP6,"DDR4 (4267 MT/s)
-68.3 GB/s",Ryzen PRO,PCIe® 3.0,L1: 384 KB | L2: 3 MB | L3: 16 MB,15W,8500,"AMD Radeon™ Graphics (7 CUs, 1800 MHz)",0,5.5 t/s (計算),7.4 t/s (計算),15.9 t/s (計算),20.2 t/s (計算),GitHub
+2.3 GHz–Up to 4.3 GHz",-,移動平台 | FP6,DDR4,Ryzen PRO,PCIe® 3.0,L1: 384 KB | L2: 3 MB | L3: 16 MB,15W,8500,"AMD Radeon™ Graphics (7 CUs, 1800 MHz)",0,-,-,-,-,GitHub
 AMD Ryzen™ 5 PRO 5650GE,CPU,AMD,"6核/12線程
 3.4 GHz–Up to 4.4 GHz",-,個人電腦 | AM4,"DDR4 (3200 MT/s)
 51.2 GB/s",Ryzen PRO,PCIe® 3.0,L2: 3 MB | L3: 16 MB,35W,8500,"Radeon™  Graphics (7 CUs, 1900 MHz)",0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub
@@ -15225,8 +15264,7 @@ AMD Ryzen™ 7 7435HS,CPU,AMD,"8核/16線程
 AMD Ryzen™ 5 7535U,CPU,AMD,"6核/12線程
 2.9 GHz–Up to 4.55 GHz",-,移動平台 | FP7,DDR5,Ryzen,PCIe® 4.0,L1: 512 KB | L2: 3 MB | L3: 16 MB,28W,8500,"AMD Radeon™ 660M (6 CUs, 1900 MHz)",0,-,-,-,-,GitHub
 AMD Ryzen™ 3 7330U,CPU,AMD,"4核/8線程
-2.3 GHz–Up to 4.3 GHz",-,移動平台 | FP6,"DDR4 (4267 MT/s)
-68.3 GB/s",Ryzen,PCIe® 3.0,L1: 256 KB | L2: 2 MB | L3: 8 MB,15W,8500,"AMD Radeon™ Graphics (6 CUs, 1800 MHz)",0,5.5 t/s (計算),7.4 t/s (計算),15.9 t/s (計算),20.2 t/s (計算),GitHub
+2.3 GHz–Up to 4.3 GHz",-,移動平台 | FP6,DDR4,Ryzen,PCIe® 3.0,L1: 256 KB | L2: 2 MB | L3: 8 MB,15W,8500,"AMD Radeon™ Graphics (6 CUs, 1800 MHz)",0,-,-,-,-,GitHub
 AMD Ryzen™ 5 7640U,CPU,AMD,"6核/12線程
 3.5 GHz–Up to 4.9 GHz",-,"移動平台 | FP7 , FP7r2 , FP8",DDR5,Ryzen,PCIe® 4.0,L2: 6 MB | L3: 16 MB,28W,8500,"AMD Radeon™ 760M (8 CUs, 2600 MHz)",0,-,-,-,-,GitHub
 AMD Ryzen™ 7 7745HX,CPU,AMD,"8核/16線程
@@ -15270,8 +15308,7 @@ AMD Ryzen™ 5 7500F,CPU,AMD,"6核/12線程
 AMD Ryzen™ 5 7520C,CPU,AMD,"4核/8線程
 2.8 GHz–Up to 4.3 GHz",1 CCD,個人電腦 | FT6,LPDDR5,Ryzen,PCIe® 3.0,L1: 256 KB | L2: 2 MB | L3: 4 MB,15W,8500,"AMD Radeon™ 610M (2 CUs, 1900 MHz)",0,-,-,-,-,GitHub
 AMD Ryzen™ 5 7530U,CPU,AMD,"6核/12線程
-2 GHz–Up to 4.5 GHz",-,移動平台 | FP6,"DDR4 (4267 MT/s)
-68.3 GB/s",Ryzen,PCIe® 3.0,L1: 384 KB | L2: 3 MB | L3: 16 MB,15W,8500,"AMD Radeon™ Graphics (7 CUs, 2000 MHz)",0,5.5 t/s (計算),7.4 t/s (計算),15.9 t/s (計算),20.2 t/s (計算),GitHub
+2 GHz–Up to 4.5 GHz",-,移動平台 | FP6,DDR4,Ryzen,PCIe® 3.0,L1: 384 KB | L2: 3 MB | L3: 16 MB,15W,8500,"AMD Radeon™ Graphics (7 CUs, 2000 MHz)",0,-,-,-,-,GitHub
 AMD Ryzen™ 7 7840U,CPU,AMD,"8核/16線程
 3.3 GHz–Up to 5.1 GHz",-,"移動平台 | FP7 , FP7r2 , FP8",DDR5,Ryzen,PCIe® 4.0,L2: 8 MB | L3: 16 MB,28W,8500,"AMD Radeon™ 780M (12 CUs, 2700 MHz)",0,-,-,-,-,GitHub
 AMD Ryzen™ 5 7645HX,CPU,AMD,"6核/12線程
@@ -15281,8 +15318,7 @@ AMD Ryzen™ 9 7945HX3D,CPU,AMD,"16核/32線程
 AMD Ryzen™ 9 7940HS,CPU,AMD,"8核/16線程
 4 GHz–Up to 5.2 GHz",-,"移動平台 | FP7 , FP7r2 , FP8",DDR5,Ryzen,PCIe® 4.0,L1: 512 KB | L2: 8 MB | L3: 16 MB,35W,8500,"AMD Radeon™ 780M (12 CUs, 2800 MHz)",0,-,-,-,-,GitHub
 AMD Ryzen™ 7 7730U,CPU,AMD,"8核/16線程
-2 GHz–Up to 4.5 GHz",-,移動平台 | FP6,"DDR4 (4267 MT/s)
-68.3 GB/s",Ryzen,PCIe® 3.0,L1: 512 KB | L2: 4 MB | L3: 16 MB,15W,8500,"AMD Radeon™ Graphics (8 CUs, 2000 MHz)",0,5.5 t/s (計算),7.4 t/s (計算),15.9 t/s (計算),20.2 t/s (計算),GitHub
+2 GHz–Up to 4.5 GHz",-,移動平台 | FP6,DDR4,Ryzen,PCIe® 3.0,L1: 512 KB | L2: 4 MB | L3: 16 MB,15W,8500,"AMD Radeon™ Graphics (8 CUs, 2000 MHz)",0,-,-,-,-,GitHub
 AMD Ryzen™ 9 7945HX,CPU,AMD,"16核/32線程
 2.5 GHz–Up to 5.4 GHz",-,移動平台 | FL1,DDR5,Ryzen,PCIe® 5.0,L1: 1024 KB | L2: 16 MB | L3: 64 MB,55W,8500,"AMD Radeon™ 610M (2 CUs, 2200 MHz)",0,-,-,-,-,GitHub
 AMD Ryzen™ 5 7545U,CPU,AMD,"6核/12線程
@@ -15290,8 +15326,7 @@ AMD Ryzen™ 5 7545U,CPU,AMD,"6核/12線程
 AMD Ryzen™ 7 7840HS,CPU,AMD,"8核/16線程
 3.8 GHz–Up to 5.1 GHz",-,"移動平台 | FP7 , FP7r2 , FP8",DDR5,Ryzen,PCIe® 4.0,L1: 512 KB | L2: 8 MB | L3: 16 MB,35W,8500,"AMD Radeon™ 780M (12 CUs, 2700 MHz)",0,-,-,-,-,GitHub
 AMD Ryzen™ 5 7430U,CPU,AMD,"6核/12線程
-2.3 GHz–Up to 4.3 GHz",-,移動平台 | FP6,"DDR4 (4267 MT/s)
-68.3 GB/s",Ryzen,PCIe® 3.0,L1: 384 KB | L2: 3 MB | L3: 16 MB,15W,8500,"AMD Radeon™ Graphics (7 CUs, 1800 MHz)",0,5.5 t/s (計算),7.4 t/s (計算),15.9 t/s (計算),20.2 t/s (計算),GitHub
+2.3 GHz–Up to 4.3 GHz",-,移動平台 | FP6,DDR4,Ryzen,PCIe® 3.0,L1: 384 KB | L2: 3 MB | L3: 16 MB,15W,8500,"AMD Radeon™ Graphics (7 CUs, 1800 MHz)",0,-,-,-,-,GitHub
 AMD Ryzen™ 5 7540U,CPU,AMD,"6核/12線程
 3.2 GHz–Up to 4.9 GHz",-,"移動平台 | FP7 , FP7r2",DDR5,Ryzen,PCIe® 4.0,L2: 6 MB | L3: 16 MB,28W,8500,"AMD Radeon™ 740M (4 CUs, 2500 MHz)",0,-,-,-,-,GitHub
 AMD Ryzen™ 9 7900X,CPU,AMD,"12核/24線程
@@ -15327,7 +15362,7 @@ AMD Ryzen™ AI Max+ 392,CPU,AMD,"12核/24線程
 AMD Ryzen™ AI Max 385,CPU,AMD,"8核/16線程
 3.6 GHz–Up to 5 GHz",1 CCD,個人電腦 | FP11,LPDDR5X,Ryzen,PCIe® 4.0,L2: 8 MB | L3: 32 MB,55W,8500,"Radeon 8050S Graphics (32 CUs, 2800 MHz)",0,-,-,-,-,GitHub
 AMD Ryzen™ AI 7 350,CPU,AMD,"8核/16線程
-2 GHz–Up to 5 GHz",1 CCD,個人電腦 | FP8,DDR5,Ryzen,PCIe® 4.0,L2: 8 MB | L3: 16 MB,28W,8500,"AMD Radeon™ 860M (8 CUs, 3000 MHz)",0,-,-,-,-,GitHub
+2 GHz–Up to 5 GHz",1 CCD,個人電腦 | FP8,DDR5,Ryzen,PCIe® 4.0,L2: 8 MB | L3: 16 MB,28W,8500,"AMD Radeon™ 860M (8 CUs, 3000 MHz)",0,-,-,-,-,GitHub + Wikipedia
 AMD Ryzen™ AI 9 HX 375,CPU,AMD,"12核/24線程
 2 GHz–Up to 5.1 GHz",2 CCD,個人電腦 | FP8,DDR5,Ryzen,PCIe® 4.0,L2: 12 MB | L3: 24 MB,28W,8500,"AMD Radeon™ 890M (16 CUs, 2900 MHz)",0,-,-,-,-,GitHub
 AMD Ryzen™ AI 7 345,CPU,AMD,"6核/12線程
@@ -15399,8 +15434,7 @@ AMD Ryzen™ AI 5 440G,CPU,AMD,"6核/12線程
 AMD Ryzen™ AI 5 435,CPU,AMD,"6核/12線程
 2 GHz–Up to 4.5 GHz",1 CCD,個人電腦 | FP8,DDR5,Ryzen,PCIe® 4.0,L2: 6 MB | L3: 8 MB,28W,8500,"AMD Radeon™ 840M (4 CUs, 2800 MHz)",0,-,-,-,-,GitHub
 AMD Ryzen™ 3 5425C,CPU,AMD,"4核/8線程
-2.7 GHz–Up to 4.1 GHz",1 CCD,個人電腦 | FP6,"DDR4 (4267 MT/s)
-68.3 GB/s",Ryzen,PCIe® 3.0,L1: 256 KB | L2: 2 MB | L3: 8 MB,15W,8500,AMD Radeon™ Graphics (6 CUs),0,5.5 t/s (計算),7.4 t/s (計算),15.9 t/s (計算),20.2 t/s (計算),GitHub
+2.7 GHz–Up to 4.1 GHz",1 CCD,個人電腦 | FP6,DDR4,Ryzen,PCIe® 3.0,L1: 256 KB | L2: 2 MB | L3: 8 MB,15W,8500,AMD Radeon™ Graphics (6 CUs),0,-,-,-,-,GitHub
 AMD Ryzen™ 3 5300G (OEM Only),CPU,AMD,"4核/8線程
 4 GHz–Up to 4.2 GHz",-,個人電腦 | AM4,"DDR4 (3200 MT/s)
 51.2 GB/s",Ryzen,PCIe® 3.0,L2: 2 MB | L3: 8 MB,65W,8500,"Radeon™  Graphics (6 CUs, 1700 MHz)",0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub
@@ -15409,7 +15443,7 @@ AMD Ryzen™ 9 5900HS,CPU,AMD,"8核/16線程
 68.3 GB/s",Ryzen,PCIe® 3.0,L2: 4 MB | L3: 16 MB,35W,8500,AMD Radeon™ Graphics (2100 MHz),0,5.5 t/s (計算),7.4 t/s (計算),15.9 t/s (計算),20.2 t/s (計算),GitHub
 AMD Ryzen™ 7 5700,CPU,AMD,"8核/16線程
 3.7 GHz–Up to 4.6 GHz",1 CCD,個人電腦 | AM4,"DDR4 (3200 MT/s)
-51.2 GB/s",Ryzen,PCIe® 3.0,L1: 512 KB | L2: 4 MB | L3: 16 MB,65W,8500,Discrete Graphics Card Required,0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub
+51.2 GB/s",Ryzen,PCIe® 3.0,L1: 512 KB | L2: 4 MB | L3: 16 MB,65W,8500,Discrete Graphics Card Required,0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub + Wikipedia
 AMD Ryzen™ 7 5700U,CPU,AMD,"8核/16線程
 1.8 GHz–Up to 4.3 GHz",-,移動平台 | FP6,"DDR4 (4266 MT/s)
 68.3 GB/s",Ryzen,PCIe® 3.0,L2: 4 MB | L3: 8 MB,15W,8500,"AMD Radeon™ Graphics (8 CUs, 1900 MHz)",0,5.5 t/s (計算),7.4 t/s (計算),15.9 t/s (計算),20.2 t/s (計算),GitHub + Wikipedia
@@ -15426,8 +15460,7 @@ AMD Ryzen™ 5 5600HS,CPU,AMD,"6核/12線程
 3 GHz–Up to 4.2 GHz",-,移動平台 | FP6,"DDR4 (4266 MT/s)
 68.3 GB/s",Ryzen,PCIe® 3.0,L2: 3 MB | L3: 16 MB,35W,8500,"AMD Radeon™ Graphics (7 CUs, 1800 MHz)",0,5.5 t/s (計算),7.4 t/s (計算),15.9 t/s (計算),20.2 t/s (計算),GitHub
 AMD Ryzen™ 5 5625U,CPU,AMD,"6核/12線程
-2.3 GHz–Up to 4.3 GHz",-,移動平台 | FP6,"DDR4 (4267 MT/s)
-68.3 GB/s",Ryzen,PCIe® 3.0,L1: 384 KB | L2: 3 MB | L3: 16 MB,15W,8500,"AMD Radeon™ Graphics (7 CUs, 1800 MHz)",0,5.5 t/s (計算),7.4 t/s (計算),15.9 t/s (計算),20.2 t/s (計算),GitHub
+2.3 GHz–Up to 4.3 GHz",-,移動平台 | FP6,DDR4,Ryzen,PCIe® 3.0,L1: 384 KB | L2: 3 MB | L3: 16 MB,15W,8500,"AMD Radeon™ Graphics (7 CUs, 1800 MHz)",0,-,-,-,-,GitHub
 AMD Ryzen™ 9 5900X,CPU,AMD,"12核/24線程
 3.7 GHz–Up to 4.8 GHz",2 CCD,個人電腦 | AM4,"DDR4 (3200 MT/s)
 51.2 GB/s",Ryzen,PCIe® 4.0,L2: 6 MB | L3: 64 MB,105W,8500,Discrete Graphics Card Required,0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub
@@ -15453,8 +15486,7 @@ AMD Ryzen™ 5 5600H,CPU,AMD,"6核/12線程
 3.3 GHz–Up to 4.2 GHz",-,移動平台 | FP6,"DDR4 (4266 MT/s)
 68.3 GB/s",Ryzen,PCIe® 3.0,L2: 3 MB | L3: 16 MB,45W,8500,"AMD Radeon™ Graphics (7 CUs, 1800 MHz)",0,5.5 t/s (計算),7.4 t/s (計算),15.9 t/s (計算),20.2 t/s (計算),GitHub + Wikipedia
 AMD Ryzen™ 7 5825U,CPU,AMD,"8核/16線程
-2 GHz–Up to 4.5 GHz",-,移動平台 | FP6,"DDR4 (4267 MT/s)
-68.3 GB/s",Ryzen,PCIe® 3.0,L1: 512 KB | L2: 4 MB | L3: 16 MB,15W,8500,"AMD Radeon™ Graphics (8 CUs, 2000 MHz)",0,5.5 t/s (計算),7.4 t/s (計算),15.9 t/s (計算),20.2 t/s (計算),GitHub
+2 GHz–Up to 4.5 GHz",-,移動平台 | FP6,DDR4,Ryzen,PCIe® 3.0,L1: 512 KB | L2: 4 MB | L3: 16 MB,15W,8500,"AMD Radeon™ Graphics (8 CUs, 2000 MHz)",0,-,-,-,-,GitHub
 AMD Ryzen™ 9 5980HS,CPU,AMD,"8核/16線程
 3 GHz–Up to 4.8 GHz",-,移動平台 | FP6,"DDR4 (4266 MT/s)
 68.3 GB/s",Ryzen,PCIe® 3.0,L2: 4 MB | L3: 16 MB,35W,8500,"AMD Radeon™ Graphics (8 CUs, 2100 MHz)",0,5.5 t/s (計算),7.4 t/s (計算),15.9 t/s (計算),20.2 t/s (計算),GitHub
@@ -15465,8 +15497,7 @@ AMD Ryzen™ 7 5800H,CPU,AMD,"8核/16線程
 3.2 GHz–Up to 4.4 GHz",-,移動平台 | FP6,"DDR4 (4266 MT/s)
 68.3 GB/s",Ryzen,PCIe® 3.0,L2: 4 MB | L3: 16 MB,45W,8500,"AMD Radeon™ Graphics (8 CUs, 2000 MHz)",0,5.5 t/s (計算),7.4 t/s (計算),15.9 t/s (計算),20.2 t/s (計算),GitHub + Wikipedia
 AMD Ryzen™ 7 5800XT,CPU,AMD,"8核/16線程
-3.8 GHz–Up to 4.8 GHz",1 CCD,個人電腦 | AM4,"DDR4 (3200 MT/s)
-51.2 GB/s",Ryzen,PCIe® 4.0,L1: 512 KB | L2: 4 MB | L3: 32 MB,105W,8500,Discrete Graphics Card Required,0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub
+3.8 GHz–Up to 4.8 GHz",1 CCD,個人電腦 | AM4,DDR4,Ryzen,PCIe® 4.0,L1: 512 KB | L2: 4 MB | L3: 32 MB,105W,8500,Discrete Graphics Card Required,0,-,-,-,-,GitHub
 AMD Ryzen™ 3 5300U,CPU,AMD,"4核/8線程
 2.6 GHz–Up to 3.8 GHz",-,移動平台 | FP6,"DDR4 (4266 MT/s)
 68.3 GB/s",Ryzen,PCIe® 3.0,L2: 2 MB | L3: 4 MB,15W,8500,"AMD Radeon™ Graphics (6 CUs, 1500 MHz)",0,5.5 t/s (計算),7.4 t/s (計算),15.9 t/s (計算),20.2 t/s (計算),GitHub + Wikipedia
@@ -15480,8 +15511,7 @@ AMD Ryzen™ 9 5980HX,CPU,AMD,"8核/16線程
 3.3 GHz–Up to 4.8 GHz",-,移動平台 | FP6,"DDR4 (4266 MT/s)
 68.3 GB/s",Ryzen,PCIe® 3.0,L2: 4 MB | L3: 16 MB,45W,8500,"AMD Radeon™ Graphics (8 CUs, 2100 MHz)",0,5.5 t/s (計算),7.4 t/s (計算),15.9 t/s (計算),20.2 t/s (計算),GitHub + Wikipedia
 AMD Ryzen™ 7 5700X3D,CPU,AMD,"8核/16線程
-3 GHz–Up to 4.1 GHz",1 CCD,個人電腦 | AM4,"DDR4 (3200 MT/s)
-51.2 GB/s",Ryzen,PCIe® 4.0,L1: 512 KB | L2: 4 MB | L3: 96 MB,105W,8500,Discrete Graphics Card Required,0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub
+3 GHz–Up to 4.1 GHz",1 CCD,個人電腦 | AM4,DDR4,Ryzen,PCIe® 4.0,L1: 512 KB | L2: 4 MB | L3: 96 MB,105W,8500,Discrete Graphics Card Required,0,-,-,-,-,GitHub
 AMD Ryzen™ 7 5705GE,CPU,AMD,"8核/16線程
 3.2 GHz–Up to 4.6 GHz",-,個人電腦 | AM4,"DDR4 (3200 MT/s)
 51.2 GB/s",Ryzen,PCIe® 3.0,L2: 4 MB | L3: 16 MB,35W,8500,"Radeon™ Graphics (8 CUs, 2000 MHz)",0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub
@@ -15489,8 +15519,7 @@ AMD Ryzen™ 7 5700X,CPU,AMD,"8核/16線程
 3.4 GHz–Up to 4.6 GHz",1 CCD,個人電腦 | AM4,"DDR4 (3200 MT/s)
 51.2 GB/s",Ryzen,PCIe® 4.0,L1: 512 KB | L2: 4 MB | L3: 32 MB,65W,8500,Discrete Graphics Card Required,0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub
 AMD Ryzen™ 5 5625C,CPU,AMD,"6核/12線程
-2.3 GHz–Up to 4.3 GHz",1 CCD,個人電腦 | FP6,"DDR4 (4267 MT/s)
-68.3 GB/s",Ryzen,PCIe® 3.0,L1: 384 KB | L2: 3 MB | L3: 16 MB,15W,8500,AMD Radeon™ Graphics (7 CUs),0,5.5 t/s (計算),7.4 t/s (計算),15.9 t/s (計算),20.2 t/s (計算),GitHub
+2.3 GHz–Up to 4.3 GHz",1 CCD,個人電腦 | FP6,DDR4,Ryzen,PCIe® 3.0,L1: 384 KB | L2: 3 MB | L3: 16 MB,15W,8500,AMD Radeon™ Graphics (7 CUs),0,-,-,-,-,GitHub
 AMD Ryzen™ 5 5600GE,CPU,AMD,"6核/12線程
 3.4 GHz–Up to 4.4 GHz",-,個人電腦 | AM4,"DDR4 (3200 MT/s)
 51.2 GB/s",Ryzen,PCIe® 3.0,L2: 3 MB | L3: 16 MB,35W,8500,"Radeon™  Graphics (7 CUs, 1900 MHz)",0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub
@@ -15501,23 +15530,18 @@ AMD Ryzen™ 5 5600,CPU,AMD,"6核/12線程
 3.5 GHz–Up to 4.4 GHz",1 CCD,個人電腦 | AM4,"DDR4 (3200 MT/s)
 51.2 GB/s",Ryzen,PCIe® 4.0,L1: 384 KB | L2: 3 MB | L3: 32 MB,65W,8500,Discrete Graphics Card Required,0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub
 AMD Ryzen™ 9 5900XT,CPU,AMD,"16核/32線程
-3.3 GHz–Up to 4.8 GHz",2 CCD,個人電腦 | AM4,"DDR4 (3200 MT/s)
-51.2 GB/s",Ryzen,PCIe® 4.0,L1: 1024 KB | L2: 8 MB | L3: 64 MB,105W,8500,Discrete Graphics Card Required,0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub
+3.3 GHz–Up to 4.8 GHz",2 CCD,個人電腦 | AM4,DDR4,Ryzen,PCIe® 4.0,L1: 1024 KB | L2: 8 MB | L3: 64 MB,105W,8500,Discrete Graphics Card Required,0,-,-,-,-,GitHub
 AMD Ryzen™ 7 5825C,CPU,AMD,"8核/16線程
-2 GHz–Up to 4.5 GHz",1 CCD,個人電腦 | FP6,"DDR4 (4267 MT/s)
-68.3 GB/s",Ryzen,PCIe® 3.0,L1: 512 KB | L2: 4 MB | L3: 16 MB,15W,8500,AMD Radeon™ Graphics (8 CUs),0,5.5 t/s (計算),7.4 t/s (計算),15.9 t/s (計算),20.2 t/s (計算),GitHub
+2 GHz–Up to 4.5 GHz",1 CCD,個人電腦 | FP6,DDR4,Ryzen,PCIe® 3.0,L1: 512 KB | L2: 4 MB | L3: 16 MB,15W,8500,AMD Radeon™ Graphics (8 CUs),0,-,-,-,-,GitHub
 AMD Ryzen™ 9 5950X,CPU,AMD,"16核/32線程
 3.4 GHz–Up to 4.9 GHz",2 CCD,個人電腦 | AM4,"DDR4 (3200 MT/s)
 51.2 GB/s",Ryzen,PCIe® 4.0,L2: 8 MB | L3: 64 MB,105W,8500,Discrete Graphics Card Required,0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub + Wikipedia
 AMD Ryzen™ 5 5500GT,CPU,AMD,"6核/12線程
-3.6 GHz–Up to 4.4 GHz",1 CCD,個人電腦 | AM4,"DDR4 (3200 MT/s)
-51.2 GB/s",Ryzen,PCIe® 3.0,L1: 384 KB | L2: 3 MB | L3: 16 MB,65W,8500,"Radeon™ Graphics (7 CUs, 1900 MHz)",0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub
+3.6 GHz–Up to 4.4 GHz",1 CCD,個人電腦 | AM4,DDR4,Ryzen,PCIe® 3.0,L1: 384 KB | L2: 3 MB | L3: 16 MB,65W,8500,"Radeon™ Graphics (7 CUs, 1900 MHz)",0,-,-,-,-,GitHub
 AMD Ryzen™ 3 5125C,CPU,AMD,"2核/4線程
-3 GHz–Up to 3 GHz",1 CCD,個人電腦 | FP6,"DDR4 (4267 MT/s)
-68.3 GB/s",Ryzen,PCIe® 3.0,L1: 128 KB | L2: 1 MB | L3: 8 MB,15W,8500,AMD Radeon™ Graphics (3 CUs),0,5.5 t/s (計算),7.4 t/s (計算),15.9 t/s (計算),20.2 t/s (計算),GitHub
+3 GHz–Up to 3 GHz",1 CCD,個人電腦 | FP6,DDR4,Ryzen,PCIe® 3.0,L1: 128 KB | L2: 1 MB | L3: 8 MB,15W,8500,AMD Radeon™ Graphics (3 CUs),0,-,-,-,-,GitHub
 AMD Ryzen™ 3 5425U,CPU,AMD,"4核/8線程
-2.7 GHz–Up to 4.1 GHz",-,移動平台 | FP6,"DDR4 (4267 MT/s)
-68.3 GB/s",Ryzen,PCIe® 3.0,L1: 256 KB | L2: 2 MB | L3: 8 MB,15W,8500,"AMD Radeon™ Graphics (6 CUs, 1600 MHz)",0,5.5 t/s (計算),7.4 t/s (計算),15.9 t/s (計算),20.2 t/s (計算),GitHub + Wikipedia
+2.7 GHz–Up to 4.1 GHz",-,移動平台 | FP6,DDR4,Ryzen,PCIe® 3.0,L1: 256 KB | L2: 2 MB | L3: 8 MB,15W,8500,"AMD Radeon™ Graphics (6 CUs, 1600 MHz)",0,-,-,-,-,GitHub + Wikipedia
 AMD Ryzen™ 5 5500F,CPU,AMD,"6核/12線程
 3 GHz–Up to 4.4 GHz",1 CCD,個人電腦 | AM4,"DDR4 (3200 MT/s)
 51.2 GB/s",Ryzen,PCIe® 4.0,L2: 3 MB | L3: 16 MB,65W,8500,Discrete Graphics Card Required,0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub
@@ -15534,17 +15558,15 @@ AMD Ryzen™ 9 5900 (OEM Only),CPU,AMD,"12核/24線程
 3 GHz–Up to 4.7 GHz",2 CCD,個人電腦 | AM4,"DDR4 (3200 MT/s)
 51.2 GB/s",Ryzen,PCIe® 4.0,L2: 6 MB | L3: 64 MB,65W,8500,Discrete Graphics Card Required,0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub
 AMD Ryzen™ 7 5800X3D,CPU,AMD,"8核/16線程
-3.4 GHz–Up to 4.5 GHz",1 CCD,個人電腦 | AM4,"DDR4 (3200 MT/s)
-51.2 GB/s",Ryzen,PCIe® 4.0,L1: 512 KB | L2: 4 MB | L3: 96 MB,105W,8500,Discrete Graphics Card Required,0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub + Wikipedia
+3.4 GHz–Up to 4.5 GHz",1 CCD,個人電腦 | AM4,DDR4,Ryzen,PCIe® 4.0,L1: 512 KB | L2: 4 MB | L3: 96 MB,105W,8500,Discrete Graphics Card Required,0,-,-,-,-,GitHub + Wikipedia
 AMD Ryzen™ 5 5500,CPU,AMD,"6核/12線程
 3.6 GHz–Up to 4.2 GHz",1 CCD,個人電腦 | AM4,"DDR4 (3200 MT/s)
-51.2 GB/s",Ryzen,PCIe® 3.0,L1: 384 KB | L2: 3 MB | L3: 16 MB,65W,8500,Discrete Graphics Card Required,0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub
+51.2 GB/s",Ryzen,PCIe® 3.0,L1: 384 KB | L2: 3 MB | L3: 16 MB,65W,8500,Discrete Graphics Card Required,0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub + Wikipedia
 AMD Ryzen™ 7 5700GE,CPU,AMD,"8核/16線程
 3.2 GHz–Up to 4.6 GHz",-,個人電腦 | AM4,"DDR4 (3200 MT/s)
 51.2 GB/s",Ryzen,PCIe® 3.0,L2: 4 MB | L3: 16 MB,35W,8500,"Radeon™  Graphics (8 CUs, 2000 MHz)",0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub
 AMD Ryzen™ 5 5560U,CPU,AMD,"6核/12線程
-2.3 GHz–Up to 4 GHz",-,移動平台 | FP6,"DDR4 (4267 MT/s)
-68.3 GB/s",Ryzen,PCIe® 3.0,L1: 384 KB | L2: 3 MB | L3: 8 MB,15W,8500,"AMD Radeon™  Graphics (6 CUs, 1600 MHz)",0,5.5 t/s (計算),7.4 t/s (計算),15.9 t/s (計算),20.2 t/s (計算),GitHub
+2.3 GHz–Up to 4 GHz",-,移動平台 | FP6,DDR4,Ryzen,PCIe® 3.0,L1: 384 KB | L2: 3 MB | L3: 8 MB,15W,8500,"AMD Radeon™  Graphics (6 CUs, 1600 MHz)",0,-,-,-,-,GitHub
 AMD Ryzen™ 5 5600GT,CPU,AMD,"6核/12線程
 3.6 GHz–Up to 4.6 GHz",1 CCD,個人電腦 | AM4,"DDR4 (3200 MT/s)
 51.2 GB/s",Ryzen,PCIe® 3.0,L1: 384 KB | L2: 3 MB | L3: 16 MB,65W,8500,"Radeon™ Graphics (7 CUs, 1900 MHz)",0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub + Wikipedia
@@ -15552,8 +15574,7 @@ AMD Ryzen™ 5 5605G,CPU,AMD,"6核/12線程
 3.9 GHz–Up to 4.4 GHz",-,個人電腦 | AM4,"DDR4 (3200 MT/s)
 51.2 GB/s",Ryzen,PCIe® 3.0,L2: 3 MB | L3: 16 MB,65W,8500,"Radeon™ Graphics (7 CUs, 1900 MHz)",0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub
 AMD Ryzen™ 5 5600X3D,CPU,AMD,"6核/12線程
-3.3 GHz–Up to 4.4 GHz",1 CCD,個人電腦 | AM4,"DDR4 (3200 MT/s)
-51.2 GB/s",Ryzen,PCIe® 4.0,L1: 384 KB | L2: 3 MB | L3: 96 MB,105W,8500,Discrete Graphics Card Required,0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub + Wikipedia
+3.3 GHz–Up to 4.4 GHz",1 CCD,個人電腦 | AM4,DDR4,Ryzen,PCIe® 4.0,L1: 384 KB | L2: 3 MB | L3: 96 MB,105W,8500,Discrete Graphics Card Required,0,-,-,-,-,GitHub + Wikipedia
 AMD Ryzen™ 7 5705G,CPU,AMD,"8核/16線程
 3.8 GHz–Up to 4.6 GHz",-,個人電腦 | AM4,"DDR4 (3200 MT/s)
 51.2 GB/s",Ryzen,PCIe® 3.0,L2: 4 MB | L3: 16 MB,65W,8500,"Radeon™ Graphics (8 CUs, 2000 MHz)",0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub + Wikipedia
@@ -15775,8 +15796,7 @@ AMD Ryzen™ 9 8940HX,CPU,AMD,"16核/32線程
 AMD Ryzen™ 5 8505G,CPU,AMD,"6核/12線程
 3.5 GHz–Up to 5 GHz",-,個人電腦 | AM5,DDR5,Ryzen,PCIe® 4.0,L2: 6 MB | L3: 16 MB,65W,8500,"AMD Radeon™ 740M (4 CUs, 2800 MHz)",0,-,-,-,-,GitHub
 AMD Ryzen™ 5 3500C,CPU,AMD,"4核/8線程
-2.1 GHz–Up to 3.7 GHz",1 CCD,個人電腦 | FP5,"(3200 MT/s)
-51.2 GB/s",Ryzen,-,L1: 384 KB | L2: 2 MB | L3: 4 MB,15W,8500,"AMD Radeon™ Graphics (8 CUs, 1200 MHz)",0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub
+2.1 GHz–Up to 3.7 GHz",1 CCD,個人電腦 | FP5,-,Ryzen,-,L1: 384 KB | L2: 2 MB | L3: 4 MB,15W,8500,"AMD Radeon™ Graphics (8 CUs, 1200 MHz)",0,-,-,-,-,GitHub
 AMD Ryzen™ 3 3100U,CPU,AMD,"2核/2線程
 1.9 GHz–Up to 3.2 GHz",-,移動平台 | FP5,"(2400 MT/s)
 38.4 GB/s",Ryzen,PCIe® 3.0,L1: 384 KB | L2: 1 MB | L3: 4 MB,15W,8500,"Radeon™ Vega 3 Graphics (2 CUs, 1100 MHz)",0,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
@@ -15811,8 +15831,7 @@ AMD Ryzen™ 7 3800X,CPU,AMD,"8核/16線程
 3.9 GHz–Up to 4.5 GHz",1 CCD,個人電腦 | AM4,"DDR4 (3200 MT/s)
 51.2 GB/s",Ryzen,PCIe® 4.0 x16,L1: 512 KB | L2: 4 MB | L3: 32 MB,105W,8500,Discrete Graphics Card Required,0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub
 AMD Ryzen™ 5 3400G with Radeon™ RX Vega 11 Graphics,CPU,AMD,"4核/8線程
-3.7 GHz–Up to 4.2 GHz",-,個人電腦 | AM4,"DDR4 (3200 MT/s)
-51.2 GB/s",Ryzen,PCIe® 3.0,L1: 384 KB | L2: 2 MB | L3: 4 MB,65W,8500,"Radeon™ RX Vega 11 Graphics (11 CUs, 1400 MHz)",0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub
+3.7 GHz–Up to 4.2 GHz",-,個人電腦 | AM4,DDR4,Ryzen,PCIe® 3.0,L1: 384 KB | L2: 2 MB | L3: 4 MB,65W,8500,"Radeon™ RX Vega 11 Graphics (11 CUs, 1400 MHz)",0,-,-,-,-,GitHub
 AMD Ryzen™ 9 3900XT,CPU,AMD,"12核/24線程
 3.8 GHz–Up to 4.7 GHz",2 CCD,個人電腦 | -,"DDR4 (3200 MT/s)
 51.2 GB/s",Ryzen,PCIe® 4.0,L2: 6 MB | L3: 64 MB,105W,8500,Discrete Graphics Card Required,0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub
@@ -15820,8 +15839,7 @@ AMD Ryzen™ 7 3700U,CPU,AMD,"4核/8線程
 2.3 GHz–Up to 4 GHz",-,移動平台 | FP5,"DDR4 (2400 MT/s)
 38.4 GB/s",Ryzen,PCIe® 3.0,L1: 384 KB | L2: 2 MB | L3: 4 MB,15W,8500,"Radeon™ RX Vega 10 Graphics (10 CUs, 1400 MHz)",0,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
 AMD Ryzen™ 3 3250C,CPU,AMD,"2核/4線程
-2.6 GHz–Up to 3.5 GHz",1 CCD,個人電腦 | FP5,"(3200 MT/s)
-51.2 GB/s",Ryzen,-,L1: 192 KB | L2: 1 MB | L3: 4 MB,15W,8500,"AMD Radeon™ Graphics (3 CUs, 1200 MHz)",0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub
+2.6 GHz–Up to 3.5 GHz",1 CCD,個人電腦 | FP5,-,Ryzen,-,L1: 192 KB | L2: 1 MB | L3: 4 MB,15W,8500,"AMD Radeon™ Graphics (3 CUs, 1200 MHz)",0,-,-,-,-,GitHub
 AMD Ryzen™ 5 3500 Processor (OEM Only),CPU,AMD,"6核/6線程
 3.6 GHz–Up to 4.1 GHz",1 CCD,個人電腦 | AM4,"DDR4 (3200 MT/s)
 51.2 GB/s",Ryzen,PCIe® 4.0 x16,L1: 384 KB | L2: 3 MB | L3: 16 MB,65W,8500,Discrete Graphics Card Required,0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub
@@ -15853,11 +15871,9 @@ AMD Ryzen™ 5 3580U Microsoft Surface® Edition,CPU,AMD,"4核/8線程
 2.1 GHz–Up to 3.7 GHz",-,移動平台 | FP5,"(2400 MT/s)
 38.4 GB/s",Ryzen,PCIe® 3.0,L1: 384 KB | L2: 2 MB | L3: 4 MB,15W,8500,"Radeon™ Vega 9 Graphics (9 CUs, 1300 MHz)",0,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
 AMD Ryzen™ 7 3700C,CPU,AMD,"4核/8線程
-2.3 GHz–Up to 4 GHz",1 CCD,個人電腦 | FP5,"(3200 MT/s)
-51.2 GB/s",Ryzen,-,L1: 384 KB | L2: 2 MB | L3: 4 MB,15W,8500,"AMD Radeon™ Graphics (10 CUs, 1400 MHz)",0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub
+2.3 GHz–Up to 4 GHz",1 CCD,個人電腦 | FP5,-,Ryzen,-,L1: 384 KB | L2: 2 MB | L3: 4 MB,15W,8500,"AMD Radeon™ Graphics (10 CUs, 1400 MHz)",0,-,-,-,-,GitHub
 AMD Ryzen™ 9 3950X,CPU,AMD,"16核/32線程
-3.5 GHz–Up to 4.7 GHz",2 CCD,個人電腦 | AM4,"DDR4 (3200 MT/s)
-51.2 GB/s",Ryzen,PCIe® 4.0,L1: 1024 KB | L2: 8 MB | L3: 64 MB,105W,8500,Discrete Graphics Card Required,0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub + Wikipedia
+3.5 GHz–Up to 4.7 GHz",2 CCD,個人電腦 | AM4,DDR4,Ryzen,PCIe® 4.0,L1: 1024 KB | L2: 8 MB | L3: 64 MB,105W,8500,Discrete Graphics Card Required,0,-,-,-,-,GitHub + Wikipedia
 AMD Ryzen™ 5 3400GE (OEM Only),CPU,AMD,"4核/8線程
 3.3 GHz–Up to 4 GHz",-,個人電腦 | AM4,"(2933 MT/s)
 46.9 GB/s",Ryzen,PCIe® 3.0,L1: 384 KB | L2: 2 MB | L3: 4 MB,35W,8500,"Radeon™ Vega 11 Graphics (11 CUs, 1300 MHz)",0,3.8 t/s (計算),5.1 t/s (計算),10.9 t/s (計算),13.9 t/s (計算),GitHub
@@ -16641,8 +16657,7 @@ Intel Core i7-10710U @ 1.10GHz,CPU,Intel,"6核/12線程
 1.10 GHz–4.70 GHz",-,移動平台 | -,"最大 64 GB DDR4 (2933 MT/s)
 46.9 GB/s",Comet Lake,3.0,L2: - | L3: 12 MB Intel® Smart Cache,15W,9141,-,0,3.8 t/s (計算),5.1 t/s (計算),10.9 t/s (計算),13.9 t/s (計算),GitHub
 AMD Ryzen 5 3400G,CPU,AMD,"4核/8線程
-3.7 GHz–Up to 4.2 GHz",-,個人電腦 | AM4,"DDR4 (3200 MT/s)
-51.2 GB/s",Ryzen,PCIe® 3.0,L1: 384 KB | L2: 2 MB | L3: 4 MB,65W,9145,"Radeon™ RX Vega 11 Graphics (11 CUs, 1400 MHz)",0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub
+3.7 GHz–Up to 4.2 GHz",-,個人電腦 | AM4,DDR4,Ryzen,PCIe® 3.0,L1: 384 KB | L2: 2 MB | L3: 4 MB,65W,9145,"Radeon™ RX Vega 11 Graphics (11 CUs, 1400 MHz)",0,-,-,-,-,GitHub
 Intel Core i5-8600T @ 2.30GHz,CPU,Intel,"6核/6線程
 2.30 GHz–3.70 GHz",-,個人電腦 | -,"最大 128 GB DDR4 (2666 MT/s)
 42.7 GB/s",Coffee Lake,3.0,L2: - | L3: 9 MB Intel® Smart Cache,35W,9145,-,0,3.5 t/s (計算),4.6 t/s (計算),9.9 t/s (計算),12.6 t/s (計算),GitHub
@@ -16863,8 +16878,7 @@ Intel Xeon E5-2628L v3 @ 2.00GHz,CPU,Intel,"10核/20線程
 2.00 GHz–2.50 GHz",-,伺服器 | -,"最大 768 GB DDR4 (1866 MT/s)
 59.7 GB/s",Haswell,3.0,L2: - | L3: 25 MB Intel® Smart Cache,75W,9949,-,0,4.9 t/s (計算),6.5 t/s (計算),13.9 t/s (計算),17.6 t/s (計算),GitHub
 AMD Ryzen 3 7330U,CPU,AMD,"4核/8線程
-2.3 GHz–Up to 4.3 GHz",-,移動平台 | FP6,"DDR4 (4267 MT/s)
-68.3 GB/s",Ryzen,PCIe® 3.0,L1: 256 KB | L2: 2 MB | L3: 8 MB,15W,9953,"AMD Radeon™ Graphics (6 CUs, 1800 MHz)",0,5.5 t/s (計算),7.4 t/s (計算),15.9 t/s (計算),20.2 t/s (計算),GitHub
+2.3 GHz–Up to 4.3 GHz",-,移動平台 | FP6,DDR4,Ryzen,PCIe® 3.0,L1: 256 KB | L2: 2 MB | L3: 8 MB,15W,9953,"AMD Radeon™ Graphics (6 CUs, 1800 MHz)",0,-,-,-,-,GitHub
 Intel Xeon D-1541 @ 2.10GHz,CPU,Intel,"8核/16線程
 2.10 GHz–2.70 GHz",-,伺服器 | -,"最大 128 GB DDR4 (2400 MT/s)
 38.4 GB/s",Broadwell,2.0/3.0,L2: - | L3: 12 MB,45W,9957,-,0,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
@@ -17045,8 +17059,7 @@ Intel Core i7-9850H @ 2.60GHz,CPU,Intel,"6核/12線程
 2.60 GHz–4.60 GHz",-,移動平台 | -,"最大 128 GB DDR4 (2666 MT/s)
 42.7 GB/s",Coffee Lake,3.0,L2: - | L3: 12 MB,45W,10750,-,0,3.5 t/s (計算),4.6 t/s (計算),9.9 t/s (計算),12.6 t/s (計算),GitHub
 AMD Ryzen 3 PRO 5475U,CPU,AMD,"4核/8線程
-2.7 GHz–Up to 4.1 GHz",-,移動平台 | FP6,"DDR4 (4267 MT/s)
-68.3 GB/s",Ryzen PRO,PCIe® 3.0,L1: 256 KB | L2: 2 MB | L3: 8 MB,15W,10817,"AMD Radeon™ Graphics (6 CUs, 1600 MHz)",0,5.5 t/s (計算),7.4 t/s (計算),15.9 t/s (計算),20.2 t/s (計算),GitHub
+2.7 GHz–Up to 4.1 GHz",-,移動平台 | FP6,DDR4,Ryzen PRO,PCIe® 3.0,L1: 256 KB | L2: 2 MB | L3: 8 MB,15W,10817,"AMD Radeon™ Graphics (6 CUs, 1600 MHz)",0,-,-,-,-,GitHub
 AMD Ryzen 3 PRO 4200G,CPU,AMD,"-
 -",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,10831,-,0,-,-,-,-,PassMark
 Intel Xeon E5-4650 v3 @ 2.10GHz,CPU,Intel,"12核/24線程
@@ -17122,8 +17135,7 @@ Intel Core i7-1250U,CPU,Intel,"10核/12線程
 4.70 GHz–4.70 GHz",-,移動平台 | -,"最大 64 GB LPDDR5 (5200 MT/s)
 83.2 GB/s",Alder Lake,-,L2: - | L3: 12 MB Intel® Smart Cache,9W,11175,-,0,6.8 t/s (計算),9.0 t/s (計算),19.3 t/s (計算),24.6 t/s (計算),GitHub
 AMD Ryzen 3 5425U,CPU,AMD,"4核/8線程
-2.7 GHz–Up to 4.1 GHz",-,移動平台 | FP6,"DDR4 (4267 MT/s)
-68.3 GB/s",Ryzen,PCIe® 3.0,L1: 256 KB | L2: 2 MB | L3: 8 MB,15W,11192,"AMD Radeon™ Graphics (6 CUs, 1600 MHz)",0,5.5 t/s (計算),7.4 t/s (計算),15.9 t/s (計算),20.2 t/s (計算),GitHub + Wikipedia
+2.7 GHz–Up to 4.1 GHz",-,移動平台 | FP6,DDR4,Ryzen,PCIe® 3.0,L1: 256 KB | L2: 2 MB | L3: 8 MB,15W,11192,"AMD Radeon™ Graphics (6 CUs, 1600 MHz)",0,-,-,-,-,GitHub + Wikipedia
 AMD Ryzen 5 5500H,CPU,AMD,"4核/8線程
 3.3 GHz–Up to 4.2 GHz",-,移動平台 | FP6,"DDR4 (4266 MT/s)
 68.3 GB/s",Ryzen,PCIe® 3.0,L2: 2 MB | L3: 8 MB,45W,11206,"AMD Radeon™ Graphics (6 CUs, 1800 MHz)",0,5.5 t/s (計算),7.4 t/s (計算),15.9 t/s (計算),20.2 t/s (計算),GitHub
@@ -17282,8 +17294,7 @@ Intel Core i5-10400 @ 2.90GHz,CPU,Intel,"6核/12線程
 2.90 GHz–4.30 GHz",-,個人電腦 | -,"最大 128 GB DDR4 (2666 MT/s)
 42.7 GB/s",Comet Lake,3.0,L2: - | L3: 12 MB Intel® Smart Cache,65W,11954,-,0,3.5 t/s (計算),4.6 t/s (計算),9.9 t/s (計算),12.6 t/s (計算),GitHub
 AMD Ryzen 3 PRO 7330U,CPU,AMD,"4核/8線程
-2.3 GHz–Up to 4.3 GHz",-,移動平台 | FP6,"DDR4 (4267 MT/s)
-68.3 GB/s",Ryzen PRO,PCIe® 3.0,L1: 256 KB | L2: 2 MB | L3: 8 MB,15W,12005,"AMD Radeon™ Graphics (6 CUs, 1800 MHz)",0,5.5 t/s (計算),7.4 t/s (計算),15.9 t/s (計算),20.2 t/s (計算),GitHub
+2.3 GHz–Up to 4.3 GHz",-,移動平台 | FP6,DDR4,Ryzen PRO,PCIe® 3.0,L1: 256 KB | L2: 2 MB | L3: 8 MB,15W,12005,"AMD Radeon™ Graphics (6 CUs, 1800 MHz)",0,-,-,-,-,GitHub
 Intel Xeon E-2278GEL @ 2.00GHz,CPU,Intel,"8核/16線程
 2.00 GHz–3.90 GHz",-,伺服器 | -,"最大 128 GB DDR4 (2666 MT/s)
 42.7 GB/s",Coffee Lake,3.0,L2: - | L3: 16 MB,35W,12024,-,0,3.5 t/s (計算),4.6 t/s (計算),9.9 t/s (計算),12.6 t/s (計算),GitHub
@@ -17647,8 +17658,7 @@ Intel Core i5-1335U,CPU,Intel,"10核/12線程
 4.6 GHz–4.6 GHz",-,移動平台 | -,"最大 96 GB DDR5 (6400 MT/s)
 102.4 GB/s",Raptor Lake,-,L2: - | L3: 12 MB Intel® Smart Cache,15W,13719,-,0,8.3 t/s (計算),11.1 t/s (計算),23.8 t/s (計算),30.3 t/s (計算),GitHub
 AMD Ryzen 5 PRO 5675U,CPU,AMD,"6核/12線程
-2.3 GHz–Up to 4.3 GHz",-,移動平台 | FP6,"DDR4 (4267 MT/s)
-68.3 GB/s",Ryzen PRO,PCIe® 3.0,L1: 384 KB | L2: 3 MB | L3: 16 MB,15W,13734,"AMD Radeon™ Graphics (7 CUs, 1800 MHz)",0,5.5 t/s (計算),7.4 t/s (計算),15.9 t/s (計算),20.2 t/s (計算),GitHub
+2.3 GHz–Up to 4.3 GHz",-,移動平台 | FP6,DDR4,Ryzen PRO,PCIe® 3.0,L1: 384 KB | L2: 3 MB | L3: 16 MB,15W,13734,"AMD Radeon™ Graphics (7 CUs, 1800 MHz)",0,-,-,-,-,GitHub
 AMD Ryzen 3 PRO 5350G,CPU,AMD,"4核/8線程
 4 GHz–Up to 4.2 GHz",-,個人電腦 | AM4,"DDR4 (3200 MT/s)
 51.2 GB/s",Ryzen PRO,PCIe® 3.0,L2: 2 MB | L3: 8 MB,65W,13736,"Radeon™  Graphics (6 CUs, 1700 MHz)",0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub
@@ -17723,8 +17733,7 @@ AMD Ryzen 3 PRO 5355G,CPU,AMD,"4核/8線程
 4 GHz–Up to 4.2 GHz",-,個人電腦 | AM4,"DDR4 (3200 MT/s)
 51.2 GB/s",Ryzen PRO,PCIe® 3.0,L2: 2 MB | L3: 8 MB,65W,14033,"Radeon™  Graphics (6 CUs, 1700 MHz)",0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub
 AMD Ryzen 5 PRO 7530U,CPU,AMD,"6核/12線程
-2 GHz–Up to 4.5 GHz",-,移動平台 | FP6,"DDR4 (4267 MT/s)
-68.3 GB/s",Ryzen PRO,PCIe® 3.0,L1: 384 KB | L2: 3 MB | L3: 16 MB,15W,14034,"AMD Radeon™ Graphics (7 CUs, 2000 MHz)",0,5.5 t/s (計算),7.4 t/s (計算),15.9 t/s (計算),20.2 t/s (計算),GitHub
+2 GHz–Up to 4.5 GHz",-,移動平台 | FP6,DDR4,Ryzen PRO,PCIe® 3.0,L1: 384 KB | L2: 3 MB | L3: 16 MB,15W,14034,"AMD Radeon™ Graphics (7 CUs, 2000 MHz)",0,-,-,-,-,GitHub
 AMD Ryzen 5 4600H,CPU,AMD,"6核/12線程
 3 GHz–Up to 4 GHz",-,移動平台 | FP6,"DDR4 (4266 MT/s)
 68.3 GB/s",Ryzen,PCIe® 3.0,L2: 3 MB | L3: 8 MB,45W,14037,"AMD Radeon™ Graphics (6 CUs, 1500 MHz)",0,5.5 t/s (計算),7.4 t/s (計算),15.9 t/s (計算),20.2 t/s (計算),GitHub + Wikipedia
@@ -17778,8 +17787,7 @@ Intel Core i7-9700KF @ 3.60GHz,CPU,Intel,"8核/8線程
 3.60 GHz–4.90 GHz",-,個人電腦 | -,"最大 128 GB DDR4 (2666 MT/s)
 42.7 GB/s",Coffee Lake,3.0,L2: - | L3: 12 MB Intel® Smart Cache,95W,14256,-,0,3.5 t/s (計算),4.6 t/s (計算),9.9 t/s (計算),12.6 t/s (計算),GitHub
 AMD Ryzen 5 5625U,CPU,AMD,"6核/12線程
-2.3 GHz–Up to 4.3 GHz",-,移動平台 | FP6,"DDR4 (4267 MT/s)
-68.3 GB/s",Ryzen,PCIe® 3.0,L1: 384 KB | L2: 3 MB | L3: 16 MB,15W,14262,"AMD Radeon™ Graphics (7 CUs, 1800 MHz)",0,5.5 t/s (計算),7.4 t/s (計算),15.9 t/s (計算),20.2 t/s (計算),GitHub
+2.3 GHz–Up to 4.3 GHz",-,移動平台 | FP6,DDR4,Ryzen,PCIe® 3.0,L1: 384 KB | L2: 3 MB | L3: 16 MB,15W,14262,"AMD Radeon™ Graphics (7 CUs, 1800 MHz)",0,-,-,-,-,GitHub
 AMD Ryzen 9 5900H,CPU,AMD,"-
 -",-,移動平台 | -,-,-,-,L2: - | L3: -,-,14278,-,0,-,-,-,-,PassMark
 Intel Core 5 220U,CPU,Intel,"10核/12線程
@@ -17823,8 +17831,7 @@ AMD Ryzen 7 PRO 4750U,CPU,AMD,"8核/16線程
 1.90 GHz–3.20 GHz",-,伺服器 | -,"最大 768 GB DDR4 (2400 MT/s)
 115.2 GB/s",Skylake,3.0,L2: - | L3: 19.25 MB L3 Cache,85W,14542,-,0,9.4 t/s (計算),12.5 t/s (計算),26.7 t/s (計算),34.0 t/s (計算),GitHub
 AMD Ryzen 7 5825C,CPU,AMD,"8核/16線程
-2 GHz–Up to 4.5 GHz",1 CCD,個人電腦 | FP6,"DDR4 (4267 MT/s)
-68.3 GB/s",Ryzen,PCIe® 3.0,L1: 512 KB | L2: 4 MB | L3: 16 MB,15W,14561,AMD Radeon™ Graphics (8 CUs),0,5.5 t/s (計算),7.4 t/s (計算),15.9 t/s (計算),20.2 t/s (計算),GitHub
+2 GHz–Up to 4.5 GHz",1 CCD,個人電腦 | FP6,DDR4,Ryzen,PCIe® 3.0,L1: 512 KB | L2: 4 MB | L3: 16 MB,15W,14561,AMD Radeon™ Graphics (8 CUs),0,-,-,-,-,GitHub
 Intel Core i7-6900K @ 3.20GHz,CPU,Intel,"8核/16線程
 3.20 GHz–3.70 GHz",-,個人電腦 | -,"最大 128 GB DDR4 (2400 MT/s)
 76.8 GB/s",Broadwell E,3.0,L2: - | L3: 20 MB,140W,14620,-,0,6.2 t/s (計算),8.3 t/s (計算),17.8 t/s (計算),22.7 t/s (計算),GitHub
@@ -17880,8 +17887,7 @@ Intel Core Ultra 5 332,CPU,Intel,"6核/6線程
 4.4 GHz–4.4 GHz",-,個人電腦 | -,"最大 128 GB LPDDR5X (7467 MT/s)
 119.5 GB/s",Panther Lake,5.0 and 4.0,L2: - | L3: 12 MB Intel® Smart Cache,25W,14841,-,0,9.7 t/s (計算),12.9 t/s (計算),27.7 t/s (計算),35.3 t/s (計算),GitHub
 AMD Ryzen 5 7530U,CPU,AMD,"6核/12線程
-2 GHz–Up to 4.5 GHz",-,移動平台 | FP6,"DDR4 (4267 MT/s)
-68.3 GB/s",Ryzen,PCIe® 3.0,L1: 384 KB | L2: 3 MB | L3: 16 MB,15W,14847,"AMD Radeon™ Graphics (7 CUs, 2000 MHz)",0,5.5 t/s (計算),7.4 t/s (計算),15.9 t/s (計算),20.2 t/s (計算),GitHub
+2 GHz–Up to 4.5 GHz",-,移動平台 | FP6,DDR4,Ryzen,PCIe® 3.0,L1: 384 KB | L2: 3 MB | L3: 16 MB,15W,14847,"AMD Radeon™ Graphics (7 CUs, 2000 MHz)",0,-,-,-,-,GitHub
 Intel Xeon D-1733NT @ 2.00GHz,CPU,Intel,"8核/16線程
 2.00 GHz–3.10 GHz",-,伺服器 | -,"最大 256 GB DDR4 (2400 MT/s)
 38.4 GB/s",Ice Lake,4.0,L2: - | L3: 15 MB,53W,14849,-,0,3.1 t/s (計算),4.2 t/s (計算),8.9 t/s (計算),11.3 t/s (計算),GitHub
@@ -17910,8 +17916,7 @@ Intel Core 3 201E,CPU,Intel,"4核/8線程
 4.8 GHz–4.8 GHz",-,個人電腦 | -,"最大 192 GB DDR5 (4800 MT/s)
 76.8 GB/s",Bartlett Lake,5.0 and 4.0,L2: - | L3: 12 MB Intel® Smart Cache,60W,14996,-,0,6.2 t/s (計算),8.3 t/s (計算),17.8 t/s (計算),22.7 t/s (計算),GitHub
 AMD Ryzen 5 7430U,CPU,AMD,"6核/12線程
-2.3 GHz–Up to 4.3 GHz",-,移動平台 | FP6,"DDR4 (4267 MT/s)
-68.3 GB/s",Ryzen,PCIe® 3.0,L1: 384 KB | L2: 3 MB | L3: 16 MB,15W,15015,"AMD Radeon™ Graphics (7 CUs, 1800 MHz)",0,5.5 t/s (計算),7.4 t/s (計算),15.9 t/s (計算),20.2 t/s (計算),GitHub
+2.3 GHz–Up to 4.3 GHz",-,移動平台 | FP6,DDR4,Ryzen,PCIe® 3.0,L1: 384 KB | L2: 3 MB | L3: 16 MB,15W,15015,"AMD Radeon™ Graphics (7 CUs, 1800 MHz)",0,-,-,-,-,GitHub
 Intel Xeon E E-2434,CPU,Intel,"-
 -",-,伺服器 | -,-,-,-,L2: - | L3: -,-,15045,-,0,-,-,-,-,PassMark
 Intel Core i9-10980HK @ 2.40GHz,CPU,Intel,"8核/16線程
@@ -17946,8 +17951,7 @@ Intel Core i5-11500H @ 2.90GHz,CPU,Intel,"6核/12線程
 4.60 GHz–4.60 GHz",-,移動平台 | -,"最大 128 GB (3200 MT/s)
 51.2 GB/s",Tiger Lake,-,L2: - | L3: 12 MB Intel® Smart Cache,-,15170,-,0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub
 AMD Ryzen 5 5560U,CPU,AMD,"6核/12線程
-2.3 GHz–Up to 4 GHz",-,移動平台 | FP6,"DDR4 (4267 MT/s)
-68.3 GB/s",Ryzen,PCIe® 3.0,L1: 384 KB | L2: 3 MB | L3: 8 MB,15W,15182,"AMD Radeon™  Graphics (6 CUs, 1600 MHz)",0,5.5 t/s (計算),7.4 t/s (計算),15.9 t/s (計算),20.2 t/s (計算),GitHub
+2.3 GHz–Up to 4 GHz",-,移動平台 | FP6,DDR4,Ryzen,PCIe® 3.0,L1: 384 KB | L2: 3 MB | L3: 8 MB,15W,15182,"AMD Radeon™  Graphics (6 CUs, 1600 MHz)",0,-,-,-,-,GitHub
 Intel Xeon Silver 4116T @ 2.10GHz,CPU,Intel,"12核/24線程
 2.10 GHz–3.00 GHz",-,伺服器 | -,"最大 768 GB DDR4 (2400 MT/s)
 115.2 GB/s",Skylake,3.0,L2: - | L3: 16.5 MB L3 Cache,85W,15187,-,0,9.4 t/s (計算),12.5 t/s (計算),26.7 t/s (計算),34.0 t/s (計算),GitHub
@@ -18116,8 +18120,7 @@ Intel Core Ultra 7 155U,CPU,Intel,"12核/14線程
 [Dual CPU] Intel Xeon E5-2651 v2 @ 1.80GHz,CPU,Intel,"-
 -",-,伺服器 | -,-,-,-,L2: - | L3: -,-,16114,-,0,-,-,-,-,PassMark
 AMD Ryzen 7 PRO 5875U,CPU,AMD,"8核/16線程
-2 GHz–Up to 4.5 GHz",-,移動平台 | FP6,"DDR4 (4267 MT/s)
-68.3 GB/s",Ryzen PRO,PCIe® 3.0,L1: 512 KB | L2: 4 MB | L3: 16 MB,15W,16196,"AMD Radeon™ Graphics (8 CUs, 2000 MHz)",0,5.5 t/s (計算),7.4 t/s (計算),15.9 t/s (計算),20.2 t/s (計算),GitHub
+2 GHz–Up to 4.5 GHz",-,移動平台 | FP6,DDR4,Ryzen PRO,PCIe® 3.0,L1: 512 KB | L2: 4 MB | L3: 16 MB,15W,16196,"AMD Radeon™ Graphics (8 CUs, 2000 MHz)",0,-,-,-,-,GitHub
 Intel Xeon D-2733NT @ 2.10GHz,CPU,Intel,"8核/16線程
 2.10 GHz–3.20 GHz",-,伺服器 | -,"最大 1024 GB DDR4 (2667 MT/s)
 85.3 GB/s",Ice Lake,4.0,L2: - | L3: 15 MB,80W,16206,-,0,6.9 t/s (計算),9.2 t/s (計算),19.8 t/s (計算),25.2 t/s (計算),GitHub
@@ -18231,8 +18234,7 @@ Intel Core i3-13300HRE,CPU,Intel,"8核/12線程
 3.80 GHz–3.90 GHz",-,伺服器 | -,"最大 1024 GB DDR4 (2933 MT/s)
 140.8 GB/s",Cascade Lake,3.0,L2: - | L3: 16.5 MB,105W,16787,-,0,11.4 t/s (計算),15.3 t/s (計算),32.7 t/s (計算),41.6 t/s (計算),GitHub
 AMD Ryzen 7 7730U,CPU,AMD,"8核/16線程
-2 GHz–Up to 4.5 GHz",-,移動平台 | FP6,"DDR4 (4267 MT/s)
-68.3 GB/s",Ryzen,PCIe® 3.0,L1: 512 KB | L2: 4 MB | L3: 16 MB,15W,16811,"AMD Radeon™ Graphics (8 CUs, 2000 MHz)",0,5.5 t/s (計算),7.4 t/s (計算),15.9 t/s (計算),20.2 t/s (計算),GitHub
+2 GHz–Up to 4.5 GHz",-,移動平台 | FP6,DDR4,Ryzen,PCIe® 3.0,L1: 512 KB | L2: 4 MB | L3: 16 MB,15W,16811,"AMD Radeon™ Graphics (8 CUs, 2000 MHz)",0,-,-,-,-,GitHub
 AMD Ryzen Threadripper 1900X,CPU,AMD,"8核/16線程
 3.8 GHz–Up to 4 GHz",1 CCD,伺服器 | sTR4,"DDR4 (2667 MT/s)
 85.3 GB/s",Ryzen Threadripper,PCIe® 3.0,L1: 768 KB | L2: 4 MB | L3: 16 MB,180W,16842,Discrete Graphics Card Required,0,6.9 t/s (計算),9.2 t/s (計算),19.8 t/s (計算),25.2 t/s (計算),GitHub
@@ -18380,8 +18382,7 @@ AMD Ryzen 5 3600,CPU,AMD,"6核/12線程
 3.6 GHz–Up to 4.2 GHz",1 CCD,個人電腦 | AM4,"DDR4 (3200 MT/s)
 51.2 GB/s",Ryzen,PCIe® 4.0 x16,L1: 384 KB | L2: 3 MB | L3: 32 MB,65W,17643,Discrete Graphics Card Required,0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub
 AMD Ryzen 7 PRO 7730U,CPU,AMD,"8核/16線程
-2 GHz–Up to 4.5 GHz",-,移動平台 | FP6,"DDR4 (4267 MT/s)
-68.3 GB/s",Ryzen PRO,PCIe® 3.0,L1: 512 KB | L2: 4 MB | L3: 16 MB,15W,17679,"AMD Radeon™ Graphics (8 CUs, 2000 MHz)",0,5.5 t/s (計算),7.4 t/s (計算),15.9 t/s (計算),20.2 t/s (計算),GitHub
+2 GHz–Up to 4.5 GHz",-,移動平台 | FP6,DDR4,Ryzen PRO,PCIe® 3.0,L1: 512 KB | L2: 4 MB | L3: 16 MB,15W,17679,"AMD Radeon™ Graphics (8 CUs, 2000 MHz)",0,-,-,-,-,GitHub
 AMD Ryzen 3 Pro 7345 4-Core,CPU,AMD,"-
 -",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,17700,-,0,-,-,-,-,PassMark
 Intel Core Ultra 5 225U,CPU,Intel,"12核/14線程
@@ -18400,8 +18401,7 @@ AMD Ryzen 7 4800H,CPU,AMD,"8核/16線程
 2.9 GHz–Up to 4.2 GHz",-,移動平台 | FP6,"DDR4 (4266 MT/s)
 68.3 GB/s",Ryzen,PCIe® 3.0,L2: 4 MB | L3: 8 MB,45W,17755,"AMD Radeon™ Graphics (7 CUs, 1600 MHz)",0,5.5 t/s (計算),7.4 t/s (計算),15.9 t/s (計算),20.2 t/s (計算),GitHub + Wikipedia
 AMD Ryzen 7 5825U,CPU,AMD,"8核/16線程
-2 GHz–Up to 4.5 GHz",-,移動平台 | FP6,"DDR4 (4267 MT/s)
-68.3 GB/s",Ryzen,PCIe® 3.0,L1: 512 KB | L2: 4 MB | L3: 16 MB,15W,17758,"AMD Radeon™ Graphics (8 CUs, 2000 MHz)",0,5.5 t/s (計算),7.4 t/s (計算),15.9 t/s (計算),20.2 t/s (計算),GitHub
+2 GHz–Up to 4.5 GHz",-,移動平台 | FP6,DDR4,Ryzen,PCIe® 3.0,L1: 512 KB | L2: 4 MB | L3: 16 MB,15W,17758,"AMD Radeon™ Graphics (8 CUs, 2000 MHz)",0,-,-,-,-,GitHub
 Intel Xeon Silver 4214R @ 2.40GHz,CPU,Intel,"12核/24線程
 2.40 GHz–3.50 GHz",-,伺服器 | -,"最大 1024 GB DDR4 (2400 MT/s)
 115.2 GB/s",Cascade Lake,3.0,L2: - | L3: 16.5 MB,100W,17763,-,0,9.4 t/s (計算),12.5 t/s (計算),26.7 t/s (計算),34.0 t/s (計算),GitHub
@@ -18671,8 +18671,7 @@ Apple M3 8 Core,CPU,Apple,"8核
 -",-,移動平台 | -,"最大 24 GB Unified Memory
 102.4 GB/s",Apple M3 Architecture,-,L2: - | L3: -,-,19057,Apple 10-Core GPU,0,8.3 t/s (計算),11.1 t/s (計算),23.8 t/s (計算),30.3 t/s (計算),Wikipedia
 AMD Ryzen 5 5500GT,CPU,AMD,"6核/12線程
-3.6 GHz–Up to 4.4 GHz",1 CCD,個人電腦 | AM4,"DDR4 (3200 MT/s)
-51.2 GB/s",Ryzen,PCIe® 3.0,L1: 384 KB | L2: 3 MB | L3: 16 MB,65W,19064,"Radeon™ Graphics (7 CUs, 1900 MHz)",0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub
+3.6 GHz–Up to 4.4 GHz",1 CCD,個人電腦 | AM4,DDR4,Ryzen,PCIe® 3.0,L1: 384 KB | L2: 3 MB | L3: 16 MB,65W,19064,"Radeon™ Graphics (7 CUs, 1900 MHz)",0,-,-,-,-,GitHub
 Intel Xeon D-2752TER @ 1.80GHz,CPU,Intel,"12核/24線程
 1.80 GHz–2.80 GHz",-,伺服器 | -,"最大 1024 GB DDR4 (2667 MT/s)
 85.3 GB/s",Ice Lake,4.0,L2: - | L3: 20 MB,77W,19074,-,0,6.9 t/s (計算),9.2 t/s (計算),19.8 t/s (計算),25.2 t/s (計算),GitHub
@@ -18693,7 +18692,7 @@ AMD Ryzen 5 5600F,CPU,AMD,"6核/12線程
 51.2 GB/s",Ryzen,PCIe® 4.0,L1: 384 KB | L2: 3 MB | L3: 32 MB,65W,19236,Discrete Graphics Card Required,0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub
 AMD Ryzen 5 5500,CPU,AMD,"6核/12線程
 3.6 GHz–Up to 4.2 GHz",1 CCD,個人電腦 | AM4,"DDR4 (3200 MT/s)
-51.2 GB/s",Ryzen,PCIe® 3.0,L1: 384 KB | L2: 3 MB | L3: 16 MB,65W,19246,Discrete Graphics Card Required,0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub
+51.2 GB/s",Ryzen,PCIe® 3.0,L1: 384 KB | L2: 3 MB | L3: 16 MB,65W,19246,Discrete Graphics Card Required,0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub + Wikipedia
 Intel Core Ultra 7 268V,CPU,Intel,"8核/8線程
 5 GHz–5 GHz",1 Compute Tile,個人電腦 | -,"最大 32 GB LPDDR5X (8533 MT/s)
 136.5 GB/s",Lunar Lake,5.0 and 4.0,L2: - | L3: 12 MB Intel® Smart Cache,17W,19276,-,0,11.1 t/s (計算),14.8 t/s (計算),31.7 t/s (計算),40.3 t/s (計算),GitHub
@@ -19187,8 +19186,7 @@ AMD Ryzen 9 5900HX,CPU,AMD,"8核/16線程
 3.3 GHz–Up to 4.6 GHz",-,移動平台 | FP6,"DDR4 (4266 MT/s)
 68.3 GB/s",Ryzen,PCIe® 3.0,L2: 4 MB | L3: 16 MB,45W,21945,"AMD Radeon™ Graphics (8 CUs, 2100 MHz)",0,5.5 t/s (計算),7.4 t/s (計算),15.9 t/s (計算),20.2 t/s (計算),GitHub
 AMD Ryzen 5 5600X3D,CPU,AMD,"6核/12線程
-3.3 GHz–Up to 4.4 GHz",1 CCD,個人電腦 | AM4,"DDR4 (3200 MT/s)
-51.2 GB/s",Ryzen,PCIe® 4.0,L1: 384 KB | L2: 3 MB | L3: 96 MB,105W,21956,Discrete Graphics Card Required,0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub + Wikipedia
+3.3 GHz–Up to 4.4 GHz",1 CCD,個人電腦 | AM4,DDR4,Ryzen,PCIe® 4.0,L1: 384 KB | L2: 3 MB | L3: 96 MB,105W,21956,Discrete Graphics Card Required,0,-,-,-,-,GitHub + Wikipedia
 Apple M2 Pro 10 Core 3480 MHz,CPU,Apple,"10核
 -",-,移動平台 | -,-,-,-,L2: - | L3: -,-,21972,-,0,-,-,-,-,PassMark
 Intel Core i9-11900F @ 2.50GHz,CPU,Intel,"8核/16線程
@@ -19507,7 +19505,7 @@ AMD Ryzen 5 PRO 225 with Radeon 760M Graphics,CPU,AMD,"6核/12線程
 68.3 GB/s",Haswell,3.0,L2: - | L3: 30 MB Intel® Smart Cache,120W,24183,-,0,5.5 t/s (計算),7.4 t/s (計算),15.9 t/s (計算),20.2 t/s (計算),GitHub
 AMD Ryzen 7 5700,CPU,AMD,"8核/16線程
 3.7 GHz–Up to 4.6 GHz",1 CCD,個人電腦 | AM4,"DDR4 (3200 MT/s)
-51.2 GB/s",Ryzen,PCIe® 3.0,L1: 512 KB | L2: 4 MB | L3: 16 MB,65W,24187,Discrete Graphics Card Required,0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub
+51.2 GB/s",Ryzen,PCIe® 3.0,L1: 512 KB | L2: 4 MB | L3: 16 MB,65W,24187,Discrete Graphics Card Required,0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub + Wikipedia
 AMD Ryzen 7 5700G,CPU,AMD,"8核/16線程
 3.8 GHz–Up to 4.6 GHz",-,個人電腦 | AM4,"DDR4 (3200 MT/s)
 51.2 GB/s",Ryzen,PCIe® 3.0,L2: 4 MB | L3: 16 MB,65W,24203,"Radeon™  Graphics (8 CUs, 2000 MHz)",0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub
@@ -19624,7 +19622,7 @@ Intel Core i5-14400,CPU,Intel,"10核/16線程
 Intel Core i9-9920X @ 3.50GHz,CPU,Intel,"-
 -",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,24935,-,0,-,-,-,-,PassMark
 AMD Ryzen AI 7 350,CPU,AMD,"8核/16線程
-2 GHz–Up to 5 GHz",1 CCD,個人電腦 | FP8,DDR5,Ryzen,PCIe® 4.0,L2: 8 MB | L3: 16 MB,28W,25013,"AMD Radeon™ 860M (8 CUs, 3000 MHz)",0,-,-,-,-,GitHub
+2 GHz–Up to 5 GHz",1 CCD,個人電腦 | FP8,DDR5,Ryzen,PCIe® 4.0,L2: 8 MB | L3: 16 MB,28W,25013,"AMD Radeon™ 860M (8 CUs, 3000 MHz)",0,-,-,-,-,GitHub + Wikipedia
 AMD Ryzen 7 250,CPU,AMD,"8核/16線程
 3.3 GHz–Up to 5.1 GHz",1 CCD,"個人電腦 | FP8 , FP7 , FP7r2",DDR5,Ryzen,PCIe® 4.0,L2: 8 MB | L3: 16 MB,28W,25017,"AMD Radeon™ 780M (12 CUs, 2700 MHz)",0,-,-,-,-,GitHub
 AMD Ryzen 5 7500X3D,CPU,AMD,"6核/12線程
@@ -19763,8 +19761,7 @@ Intel Xeon Gold 6230 @ 2.10GHz,CPU,Intel,"20核/40線程
 2.10 GHz–3.90 GHz",-,伺服器 | -,"最大 1024 GB DDR4 (2933 MT/s)
 140.8 GB/s",Cascade Lake,3.0,L2: - | L3: 27.5 MB,125W,26285,-,0,11.4 t/s (計算),15.3 t/s (計算),32.7 t/s (計算),41.6 t/s (計算),GitHub
 AMD Ryzen 7 5700X3D,CPU,AMD,"8核/16線程
-3 GHz–Up to 4.1 GHz",1 CCD,個人電腦 | AM4,"DDR4 (3200 MT/s)
-51.2 GB/s",Ryzen,PCIe® 4.0,L1: 512 KB | L2: 4 MB | L3: 96 MB,105W,26307,Discrete Graphics Card Required,0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub
+3 GHz–Up to 4.1 GHz",1 CCD,個人電腦 | AM4,DDR4,Ryzen,PCIe® 4.0,L1: 512 KB | L2: 4 MB | L3: 96 MB,105W,26307,Discrete Graphics Card Required,0,-,-,-,-,GitHub
 Intel Core i7-12800HE,CPU,Intel,"14核/20線程
 2.40 GHz",-,個人電腦 | -,"最大 64 GB DDR5 (5200 MT/s)
 83.2 GB/s",Alder Lake,-,L2: - | L3: 24 MB Intel® Smart Cache,45W,26307,-,0,6.8 t/s (計算),9.0 t/s (計算),19.3 t/s (計算),24.6 t/s (計算),GitHub
@@ -19994,8 +19991,7 @@ Intel Xeon Gold 6434,CPU,Intel,"8核/16線程
 3.70 GHz–4.10 GHz",-,伺服器 | -,"最大 4096 GB DDR5 (4800 MT/s)
 307.2 GB/s",Sapphire Rapids,5,L2: - | L3: 22.5 MB,195W,28012,-,0,25.0 t/s (計算),33.3 t/s (計算),71.3 t/s (計算),90.8 t/s (計算),GitHub
 AMD Ryzen 7 5800XT,CPU,AMD,"8核/16線程
-3.8 GHz–Up to 4.8 GHz",1 CCD,個人電腦 | AM4,"DDR4 (3200 MT/s)
-51.2 GB/s",Ryzen,PCIe® 4.0,L1: 512 KB | L2: 4 MB | L3: 32 MB,105W,28022,Discrete Graphics Card Required,0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub
+3.8 GHz–Up to 4.8 GHz",1 CCD,個人電腦 | AM4,DDR4,Ryzen,PCIe® 4.0,L1: 512 KB | L2: 4 MB | L3: 32 MB,105W,28022,Discrete Graphics Card Required,0,-,-,-,-,GitHub
 Intel Xeon Platinum 8173M @ 2.00GHz,CPU,Intel,"-
 -",-,伺服器 | -,-,-,-,L2: - | L3: -,-,28025,-,0,-,-,-,-,PassMark
 Intel Core i9-9940X @ 3.30GHz,CPU,Intel,"-
@@ -20028,8 +20024,7 @@ Intel Xeon 6975P-C,CPU,Intel,"-
 AMD Ryzen 7 H 255,CPU,AMD,"-
 -",-,個人電腦 | -,-,-,-,L2: - | L3: -,-,28290,-,0,-,-,-,-,PassMark
 AMD Ryzen 7 5800X3D,CPU,AMD,"8核/16線程
-3.4 GHz–Up to 4.5 GHz",1 CCD,個人電腦 | AM4,"DDR4 (3200 MT/s)
-51.2 GB/s",Ryzen,PCIe® 4.0,L1: 512 KB | L2: 4 MB | L3: 96 MB,105W,28291,Discrete Graphics Card Required,0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub + Wikipedia
+3.4 GHz–Up to 4.5 GHz",1 CCD,個人電腦 | AM4,DDR4,Ryzen,PCIe® 4.0,L1: 512 KB | L2: 4 MB | L3: 96 MB,105W,28291,Discrete Graphics Card Required,0,-,-,-,-,GitHub + Wikipedia
 Intel Xeon w3-2525,CPU,Intel,"8核/16線程
 3.5 GHz–4.5 GHz",-,伺服器 | -,"最大 2048 GB DDR5 (4400 MT/s)
 140.8 GB/s",Sapphire Rapids,5.0,L2: - | L3: 22.5 MB Intel® Smart Cache,175W,28373,-,0,11.4 t/s (計算),15.3 t/s (計算),32.7 t/s (計算),41.6 t/s (計算),GitHub
@@ -20767,8 +20762,7 @@ Apple M4 Max 14 Core,CPU,Apple,"14核
 -",-,移動平台 | -,"最大 410 GB Unified Memory
 410.0 GB/s",Apple M4 Architecture,-,L2: - | L3: -,-,38353,Apple Integrated GPU,0,33.3 t/s (計算),44.4 t/s (計算),95.2 t/s (計算),121.1 t/s (計算),Wikipedia
 AMD Ryzen 9 3950X,CPU,AMD,"16核/32線程
-3.5 GHz–Up to 4.7 GHz",2 CCD,個人電腦 | AM4,"DDR4 (3200 MT/s)
-51.2 GB/s",Ryzen,PCIe® 4.0,L1: 1024 KB | L2: 8 MB | L3: 64 MB,105W,38380,Discrete Graphics Card Required,0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub + Wikipedia
+3.5 GHz–Up to 4.7 GHz",2 CCD,個人電腦 | AM4,DDR4,Ryzen,PCIe® 4.0,L1: 1024 KB | L2: 8 MB | L3: 64 MB,105W,38380,Discrete Graphics Card Required,0,-,-,-,-,GitHub + Wikipedia
 Intel Core Ultra 5 235A,CPU,Intel,"14核/14線程
 5 GHz–5 GHz",1 Compute Tile,個人電腦 | -,"最大 256 GB DDR5 (6400 MT/s)
 102.4 GB/s",Arrow Lake,5.0 and 4.0,L2: 26 MB | L3: 24 MB Intel® Smart Cache,65W,38392,-,0,8.3 t/s (計算),11.1 t/s (計算),23.8 t/s (計算),30.3 t/s (計算),GitHub
@@ -21018,8 +21012,7 @@ Apple M4 Max 16 Core,CPU,Apple,"16核
 -",-,移動平台 | -,"最大 410 GB Unified Memory
 410.0 GB/s",Apple M4 Architecture,-,L2: - | L3: -,-,43840,Apple Integrated GPU,0,33.3 t/s (計算),44.4 t/s (計算),95.2 t/s (計算),121.1 t/s (計算),Wikipedia
 AMD Ryzen 9 5900XT,CPU,AMD,"16核/32線程
-3.3 GHz–Up to 4.8 GHz",2 CCD,個人電腦 | AM4,"DDR4 (3200 MT/s)
-51.2 GB/s",Ryzen,PCIe® 4.0,L1: 1024 KB | L2: 8 MB | L3: 64 MB,105W,43868,Discrete Graphics Card Required,0,4.2 t/s (計算),5.5 t/s (計算),11.9 t/s (計算),15.1 t/s (計算),GitHub
+3.3 GHz–Up to 4.8 GHz",2 CCD,個人電腦 | AM4,DDR4,Ryzen,PCIe® 4.0,L1: 1024 KB | L2: 8 MB | L3: 64 MB,105W,43868,Discrete Graphics Card Required,0,-,-,-,-,GitHub
 [Dual CPU] Intel Xeon Platinum P-8124 @ 3.00GHz,CPU,Intel,"-
 -",-,伺服器 | -,-,-,-,L2: - | L3: -,-,43913,-,0,-,-,-,-,PassMark
 [Dual CPU] Intel Xeon Silver 4314 @ 2.40GHz,CPU,Intel,"16核/32線程
@@ -22129,8 +22122,7 @@ Intel Xeon 6530P,CPU,Intel,"32核/64線程
 3.55 GHz–Up to 4.2 GHz",2 CCD,伺服器 | -,"最大 8 GB DDR5 (4800 MT/s)
 460.8 GB/s",-,PCIe® 5.0 x128,L2: - | L3: 768 MB,320W,78921,-,0,37.4 t/s (計算),49.9 t/s (計算),107.0 t/s (計算),136.1 t/s (計算),GitHub
 AMD Ryzen Threadripper 3990X,CPU,AMD,"64核/128線程
-2.9 GHz–Up to 4.3 GHz",8 CCD,伺服器 | sTRX4,"DDR4 (3200 MT/s)
-204.8 GB/s",Ryzen Threadripper,PCIe® 4.0,L1: 4096 KB | L2: 32 MB | L3: 256 MB,280W,79398,Discrete Graphics Card Required,0,16.6 t/s (計算),22.2 t/s (計算),47.5 t/s (計算),60.5 t/s (計算),GitHub
+2.9 GHz–Up to 4.3 GHz",8 CCD,伺服器 | sTRX4,DDR4,Ryzen Threadripper,PCIe® 4.0,L1: 4096 KB | L2: 32 MB | L3: 256 MB,280W,79398,Discrete Graphics Card Required,0,-,-,-,-,GitHub
 AMD EPYC 7R13,CPU,AMD,"-
 -",-,伺服器 | -,-,-,-,L2: - | L3: -,-,79420,-,0,-,-,-,-,PassMark
 Intel Xeon 6737P,CPU,Intel,"32核/64線程
