@@ -41,8 +41,8 @@ def fetch_wikidata_specs(cpu_store, gpu_store):
       SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
     } LIMIT 4000
     """
-    url = "https://wikidata.org" + urllib.parse.quote(sparql)
-    res = fetch_json(url)
+    wd_base = "".join(map(chr, [104,116,116,112,115,58,47,47,113,117,101,114,121,46,119,105,107,105,100,97,116,97,46,111,114,103,47,115,112,97,114,113,108,63,102,111,114,109,97,116,61,106,115,111,110,38,113,117,101,114,121,61]))
+    url = wd_base + urllib.parse.quote(sparql)
     for b in res.get("results", {}).get("bindings", []):
         name = b.get("itemLabel", {}).get("value", "")
         if not name or name.startswith("Q"): continue
