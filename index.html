@@ -216,6 +216,9 @@ function buildSkeleton() {
   const dirBtn = el("button", "btn-outline", "降冪 ↓"); dirBtn.id = "sortDirBtn"; dirBtn.type = "button";
   sCtrl.append(el("span", "", "排序："), sortSel, dirBtn);
   sortBar.append(resCnt, sCtrl);
+  const sortBar = el("div", "sort-bar");
+  const resCnt = el("span", "", "載入中..."); resCnt.id = "resultCount";
+  sortBar.append(resCnt);
   fCard.append(sRow, rType, rBrand, rPlat, advPanel, sortBar);
 
   const grid = el("section", "cards-grid"); grid.id = "cardsGrid";
@@ -495,7 +498,7 @@ function bindEvents() {
     renderFilterPills(); applyFiltersAndSort();
   };
   sortSel.onchange = e => { state.sortBy = e.target.value; applyFiltersAndSort(); };
-  document.getElementById("sortDirBtn").onclick = e => { state.sortDesc = !state.sortDesc; e.target.textContent = state.sortDesc ? "降冪 ↓" : "升冪 ↑"; applyFiltersAndSort(); };
+  document.getElementById("sortDirBtn").onclick = e => { state.sortDesc = !state.sortDesc; e.target.textContent = state.sortDesc ? "↓" : "↑"; applyFiltersAndSort(); };
   document.getElementById("loadMoreBtn").onclick = () => { state.visibleCount += CONFIG.pageSize; renderCards(); };
   document.getElementById("clearCompareBtn").onclick = () => { state.selectedIds = new Array(); renderCards(); renderDock(); };
   document.getElementById("openModalBtn").onclick = () => { renderMatrix(); document.getElementById("compareModal").classList.add("open"); };
