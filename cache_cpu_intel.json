@@ -16982,6 +16982,8 @@
     "l3cache": "12 MB L2 Cache",
     "tdp": "150 W",
     "codename": "Yorkfield",
+    "memoryspeed": "1600 MT/s",
+    "bandwidth": "25.6",
     "source": "GitHub"
   },
   {
@@ -16991,6 +16993,8 @@
     "l3cache": "12 MB L2 Cache",
     "tdp": "136 W",
     "codename": "Yorkfield",
+    "memoryspeed": "1600 MT/s",
+    "bandwidth": "25.6",
     "source": "GitHub"
   },
   {
@@ -29580,6 +29584,8 @@
     "pcie": "3.0",
     "maxmemory": "64 GB",
     "memorytype": "DDR3L",
+    "memoryspeed": "2133 MT/s",
+    "bandwidth": "34.1",
     "source": "GitHub"
   },
   {
@@ -29594,6 +29600,8 @@
     "pcie": "3.0",
     "maxmemory": "64 GB",
     "memorytype": "DDR3L",
+    "memoryspeed": "2133 MT/s",
+    "bandwidth": "34.1",
     "source": "GitHub"
   },
   {
@@ -29608,6 +29616,8 @@
     "pcie": "3.0",
     "maxmemory": "64 GB",
     "memorytype": "DDR3L",
+    "memoryspeed": "2133 MT/s",
+    "bandwidth": "34.1",
     "source": "GitHub"
   },
   {
@@ -29622,6 +29632,8 @@
     "pcie": "3.0",
     "maxmemory": "64 GB",
     "memorytype": "DDR3L",
+    "memoryspeed": "2133 MT/s",
+    "bandwidth": "34.1",
     "source": "GitHub"
   },
   {
@@ -29636,6 +29648,8 @@
     "pcie": "3.0",
     "maxmemory": "64 GB",
     "memorytype": "DDR3L",
+    "memoryspeed": "2133 MT/s",
+    "bandwidth": "34.1",
     "source": "GitHub"
   },
   {
@@ -31942,6 +31956,8 @@
     "l3cache": "12 MB L2 Cache",
     "tdp": "150 W",
     "codename": "Harpertown",
+    "memoryspeed": "1600 MT/s",
+    "bandwidth": "25.6",
     "source": "GitHub"
   },
   {
@@ -32158,6 +32174,8 @@
     "l3cache": "12 MB L2 Cache",
     "tdp": "80 W",
     "codename": "Harpertown",
+    "memoryspeed": "1600 MT/s",
+    "bandwidth": "25.6",
     "source": "GitHub"
   },
   {
@@ -32167,6 +32185,8 @@
     "l3cache": "12 MB L2 Cache",
     "tdp": "80 W",
     "codename": "Harpertown",
+    "memoryspeed": "1600 MT/s",
+    "bandwidth": "25.6",
     "source": "GitHub"
   },
   {
@@ -32185,6 +32205,8 @@
     "l3cache": "6 MB L2 Cache",
     "tdp": "80 W",
     "codename": "Wolfdale",
+    "memoryspeed": "1600 MT/s",
+    "bandwidth": "25.6",
     "source": "GitHub"
   },
   {
@@ -32212,6 +32234,8 @@
     "l3cache": "12 MB L2 Cache",
     "tdp": "120 W",
     "codename": "Harpertown",
+    "memoryspeed": "1600 MT/s",
+    "bandwidth": "25.6",
     "source": "GitHub"
   },
   {
@@ -32221,6 +32245,8 @@
     "l3cache": "12 MB L2 Cache",
     "tdp": "150 W",
     "codename": "Harpertown",
+    "memoryspeed": "1600 MT/s",
+    "bandwidth": "25.6",
     "source": "GitHub"
   },
   {
@@ -33676,6 +33702,8 @@
     "pcie": "3.0",
     "maxmemory": "32 GB",
     "memorytype": "LPDDR4",
+    "memoryspeed": "3200 MT/s",
+    "bandwidth": "102.4",
     "source": "GitHub"
   },
   {
@@ -33689,6 +33717,8 @@
     "pcie": "3.0",
     "maxmemory": "32 GB",
     "memorytype": "LPDDR4",
+    "memoryspeed": "3200 MT/s",
+    "bandwidth": "102.4",
     "source": "GitHub"
   },
   {
@@ -33741,6 +33771,8 @@
     "pcie": "3.0",
     "maxmemory": "32 GB",
     "memorytype": "LPDDR4",
+    "memoryspeed": "2400 MT/s",
+    "bandwidth": "76.8",
     "source": "GitHub"
   },
   {
@@ -33754,6 +33786,8 @@
     "pcie": "3.0",
     "maxmemory": "32 GB",
     "memorytype": "LPDDR4",
+    "memoryspeed": "3200 MT/s",
+    "bandwidth": "102.4",
     "source": "GitHub"
   },
   {
@@ -33767,6 +33801,8 @@
     "pcie": "3.0",
     "maxmemory": "32 GB",
     "memorytype": "LPDDR4",
+    "memoryspeed": "3200 MT/s",
+    "bandwidth": "102.4",
     "source": "GitHub"
   },
   {
@@ -33780,6 +33816,8 @@
     "pcie": "3.0",
     "maxmemory": "32 GB",
     "memorytype": "LPDDR4",
+    "memoryspeed": "3200 MT/s",
+    "bandwidth": "102.4",
     "source": "GitHub"
   },
   {
@@ -33793,6 +33831,8 @@
     "pcie": "3.0",
     "maxmemory": "32 GB",
     "memorytype": "LPDDR4",
+    "memoryspeed": "3200 MT/s",
+    "bandwidth": "102.4",
     "source": "GitHub"
   },
   {
@@ -33806,6 +33846,8 @@
     "pcie": "3.0",
     "maxmemory": "32 GB",
     "memorytype": "LPDDR4",
+    "memoryspeed": "3733 MT/s",
+    "bandwidth": "119.5",
     "source": "GitHub"
   },
   {
@@ -33819,6 +33861,8 @@
     "pcie": "3.0",
     "maxmemory": "32 GB",
     "memorytype": "LPDDR4",
+    "memoryspeed": "4267 MT/s",
+    "bandwidth": "136.5",
     "source": "GitHub"
   },
   {
@@ -33832,6 +33876,8 @@
     "pcie": "3.0",
     "maxmemory": "32 GB",
     "memorytype": "LPDDR4",
+    "memoryspeed": "4267 MT/s",
+    "bandwidth": "136.5",
     "source": "GitHub"
   },
   {
@@ -34496,6 +34542,8 @@
     "pcie": "1.0a",
     "maxmemory": "2 GB",
     "memorytype": "DDR2",
+    "memoryspeed": "2500 MT/s",
+    "bandwidth": "20.0",
     "source": "GitHub"
   },
   {
@@ -34509,6 +34557,8 @@
     "pcie": "1.0a",
     "maxmemory": "2 GB",
     "memorytype": "DDR2",
+    "memoryspeed": "2500 MT/s",
+    "bandwidth": "20.0",
     "source": "GitHub"
   },
   {
@@ -34522,6 +34572,8 @@
     "pcie": "1.0a",
     "maxmemory": "2 GB",
     "memorytype": "DDR2",
+    "memoryspeed": "2500 MT/s",
+    "bandwidth": "20.0",
     "source": "GitHub"
   },
   {
@@ -34535,6 +34587,8 @@
     "pcie": "1.0a",
     "maxmemory": "2 GB",
     "memorytype": "DDR2",
+    "memoryspeed": "2500 MT/s",
+    "bandwidth": "20.0",
     "source": "GitHub"
   },
   {
@@ -34548,6 +34602,8 @@
     "pcie": "1.0a",
     "maxmemory": "2 GB",
     "memorytype": "DDR2",
+    "memoryspeed": "2500 MT/s",
+    "bandwidth": "20.0",
     "source": "GitHub"
   },
   {
@@ -34561,6 +34617,8 @@
     "pcie": "1.0a",
     "maxmemory": "2 GB",
     "memorytype": "DDR2",
+    "memoryspeed": "2500 MT/s",
+    "bandwidth": "20.0",
     "source": "GitHub"
   },
   {
@@ -34574,6 +34632,8 @@
     "pcie": "1.0a",
     "maxmemory": "2 GB",
     "memorytype": "DDR2",
+    "memoryspeed": "2500 MT/s",
+    "bandwidth": "20.0",
     "source": "GitHub"
   },
   {
@@ -34587,6 +34647,8 @@
     "pcie": "1.0a",
     "maxmemory": "2 GB",
     "memorytype": "DDR2",
+    "memoryspeed": "2500 MT/s",
+    "bandwidth": "20.0",
     "source": "GitHub"
   },
   {
@@ -36144,6 +36206,8 @@
     "pcie": "3.0",
     "maxmemory": "32 GB",
     "memorytype": "LPDDR4",
+    "memoryspeed": "3200 MT/s",
+    "bandwidth": "102.4",
     "source": "GitHub"
   },
   {
@@ -36213,6 +36277,8 @@
     "pcie": "3.0",
     "maxmemory": "32 GB",
     "memorytype": "LPDDR4",
+    "memoryspeed": "3200 MT/s",
+    "bandwidth": "102.4",
     "source": "GitHub"
   },
   {
@@ -38711,6 +38777,8 @@
     "pcie": "3.0",
     "maxmemory": "32 GB",
     "memorytype": "LPDDR4",
+    "memoryspeed": "3733 MT/s",
+    "bandwidth": "119.5",
     "source": "GitHub"
   },
   {
@@ -38724,6 +38792,8 @@
     "pcie": "3.0",
     "maxmemory": "32 GB",
     "memorytype": "LPDDR4",
+    "memoryspeed": "3733 MT/s",
+    "bandwidth": "119.5",
     "source": "GitHub"
   },
   {
@@ -38941,6 +39011,8 @@
     "pcie": "3.0",
     "maxmemory": "32 GB",
     "memorytype": "LPDDR4",
+    "memoryspeed": "3200 MT/s",
+    "bandwidth": "102.4",
     "source": "GitHub"
   },
   {
@@ -39010,6 +39082,8 @@
     "pcie": "3.0",
     "maxmemory": "32 GB",
     "memorytype": "LPDDR4",
+    "memoryspeed": "3200 MT/s",
+    "bandwidth": "102.4",
     "source": "GitHub"
   },
   {
@@ -39084,6 +39158,8 @@
     "pcie": "2.0",
     "maxmemory": "8 GB",
     "memorytype": "DDR4",
+    "memoryspeed": "2400 MT/s",
+    "bandwidth": "38.4",
     "source": "GitHub"
   },
   {
@@ -41508,8 +41584,8 @@
     "pcie": "5.0 and 4.0",
     "maxmemory": "128 GB",
     "memorytype": "LPDDR5X",
-    "memoryspeed": "7200 MT/s",
-    "bandwidth": "115.2",
+    "memoryspeed": "9600 MT/s",
+    "bandwidth": "153.6",
     "source": "GitHub"
   },
   {
@@ -42283,8 +42359,8 @@
     "pcie": "5.0",
     "maxmemory": "4096 GB",
     "memorytype": "DDR5",
-    "memoryspeed": "6400 MT/s",
-    "bandwidth": "409.6",
+    "memoryspeed": "8000 MT/s",
+    "bandwidth": "512.0",
     "source": "GitHub"
   },
   {
@@ -42300,8 +42376,8 @@
     "pcie": "5.0",
     "maxmemory": "4096 GB",
     "memorytype": "DDR5",
-    "memoryspeed": "6400 MT/s",
-    "bandwidth": "409.6",
+    "memoryspeed": "8000 MT/s",
+    "bandwidth": "512.0",
     "source": "GitHub"
   },
   {
@@ -42317,8 +42393,8 @@
     "pcie": "5.0",
     "maxmemory": "4096 GB",
     "memorytype": "DDR5",
-    "memoryspeed": "6400 MT/s",
-    "bandwidth": "409.6",
+    "memoryspeed": "8000 MT/s",
+    "bandwidth": "512.0",
     "source": "GitHub"
   },
   {
@@ -42334,8 +42410,8 @@
     "pcie": "5.0",
     "maxmemory": "4096 GB",
     "memorytype": "DDR5",
-    "memoryspeed": "6400 MT/s",
-    "bandwidth": "409.6",
+    "memoryspeed": "8000 MT/s",
+    "bandwidth": "512.0",
     "source": "GitHub"
   },
   {
@@ -42351,8 +42427,8 @@
     "pcie": "5.0",
     "maxmemory": "4096 GB",
     "memorytype": "DDR5",
-    "memoryspeed": "6400 MT/s",
-    "bandwidth": "409.6",
+    "memoryspeed": "8000 MT/s",
+    "bandwidth": "512.0",
     "source": "GitHub"
   },
   {
@@ -42589,8 +42665,8 @@
     "pcie": "5.0",
     "maxmemory": "4096 GB",
     "memorytype": "DDR5",
-    "memoryspeed": "8000 MT/s",
-    "bandwidth": "512.0",
+    "memoryspeed": "8800 MT/s",
+    "bandwidth": "563.2",
     "source": "GitHub"
   },
   {
@@ -42606,8 +42682,8 @@
     "pcie": "5.0",
     "maxmemory": "4096 GB",
     "memorytype": "DDR5",
-    "memoryspeed": "8000 MT/s",
-    "bandwidth": "512.0",
+    "memoryspeed": "8800 MT/s",
+    "bandwidth": "563.2",
     "source": "GitHub"
   },
   {
@@ -43309,8 +43385,8 @@
     "pcie": "5.0",
     "maxmemory": "4096 GB",
     "memorytype": "DDR5",
-    "memoryspeed": "8000 MT/s",
-    "bandwidth": "512.0",
+    "memoryspeed": "8800 MT/s",
+    "bandwidth": "563.2",
     "source": "GitHub"
   },
   {
@@ -43360,8 +43436,8 @@
     "pcie": "5.0",
     "maxmemory": "4096 GB",
     "memorytype": "DDR5",
-    "memoryspeed": "8000 MT/s",
-    "bandwidth": "512.0",
+    "memoryspeed": "8800 MT/s",
+    "bandwidth": "563.2",
     "source": "GitHub"
   },
   {
@@ -43377,8 +43453,8 @@
     "pcie": "5.0",
     "maxmemory": "4096 GB",
     "memorytype": "DDR5",
-    "memoryspeed": "8000 MT/s",
-    "bandwidth": "512.0",
+    "memoryspeed": "8800 MT/s",
+    "bandwidth": "563.2",
     "source": "GitHub"
   },
   {
@@ -43411,8 +43487,8 @@
     "pcie": "5.0",
     "maxmemory": "4096 GB",
     "memorytype": "DDR5",
-    "memoryspeed": "8000 MT/s",
-    "bandwidth": "512.0",
+    "memoryspeed": "8800 MT/s",
+    "bandwidth": "563.2",
     "source": "GitHub"
   },
   {
@@ -43428,8 +43504,8 @@
     "pcie": "5.0",
     "maxmemory": "4096 GB",
     "memorytype": "DDR5",
-    "memoryspeed": "8000 MT/s",
-    "bandwidth": "512.0",
+    "memoryspeed": "8800 MT/s",
+    "bandwidth": "563.2",
     "source": "GitHub"
   },
   {

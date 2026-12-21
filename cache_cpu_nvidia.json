@@ -1,12 +1,5 @@
 [
   {
-    "name": "NVIDIA Grace Neo verse V2 72-core CPU",
-    "cores": "16",
-    "codename": "ARM Neoverse / Blackwell",
-    "tdp": "200",
-    "source": "Wikipedia"
-  },
-  {
     "name": "NVIDIA Tegra Note 7 , Surface 2",
     "cores": "9",
     "codename": "ARM Neoverse / Blackwell",

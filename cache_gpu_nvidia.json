@@ -4014,8 +4014,7 @@
     "pcie": "PCIe 2.0 x16",
     "tdp": "12",
     "tier": "GeForce 9M IGP(9000M)",
-    "source": "GitHub",
-    "bandwidth": "6.4/12.8 10.664/21.328"
+    "source": "GitHub"
   },
   {
     "name": "GeForce 9400M G",
@@ -14176,6 +14175,13 @@
     "name": "GeForce 9300 mGPU",
     "bandwidth": "6.4/12.8 10.664/21.328",
     "codename": "MCP7A-S",
+    "pcie": "PCIe 2.0 x16",
+    "source": "GitHub"
+  },
+  {
+    "name": "GeForce 9400 mGPU",
+    "bandwidth": "6.4/12.8 10.664/21.328",
+    "codename": "MCP7A-U",
     "pcie": "PCIe 2.0 x16",
     "source": "GitHub"
   },
