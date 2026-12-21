@@ -41,9 +41,12 @@ def getv(row, keys):
 def lookup_igpu_score(igpu_str, cpu_name, pm_gpu_norm):
     if not igpu_str or igpu_str in ["-", "無"]: return 0
     base = re.sub(r'\(.*?\)', '', igpu_str).strip()
-    for cand in [f"{base} {cpu_name}", base]:
+    cpu_short = re.sub(r'^(amd|intel)\s+', '', cpu_name, flags=re.I).strip()
+    for cand in [f"{base} {cpu_name}", f"Radeon {cpu_short}", f"Intel {cpu_short}", base]:
         k = norm(cand)
         if k in pm_gpu_norm: return int(pm_gpu_norm[k])
+    for k, sc in pm_gpu_norm.items():
+        if norm(cpu_short) and norm(cpu_short) in k: return int(sc)
     return 0
 def detect_brand(name):
     n = name.lower()
