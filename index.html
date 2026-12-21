@@ -31,15 +31,16 @@
     .brand-tag { font-size: 0.72rem; background: var(--primary); color: #fff; padding: 2px 7px; border-radius: 99px; font-weight: 700; }
     .status-pill { font-size: 0.78rem; color: var(--text-sub); background: var(--bg-subtle); padding: 4px 10px; border-radius: 99px; }
     .container { max-width: 1280px; margin: 0 auto; padding: 16px; }
-    .filter-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 16px; box-shadow: var(--shadow-sm); }
-    .search-row { display: flex; gap: 8px; margin-bottom: 12px; }
-    .search-input { flex: 1; background: var(--bg-subtle); border: 1px solid var(--border); color: var(--text-main); padding: 10px 14px; border-radius: 8px; font-size: 0.95rem; }
-    .btn-outline { background: var(--bg-surface); border: 1px solid var(--border); color: var(--text-main); padding: 0 14px; border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer; min-height: 40px; }
-    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; align-items: center; }
-    .pill-label { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); min-width: 44px; }
-    .pill { background: var(--bg-subtle); border: 1px solid transparent; color: var(--text-sub); padding: 6px 12px; border-radius: 99px; font-size: 0.82rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; min-height: 34px; }
+    .filter-card { position: sticky; top: 50px; z-index: 35; background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px; margin-bottom: 14px; box-shadow: var(--shadow-md); }
+    .search-row { display: flex; gap: 6px; margin-bottom: 8px; }
+    .search-input { flex: 1; background: var(--bg-subtle); border: 1px solid var(--border); color: var(--text-main); padding: 8px 12px; border-radius: 8px; font-size: 0.9rem; }
+    .btn-outline { background: var(--bg-surface); border: 1px solid var(--border); color: var(--text-main); padding: 0 10px; border-radius: 8px; font-weight: 600; font-size: 0.8rem; cursor: pointer; min-height: 36px; }
+    .pill-row { display: flex; flex-wrap: nowrap; gap: 6px; margin-bottom: 6px; align-items: center; overflow-x: auto; scrollbar-width: none; }
+    .pill-row::-webkit-scrollbar { display: none; }
+    .pill-label { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); white-space: nowrap; flex-shrink: 0; }
+    .pill { background: var(--bg-subtle); border: 1px solid transparent; color: var(--text-sub); padding: 4px 9px; border-radius: 99px; font-size: 0.78rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; min-height: 28px; white-space: nowrap; flex-shrink: 0; }
     .pill.active { background: var(--primary); color: #ffffff; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
     .sort-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 0.85rem; }
     .sort-controls { display: flex; gap: 8px; align-items: center; }
     .select-box { background: var(--bg-subtle); color: var(--text-main); border: 1px solid var(--border); padding: 6px 10px; border-radius: 8px; font-size: 0.85rem; min-height: 36px; width: 100%; }
