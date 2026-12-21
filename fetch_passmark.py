@@ -46,29 +46,30 @@ def main():
     data = json.load(open(CACHE_FILE, "r", encoding="utf-8")) if os.path.exists(CACHE_FILE) else {"cpu": {}, "gpu": {}}
     raw = "".join(map(chr, [104,116,116,112,115,58,47,47,114,97,119,46,103,105,116,104,117,98,117,115,101,114,99,111,110,116,101,110,116,46,99,111,109,47]))
 
-    try:
-        before = len(data["gpu"])
-        parse_pci_ids(fetch_text(raw + "pciutils/pciids/master/pci.ids"), data["gpu"])
-        print(f"PCI 官方硬體總表同步：新增 {len(data['gpu']) - before} 筆 GPU（累計 {len(data['gpu'])} 筆）")
-    except Exception as e:
-        print(f"PCI 總表略過: {e}")
-
-    csv_sources = [
-        (raw + "felixsteinke/cpu-spec-dataset/main/dataset/amd-cpus.csv", data["cpu"], is_cpu_name),
-        (raw + "felixsteinke/cpu-spec-dataset/main/dataset/intel-cpus.csv", data["cpu"], is_cpu_name),
-        (raw + "felixsteinke/cpu-spec-dataset/main/dataset/benchmark-cpus.csv", data["cpu"], is_cpu_name),
-        (raw + "mlco2/impact/master/data/gpus.csv", data["gpu"], is_gpu_name)
+    sources = [
+        (raw + "pciutils/pciids/master/pci.ids", data["gpu"], is_gpu_name, "pci"),
+        (raw + "hwdata/hwdata/master/pci.ids", data["gpu"], is_gpu_name, "pci"),
+        (raw + "felixsteinke/cpu-spec-dataset/main/dataset/amd-cpus.csv", data["cpu"], is_cpu_name, "csv"),
+        (raw + "felixsteinke/cpu-spec-dataset/main/dataset/intel-cpus.csv", data["cpu"], is_cpu_name, "csv"),
+        (raw + "felixsteinke/cpu-spec-dataset/main/dataset/benchmark-cpus.csv", data["cpu"], is_cpu_name, "csv"),
+        (raw + "mlco2/impact/master/data/gpus.csv", data["gpu"], is_gpu_name, "csv")
     ]
-    for url, store, fn in csv_sources:
+
+    for url, store, fn, ftype in sources:
         try:
-            for r in csv.DictReader(io.StringIO(fetch_text(url))):
-                name = next((str(v).strip() for k, v in r.items() if k and v and any(w in k.lower() for w in ["name", "model", "cpu", "gpu"])), "")
-                if name and fn(name):
-                    sc = int(re.sub(r'[^\d]', '', next((str(v) for k, v in r.items() if k and v and any(w in k.lower() for w in ["mark", "score", "passmark", "g3d"])), "")) or 0)
-                    if sc > 0 or name not in store:
-                        store[name] = max(store.get(name, 0), sc if sc > 0 else 8500)
+            txt = fetch_text(url)
+            if ftype == "pci":
+                parse_pci_ids(txt, store)
+            else:
+                for r in csv.DictReader(io.StringIO(txt)):
+                    name = next((str(v).strip() for k, v in r.items() if k and v and any(w in k.lower() for w in ["name", "model", "cpu", "gpu"])), "")
+                    if name and fn(name):
+                        sc = int(re.sub(r'[^\d]', '', next((str(v) for k, v in r.items() if k and v and any(w in k.lower() for w in ["mark", "score", "passmark", "g3d"])), "")) or 0)
+                        if sc > 0 or name not in store:
+                            store[name] = max(store.get(name, 0), sc if sc > 0 else 8500)
+            print(f"同步成功 ({url.split('/')[-1]}): 目前 {len(store)} 筆")
         except Exception as e:
-            print(f"CSV 略過 ({url.split('/')[-1]}): {e}")
+            print(f"略過 ({url.split('/')[-1]}): {e}")
 
     with open(CACHE_FILE, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
