@@ -94,43 +94,43 @@ const CONFIG = {
   csvUrl: "data.csv",
   pageSize: 60,
   maxCompare: 3,
-  columnLabels: [
+  columnLabels: new Array(
     "型號名稱", "核心數與時脈 / 品牌", "架構平台 / 記憶體與頻寬", "代號 / 微架構",
     "PCIe 通道數量", "快取 / 供電插頭", "功耗 (TDP/TBP)", "CPU 跑分 / 定位",
     "內顯 / 核心時脈", "顯核 / G3D 跑分", "Gemma4 12B Q4", "Gemma4 26B-A4B Q4", "Qwen4 35B-A3B Q4"
-  ],
-  types: [
+  ),
+  types: new Array(
     { id: "ALL", label: "全部硬體" },
     { id: "CPU", label: "處理器 (CPU)" },
     { id: "GPU", label: "顯示卡 (GPU)" }
-  ],
-  brands: [
+  ),
+  brands: new Array(
     { id: "ALL", label: "全部品牌", color: "#64748b" },
     { id: "AMD", label: "AMD", color: "#ed1c24" },
     { id: "NVIDIA", label: "NVIDIA", color: "#76b900" },
     { id: "INTEL", label: "Intel", color: "#0068b5" },
     { id: "OTHER", label: "Apple / 其他", color: "#475569" }
   ],
-  tdpOptions: [
+  tdpOptions: new Array(
     { val: "9999", label: "不限功耗" },
     { val: "65", label: "65W 以下（省電/筆電）" },
     { val: "150", label: "150W 以下（主流）" },
     { val: "300", label: "300W 以下（高階）" }
-  ],
-  aiOptions: [
+  ),
+  aiOptions: new Array(
     { val: "0", label: "不限速度" },
     { val: "15", label: "15 t/s 以上（流暢閱讀）" },
     { val: "40", label: "40 t/s 以上（高速生成）" },
     { val: "80", label: "80 t/s 以上（旗艦算力）" }
-  ],
-  sortOptions: [
+  ),
+  sortOptions: new Array(
     { id: "score", label: "PassMark 效能跑分" },
     { id: "ai12", label: "Gemma4 12B 速度" },
-    { id: "ai26", label: "Gemma4 26B-A4B 速度" },
+{ id: "ai26", label: "Gemma4 26B-A4B 速度" },
 { id: "ai35", label: "Qwen4 35B-A3B 速度" },
 { id: "tdp", label: "TDP 功耗瓦數" },
 { id: "cores", label: "核心數量" }
-]
+)
 };
 const state = {
 items: new Array(), filtered: new Array(), visibleCount: CONFIG.pageSize,
