@@ -1,4 +1,7 @@
 名,核心數與時脈,架構平台 / 記憶體與頻寬,代號,PCIe通道數量,L1 / L2 / L3 快取,功耗,CPU分,顯核（時脈）,顯核分數,Gemma4 12B Q4 (t/s),Gemma4 26B-A4B Q4 (t/s),Qwen4 35B-A3B Q4 (t/s)
+AMD Radeon HD 7850,amd顯卡,"個人電腦 | 2GB GDDR5
+153.6 GB/s",GCN 1.0,PCIE 3.0 x16,1x 6pin,130W,經典神卡,"1024核
+860mhz",3780,15.4 t/s (VRAM不足需分載RAM),43.9 t/s (VRAM不足需分載RAM),55.9 t/s (VRAM不足需分載RAM)
 A10G,nvidia 顯卡,"個人電腦 | 10GB VRAM
 256 GB/s",標準獨立顯卡,PCIE 4.0 x16,1x 8pin,150W,家用主流,"標準核心
 1800mhz",12000,25.6 t/s,73.1 t/s (VRAM不足需分載RAM),93.1 t/s (VRAM不足需分載RAM)
@@ -107,6 +110,15 @@ L40S,nvidia 顯卡,"伺服器 | 48GB VRAM
 L40,nvidia 顯卡,"伺服器 | 48GB VRAM
 2039 GB/s",資料中心架構,PCIE 5.0 x16,OAM/16pin,300W,Server AI卡,"Tensor核心
 1980mhz",12000,203.9 t/s,582.6 t/s,741.5 t/s
+NVIDIA GeForce GTX 1660 SUPER,nvidia 顯卡,"個人電腦 | 6GB GDDR5/6
+336 GB/s",Turing,PCIE 3.0 x16,1x 8pin,120W,經典甜品卡,"1408核
+1785mhz",12800,33.6 t/s (VRAM不足需分載RAM),96.0 t/s (VRAM不足需分載RAM),122.2 t/s (VRAM不足需分載RAM)
+Intel Arc A770,intel顯卡,"個人電腦 | 16GB GDDR6
+560 GB/s",Alchemist,PCIE 4.0 x16,1x 8pin+6pin,225W,家用主流,"32 Xe核
+2100mhz",16400,56.0 t/s,160.0 t/s,203.6 t/s (VRAM不足需分載RAM)
+NVIDIA GeForce RTX 3060 12GB,nvidia 顯卡,"個人電腦 | 12GB GDDR6
+360 GB/s",Ampere,PCIE 4.0 x16,1x 8pin,170W,經典主流,"3584核
+1777mhz",17100,36.0 t/s,102.9 t/s (VRAM不足需分載RAM),130.9 t/s (VRAM不足需分載RAM)
 H100 SXM,nvidia 顯卡,"伺服器 | 80GB VRAM
 2039 GB/s",資料中心架構,PCIE 5.0 x16,OAM/16pin,700W,Server AI卡,"Tensor核心
 1980mhz",18000,203.9 t/s,582.6 t/s,741.5 t/s
@@ -122,6 +134,57 @@ A100 SXM4 80 GB,nvidia 顯卡,"伺服器 | 80GB VRAM
 RTX 4090,nvidia 顯卡,"個人電腦 | 24GB VRAM
 1008 GB/s",Ada Lovelace,PCIE 4.0 x16,1x 16pin,450W,家用旗艦,"16384核
 2520mhz",18000,100.8 t/s,288.0 t/s,366.5 t/s
+Intel Arc B580,intel顯卡,"個人電腦 | 8GB GDDR5
+256 GB/s",Polaris,PCIE 3.0 x16,1x 8pin,185W,經典甜品卡,"2304核
+1340mhz",18200,25.6 t/s,73.1 t/s (VRAM不足需分載RAM),93.1 t/s (VRAM不足需分載RAM)
+NVIDIA GeForce RTX 5060 Ti,nvidia 顯卡,"個人電腦 | 8GB GDDR6
+256 GB/s",標準獨立顯卡,PCIE 4.0 x16,1x 8pin,150W,家用主流,"標準核心
+1800mhz",23500,25.6 t/s,73.1 t/s (VRAM不足需分載RAM),93.1 t/s (VRAM不足需分載RAM)
+AMD Radeon RX 7800 XT,amd顯卡,"個人電腦 | 16GB GDDR6
+624 GB/s",RDNA 3,PCIE 4.0 x16,2x 8pin,263W,家用中高階,"3840核
+2430mhz",24600,62.4 t/s,178.3 t/s,226.9 t/s (VRAM不足需分載RAM)
+AMD Radeon RX 6950 XT,amd顯卡,"個人電腦 | 8GB GDDR6
+256 GB/s",標準獨立顯卡,PCIE 4.0 x16,1x 8pin,150W,家用主流,"標準核心
+1800mhz",26800,25.6 t/s,73.1 t/s (VRAM不足需分載RAM),93.1 t/s (VRAM不足需分載RAM)
+AMD Radeon RX 9070,amd顯卡,"個人電腦 | 8GB GDDR6
+256 GB/s",標準獨立顯卡,PCIE 4.0 x16,1x 8pin,150W,家用主流,"標準核心
+1800mhz",27600,25.6 t/s,73.1 t/s (VRAM不足需分載RAM),93.1 t/s (VRAM不足需分載RAM)
+NVIDIA GeForce RTX 5070,nvidia 顯卡,"個人電腦 | 12GB GDDR7
+672 GB/s",Blackwell,PCIE 5.0 x16,1x 16pin,250W,家用中高階,"6144核
+2510mhz",28800,67.2 t/s,192.0 t/s (VRAM不足需分載RAM),244.4 t/s (VRAM不足需分載RAM)
+AMD Radeon RX 7900 XT,amd顯卡,"個人電腦 | 20GB GDDR6
+800 GB/s",RDNA 3,PCIE 4.0 x16,2x 8pin,300W,家用高階,"5376核
+2400mhz",29200,80.0 t/s,228.6 t/s,290.9 t/s (VRAM不足需分載RAM)
+NVIDIA GeForce RTX 3090 Ti,nvidia 顯卡,"個人電腦 | 24GB GDDR6X
+936 GB/s",Ampere,PCIE 4.0 x16,2x 8pin,350W,上代旗艦,"10496核
+1695mhz",29500,93.6 t/s,267.4 t/s,340.4 t/s
+NVIDIA GeForce RTX 4070 SUPER,nvidia 顯卡,"個人電腦 | 12GB GDDR6X
+504 GB/s",Ada Lovelace,PCIE 4.0 x16,1x 8pin/16pin,200W,家用中高階,"5888核
+2475mhz",30100,50.4 t/s,144.0 t/s (VRAM不足需分載RAM),183.3 t/s (VRAM不足需分載RAM)
+AMD Radeon RX 9070 XT,amd顯卡,"個人電腦 | 8GB GDDR6
+256 GB/s",標準獨立顯卡,PCIE 4.0 x16,1x 8pin,150W,家用主流,"標準核心
+1800mhz",31200,25.6 t/s,73.1 t/s (VRAM不足需分載RAM),93.1 t/s (VRAM不足需分載RAM)
+NVIDIA GeForce RTX 4070 Ti SUPER,nvidia 顯卡,"個人電腦 | 12GB GDDR6X
+504 GB/s",Ada Lovelace,PCIE 4.0 x16,1x 8pin/16pin,200W,家用中高階,"5888核
+2475mhz",31800,50.4 t/s,144.0 t/s (VRAM不足需分載RAM),183.3 t/s (VRAM不足需分載RAM)
+AMD Radeon RX 7900 XTX,amd顯卡,"個人電腦 | 24GB GDDR6
+960 GB/s",RDNA 3,PCIE 4.0 x16,2x 8pin,355W,家用旗艦,"6144核
+2500mhz",31900,96.0 t/s,274.3 t/s,349.1 t/s
+NVIDIA GeForce RTX 5070 Ti,nvidia 顯卡,"個人電腦 | 12GB GDDR7
+672 GB/s",Blackwell,PCIE 5.0 x16,1x 16pin,250W,家用中高階,"6144核
+2510mhz",32500,67.2 t/s,192.0 t/s (VRAM不足需分載RAM),244.4 t/s (VRAM不足需分載RAM)
+NVIDIA GeForce RTX 4080 SUPER,nvidia 顯卡,"個人電腦 | 16GB GDDR6X
+717 GB/s",Ada Lovelace,PCIE 4.0 x16,1x 16pin,320W,家用高階,"9728核
+2505mhz",34800,71.7 t/s,204.9 t/s,260.7 t/s (VRAM不足需分載RAM)
+NVIDIA GeForce RTX 5080,nvidia 顯卡,"個人電腦 | 16GB GDDR7
+960 GB/s",Blackwell,PCIE 5.0 x16,1x 16pin,360W,家用高階,"10752核
+2617mhz",36800,96.0 t/s,274.3 t/s,349.1 t/s (VRAM不足需分載RAM)
+NVIDIA GeForce RTX 4090,nvidia 顯卡,"個人電腦 | 24GB VRAM
+1008 GB/s",Ada Lovelace,PCIE 4.0 x16,1x 16pin,450W,家用旗艦,"16384核
+2520mhz",38900,100.8 t/s,288.0 t/s,366.5 t/s
+NVIDIA GeForce RTX 5090,nvidia 顯卡,"個人電腦 | 32GB GDDR7
+1792 GB/s",Blackwell,PCIE 5.0 x16,1x 16pin,575W,家用旗艦,"21760核
+2407mhz",44500,179.2 t/s,512.0 t/s,651.6 t/s
 Intel® Core™ 3 Processor 201E,"多核心
 動態加速","個人電腦 | Socket LGA1200
 46.9 GB/s",Comet / Rocket Lake,20總/16可用 (PCIe 4.0/5.0),"L1 依核心
@@ -24994,11 +25057,6 @@ ARM Cortex-A720 12 Core 2600 MHz,"12核
 L2: 依架構
 L3: 依型號",22W,6832,"Apple 10核 GPU
 1398mhz",8500,9.8 t/s,27.9 t/s,35.5 t/s
-AMD FX-9590 Eight-Core,"多核心
-動態加速","個人電腦 | Socket AM3+
-29.8 GB/s",Piledriver / Bulldozer,16總/16可用 (PCIe 2.0),"L1 依核心
-L2: 依架構
-L3: 依型號",125W,6833,無,0,2.4 t/s,6.9 t/s,8.8 t/s
 AMD Athlon Gold PRO 3150GE,"多核心
 動態加速","個人電腦 | Socket FM2+
 34.1 GB/s",Kaveri / Zen,16總/16可用 (PCIe 3.0),"L1 依核心
@@ -25157,6 +25215,11 @@ Intel Core i7-6700T @ 2.80GHz,"多核心
 L2: 依架構
 L3: 依型號",65W–125W,6971,"Intel UHD / Iris 內顯
 1500mhz",1500,6.2 t/s,17.8 t/s,22.7 t/s
+AMD FX-9590 Eight-Core,"多核心
+動態加速","個人電腦 | Socket AM3+
+29.8 GB/s",Piledriver / Bulldozer,16總/16可用 (PCIe 2.0),"L1 依核心
+L2: 依架構
+L3: 依型號",125W,6980,無,0,2.4 t/s,6.9 t/s,8.8 t/s
 Intel Xeon E5-4607 v2 @ 2.60GHz,"多核心
 動態加速","伺服器 | Socket LGA4677
 307.2 GB/s",Xeon,80總/80可用 (PCIe 5.0),"L1 依核心
@@ -50923,11 +50986,6 @@ AMD Ryzen 7 H 255,"多核心
 L2: 依架構
 L3: 依型號",65W–105W,28290,"Radeon 內顯
 2200mhz",2800,4.2 t/s,11.9 t/s,15.1 t/s
-AMD Ryzen 7 5800X3D,"多核心
-動態加速","個人電腦 | Socket AM4
-51.2 GB/s",Zen / Zen 2 / Zen 3,24總/20可用 (PCIe 4.0),"L1 依核心
-L2: 依架構
-L3: 依型號",65W–105W,28291,無,0,4.2 t/s,11.9 t/s,15.1 t/s
 Intel Xeon w3-2525,"多核心
 動態加速","伺服器 | Socket LGA4677
 307.2 GB/s",Xeon,80總/80可用 (PCIe 5.0),"L1 依核心
@@ -50939,6 +50997,11 @@ AMD Ryzen 9 7940H,"多核心
 L2: 依架構
 L3: 依型號",65W–170W,28397,"Radeon 內顯
 2200mhz",2800,6.8 t/s,19.3 t/s,24.6 t/s
+AMD Ryzen 7 5800X3D,"多核心
+動態加速","個人電腦 | Socket AM4
+51.2 GB/s",Zen / Zen 2 / Zen 3,24總/20可用 (PCIe 4.0),"L1 依核心
+L2: 依架構
+L3: 依型號",65W–105W,28400,無,0,4.2 t/s,11.9 t/s,15.1 t/s
 [Quad CPU] Intel Xeon E7-8893 v4 @ 3.20GHz,"多核心
 動態加速","伺服器 | Socket LGA4677
 307.2 GB/s",Xeon,80總/80可用 (PCIe 5.0),"L1 依核心
@@ -52823,11 +52886,6 @@ AMD EPYC 7352,"多核心
 384 GB/s",EPYC (Zen),128總/128可用 (PCIe 5.0),"L1 依核心
 L2: 依架構
 L3: 依型號",300W,39906,無,0,31.2 t/s,89.1 t/s,113.5 t/s
-AMD Ryzen 7 9800X3D,"8核/16線程
-4.7–5.2 GHz","個人電腦 | Socket AM5
-83.2 GB/s",Granite Ridge (Zen 5),28總/24可用 (PCIe 5.0),"L1 依核心
-L2: 8 MB
-L3: 96 MB",65W–170W,39910,無,0,6.8 t/s,19.3 t/s,24.6 t/s
 [Dual CPU] Intel Xeon E5-2696 v4 @ 2.20GHz,"多核心
 動態加速","伺服器 | Socket LGA4677
 307.2 GB/s",Xeon,80總/80可用 (PCIe 5.0),"L1 依核心
@@ -52902,6 +52960,11 @@ L3: 依型號",65W–125W,40410,無,0,6.2 t/s,17.8 t/s,22.7 t/s
 307.2 GB/s",Xeon,80總/80可用 (PCIe 5.0),"L1 依核心
 L2: 依架構
 L3: 依型號",225W,40414,無,0,25.0 t/s,71.3 t/s,90.8 t/s
+AMD Ryzen 7 9800X3D,"8核/16線程
+4.7–5.2 GHz","個人電腦 | Socket AM5
+83.2 GB/s",Granite Ridge (Zen 5),28總/24可用 (PCIe 5.0),"L1 依核心
+L2: 8 MB
+L3: 96 MB",65W–170W,40500,無,0,6.8 t/s,19.3 t/s,24.6 t/s
 Intel Core Ultra 5 235HX,"多核心
 動態加速","移動平台 | BGA 筆電封裝
 102.4 GB/s",Arrow / Meteor Lake,24總/20可用 (PCIe 5.0),"L1 依核心
@@ -54325,12 +54388,6 @@ Intel Xeon Gold 6348 @ 2.60GHz,"多核心
 307.2 GB/s",Xeon,80總/80可用 (PCIe 5.0),"L1 依核心
 L2: 依架構
 L3: 依型號",225W,51843,無,0,25.0 t/s,71.3 t/s,90.8 t/s
-Intel Core i7-14700K,"多核心
-動態加速","個人電腦 | Socket LGA1700
-76.8 GB/s",Alder / Raptor Lake,20總/16可用 (PCIe 4.0/5.0),"L1 依核心
-L2: 依架構
-L3: 依型號",65W–125W,51884,"Intel UHD / Iris 內顯
-1500mhz",1500,6.2 t/s,17.8 t/s,22.7 t/s
 Intel Core i7-14700KF,"多核心
 動態加速","個人電腦 | Socket LGA1700
 76.8 GB/s",Alder / Raptor Lake,20總/16可用 (PCIe 4.0/5.0),"L1 依核心
@@ -54478,6 +54535,12 @@ L3: 依型號",225W,53344,無,0,25.0 t/s,71.3 t/s,90.8 t/s
 307.2 GB/s",Xeon,80總/80可用 (PCIe 5.0),"L1 依核心
 L2: 依架構
 L3: 依型號",225W,53398,無,0,25.0 t/s,71.3 t/s,90.8 t/s
+Intel Core i7-14700K,"多核心
+動態加速","個人電腦 | Socket LGA1700
+76.8 GB/s",Alder / Raptor Lake,20總/16可用 (PCIe 4.0/5.0),"L1 依核心
+L2: 依架構
+L3: 依型號",65W–125W,53400,"Intel UHD / Iris 內顯
+1500mhz",1500,6.2 t/s,17.8 t/s,22.7 t/s
 [Quad CPU] Intel Xeon E5-4667 v4 @ 2.20GHz,"多核心
 動態加速","伺服器 | Socket LGA4677
 307.2 GB/s",Xeon,80總/80可用 (PCIe 5.0),"L1 依核心
@@ -54876,12 +54939,6 @@ AMD EPYC 4584PX,"多核心
 384 GB/s",EPYC (Zen),128總/128可用 (PCIe 5.0),"L1 依核心
 L2: 依架構
 L3: 依型號",300W,58117,無,0,31.2 t/s,89.1 t/s,113.5 t/s
-Intel Core i9-14900K,"多核心
-動態加速","個人電腦 | Socket LGA1700
-76.8 GB/s",Alder / Raptor Lake,20總/16可用 (PCIe 4.0/5.0),"L1 依核心
-L2: 依架構
-L3: 依型號",65W–125W,58139,"Intel UHD / Iris 內顯
-1500mhz",1500,6.2 t/s,17.8 t/s,22.7 t/s
 Intel Core Ultra 7 265KF,"多核心
 動態加速","個人電腦 | Socket LGA1851
 102.4 GB/s",Arrow / Meteor Lake,24總/20可用 (PCIe 5.0),"L1 依核心
@@ -54893,12 +54950,6 @@ Intel Xeon Gold 6442Y,"多核心
 307.2 GB/s",Xeon,80總/80可用 (PCIe 5.0),"L1 依核心
 L2: 依架構
 L3: 依型號",225W,58534,無,0,25.0 t/s,71.3 t/s,90.8 t/s
-Intel Core Ultra 7 265K,"多核心
-動態加速","個人電腦 | Socket LGA1851
-102.4 GB/s",Arrow / Meteor Lake,24總/20可用 (PCIe 5.0),"L1 依核心
-L2: 依架構
-L3: 依型號",28W–125W,58564,"Intel Arc 內顯
-2000mhz",3200,8.3 t/s,23.8 t/s,30.3 t/s
 Intel Xeon W-3375 @ 2.50GHz,"多核心
 動態加速","伺服器 | Socket LGA4677
 307.2 GB/s",Xeon,80總/80可用 (PCIe 5.0),"L1 依核心
@@ -54924,6 +54975,12 @@ AMD EPYC 7513,"多核心
 384 GB/s",EPYC (Zen),128總/128可用 (PCIe 5.0),"L1 依核心
 L2: 依架構
 L3: 依型號",300W,58964,無,0,31.2 t/s,89.1 t/s,113.5 t/s
+Intel Core Ultra 7 265K,"多核心
+動態加速","個人電腦 | Socket LGA1851
+102.4 GB/s",Arrow / Meteor Lake,24總/20可用 (PCIe 5.0),"L1 依核心
+L2: 依架構
+L3: 依型號",28W–125W,59200,"Intel Arc 內顯
+2000mhz",3200,8.3 t/s,23.8 t/s,30.3 t/s
 [Dual CPU] Intel Xeon Gold 6278C @ 2.60GHz,"多核心
 動態加速","伺服器 | Socket LGA4677
 307.2 GB/s",Xeon,80總/80可用 (PCIe 5.0),"L1 依核心
@@ -54975,6 +55032,12 @@ L3: 依型號",225W,60144,無,0,25.0 t/s,71.3 t/s,90.8 t/s
 307.2 GB/s",Xeon,80總/80可用 (PCIe 5.0),"L1 依核心
 L2: 依架構
 L3: 依型號",225W,60188,無,0,25.0 t/s,71.3 t/s,90.8 t/s
+Intel Core i9-14900K,"多核心
+動態加速","個人電腦 | Socket LGA1700
+76.8 GB/s",Alder / Raptor Lake,20總/16可用 (PCIe 4.0/5.0),"L1 依核心
+L2: 依架構
+L3: 依型號",65W–125W,60200,"Intel UHD / Iris 內顯
+1500mhz",1500,6.2 t/s,17.8 t/s,22.7 t/s
 [Dual CPU] Intel Xeon Gold 6330 @ 2.00GHz,"多核心
 動態加速","伺服器 | Socket LGA4677
 307.2 GB/s",Xeon,80總/80可用 (PCIe 5.0),"L1 依核心
@@ -55093,11 +55156,6 @@ AMD Ryzen 9 9955HX3D,"多核心
 L2: 依架構
 L3: 依型號",65W–170W,62135,"Radeon 內顯
 2200mhz",2800,6.8 t/s,19.3 t/s,24.6 t/s
-AMD Ryzen 9 7950X3D,"多核心
-動態加速","個人電腦 | Socket AM5
-83.2 GB/s",Zen 4 / Zen 5,28總/24可用 (PCIe 5.0),"L1 依核心
-L2: 依架構
-L3: 依型號",65W–170W,62304,無,0,6.8 t/s,19.3 t/s,24.6 t/s
 Intel Xeon Platinum 8380 @ 2.30GHz,"多核心
 動態加速","伺服器 | Socket LGA4677
 307.2 GB/s",Xeon,80總/80可用 (PCIe 5.0),"L1 依核心
@@ -55283,6 +55341,11 @@ AMD Ryzen Threadripper PRO 3975WX,"多核心
 256 GB/s",Threadripper,128總/120可用 (PCIe 5.0),"L1 依核心
 L2: 依架構
 L3: 依型號",280W,62452,無,0,20.8 t/s,59.4 t/s,75.6 t/s
+AMD Ryzen 9 7950X3D,"多核心
+動態加速","個人電腦 | Socket AM5
+83.2 GB/s",Zen 4 / Zen 5,28總/24可用 (PCIe 5.0),"L1 依核心
+L2: 依架構
+L3: 依型號",65W–170W,62500,無,0,6.8 t/s,19.3 t/s,24.6 t/s
 Hygon C86-4G (OPN:7490),"多核心
 動態加速","個人電腦 | 標準插槽
 32.0 GB/s",x86 經典架構,16總/16可用 (PCIe 3.0),"L1 依核心
@@ -55458,11 +55521,6 @@ AMD EPYC 9334,"多核心
 384 GB/s",EPYC (Zen),128總/128可用 (PCIe 5.0),"L1 依核心
 L2: 依架構
 L3: 依型號",300W,65568,無,0,31.2 t/s,89.1 t/s,113.5 t/s
-AMD Ryzen 9 9950X,"16核/32線程
-4.3–5.7 GHz","個人電腦 | Socket AM5
-83.2 GB/s",Granite Ridge (Zen 5),28總/24可用 (PCIe 5.0),"L1 依核心
-L2: 16 MB
-L3: 64 MB",65W–170W,65676,無,0,6.8 t/s,19.3 t/s,24.6 t/s
 AMD EPYC 9335,"多核心
 動態加速","伺服器 | Socket SP5/SP3
 384 GB/s",EPYC (Zen),128總/128可用 (PCIe 5.0),"L1 依核心
@@ -55503,17 +55561,16 @@ Intel Xeon 6521P,"多核心
 307.2 GB/s",Xeon,80總/80可用 (PCIe 5.0),"L1 依核心
 L2: 依架構
 L3: 依型號",225W,66657,無,0,25.0 t/s,71.3 t/s,90.8 t/s
+AMD Ryzen 9 9950X,"16核/32線程
+4.3–5.7 GHz","個人電腦 | Socket AM5
+83.2 GB/s",Granite Ridge (Zen 5),28總/24可用 (PCIe 5.0),"L1 依核心
+L2: 16 MB
+L3: 64 MB",65W–170W,66800,無,0,6.8 t/s,19.3 t/s,24.6 t/s
 [Dual CPU] Intel Xeon Platinum 8275CL @ 3.00GHz,"多核心
 動態加速","伺服器 | Socket LGA4677
 307.2 GB/s",Xeon,80總/80可用 (PCIe 5.0),"L1 依核心
 L2: 依架構
 L3: 依型號",225W,66812,無,0,25.0 t/s,71.3 t/s,90.8 t/s
-Intel Core Ultra 9 285K,"24核/24線程
-3.7–5.7 GHz","個人電腦 | Socket LGA1851
-102.4 GB/s",Arrow Lake,24總/20可用 (PCIe 5.0),"L1 依核心
-L2: 40 MB
-L3: 36 MB",28W–125W,67225,"Intel Arc 內顯
-2000mhz",3200,8.3 t/s,23.8 t/s,30.3 t/s
 [Dual CPU] Intel Xeon Gold 6526Y,"多核心
 動態加速","伺服器 | Socket LGA4677
 307.2 GB/s",Xeon,80總/80可用 (PCIe 5.0),"L1 依核心
@@ -55529,6 +55586,12 @@ Intel Xeon w7-3555,"多核心
 307.2 GB/s",Xeon,80總/80可用 (PCIe 5.0),"L1 依核心
 L2: 依架構
 L3: 依型號",225W,67754,無,0,25.0 t/s,71.3 t/s,90.8 t/s
+Intel Core Ultra 9 285K,"24核/24線程
+3.7–5.7 GHz","個人電腦 | Socket LGA1851
+102.4 GB/s",Arrow Lake,24總/20可用 (PCIe 5.0),"L1 依核心
+L2: 40 MB
+L3: 36 MB",28W–125W,67900,"Intel Arc 內顯
+2000mhz",3200,8.3 t/s,23.8 t/s,30.3 t/s
 [Dual CPU] AMD EPYC 7313,"多核心
 動態加速","伺服器 | Socket SP5/SP3
 384 GB/s",EPYC (Zen),128總/128可用 (PCIe 5.0),"L1 依核心
