@@ -273,6 +273,7 @@ function extractNum(str) {
 
 function detectBrand(name, col1) {
   const text = (name + " " + col1).toLowerCase();
+  if (text.includes("apple") || text.includes("arm ")) return "Apple";
   if (text.includes("amd") || text.includes("ryzen") || text.includes("epyc") || text.includes("threadripper") || text.includes("radeon") || text.includes("instinct") || text.includes("phenom") || text.includes("athlon") || text.includes("fx-")) return "AMD";
   if (text.includes("nvidia") || text.includes("rtx") || text.includes("gtx") || text.includes("quadro") || text.includes("tesla") || text.includes("h100") || text.includes("a100")) return "NVIDIA";
   if (text.includes("intel") || text.includes("core ") || text.includes("xeon") || text.includes("pentium") || text.includes("celeron") || text.includes("arc ")) return "INTEL";
