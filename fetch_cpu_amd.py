@@ -45,6 +45,17 @@ def run():
                 merge_item(store, norm_key(mname), {"name": mname, "cores": cores, "threads": m_ct.group(2) if m_ct else "", "ccd": calc_ccd(mname, "", cores), "baseclock": f"{m_clk[0]} GHz" if len(m_clk) >= 1 else "", "boostclock": f"{m_clk[1]} GHz" if len(m_clk) >= 2 else "", "l3cache": m_l3.group(1) if m_l3 else "", "socket": m_sock.group(1) if m_sock else "", "tdp": m_tdp.group(1) if m_tdp else "", "igpu": ig_wp, "memorytype": m_ddr.group(1).upper() if m_ddr else "", "memoryspeed": f"{spd} MT/s" if spd > 0 else "", "bandwidth": bw}, source="Wikipedia")
         except Exception: pass
 
+    sock_max = {}
+    for it in store.values():
+        sk, spd = it.get("socket", ""), int(re.sub(r'[^\d]', '', it.get("memoryspeed", "")) or 0)
+        if sk and spd > sock_max.get(sk, 0): sock_max[sk] = spd
+    for it in store.values():
+        sk = it.get("socket", "")
+        if not it.get("bandwidth") and sk in sock_max and sock_max[sk] > 0:
+            ch = 12 if "SP5" in sk else (8 if any(x in sk for x in ["SP3", "SP6", "sTR5", "sTRX4"]) else 2)
+            it["memoryspeed"] = f"{sock_max[sk]} MT/s"
+            it["bandwidth"] = f"{(ch * sock_max[sk] * 8 / 1000.0):.1f}"
+
     with open("cache_cpu_amd.json", "w", encoding="utf-8") as f: json.dump(list(store.values()), f, ensure_ascii=False, indent=2)
     print(f"cache_cpu_amd.json 雙源合成完成: {len(store)} 筆")
 
