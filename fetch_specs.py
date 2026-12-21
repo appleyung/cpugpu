@@ -1,36 +1,123 @@
 import urllib.request, urllib.parse, json, csv, io, os, re
 
 CACHE_FILE = "cache_specs.json"
-HEADERS = {"User-Agent": "SiliconBenchBot/1.0 (https://github.com)"}
+HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) SiliconBench/2.0"}
+
+CPU_SOURCES = [
+    "https://githubusercontent.com",
+    "https://githubusercontent.com",
+    "https://githubusercontent.com",
+]
+
+GPU_SOURCES = [
+    "https://githubusercontent.com",
+    "https://githubusercontent.com",
+]
 
 def norm_key(s):
-    x = re.sub(r'\s+0\s*mhz\b', '', str(s).lower().split("@")[0])
+    x = re.sub(r'\s+0\s*mhz\b', '', str(s or "").lower().split("@")[0])
     for w in ["amd", "intel", "nvidia", "geforce", "radeon", "processor", "with", "graphics", "apu", "cpu", "gpu", "(r)", "(tm)", "®", "™"]:
         x = x.replace(w, " ")
     return re.sub(r'[^a-z0-9]+', '', x)
 
-def fetch_json(url):
+def fetch_text(url):
     req = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=45) as resp:
-        return json.loads(resp.read().decode("utf-8", errors="ignore"))
-
-def fetch_csv(url):
-    req = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=45) as resp:
-        return list(csv.DictReader(io.StringIO(resp.read().decode("utf-8", errors="ignore"))))
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        return resp.read().decode("utf-8", errors="ignore")
 
 def merge_item(store, key, item):
-    if not key: return
+    if not key:
+        return
     if key not in store:
-        store[key] = item
+        store[key] = {k: v for k, v in item.items() if v not in [None, "", "null", "N/A", "-"]}
     else:
         for k, v in item.items():
-            if v and not store[key].get(k):
+            if v not in [None, "", "null", "N/A", "-"] and not store[key].get(k):
                 store[key][k] = v
+
+def pick(row, *keys):
+    low_map = {re.sub(r'[^a-z0-9]+', '', str(k).lower()): v for k, v in row.items() if k}
+    for kw in keys:
+        ck = re.sub(r'[^a-z0-9]+', '', kw.lower())
+        if ck in low_map and str(low_map[ck]).strip() not in ["", "None", "null", "N/A", "-"]:
+            return str(low_map[ck]).strip()
+    return ""
+
+def parse_cpu_sources(cpu_store):
+    for url in CPU_SOURCES:
+        try:
+            rows = list(csv.DictReader(io.StringIO(fetch_text(url))))
+            for r in rows:
+                name = pick(r, "name", "model", "processorname", "cpuname", "productname")
+                if not name:
+                    continue
+                k = norm_key(name)
+                cores = pick(r, "cores", "totalcores", "numcores", "cpucores")
+                threads = pick(r, "threads", "totalthreads", "numthreads")
+                bclk = pick(r, "baseclock", "processorbasefrequency", "basefrequency", "clock")
+                mclk = pick(r, "boostclock", "maxturbofrequency", "maxboostclock", "turboclock")
+                l2 = pick(r, "l2cache", "totall2cache", "l2")
+                l3 = pick(r, "l3cache", "totall3cache", "cache", "l3")
+                tdp = pick(r, "tdp", "processorbasepower", "defaulttdp", "thermaldesignpower")
+                sock = pick(r, "socket", "cpusocket", "socketsupported", "package")
+                arch = pick(r, "codename", "microarchitecture", "architecture", "family")
+                pcie = pick(r, "pcie", "pciexpressrevision", "maxpciexpresslanes", "pcielanes")
+                igpu = pick(r, "graphics", "processographics", "integratedgraphics", "igpu", "graphicsmodel")
+                mem_ch = pick(r, "memorychannels", "maxmemorychannels")
+                mem_spd = pick(r, "memoryspeed", "maxmemoryspeed", "memorytype")
+                bw = ""
+                if mem_ch and mem_spd:
+                    ch_m = re.search(r'\d+', mem_ch)
+                    spd_m = re.search(r'\d{3,5}', mem_spd)
+                    if ch_m and spd_m:
+                        bw = f"{(int(ch_m.group(0)) * int(spd_m.group(0)) * 8 / 1000.0):.1f}"
+                merge_item(cpu_store, k, {
+                    "name": name, "cores": cores, "threads": threads,
+                    "baseclock": bclk, "boostclock": mclk, "l2cache": l2, "l3cache": l3,
+                    "tdp": tdp, "socket": sock, "codename": arch, "pcie": pcie,
+                    "igpu": igpu, "bandwidth": bw
+                })
+            print(f"CPU 來源同步成功: {url.split('/')[-1]} (累計 {len(cpu_store)} 筆)")
+        except Exception as e:
+            print(f"CPU 來源略過: {url.split('/')[-1]} ({e})")
+
+def parse_gpu_sources(gpu_store):
+    for url in GPU_SOURCES:
+        try:
+            data = json.loads(fetch_text(url))
+            items = data if isinstance(data, list) else data.get("gpus", list(data.values()))
+            for r in items:
+                if not isinstance(r, dict):
+                    continue
+                name = pick(r, "name", "model", "gpuname")
+                if not name:
+                    continue
+                k = norm_key(name)
+                vram = pick(r, "memorysizegb", "memorysize", "vram")
+                mtype = pick(r, "memorytype", "memtype")
+                mbus = pick(r, "memorybusbits", "memorybus", "buswidth")
+                bw = pick(r, "memorybandwidthgbs", "memorybandwidth", "bandwidth")
+                shaders = pick(r, "shadingunits", "shaders", "cudacores")
+                bclk = pick(r, "boostclockmhz", "boostclock", "baseclockmhz", "baseclock")
+                cclk_str = f"{shaders} 核心 @ {bclk} MHz" if (shaders and bclk) else (f"{shaders} 核心" if shaders else (f"{bclk} MHz" if bclk else ""))
+                arch = pick(r, "architecture", "codename", "gpuname")
+                pcie = pick(r, "businterface", "pcie", "interface")
+                plug = pick(r, "powerconnectors", "powerconnector", "connectors")
+                tdp = pick(r, "thermaldesignpowerw", "tdp", "boardpower")
+                gen = pick(r, "generation", "category", "tier")
+                vram_disp = f"{vram}GB {mtype} ({mbus}-bit)".strip() if (vram and mbus) else vram
+                merge_item(gpu_store, k, {
+                    "name": name, "vram": vram, "memorytype": f"{mtype} ({mbus}-bit)" if mbus else mtype,
+                    "bandwidth": bw, "shaders": cclk_str, "codename": arch,
+                    "pcie": pcie, "powerconnector": plug, "tdp": tdp, "tier": gen
+                })
+            print(f"GPU 來源同步成功: {url.split('/')[-1]} (累計 {len(gpu_store)} 筆)")
+        except Exception as e:
+            print(f"GPU 來源略過: {url.split('/')[-1]} ({e})")
 
 def fetch_wikidata_specs(cpu_store, gpu_store):
     sparql = """
-    SELECT ?itemLabel ?cores ?threads ?clock ?boost ?tdp ?socketLabel ?archLabel ?vram WHERE {
+    SELECT ?itemLabel ?cores ?clock ?tdp ?socketLabel ?archLabel ?vram WHERE {
       { ?item wdt:P31/wdt:P279* wd:Q5300. } UNION { ?item wdt:P31/wdt:P279* wd:Q183484. }
       OPTIONAL { ?item wdt:P1141 ?cores. }
       OPTIONAL { ?item wdt:P2144 ?clock. }
@@ -41,70 +128,42 @@ def fetch_wikidata_specs(cpu_store, gpu_store):
       SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
     } LIMIT 4000
     """
-    wd_base = "".join(map(chr, [104,116,116,112,115,58,47,47,113,117,101,114,121,46,119,105,107,105,100,97,116,97,46,111,114,103,47,115,112,97,114,113,108,63,102,111,114,109,97,116,61,106,115,111,110,38,113,117,101,114,121,61]))
-    url = wd_base + urllib.parse.quote(sparql)
-    for b in res.get("results", {}).get("bindings", []):
-        name = b.get("itemLabel", {}).get("value", "")
-        if not name or name.startswith("Q"): continue
-        k = norm_key(name)
-        vram = b.get("vram", {}).get("value", "")
-        if vram or any(w in name.lower() for w in ["geforce", "radeon", "rtx", "gtx", "arc "]):
-            merge_item(gpu_store, k, {"name": name, "vram": vram, "tdp": b.get("tdp", {}).get("value", ""), "codename": b.get("archLabel", {}).get("value", "")})
-        else:
-            clk = b.get("clock", {}).get("value", "")
-            merge_item(cpu_store, k, {"name": name, "cores": b.get("cores", {}).get("value", ""), "baseclock": f"{clk} GHz" if clk else "", "tdp": b.get("tdp", {}).get("value", ""), "socket": b.get("socketLabel", {}).get("value", ""), "codename": b.get("archLabel", {}).get("value", "")})
-import urllib.request, urllib.parse, json, csv, io, os, re
+    try:
+        url = "https://wikidata.org" + urllib.parse.quote(sparql)
+        res = json.loads(fetch_text(url))
+        for b in res.get("results", {}).get("bindings", []):
+            name = b.get("itemLabel", {}).get("value", "")
+            if not name or name.startswith("Q"):
+                continue
+            k = norm_key(name)
+            vram = b.get("vram", {}).get("value", "")
+            if vram or any(w in name.lower() for w in ["geforce", "radeon", "rtx", "gtx", "arc "]):
+                merge_item(gpu_store, k, {"name": name, "vram": vram, "tdp": b.get("tdp", {}).get("value", ""), "codename": b.get("archLabel", {}).get("value", "")})
+            else:
+                clk = b.get("clock", {}).get("value", "")
+                merge_item(cpu_store, k, {"name": name, "cores": b.get("cores", {}).get("value", ""), "baseclock": f"{clk} GHz" if clk else "", "tdp": b.get("tdp", {}).get("value", ""), "socket": b.get("socketLabel", {}).get("value", ""), "codename": b.get("archLabel", {}).get("value", "")})
+        print("Wikidata SPARQL 互補完成")
+    except Exception as e:
+        print(f"Wikidata 略過: {e}")
 
-CACHE_FILE = "cache_specs.json"
-HEADERS = {"User-Agent": "SiliconBenchBot/1.0 (https://github.com)"}
+def run_fetch():
+    cpu_store, gpu_store = {}, {}
+    if os.path.exists(CACHE_FILE):
+        try:
+            old = json.load(open(CACHE_FILE, "r", encoding="utf-8"))
+            for r in old.get("cpu", []):
+                merge_item(cpu_store, norm_key(r.get("name", "")), r)
+            for r in old.get("gpu", []):
+                merge_item(gpu_store, norm_key(r.get("name", "")), r)
+        except Exception:
+            pass
+    parse_cpu_sources(cpu_store)
+    parse_gpu_sources(gpu_store)
+    fetch_wikidata_specs(cpu_store, gpu_store)
+    out = {"cpu": list(cpu_store.values()), "gpu": list(gpu_store.values())}
+    with open(CACHE_FILE, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=2)
+    print(f"cache_specs.json 寫入完成：CPU {len(out['cpu'])} 筆 / GPU {len(out['gpu'])} 筆")
 
-def norm_key(s):
-    x = re.sub(r'\s+0\s*mhz\b', '', str(s).lower().split("@")[0])
-    for w in ["amd", "intel", "nvidia", "geforce", "radeon", "processor", "with", "graphics", "apu", "cpu", "gpu", "(r)", "(tm)", "®", "™"]:
-        x = x.replace(w, " ")
-    return re.sub(r'[^a-z0-9]+', '', x)
-
-def fetch_json(url):
-    req = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=45) as resp:
-        return json.loads(resp.read().decode("utf-8", errors="ignore"))
-
-def fetch_csv(url):
-    req = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=45) as resp:
-        return list(csv.DictReader(io.StringIO(resp.read().decode("utf-8", errors="ignore"))))
-
-def merge_item(store, key, item):
-    if not key: return
-    if key not in store:
-        store[key] = item
-    else:
-        for k, v in item.items():
-            if v and not store[key].get(k):
-                store[key][k] = v
-
-def fetch_wikidata_specs(cpu_store, gpu_store):
-    sparql = """
-    SELECT ?itemLabel ?cores ?threads ?clock ?boost ?tdp ?socketLabel ?archLabel ?vram WHERE {
-      { ?item wdt:P31/wdt:P279* wd:Q5300. } UNION { ?item wdt:P31/wdt:P279* wd:Q183484. }
-      OPTIONAL { ?item wdt:P1141 ?cores. }
-      OPTIONAL { ?item wdt:P2144 ?clock. }
-      OPTIONAL { ?item wdt:P7316 ?tdp. }
-      OPTIONAL { ?item wdt:P1041 ?socket. }
-      OPTIONAL { ?item wdt:P279 ?arch. }
-      OPTIONAL { ?item wdt:P2928 ?vram. }
-      SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
-    } LIMIT 4000
-    """
-    url = "https://wikidata.org" + urllib.parse.quote(sparql)
-    res = fetch_json(url)
-    for b in res.get("results", {}).get("bindings", []):
-        name = b.get("itemLabel", {}).get("value", "")
-        if not name or name.startswith("Q"): continue
-        k = norm_key(name)
-        vram = b.get("vram", {}).get("value", "")
-        if vram or any(w in name.lower() for w in ["geforce", "radeon", "rtx", "gtx", "arc "]):
-            merge_item(gpu_store, k, {"name": name, "vram": vram, "tdp": b.get("tdp", {}).get("value", ""), "codename": b.get("archLabel", {}).get("value", "")})
-        else:
-            clk = b.get("clock", {}).get("value", "")
-            merge_item(cpu_store, k, {"name": name, "cores": b.get("cores", {}).get("value", ""), "baseclock": f"{clk} GHz" if clk else "", "tdp": b.get("tdp", {}).get("value", ""), "socket": b.get("socketLabel", {}).get("value", ""), "codename": b.get("archLabel", {}).get("value", "")})
+if __name__ == "__main__":
+    run_fetch()
