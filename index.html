@@ -137,8 +137,8 @@ function renderCards() {
     top.append(left, cmpBtn);
     const mBox = el("div", "metrics-box"), m1 = el("div"), m2 = el("div"), g3d = extractNum(item.cols.at(13));
     m1.append(el("div", "metric-lbl", item.type === "CPU" ? "核心數與時脈" : "顯卡定位"), el("div", "metric-val", item.cols.at(3) || "-"));
-    m2.append(el("div", "metric-lbl", "PassMark 效能跑分"), el("div", "metric-val", item.score.toLocaleString()));
-    if (item.type === "CPU" && g3d > 0) { const igSub = el("div", "metric-lbl", "顯核：" + g3d.toLocaleString() + " 分"); igSub.style.marginTop = "4px"; m2.appendChild(igSub); }
+    m2.append(el("div", "metric-lbl", item.type === "CPU" ? "PassMark CPU 分數" : "PassMark GPU 分數"), el("div", "metric-val", item.score.toLocaleString()));
+    if (item.type === "CPU" && g3d > 0) { const igSub = el("div", "metric-lbl", "顯核 G3D 分數：" + g3d.toLocaleString() + " 分"); igSub.style.marginTop = "4px"; m2.appendChild(igSub); }
     mBox.append(m1, m2);
     const tags = el("div", "meta-tags"), memL = String(item.cols.at(6) || "").split("\n");
     if (item.cols.at(4) && item.cols.at(4) !== "-") tags.appendChild(el("span", "meta-tag", "模組: " + item.cols.at(4)));
