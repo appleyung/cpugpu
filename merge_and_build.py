@@ -67,7 +67,6 @@ def infer_gpu_meta(name):
     n = name.lower()
     brand = "nvidia 顯卡" if any(k in n for k in ["rtx", "gtx", "gt ", "quadro", "tesla", "a100", "a40", "h100", "h200", "l40"]) else (
             "amd顯卡" if any(k in n for k in ["radeon", "rx ", "instinct", "vega"]) else "intel顯卡")
-    
     GPU_TABLE = [
         ("5090", "PCIE 5.0 x16", "32GB GDDR7\n1792 GB/s", "Blackwell", "1x 16pin (12V-2x6)", "575W", "家用桌面旗艦", "21760核(CUDA)\n2407mhz", 32, 1792.0),
         ("5080", "PCIE 5.0 x16", "16GB GDDR7\n960 GB/s", "Blackwell", "1x 16pin (12V-2x6)", "360W", "家用桌面高階", "10752核(CUDA)\n2617mhz", 16, 960.0),
@@ -82,28 +81,24 @@ def infer_gpu_meta(name):
         ("3090", "PCIE 4.0 x16", "24GB GDDR6X\n936 GB/s", "Ampere", "2x 8pin", "350W", "家用桌面旗艦", "10496核(CUDA)\n1695mhz", 24, 936.0),
         ("3080", "PCIE 4.0 x16", "10GB GDDR6X\n760 GB/s", "Ampere", "2x 8pin", "320W", "家用桌面高階", "8704核(CUDA)\n1710mhz", 10, 760.0),
         ("3070", "PCIE 4.0 x16", "8GB GDDR6\n448 GB/s", "Ampere", "1x 8pin", "220W", "家用桌面中階", "5888核(CUDA)\n1725mhz", 8, 448.0),
-        ("3060 ti", "PCIE 4.0 x16", "8GB GDDR6\n448 GB/s", "Ampere", "1x 8pin", "200W", "家用桌面主流", "4864核(CUDA)\n1665mhz", 8, 448.0),
         ("3060", "PCIE 4.0 x16", "12GB GDDR6\n360 GB/s", "Ampere", "1x 8pin", "170W", "家用桌面主流", "3584核(CUDA)\n1777mhz", 12, 360.0),
         ("h100", "PCIE 5.0 x16 / SXM5", "80GB HBM3\n3350 GB/s", "Hopper", "OAM模組 / 16pin", "700W", "Server AI/運算卡", "16896核(CUDA)\n1980mhz", 80, 3350.0),
         ("a100", "PCIE 4.0 x16 / SXM4", "80GB HBM2e\n2039 GB/s", "Ampere", "OAM模組 / 8pin", "400W", "Server AI/運算卡", "6912核(CUDA)\n1410mhz", 80, 2039.0),
         ("9070 xt", "PCIE 5.0 x16", "16GB GDDR6\n640 GB/s", "RDNA 4", "2x 8pin", "304W", "家用桌面中高階", "4096核(SP)\n2970mhz", 16, 640.0),
         ("9070", "PCIE 5.0 x16", "16GB GDDR6\n640 GB/s", "RDNA 4", "2x 8pin", "220W", "家用桌面中階", "3584核(SP)\n2520mhz", 16, 640.0),
         ("7900 xtx", "PCIE 4.0 x16", "24GB GDDR6\n960 GB/s", "RDNA 3", "2x 8pin", "355W", "家用桌面旗艦", "6144核(SP)\n2500mhz", 24, 960.0),
-        ("7900 xt", "PCIE 4.0 x16", "20GB GDDR6\n800 GB/s", "RDNA 3", "2x 8pin", "315W", "家用桌面高階", "5376核(SP)\n2400mhz", 20, 800.0),
         ("7800 xt", "PCIE 4.0 x16", "16GB GDDR6\n624 GB/s", "RDNA 3", "2x 8pin", "263W", "家用桌面中階", "3840核(SP)\n2430mhz", 16, 624.0),
-        ("6800 xt", "PCIE 4.0 x16", "16GB GDDR6\n512 GB/s", "RDNA 2", "2x 8pin", "300W", "家用桌面高階", "4608核(SP)\n2250mhz", 16, 512.0),
         ("b580", "PCIE 4.0 x8", "12GB GDDR6\n456 GB/s", "Battlemage (Xe2)", "1x 8pin", "190W", "家用桌面主流", "20 Xe2核\n2670mhz", 12, 456.0),
         ("a770", "PCIE 4.0 x16", "16GB GDDR6\n560 GB/s", "Alchemist (Xe)", "8pin + 6pin", "225W", "家用桌面主流", "32 Xe核\n2100mhz", 16, 560.0)
     ]
-
     if "laptop" not in n and "mobile" not in n:
         for key, pcie, mem, arch, plug, tdp, tier, cores_clk, vram, bw in GPU_TABLE:
             if key in n:
                 return pcie, mem, arch, brand, plug, tdp, tier, cores_clk, vram, bw
-
     if "laptop" in n or "mobile" in n or n.endswith("m"):
         return "PCIE 4.0 x8", "8GB GDDR6\n256 GB/s", "行動版架構", brand, "Notebook內建", "115W", "Notebook主流", "多核心架構\n1800mhz", 8, 256.0
     return "PCIE 4.0 x16", "8GB GDDR6\n256 GB/s", "標準架構", brand, "1x 8pin", "150W", "家用桌面入門/主流", "標準核心配置\n1700mhz", 8, 256.0
+
 def calc_ai_cpu(bw):
     return f"{(bw * 0.65 / 8.0):.1f} t/s", f"{(bw * 0.65 / 2.8):.1f} t/s", f"{(bw * 0.65 / 2.2):.1f} t/s"
 
@@ -119,7 +114,6 @@ def main():
     if os.path.exists(PASSMARK_FILE):
         with open(PASSMARK_FILE, "r", encoding="utf-8") as f:
             pm_data = json.load(f)
-
     specs_data = {"cpu": list(), "gpu": list()}
     if os.path.exists(SPECS_FILE):
         with open(SPECS_FILE, "r", encoding="utf-8") as f:
@@ -145,78 +139,63 @@ def main():
     for name, score in pm_data.get("cpu", {}).items():
         sp = cpu_spec_map.get(normalize_name(name), {})
         col_pcie, col_mem, col_c, col_f, col_h, col_i, bw = infer_cpu_meta(name)
-
         cores_raw = get_val(sp, ["cores", "numcores", "totalcores"])
         threads_raw = get_val(sp, ["threads", "numthreads"])
         base_clk = get_val(sp, ["baseclock", "clock", "frequency"])
         boost_clk = get_val(sp, ["boostclock", "turboclock", "maxclock"])
-
         c_num = re.sub(r'[^\d]', '', cores_raw)
         t_num = re.sub(r'[^\d]', '', threads_raw)
         core_str = f"{c_num}核/{t_num}線程" if (c_num and t_num) else (f"{c_num}核" if c_num else "多核心")
         clk_str = f"{base_clk}–{boost_clk}" if (base_clk and boost_clk) else (boost_clk or base_clk or "動態加速")
         col_cores = f"{core_str}\n{clk_str}"
-
         l2 = get_val(sp, ["l2cache", "l2"])
         l3 = get_val(sp, ["l3cache", "l3", "cache"])
         col_cache = f"L1 依核心配置\nL2: {l2 or '依架構'}\nL3: {l3 or '依型號'}"
-
         tdp_raw = get_val(sp, ["tdp", "power"])
         if tdp_raw:
             tdp_digits = re.sub(r'[^\d.]', '', tdp_raw)
             if tdp_digits:
                 col_f = f"{tdp_digits}W"
-
-        arch_raw = get_val(sp, ["codename", "microarchitecture", "architecture"])
-        if arch_raw:
-            col_c = arch_raw
-
-        ai12, ai26, ai35 = calc_ai_cpu(bw)
-        cpu_rows_out.append({
-            "score": int(score),
-            "row": [name, col_cores, col_mem, col_c, col_pcie, col_cache, col_f, str(score), col_h, str(col_i), ai12, ai26, ai35]
-        })
-
-    gpu_rows_out = list()
-    for name, score in pm_data.get("gpu", {}).items():
-        sp = gpu_spec_map.get(normalize_name(name), {})
-        col_pcie, col_mem, col_c, col_brand, col_power_plug, col_f, col_tier, col_h, vram, bw = infer_gpu_meta(name)
-
-        mem_sz = get_val(sp, ["memorysize", "vram", "memory"])
-        mem_bw = get_val(sp, ["bandwidth", "memorybandwidth"])
-        if mem_sz:
-            v_num = re.sub(r'[^\d.]', '', mem_sz)
-            if v_num and float(v_num) > 0:
-                vram = float(v_num)
-                b_num = re.sub(r'[^\d.]', '', mem_bw) if mem_bw else ""
-                if b_num and float(b_num) > 0:
-                    bw = float(b_num)
-                col_mem = f"{int(vram)}GB VRAM\n{int(bw)} GB/s"
-
-        tdp_gpu = get_val(sp, ["tdp", "power"])
-        if tdp_gpu:
-            t_num = re.sub(r'[^\d.]', '', tdp_gpu)
-            if t_num and float(t_num) > 0:
-                col_f = f"{int(float(t_num))}W"
-
-        ai12, ai26, ai35 = calc_ai_gpu(vram, bw)
-        gpu_rows_out.append({
-            "score": int(score),
-            "row": [name, col_brand, col_mem, col_c, col_pcie, col_power_plug, col_f, col_tier, col_h, str(score), ai12, ai26, ai35]
-        })
-
-    cpu_rows_out.sort(key=lambda x: x["score"])
-    gpu_rows_out.sort(key=lambda x: x["score"])
-
-    with open(OUTPUT_CSV, "w", encoding="utf-8", newline="") as f:
-        writer = csv.writer(f)
-        writer.writerow(CSV_HEADERS)
-        for item in cpu_rows_out:
-            writer.writerow(item["row"])
-        for item in gpu_rows_out:
-            writer.writerow(item["row"])
-
-    print(f"建庫完成！CPU {len(cpu_rows_out)} 筆 + GPU {len(gpu_rows_out)} 筆")
-
-if __name__ == "__main__":
-    main()
+arch_raw = get_val(sp, ["codename", "microarchitecture", "architecture"])
+if arch_raw:
+col_c = arch_raw
+ai12, ai26, ai35 = calc_ai_cpu(bw)
+cpu_rows_out.append({
+"score": int(score),
+"row": [name, col_cores, col_mem, col_c, col_pcie, col_cache, col_f, str(score), col_h, str(col_i), ai12, ai26, ai35]
+})
+gpu_rows_out = list()
+for name, score in pm_data.get("gpu", {}).items():
+sp = gpu_spec_map.get(normalize_name(name), {})
+col_pcie, col_mem, col_c, col_brand, col_power_plug, col_f, col_tier, col_h, vram, bw = infer_gpu_meta(name)
+mem_sz = get_val(sp, ["memorysize", "vram", "memory"])
+mem_bw = get_val(sp, ["bandwidth", "memorybandwidth"])
+if mem_sz:
+v_num = re.sub(r'[^\d.]', '', mem_sz)
+if v_num and float(v_num) > 0:
+vram = float(v_num)
+b_num = re.sub(r'[^\d.]', '', mem_bw) if mem_bw else ""
+if b_num and float(b_num) > 0:
+bw = float(b_num)
+col_mem = f"{int(vram)}GB VRAM\n{int(bw)} GB/s"
+tdp_gpu = get_val(sp, ["tdp", "power"])
+if tdp_gpu:
+t_num = re.sub(r'[^\d.]', '', tdp_gpu)
+if t_num and float(t_num) > 0:
+col_f = f"{int(float(t_num))}W"
+ai12, ai26, ai35 = calc_ai_gpu(vram, bw)
+gpu_rows_out.append({
+"score": int(score),
+"row": [name, col_brand, col_mem, col_c, col_pcie, col_power_plug, col_f, col_tier, col_h, str(score), ai12, ai26, ai35]
+})
+cpu_rows_out.sort(key=lambda x: x["score"])
+gpu_rows_out.sort(key=lambda x: x["score"])
+with open(OUTPUT_CSV, "w", encoding="utf-8", newline="") as f:
+writer = csv.writer(f)
+writer.writerow(CSV_HEADERS)
+for item in cpu_rows_out:
+writer.writerow(item["row"])
+for item in gpu_rows_out:
+writer.writerow(item["row"])
+print(f"建庫完成！CPU {len(cpu_rows_out)} 筆 + GPU {len(gpu_rows_out)} 筆")
+main()
