@@ -44,7 +44,7 @@ def parse_mem_max(row):
     max_cap = f"{max(caps)} GB" if caps else ""
     m_type = re.search(r'(DDR\d[A-Z]*|LPDDR\d[A-Z]*|HBM\d[A-Z]*|GDDR\d[A-Z]*)', mem_txt, re.I)
     chs = [int(x) for x in re.findall(r'channel[^:|]*:\s*(\d+)', mem_txt, re.I)]
-    spds = [int(x) for x in re.findall(r'(?:DDR\d[A-Z]*[-\s]*|@|\b)(\d{4,5})(?:\s*MT/s|\s*MHz|\b)', mem_txt, re.I) if 1600 <= int(x) <= 12800]
+    spds = [int(x) for x in re.findall(r'(?<!\d)(\d{4,5})(?!\d)', mem_txt) if 1600 <= int(x) <= 12800]
     top_spd, ch_n = (max(spds) if spds else 0), (max(chs) if chs else 2)
     bw = f"{(ch_n * top_spd * 8 / 1000.0):.1f}" if (ch_n > 0 and top_spd > 0) else ""
     return max_cap, (m_type.group(1).upper() if m_type else ""), (f"{top_spd} MT/s" if top_spd > 0 else ""), bw
