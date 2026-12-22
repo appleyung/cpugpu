@@ -33,4 +33,37 @@ def fetch_text(url, timeout=20):
 
 def build_url(host, path, query=""):
     return f"https://{host}{path}?{query}" if query else f"https://{host}{path}"
+def pick(row, *keys):
+    clean = {re.sub(r"[^a-z0-9]", "", k.lower()): str(v).strip() for k, v in row.items() if v is not None}
+    for k in keys:
+        val = clean.get(re.sub(r"[^a-z0-9]", "", k.lower()), "")
+        if val and val.lower() not in ("n/a", "none", "-", "—", "unknown", "tbd"):
+            return val
+    return None
+
+def parse_int(val):
+    if val is None: return None
+    m = re.search(r"(\d+)", str(val).replace(",", ""))
+    return int(m.group(1)) if m else None
+
+def parse_mem_max(text):
+    if not text: return None, None
+    mt = re.search(r"\b(LPDDR5X|LPDDR5|LPDDR4X|LPDDR4|DDR5|DDR4|DDR3|GDDR7|GDDR6X|GDDR6|HBM3e|HBM3)\b", text, re.I)
+    spds = [int(x) for x in re.findall(r"(\d{4,5})", text) if 800 <= int(x) <= 36000]
+    return (mt.group(1).upper() if mt else None), (f"{max(spds)} MT/s" if spds else None)
+
+def merge_item(store, key, item, source=""):
+    if not key: return
+    if key not in store:
+        store[key] = new_item()
+    cur = store[key]
+    for k in SCHEMA_33:
+        if cur[k] in (None, False) and item.get(k) not in (None, False):
+            cur[k] = item[k]
+    if cur["igpu_model"] or item.get("has_igpu") is True:
+        cur["has_igpu"] = True
+    if source:
+        srcs = [s.strip() for s in (cur["source"] or "").split("+") if s.strip()]
+        if source not in srcs: srcs.append(source)
+        cur["source"] = " + ".join(srcs)
 
