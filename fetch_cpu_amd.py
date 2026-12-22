@@ -8,6 +8,7 @@ def detect_meta(name, arch, socket, cores):
     elif "threadripper" in nl: series = "Threadripper"
     elif "ryzen" in nl: series = "Ryzen"
     elif "athlon" in nl: series = "Athlon"
+    elif "fx-" in nl: series = "FX-Series"
     elif re.search(r"\ba(?:4|6|8|10|12)-\d{4}", nl): series = "A-Series"
     else: series = "AMD CPU"
     if any(k in nl for k in ["epyc", "threadripper"]) or any(x in sl for x in ["sp3", "sp5", "sp6", "str4", "str5", "strx4", "swrx8"]):
@@ -23,6 +24,7 @@ def detect_meta(name, arch, socket, cores):
         mod = f"{max(1, (cores + step - 1) // step)} CCD"
     return series, plat, mod
 # ======== [1/2] 判斷邏輯結束 ========
+
 
 
 def parse_amd_row(r):

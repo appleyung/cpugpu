@@ -1,4 +1,4 @@
-# ======== [1/4] 匯入設定與平台正規化升級 ========
+# ======== [1/4] 匯入設定、平台正規化與原檔單位保留 ========
 import json, csv, re, os
 from spec_utils import SCHEMA_35, new_item, norm_key, parse_int, parse_mem_max
 
@@ -20,24 +20,26 @@ def normalize_platform(item):
     return "個人電腦"
 
 def upgrade_record(r, default_type="CPU"):
-    item = new_item(**r) if ("boost_clock" in r and "platform" in r) else new_item(
-        type=default_type, brand=r.get("brand") or "", name=r.get("name") or r.get("model") or "",
-        source=r.get("source"), codename=r.get("codename"), cores=parse_int(r.get("cores")),
-        threads=parse_int(r.get("threads")), boost_clock=r.get("boostclock"), base_clock=r.get("baseclock"),
-        l1_cache=r.get("l1cache"), l2_cache=r.get("l2cache"), l3_cache=r.get("l3cache"),
-        tdp=r.get("tdp"), socket=r.get("socket"), pcie=r.get("pcie"),
-        vram=parse_int(r.get("vram") or r.get("maxmemory")),
-        memory_type=parse_mem_max(f"{r.get('memorytype','')} {r.get('memoryspeed','')}")[0],
-        max_memory_speed=parse_mem_max(f"{r.get('memorytype','')} {r.get('memoryspeed','')}")[1]
-    )
+    if "boost_clock" in r and "platform" in r:
+        item = new_item(**r)
+    else:
+        mt, ms = parse_mem_max(f"{r.get('memorytype','')} {r.get('memoryspeed','')}")
+        item = new_item(
+            type=default_type, brand=r.get("brand") or "", name=r.get("name") or r.get("model") or "",
+            source=r.get("source"), codename=r.get("codename"), cores=parse_int(r.get("cores")),
+            threads=parse_int(r.get("threads")), boost_clock=r.get("boostclock"), base_clock=r.get("baseclock"),
+            l1_cache=r.get("l1cache"), l2_cache=r.get("l2cache"), l3_cache=r.get("l3cache"),
+            tdp=r.get("tdp"), socket=r.get("socket"), pcie=r.get("pcie"),
+            vram=parse_int(r.get("vram") or r.get("maxmemory")), memory_type=mt, max_memory_speed=ms
+        )
     if item.get("igpu_model") and any(x in item["igpu_model"].lower() for x in ["discrete", "required", "none", "no graphics"]):
         item["igpu_model"], item["has_igpu"] = None, False
     item["platform"] = normalize_platform(item)
     item["_bw"] = safe_float(r.get("bandwidth") or r.get("_bw"))
     return item
-# ======== [1/4] 平台與記錄升級結束 ========
+# ======== [1/4] 平台與單位保留結束 ========
 
-# ======== [2/4] 內顯近似匹配、推算記憶體與 AI Q4 括號標示 ========
+# ======== [2/4] 內顯近似匹配、推算記憶體 (含 AM3/AM3+) 與 AI Q4 括號標示 ========
 def lookup_igpu_score(igpu_model, cpu_name, pm_gpu_norm):
     if not igpu_model: return None
     cpu_short = re.sub(r"^(amd|intel|apple)\s+", "", cpu_name, flags=re.I).strip()
@@ -70,6 +72,7 @@ def calc_bandwidth(item):
         elif any(k in nl for k in ["ryzen 9 9", "ryzen 7 9", "ryzen 5 9", "core ultra 2"]) or "AM5" in sk or "1851" in sk: spd = 5600
         elif any(k in nl for k in ["ryzen 9 7", "ryzen 7 7", "ryzen 5 7", "i9-14", "i7-14", "i9-13", "i7-13"]) or "1700" in sk: spd = 5200
         elif any(x in sk for x in ["AM4", "1200", "1151", "FM2", "FP4"]): spd = 2400 if "FP4" in sk else 3200
+        elif any(x in sk for x in ["AM3", "1150", "1155", "1156"]): spd = 1866 if "AM3" in sk else 1600
         elif "apple m" in nl:
             if not item.get("memory_type"): item["memory_type"] = "(Unified Memory)"
             return 400.0 if "max" in nl else (800.0 if "ultra" in nl else 150.0)
@@ -77,7 +80,7 @@ def calc_bandwidth(item):
     ch = 12 if "SP5" in sk else (8 if any(x in sk for x in ["SP3", "SP6", "STR5", "STRX4"]) else 2)
     if not item.get("max_memory_speed"): item["max_memory_speed"] = f"({spd} MT/s)"
     if not item.get("memory_type"):
-        item["memory_type"] = "(DDR5 / DDR4)" if "1700" in sk else ("(DDR5)" if spd >= 4800 else "(DDR4)")
+        item["memory_type"] = "(DDR5 / DDR4)" if "1700" in sk else ("(DDR5)" if spd >= 4800 else ("(DDR4)" if spd >= 2133 else "(DDR3)"))
     return round(ch * spd * 8 / 1000.0, 1)
 
 def fill_ai_metrics(item):
@@ -89,6 +92,7 @@ def fill_ai_metrics(item):
             warn = " 需分載RAM" if (item["type"] == "GPU" and 0 < vram < min_v) else ""
             item[col] = f"({(bw * eff / div_gb):.1f} t/s{warn})"
 # ======== [2/4] 推算括號標示區塊結束 ========
+
 
 # ======== [3/4] 名稱清洗、指令集架構與精準插槽/OEM 繼承 ========
 def clean_display_name(name):

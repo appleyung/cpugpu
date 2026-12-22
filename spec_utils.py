@@ -34,7 +34,7 @@ def norm_key(name):
     return " ".join(re.sub(r"[^a-z0-9]+", " ", s).split())
 # ======== [1/2] 標準化區塊結束 ========
 
-# ======== [2/2] 網路抓取與原子化欄位解析合併 ========
+# ======== [2/2] 網路抓取與原子化欄位解析 (原樣保留 MHz / MT/s 單位) ========
 def fetch_text(url, timeout=20):
     req = urllib.request.Request(url, headers={"User-Agent": "SiliconBenchPro/3.5 (https://github.com)"})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -58,11 +58,13 @@ def parse_int(val):
 
 def parse_mem_max(text):
     if not text: return None, None
-    types = re.findall(r"\b(LPDDR5X|LPDDR5|LPDDR4X|LPDDR4|DDR5|DDR4|DDR3|GDDR7|GDDR6X|GDDR6|GDDR5X|GDDR5|HBM3e|HBM3|HBM2e|HBM2)\b", text, re.I)
-    uniq_types = list(dict.fromkeys(t.upper() for t in types))
-    mtype = " / ".join(uniq_types) if uniq_types else None
-    spds = [int(x) for x in re.findall(r"(\d{4,5})", text) if 800 <= int(x) <= 36000]
-    return mtype, (f"{max(spds)} MT/s" if spds else None)
+    types = re.findall(r"\b(LPDDR5X|LPDDR5|LPDDR4X|LPDDR4|DDR5|DDR4|DDR3|DDR2|GDDR7|GDDR6X|GDDR6|GDDR5X|GDDR5|HBM3e|HBM3|HBM2e|HBM2)\b", text, re.I)
+    mtype = " / ".join(list(dict.fromkeys(t.upper() for t in types))) if types else None
+    pairs = [(int(v), u) for v, u in re.findall(r"\b(\d{3,5})\s*(MT/s|MHz)?\b", text, re.I) if 400 <= int(v) <= 36000]
+    if not pairs: return mtype, None
+    best_v, best_u = max(pairs, key=lambda x: x[0])
+    unit = ("MT/s" if best_u.lower() == "mt/s" else "MHz") if best_u else "MT/s"
+    return mtype, f"{best_v} {unit}"
 
 def merge_item(store, key, item, source=""):
     if not key: return
@@ -77,4 +79,3 @@ def merge_item(store, key, item, source=""):
         if source not in srcs: srcs.append(source)
         cur["source"] = " + ".join(srcs)
 # ======== [2/2] 腳本結束 ========
-
