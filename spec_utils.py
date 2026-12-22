@@ -8,7 +8,7 @@ SCHEMA_38 = [
     "tdp", "process", "socket", "tjmax", "pcie",
     "vram", "max_ram", "bus_width", "memory_type", "max_memory_speed", "bandwidth",
     "has_igpu", "igpu_model", "igpu_cores", "igpu_clock", "module", "platform",
-    "cpu_score", "gpu_score", "ai_q4_8b", "ai_q4_14b", "ai_q4_32b", "ai_q4_70b"
+    "cpu_score", "gpu_score", "ai_qwen_9b", "ai_gemma4_12b", "ai_gemma4_26ba4b", "ai_qwen_35ba3b"
 ]
 
 def new_item(**kwargs):
@@ -31,6 +31,7 @@ def norm_key(name):
         s = s.replace(w, " ")
     return " ".join(re.sub(r"[^a-z0-9]+", " ", s).split())
 # ======== [1/2] 38 欄結構定義結束 ========
+
 
 # ======== [2/2] 網路抓取、容量換算與 38 欄合併工具 ========
 def fetch_text(url, timeout=20):

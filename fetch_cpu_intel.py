@@ -1,4 +1,4 @@
-# ======== [1/2] Intel CPU 規格解析與 Wikipedia 零寫死動態解析器 ========
+# ======== [1/2] Intel CPU 規格解析與 Wikipedia 儲存格級動態解析器 ========
 import csv, io, json, re, urllib.parse
 from spec_utils import new_item, norm_key, fetch_text, build_url, pick, parse_int, parse_cap_gb, parse_mem_max, merge_item
 
@@ -17,7 +17,8 @@ def detect_intel_meta(name, socket):
 def clean_wt(raw):
     s = re.sub(r"<ref[^>]*>.*?</ref>|<[^>]+>", " ", raw, flags=re.S)
     s = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]+)\]\]", r" \1 ", s)
-    return re.sub(r"\{\{[^{}|]+\|([^{}]+)\}\}|\{\{|\}\}|'''|''", r" \1 ", s)
+    s = re.sub(r"\{\{(?:hs|sort|nowrap|ubl|unbulleted list|plainlist)\|([^{}]+)\}\}", r" \1 ", s, flags=re.I)
+    return re.sub(r"\{\{[^{}]+\}\}|'''|''", " ", s)
 
 def extract_sec_arch(sec):
     m_h = re.match(r"\s*=+\s*([^=\n]+?)\s*=+", sec)
@@ -26,7 +27,7 @@ def extract_sec_arch(sec):
     return h if 3 <= len(h) <= 28 and not re.search(r"\b(list|overview|see also|references|external|notes|core i|xeon|pentium|celeron|ultra)\b", h, re.I) else None
 
 def parse_intel_wt_row(row_raw, page_ctx, sec_arch=None):
-    txt = clean_wt(row_raw.replace("\n|", " | ").replace("||", " | "))
+    txt = " | ".join(clean_wt(c).strip() for c in re.split(r"\n\||\|\|", row_raw) if clean_wt(c).strip())
     m_mod = re.search(r"\b((?:Core\s+2\s+(?:Duo|Quad|Extreme)|Pentium(?:\s+Dual-Core|\s+D)?|Celeron(?:\s+D)?|Core\s+i[3579]|Core\s+Ultra\s+[3579]|Xeon(?:\s+(?:Platinum|Gold|Silver|Bronze|W|D|E|6))?)[-\s]+[A-Z0-9-]{3,12})\b", txt, re.I)
     if not m_mod: return None, None
     mname = "Intel " + re.sub(r"\s+", " ", m_mod.group(1)).strip()
@@ -38,7 +39,7 @@ def parse_intel_wt_row(row_raw, page_ctx, sec_arch=None):
     series, plat = detect_intel_meta(mname, sk)
     caches, m_tdp, m_proc = re.findall(r"\b(\d+(?:\.\d+)?\s*(?:KB|MB))\b", txt, re.I), re.search(r"\b(\d{1,3})\s*W\b", txt), re.search(r"\b(Intel\s*\d{1,2}[A-Z]?|\d{1,2}\s*nm)\b", f"{txt} {page_ctx}", re.I)
     m_ig, m_eu, m_igc, m_cap = re.search(r"\b(Iris\s+Xe(?:\s+Graphics)?|UHD\s+Graphics(?:\s+\d{3})?|Arc\s+(?:\d{3}[VT]\s+)?Graphics)\b", f"{txt} {page_ctx}", re.I), re.search(r"\b(\d{2,3})\s*(?:EU|Xe-cores?)\b", txt, re.I), re.search(r"\b(\d{3,4})\s*MHz\b", txt, re.I), re.search(r"\b(\d{2,4}\s*GB|\d+(?:\.\d+)?\s*TB)\b", f"{txt} {page_ctx}", re.I)
-    mtype, mspd = parse_mem_max(f"{txt} {page_ctx}")
+    mtype, mspd = parse_mem_max(txt if re.search(r"\b(LPDDR|DDR)\d", txt, re.I) else page_ctx)
     return norm_key(mname), new_item(
         type="CPU", brand="Intel", series=series, name=mname, architecture=sec_arch, cores=cores, threads=threads,
         base_clock=f"{clks[0]} GHz" if clks else None, boost_clock=f"{clks[-1]} GHz" if len(clks) > 1 else None, l2_cache=caches[0] if len(caches) >= 2 else None, l3_cache=caches[-1] if caches else None,
@@ -46,6 +47,7 @@ def parse_intel_wt_row(row_raw, page_ctx, sec_arch=None):
         memory_type=mtype, max_memory_speed=mspd, has_igpu=bool(m_ig), igpu_model=f"Intel {m_ig.group(1)}" if m_ig else None, igpu_cores=int(m_eu.group(1)) if m_eu else None, igpu_clock=f"{m_igc.group(1)} MHz" if m_igc else None, module="1 Monolithic" if cores else None, platform=plat
     )
 # ======== [1/2] 解析與 Wikipedia 上下文解析器結束 ========
+
 
 # ======== [2/2] 執行 GitHub 與 Wikipedia 全世代 Intel 抓取 ========
 def parse_intel_row(r):

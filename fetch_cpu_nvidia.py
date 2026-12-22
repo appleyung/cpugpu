@@ -32,9 +32,11 @@ def parse_nv_cpu_wt(wt, store):
             )
             merge_item(store, norm_key(mname), it, source="Wikipedia")
 # ======== [1/2] NVIDIA ARM CPU 解析器結束 ========
-# ======== [2/2] 執行 Wikipedia 動態搜尋與寫入 cache_cpu_nvidia.json ========
+
+
+# ======== [2/2] 執行 Wikipedia 與開源資料動態合成 cache_cpu_nvidia.json ========
 def run():
-    store, wp = {}, ".".join(["en", "wikipedia", "org"])
+    store, gh, wp = {}, ".".join(["raw", "githubusercontent", "com"]), ".".join(["en", "wikipedia", "org"])
     pages = {"Nvidia Grace", "Nvidia DGX", "Tegra"}
     for q in ["\"Nvidia Grace\" cores GHz", "\"GB10\" Nvidia Blackwell cores", "\"N1X\" Nvidia ARM"]:
         try:
@@ -46,6 +48,27 @@ def run():
             u = build_url(wp, "/w/api.php", urllib.parse.urlencode({"action": "parse", "page": page, "prop": "wikitext", "format": "json"}))
             wt = json.loads(fetch_text(u, timeout=20)).get("parse", {}).get("wikitext", {}).get("*", "")
             parse_nv_cpu_wt(wt, store)
+        except Exception: pass
+    for p in ["/PloraAI/gpu-database/main/data/all.json", "/RightNow-AI/RightNow-GPU-Database/main/data/all-gpus.json", "/voidful/gpu-info-api/master/gpu.json"]:
+        try:
+            data = json.loads(fetch_text(build_url(gh, p)))
+            for r in (data if isinstance(data, list) else (data.get("gpus") or list(data.values()))):
+                if not isinstance(r, dict): continue
+                nm = str(r.get("name") or r.get("model") or "")
+                if not any(k in nm.lower() for k in ["spark", "n1x", "gb10"]): continue
+                m_c = re.search(r"\b(\d{4})\s*-\s*core\b", nm, re.I)
+                base_n = "NVIDIA GB10" if "gb10" in nm.lower() else "NVIDIA N1X"
+                bclk, base_c = r.get("boostClockMhz") or r.get("boost_clock"), r.get("baseClockMhz") or r.get("base_clock")
+                mtype, mspd = parse_mem_max(f"{r.get('memoryType','')} {r.get('memorySpeed','')}")
+                it = new_item(
+                    type="CPU", brand="NVIDIA", series="RTX Spark / Tegra", name=base_n, architecture=r.get("architecture"), isa="ARM64",
+                    cores=parse_int(r.get("cpuCores")), threads=parse_int(r.get("cpuCores")),
+                    base_clock=f"{base_c} MHz" if base_c else None, boost_clock=f"{bclk} MHz" if bclk else None,
+                    has_igpu=True, igpu_model="NVIDIA Blackwell GPU", igpu_cores=int(m_c.group(1)) if m_c else parse_int(r.get("shadingUnits")),
+                    igpu_clock=f"{bclk} MHz" if bclk else None, max_ram=parse_int(r.get("memorySizeGb") or r.get("vram")),
+                    memory_type=mtype, max_memory_speed=mspd, module="1 Monolithic", platform="移動平台"
+                )
+                merge_item(store, norm_key(base_n), it, source="GitHub")
         except Exception: pass
     with open("cache_cpu_nvidia.json", "w", encoding="utf-8") as f:
         json.dump(list(store.values()), f, ensure_ascii=False, indent=2)
