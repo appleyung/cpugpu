@@ -39,7 +39,7 @@ def upgrade_record(r, default_type="CPU"):
     return item
 # ======== [1/4] 平台與單位保留結束 ========
 
-# ======== [2/4] 內顯近似匹配、推算記憶體 (含 AM3/AM3+) 與 AI Q4 括號標示 ========
+# ======== [2/4] 全世代插槽/Apple 記憶體補全、內顯匹配與 AI Q4 括號標示 ========
 def lookup_igpu_score(igpu_model, cpu_name, pm_gpu_norm):
     if not igpu_model: return None
     cpu_short = re.sub(r"^(amd|intel|apple)\s+", "", cpu_name, flags=re.I).strip()
@@ -53,8 +53,7 @@ def lookup_igpu_score(igpu_model, cpu_name, pm_gpu_norm):
             if short_k in k: return int(sc)
     m_series = re.search(r"\b(radeon\s+r[56789]|radeon\s+\d{3}m|uhd\s+graphics\s+\d{3}|iris\s+xe)\b", igpu_model, re.I)
     if m_series:
-        sk = norm_key(m_series.group(1))
-        cands = [sc for k, sc in pm_gpu_norm.items() if sk in k]
+        cands = [sc for k, sc in pm_gpu_norm.items() if norm_key(m_series.group(1)) in k]
         if cands: return f"({sorted(cands)[len(cands) // 2]})"
     return None
 
@@ -66,21 +65,24 @@ def calc_bandwidth(item):
         if spd > 0 and bus > 0: return round(bus * spd / 8000.0, 1)
         return 1792.0 if "5090" in nl else (1008.0 if ("4090" in nl or "5080" in nl) else (960.0 if "7900 xtx" in nl else 0.0))
     sk = (item.get("socket") or "").upper()
+    if "apple m" in nl:
+        if not item.get("memory_type"): item["memory_type"] = "(Unified Memory)"
+        if not item.get("max_memory_speed"): item["max_memory_speed"] = "(8533 MT/s)" if any(x in nl for x in ["m4", "m5"]) else ("(7500 MT/s)" if "m3" in nl else "(6400 MT/s)")
+        return 546.0 if ("m4 max" in nl or "m5 max" in nl) else (800.0 if "ultra" in nl else (400.0 if "max" in nl else (273.0 if "pro" in nl else 120.0)))
     if not spd:
         if "epyc" in nl or "sp5" in sk: spd, sk = 6000, "SP5"
+        elif "sp3" in sk or "sp6" in sk or "strx4" in sk: spd = 3200
         elif "threadripper" in nl or "str5" in sk: spd, sk = 5200, "STR5"
         elif any(k in nl for k in ["ryzen 9 9", "ryzen 7 9", "ryzen 5 9", "core ultra 2"]) or "AM5" in sk or "1851" in sk: spd = 5600
         elif any(k in nl for k in ["ryzen 9 7", "ryzen 7 7", "ryzen 5 7", "i9-14", "i7-14", "i9-13", "i7-13"]) or "1700" in sk: spd = 5200
-        elif any(x in sk for x in ["AM4", "1200", "1151", "FM2", "FP4"]): spd = 2400 if "FP4" in sk else 3200
-        elif any(x in sk for x in ["AM3", "1150", "1155", "1156"]): spd = 1866 if "AM3" in sk else 1600
-        elif "apple m" in nl:
-            if not item.get("memory_type"): item["memory_type"] = "(Unified Memory)"
-            return 400.0 if "max" in nl else (800.0 if "ultra" in nl else 150.0)
+        elif any(x in sk for x in ["AM4", "1200", "1151", "2066", "FM2", "FP4"]): spd = 2400 if "FP4" in sk else 3200
+        elif any(x in sk for x in ["AM3", "1150", "1155", "1156", "2011", "1366"]): spd = 1866 if "AM3" in sk else 1600
+        elif any(x in sk for x in ["775", "AM2", "SOCKET P"]): spd = 1333 if "775" in sk else 800
     if spd <= 0: return 0.0
-    ch = 12 if "SP5" in sk else (8 if any(x in sk for x in ["SP3", "SP6", "STR5", "STRX4"]) else 2)
+    ch = 12 if "SP5" in sk else (8 if any(x in sk for x in ["SP3", "SP6", "STR5", "STRX4"]) else (4 if any(x in sk for x in ["2066", "2011"]) else 2))
     if not item.get("max_memory_speed"): item["max_memory_speed"] = f"({spd} MT/s)"
     if not item.get("memory_type"):
-        item["memory_type"] = "(DDR5 / DDR4)" if "1700" in sk else ("(DDR5)" if spd >= 4800 else ("(DDR4)" if spd >= 2133 else "(DDR3)"))
+        item["memory_type"] = "(DDR5 / DDR4)" if "1700" in sk else ("(DDR3 / DDR2)" if "775" in sk else ("(DDR5)" if spd >= 4800 else ("(DDR4)" if spd >= 2133 else ("(DDR3)" if spd >= 1066 else "(DDR2)"))))
     return round(ch * spd * 8 / 1000.0, 1)
 
 def fill_ai_metrics(item):
@@ -91,7 +93,7 @@ def fill_ai_metrics(item):
         if not item.get(col):
             warn = " 需分載RAM" if (item["type"] == "GPU" and 0 < vram < min_v) else ""
             item[col] = f"({(bw * eff / div_gb):.1f} t/s{warn})"
-# ======== [2/4] 推算括號標示區塊結束 ========
+# ======== [2/4] 全世代記憶體與 AI 指標結束 ========
 
 
 # ======== [3/4] 名稱清洗、指令集架構與精準插槽/OEM 繼承 ========
