@@ -1,9 +1,9 @@
-# ======== [1/2] AMD CPU 系列、平台、CCD 與零寫死動態架構解析 ========
+# ======== [1/2] AMD CPU 系列、CCD 與零寫死動態平台分類解析 ========
 import csv, io, json, re, urllib.parse
-from spec_utils import new_item, norm_key, fetch_text, build_url, pick, parse_int, parse_cap_gb, parse_mem_max, merge_item
+from spec_utils import new_item, norm_key, fetch_text, build_url, pick, parse_int, parse_cap_gb, parse_mem_max, classify_platform, merge_item
 
-def detect_meta(name, arch, socket, cores):
-    nl, sl = name.lower(), (socket or "").lower()
+def detect_meta(name, arch, socket, cores, ctx=""):
+    nl = name.lower()
     if "epyc" in nl: series = "EPYC"
     elif "threadripper" in nl: series = "Threadripper"
     elif "ryzen" in nl: series = "Ryzen"
@@ -11,9 +11,7 @@ def detect_meta(name, arch, socket, cores):
     elif "fx-" in nl: series = "FX-Series"
     elif re.search(r"\ba(?:4|6|8|10|12)-\d{4}", nl): series = "A-Series"
     else: series = "AMD CPU"
-    if any(k in nl for k in ["epyc", "threadripper"]) or any(x in sl for x in ["sp3", "sp5", "sp6", "str4", "str5", "strx4", "swrx8"]): plat = "伺服器及工作站"
-    elif re.search(r"\b\d{4}(hx|hs|h|u|m|z1|z2)\b", nl) or any(x in sl for x in ["fp6", "fp7", "fp8", "fl1"]): plat = "移動平台"
-    else: plat = "個人電腦"
+    plat = classify_platform(name, ctx, socket)
     if not cores: mod = None
     elif plat == "移動平台" or re.search(r"\b\d{4}ge?\b", nl): mod = "1 Monolithic"
     else:
@@ -41,7 +39,7 @@ def parse_amd_wt_row(row_raw, page_ctx, sec_arch=None):
     m_ig, m_cu, m_igc = re.search(r"\b(Radeon\s+(?:\d{3,4}[MS]|Vega\s*\d{1,2}|R\d|Graphics))\b", f"{txt} {page_ctx}", re.I), re.search(r"\b(\d{1,2})\s*CUs?\b", txt, re.I), re.search(r"\b(\d{3,4})\s*MHz\b", txt, re.I)
     mtype, mspd = parse_mem_max(f"{txt} {page_ctx}")
     sk = m_sk.group(1) if m_sk else None
-    series, plat, mod = detect_meta(mname, sec_arch, sk, cores)
+    series, plat, mod = detect_meta(mname, sec_arch, sk, cores, page_ctx[:200])
     return norm_key(mname), new_item(
         type="CPU", brand="AMD", series=series, name=mname, architecture=sec_arch, cores=cores, threads=threads,
         base_clock=f"{clks[0]} GHz" if clks else None, boost_clock=f"{clks[-1]} GHz" if len(clks) > 1 else None,
@@ -51,6 +49,7 @@ def parse_amd_wt_row(row_raw, page_ctx, sec_arch=None):
         igpu_cores=int(m_cu.group(1)) if m_cu else None, igpu_clock=f"{m_igc.group(1)} MHz" if m_igc else None, module=mod, platform=plat
     )
 # ======== [1/2] 判斷與 Wikipedia 解析邏輯結束 ========
+
 
 # ======== [2/2] AMD CSV 與 Wikipedia 動態抓取 (含全系列動態章節架構) ========
 def parse_amd_row(r):

@@ -2,7 +2,7 @@
 import urllib.request, json, re, csv, io
 
 CACHE_FILE = "cache_passmark.json"
-HEADERS = {"User-Agent": "SiliconBenchPro/3.5"}
+HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"}
 
 def fetch_text(url):
     req = urllib.request.Request(url, headers=HEADERS)
@@ -22,6 +22,7 @@ def is_gpu_name(name):
     if is_cpu_name(n): return False
     return any(k in n for k in ["rtx", "gtx", "quadro", "tesla", "a100", "h100", "h200", "b200", "l40", "radeon", "rx ", "vega", "instinct", "arc ", "uhd graphics", "iris", "hd graphics", "apple m", "8060s", "890m", "780m", "680m"])
 # ======== [1/2] 過濾器區塊結束 ========
+
 # ======== [2/2] 抓取開源跑分與寫入快取字典 ========
 def main():
     data = {"cpu": {}, "gpu": {}}
@@ -41,6 +42,16 @@ def main():
                     store[name] = max(store.get(name, 0), sc)
         except Exception as e:
             print(f"略過 ({url.split('/')[-1]}): {e}")
+    for host, path, store, fn in [("videocardbenchmark", "gpu_list.php", data["gpu"], is_gpu_name), ("cpubenchmark", "cpu_list.php", data["cpu"], is_cpu_name)]:
+        try:
+            html = fetch_text(f"https://www.{host}.net/{path}")
+            for tr in re.findall(r"<tr[^>]*>.*?</tr>", html, re.S):
+                tds = [re.sub(r"<[^>]+>", "", td).strip() for td in re.findall(r"<td[^>]*>.*?</td>", tr, re.S)]
+                if len(tds) >= 2 and fn(tds[0]):
+                    sc = int(re.sub(r"[^\d]", "", tds[1]) or 0)
+                    if sc > 0: store[tds[0]] = max(store.get(tds[0], 0), sc)
+        except Exception as e:
+            print(f"略過即時榜單 ({path}): {e}")
     with open(CACHE_FILE, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
     print(f"純跑分字典抓取完成：CPU {len(data['cpu'])} 筆, GPU(含內顯) {len(data['gpu'])} 筆")

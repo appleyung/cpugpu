@@ -8,7 +8,7 @@ SCHEMA_38 = [
     "tdp", "process", "socket", "tjmax", "pcie",
     "vram", "max_ram", "bus_width", "memory_type", "max_memory_speed", "bandwidth",
     "has_igpu", "igpu_model", "igpu_cores", "igpu_clock", "module", "platform",
-    "cpu_score", "gpu_score", "ai_qwen_9b", "ai_gemma4_12b", "ai_gemma4_26ba4b", "ai_qwen_35ba3b"
+    "cpu_score", "gpu_score", "ai_q4_8b", "ai_q4_14b", "ai_q4_32b", "ai_q4_70b"
 ]
 
 def new_item(**kwargs):
@@ -27,17 +27,17 @@ def norm_key(name):
     s = re.sub(r"\b(?:with|w/)\s+radeon.*$", " ", s)
     s = re.sub(r"\b\d{1,3}[-\s]*core\b", " ", s)
     s = re.sub(r"\s+@\s+.*$", " ", s)
-    for w in ["processor", "graphics", "laptop gpu", "desktop", "mobile", "dual edition", "embedded", "apu", "cpu", "gpu"]:
+    s = re.sub(r"\b(?:embedded|emb)\b", " ", s)
+    for w in ["processor", "graphics", "laptop gpu", "desktop", "mobile", "dual edition", "apu", "cpu", "gpu"]:
         s = s.replace(w, " ")
     return " ".join(re.sub(r"[^a-z0-9]+", " ", s).split())
 # ======== [1/2] 38 欄結構定義結束 ========
 
 
-# ======== [2/2] 網路抓取、容量換算與 38 欄合併工具 ========
+# ======== [2/2] 網路抓取、容量換算、動態平台分類與 38 欄合併工具 ========
 def fetch_text(url, timeout=20):
     req = urllib.request.Request(url, headers={"User-Agent": "SiliconBenchPro/3.8 (https://github.com)"})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read().decode("utf-8", errors="ignore")
+    with urllib.request.urlopen(req, timeout=timeout) as resp: return resp.read().decode("utf-8", errors="ignore")
 
 def build_url(host, path, query=""):
     return f"https://{host}{path}?{query}" if query else f"https://{host}{path}"
@@ -50,17 +50,21 @@ def pick(row, *keys):
     return None
 
 def parse_int(val):
-    if val is None: return None
-    m = re.search(r"(\d+)", str(val).replace(",", ""))
+    m = re.search(r"(\d+)", str(val).replace(",", "")) if val is not None else None
     return int(m.group(1)) if m else None
 
 def parse_cap_gb(val):
-    if val is None: return None
-    m = re.search(r"(\d+(?:\.\d+)?)\s*(TB|GB|MB)?", str(val).replace(",", ""), re.I)
+    m = re.search(r"(\d+(?:\.\d+)?)\s*(TB|GB|MB)?", str(val).replace(",", ""), re.I) if val is not None else None
     if not m: return None
     num, unit = float(m.group(1)), (m.group(2) or "GB").upper()
     gb = num * 1024 if unit == "TB" else (num / 1024 if unit == "MB" else num)
     return int(round(gb)) if gb >= 1 else None
+
+def classify_platform(*ctx_parts):
+    blob = " ".join(str(x) for x in ctx_parts if x).lower()
+    if any(k in blob for k in ["server", "workstation", "data center", "datacenter", "enterprise", "hpc", "xeon", "epyc", "threadripper", "quadro", "rtx pro", "instinct", "tesla", "grace", "vera", "ultra"]): return "伺服器及工作站"
+    if any(k in blob for k in ["mobile", "laptop", "notebook", "ultrabook", "handheld", "embedded"]): return "移動平台"
+    return "個人電腦"
 
 def parse_mem_max(text):
     if not text: return None, None

@@ -1,24 +1,20 @@
-# ======== [1/2] Intel CPU 規格解析與 Wikipedia 儲存格級動態解析器 ========
+# ======== [1/2] Intel CPU 規格解析與 Wikipedia 零寫死動態分類解析器 ========
 import csv, io, json, re, urllib.parse
-from spec_utils import new_item, norm_key, fetch_text, build_url, pick, parse_int, parse_cap_gb, parse_mem_max, merge_item
+from spec_utils import new_item, norm_key, fetch_text, build_url, pick, parse_int, parse_cap_gb, parse_mem_max, classify_platform, merge_item
 
-def detect_intel_meta(name, socket):
-    nl, sl = name.lower(), (socket or "").lower()
-    if "xeon" in nl or any(x in sl for x in ["7529", "4710", "4677", "4189", "3647", "2066", "2011", "1366"]): return "Xeon", "伺服器及工作站"
-    if "core ultra" in nl: series = "Core Ultra"
-    elif "core 2" in nl: series = "Core 2"
-    elif re.search(r"\bcore\s+i[3579]\b", nl): series = "Core i"
-    elif "pentium" in nl: series = "Pentium"
-    elif "celeron" in nl: series = "Celeron"
-    else: series = "Intel CPU"
-    plat = "移動平台" if re.search(r"\b\d{3,5}(hx|hk|hs|h|p|u|v|y|m|ul)\b", nl) else "個人電腦"
-    return series, plat
+def detect_intel_series(name):
+    nl = name.lower()
+    if "xeon" in nl or re.search(r"\bpentium\s+d\d{4}\b", nl): return "Xeon"
+    if "core ultra" in nl: return "Core Ultra"
+    if "core 2" in nl: return "Core 2"
+    if re.search(r"\bcore\s+i[3579]\b", nl): return "Core i"
+    if "pentium" in nl: return "Pentium"
+    return "Celeron" if "celeron" in nl else "Intel CPU"
 
 def clean_wt(raw):
     s = re.sub(r"<ref[^>]*>.*?</ref>|<[^>]+>", " ", raw, flags=re.S)
     s = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]+)\]\]", r" \1 ", s)
-    s = re.sub(r"\{\{(?:hs|sort|nowrap|ubl|unbulleted list|plainlist)\|([^{}]+)\}\}", r" \1 ", s, flags=re.I)
-    return re.sub(r"\{\{[^{}]+\}\}|'''|''", " ", s)
+    return re.sub(r"\{\{[^{}|]+\|([^{}]+)\}\}|\{\{|\}\}|'''|''", r" \1 ", s)
 
 def extract_sec_arch(sec):
     m_h = re.match(r"\s*=+\s*([^=\n]+?)\s*=+", sec)
@@ -27,7 +23,7 @@ def extract_sec_arch(sec):
     return h if 3 <= len(h) <= 28 and not re.search(r"\b(list|overview|see also|references|external|notes|core i|xeon|pentium|celeron|ultra)\b", h, re.I) else None
 
 def parse_intel_wt_row(row_raw, page_ctx, sec_arch=None):
-    txt = " | ".join(clean_wt(c).strip() for c in re.split(r"\n\||\|\|", row_raw) if clean_wt(c).strip())
+    txt = clean_wt(row_raw.replace("\n|", " | ").replace("||", " | "))
     m_mod = re.search(r"\b((?:Core\s+2\s+(?:Duo|Quad|Extreme)|Pentium(?:\s+Dual-Core|\s+D)?|Celeron(?:\s+D)?|Core\s+i[3579]|Core\s+Ultra\s+[3579]|Xeon(?:\s+(?:Platinum|Gold|Silver|Bronze|W|D|E|6))?)[-\s]+[A-Z0-9-]{3,12})\b", txt, re.I)
     if not m_mod: return None, None
     mname = "Intel " + re.sub(r"\s+", " ", m_mod.group(1)).strip()
@@ -36,15 +32,15 @@ def parse_intel_wt_row(row_raw, page_ctx, sec_arch=None):
     clks = sorted([float(x) for x in re.findall(r"\b(\d+(?:\.\d+)?)\s*GHz\b", txt, re.I) if 0.8 <= float(x) <= 6.5])
     m_sk = re.search(r"\b(LGA\s*\d{3,4}|FCBGA\d{4}|BGA\d{4}|Socket\s*P)\b", f"{txt} {page_ctx}", re.I)
     sk = m_sk.group(1).upper().replace("LGA", "LGA ").replace("  ", " ") if m_sk else None
-    series, plat = detect_intel_meta(mname, sk)
     caches, m_tdp, m_proc = re.findall(r"\b(\d+(?:\.\d+)?\s*(?:KB|MB))\b", txt, re.I), re.search(r"\b(\d{1,3})\s*W\b", txt), re.search(r"\b(Intel\s*\d{1,2}[A-Z]?|\d{1,2}\s*nm)\b", f"{txt} {page_ctx}", re.I)
     m_ig, m_eu, m_igc, m_cap = re.search(r"\b(Iris\s+Xe(?:\s+Graphics)?|UHD\s+Graphics(?:\s+\d{3})?|Arc\s+(?:\d{3}[VT]\s+)?Graphics)\b", f"{txt} {page_ctx}", re.I), re.search(r"\b(\d{2,3})\s*(?:EU|Xe-cores?)\b", txt, re.I), re.search(r"\b(\d{3,4})\s*MHz\b", txt, re.I), re.search(r"\b(\d{2,4}\s*GB|\d+(?:\.\d+)?\s*TB)\b", f"{txt} {page_ctx}", re.I)
-    mtype, mspd = parse_mem_max(txt if re.search(r"\b(LPDDR|DDR)\d", txt, re.I) else page_ctx)
+    mtype, mspd = parse_mem_max(f"{txt} {page_ctx}")
     return norm_key(mname), new_item(
-        type="CPU", brand="Intel", series=series, name=mname, architecture=sec_arch, cores=cores, threads=threads,
+        type="CPU", brand="Intel", series=detect_intel_series(mname), name=mname, architecture=sec_arch, cores=cores, threads=threads,
         base_clock=f"{clks[0]} GHz" if clks else None, boost_clock=f"{clks[-1]} GHz" if len(clks) > 1 else None, l2_cache=caches[0] if len(caches) >= 2 else None, l3_cache=caches[-1] if caches else None,
         tdp=f"{m_tdp.group(1)} W" if m_tdp else None, process=m_proc.group(1) if m_proc else None, socket=sk, max_ram=parse_cap_gb(m_cap.group(1)) if m_cap else None,
-        memory_type=mtype, max_memory_speed=mspd, has_igpu=bool(m_ig), igpu_model=f"Intel {m_ig.group(1)}" if m_ig else None, igpu_cores=int(m_eu.group(1)) if m_eu else None, igpu_clock=f"{m_igc.group(1)} MHz" if m_igc else None, module="1 Monolithic" if cores else None, platform=plat
+        memory_type=mtype, max_memory_speed=mspd, has_igpu=bool(m_ig), igpu_model=f"Intel {m_ig.group(1)}" if m_ig else None, igpu_cores=int(m_eu.group(1)) if m_eu else None, igpu_clock=f"{m_igc.group(1)} MHz" if m_igc else None,
+        module="1 Monolithic" if cores else None, platform=classify_platform(mname, page_ctx[:200], sk)
     )
 # ======== [1/2] 解析與 Wikipedia 上下文解析器結束 ========
 
