@@ -65,6 +65,8 @@ def parse_mem_max(text):
     if not text: return None, None
     types = re.findall(r"\b(LPDDR5X|LPDDR5|LPDDR4X|LPDDR4|DDR5|DDR4|DDR3|DDR2|GDDR7|GDDR6X|GDDR6|GDDR5X|GDDR5|HBM3e|HBM3|HBM2e|HBM2)\b", text, re.I)
     mtype = " / ".join(list(dict.fromkeys(t.upper() for t in types))) if types else None
+    gbps = [float(v) for v in re.findall(r"\b(\d{1,2}(?:\.\d+)?)\s*Gbps\b", text, re.I) if 4 <= float(v) <= 64]
+    if gbps: return mtype, f"{int(round(max(gbps) * 1000))} MT/s"
     pairs = [(int(v), u) for v, u in re.findall(r"\b(\d{3,5})\s*(MT/s|MHz)?\b", text, re.I) if 400 <= int(v) <= 36000]
     if not pairs: return mtype, None
     best_v, best_u = max(pairs, key=lambda x: x[0])

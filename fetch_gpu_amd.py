@@ -36,23 +36,17 @@ def parse_amd_gpu_row(r):
     bw_raw = pick(r, "memorybandwidthgbs", "memorybandwidth", "bandwidth")
     if bw_raw: item["_bw"] = float(re.sub(r"[^\d.]", "", bw_raw) or 0)
     return norm_key(name), item
+# ======== [2/2] AMD GPU GitHub 與 Wikipedia 動態抓取 (含核心與時脈) ========
 def run():
     store, gh, wp = {}, ".".join(["raw", "githubusercontent", "com"]), ".".join(["en", "wikipedia", "org"])
-    srcs = [
-        "/PloraAI/gpu-database/main/data/all.json",
-        "/RightNow-AI/RightNow-GPU-Database/main/data/all-gpus.json",
-        "/voidful/gpu-info-api/master/gpu.json"
-    ]
-    for p in srcs:
+    for p in ["/PloraAI/gpu-database/main/data/all.json", "/RightNow-AI/RightNow-GPU-Database/main/data/all-gpus.json", "/voidful/gpu-info-api/master/gpu.json"]:
         try:
             data = json.loads(fetch_text(build_url(gh, p)))
-            items = data if isinstance(data, list) else (data.get("gpus") or list(data.values()))
-            for r in items:
-                if not isinstance(r, dict): continue
-                k, item = parse_amd_gpu_row(r)
-                if k: merge_item(store, k, item, source="GitHub")
+            for r in (data if isinstance(data, list) else (data.get("gpus") or list(data.values()))):
+                if isinstance(r, dict):
+                    k, item = parse_amd_gpu_row(r)
+                    if k: merge_item(store, k, item, source="GitHub")
         except Exception: pass
-
     try:
         u = build_url(wp, "/w/api.php", urllib.parse.urlencode({"action": "parse", "page": "List of AMD graphics processing units", "prop": "wikitext", "format": "json"}))
         wt = json.loads(fetch_text(u, timeout=20)).get("parse", {}).get("wikitext", {}).get("*", "")
@@ -62,21 +56,20 @@ def run():
             if not m_mod: continue
             mname = "AMD " + re.sub(r"\s+", " ", m_mod.group(1)).strip()
             series, plat, mod = detect_amd_gpu_meta(mname, "")
-            m_vram = re.search(r"(\d{1,3})\s*GB\s*(GDDR\dX?|HBM\dE?)", txt, re.I)
-            m_bus, m_tdp, m_bw = re.search(r"(\d{2,4})[-\s]*bit", txt, re.I), re.search(r"(\d{2,3})\s*W\b", txt), re.search(r"(\d{2,4}(?:\.\d+)?)\s*GB/s", txt, re.I)
+            m_sh = re.search(r"\b(\d{3,5})\s*:\s*\d{2,4}\s*:\s*\d{2,4}\b", txt)
+            clks = sorted([int(x) for x in re.findall(r"\b(\d{3,4})\s*MHz\b", txt, re.I) if 300 <= int(x) <= 3500])
+            m_vram, m_bus, m_tdp, m_bw = re.search(r"(\d{1,3})\s*GB\s*(GDDR\dX?|HBM\dE?)", txt, re.I), re.search(r"(\d{2,4})[-\s]*bit", txt, re.I), re.search(r"(\d{2,3})\s*W\b", txt), re.search(r"(\d{2,4}(?:\.\d+)?)\s*GB/s", txt, re.I)
             item = new_item(
-                type="GPU", brand="AMD", series=series, name=mname,
+                type="GPU", brand="AMD", series=series, name=mname, cores=int(m_sh.group(1)) if m_sh else None,
+                base_clock=f"{clks[0]} MHz" if clks else None, boost_clock=f"{clks[-1]} MHz" if len(clks) > 1 else None,
                 vram=int(m_vram.group(1)) if m_vram else None, bus_width=f"{m_bus.group(1)}-bit" if m_bus else None,
-                memory_type=m_vram.group(2).upper() if m_vram else None,
-                tdp=f"{m_tdp.group(1)} W" if m_tdp else None, module=mod, platform=plat
+                memory_type=m_vram.group(2).upper() if m_vram else None, tdp=f"{m_tdp.group(1)} W" if m_tdp else None, module=mod, platform=plat
             )
             if m_bw: item["_bw"] = float(m_bw.group(1))
             merge_item(store, norm_key(mname), item, source="Wikipedia")
     except Exception: pass
+    with open("cache_gpu_amd.json", "w", encoding="utf-8") as f: json.dump(list(store.values()), f, ensure_ascii=False, indent=2)
+    print(f"cache_gpu_amd.json 38 欄原子化合成完成: {len(store)} 筆")
 
-    with open("cache_gpu_amd.json", "w", encoding="utf-8") as f:
-        json.dump(list(store.values()), f, ensure_ascii=False, indent=2)
-    print(f"cache_gpu_amd.json 35 欄原子化合成完成: {len(store)} 筆")
-
-if __name__ == "__main__":
-    run()
+if __name__ == "__main__": run()
+# ======== [2/2] 腳本結束 ========

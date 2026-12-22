@@ -89,8 +89,8 @@ def fill_ai_metrics(item):
     bw = calc_bandwidth(item)
     if bw <= 0: return
     eff, vram = (0.80 if item["type"] == "GPU" else 0.65), (item.get("vram") or 0)
-    for col, div_gb, min_v in [("ai_q4_8b", 6.0, 6), ("ai_q4_14b", 8.0, 10), ("ai_q4_32b", 2.8, 20), ("ai_q4_70b", 2.2, 42)]:
-        if not item.get(col): item[col] = f"({(bw * eff / div_gb):.1f} t/s{' 需分載RAM' if (item['type'] == 'GPU' and 0 < vram < min_v) else ''})"
+    for col, wt_gb, min_v in [("ai_q4_8b", 5.5, 6), ("ai_q4_14b", 9.0, 10), ("ai_q4_32b", 19.5, 20), ("ai_q4_70b", 40.0, 42)]:
+        if not item.get(col): item[col] = f"({(bw * eff / wt_gb):.1f} t/s{' 需分載RAM' if (item['type'] == 'GPU' and 0 < vram < min_v) else ''})"
 # ======== [2/4] 獨立頻寬與 AI 指標結束 ========
 
 # ======== [3/4] 名稱清洗、獨立 ISA 欄位寫入與插槽/OEM 繼承 ========
