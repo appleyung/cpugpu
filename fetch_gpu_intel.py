@@ -1,10 +1,11 @@
+# ======== [1/2] Intel GPU 規格解析與平台分類 ========
 import json, re, urllib.parse
 from spec_utils import new_item, norm_key, fetch_text, build_url, pick, parse_int, parse_mem_max, merge_item
 
 def detect_intel_gpu_meta(name):
     nl = name.lower()
-    if "data center" in nl or "max " in nl or "flex " in nl: return "Data Center GPU", "伺服器", "Multi-Tile"
-    if "pro " in nl: return "Arc Pro", "個人電腦", "1 Monolithic"
+    if "data center" in nl or "max " in nl or "flex " in nl: return "Data Center GPU", "伺服器及工作站", "Multi-Tile"
+    if "pro " in nl: return "Arc Pro", "伺服器及工作站", "1 Monolithic"
     plat = "移動平台" if re.search(r"\b[ab]\d{3}m\b", nl) else "個人電腦"
     return "Arc", plat, "1 Monolithic"
 
@@ -20,7 +21,7 @@ def parse_intel_gpu_row(r):
     series, plat, mod = detect_intel_gpu_meta(name)
     mtype, mspd = parse_mem_max(f"{pick(r, 'memorytype', 'memtype')} {pick(r, 'memoryclockmhz', 'memoryspeed')}")
     bus = parse_int(pick(r, "memorybusbits", "memorybus", "buswidth"))
-    return norm_key(name), new_item(
+    item = new_item(
         type="GPU", brand="Intel", series=series, name=name,
         architecture=pick(r, "architecture", "generation"), codename=pick(r, "codename", "gpu"),
         cores=parse_int(pick(r, "shadingunits", "shaders", "xecores")),
@@ -31,6 +32,11 @@ def parse_intel_gpu_row(r):
         bus_width=f"{bus}-bit" if bus else None, memory_type=mtype, max_memory_speed=mspd,
         has_igpu=False, module=mod, platform=plat
     )
+    bw_raw = pick(r, "memorybandwidthgbs", "memorybandwidth", "bandwidth")
+    if bw_raw: item["_bw"] = float(re.sub(r"[^\d.]", "", bw_raw) or 0)
+    return norm_key(name), item
+# ======== [1/2] 解析邏輯結束 ========
+# ======== [2/2] Intel GPU GitHub 與 Wikipedia 動態抓取 ========
 def run():
     store, gh, wp = {}, ".".join(["raw", "githubusercontent", "com"]), ".".join(["en", "wikipedia", "org"])
     srcs = [
@@ -70,7 +76,8 @@ def run():
 
     with open("cache_gpu_intel.json", "w", encoding="utf-8") as f:
         json.dump(list(store.values()), f, ensure_ascii=False, indent=2)
-    print(f"cache_gpu_intel.json 35 欄原子化合成完成: {len(store)} 筆")
+    print(f"cache_gpu_intel.json 38 欄原子化合成完成: {len(store)} 筆")
 
 if __name__ == "__main__":
     run()
+# ======== [2/2] 腳本結束 ========

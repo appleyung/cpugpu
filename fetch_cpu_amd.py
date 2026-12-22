@@ -25,81 +25,54 @@ def detect_meta(name, arch, socket, cores):
     return series, plat, mod
 # ======== [1/2] 判斷邏輯結束 ========
 
-
-
+# ======== [2/2] AMD CSV 與 Wikipedia 動態抓取 (寫入獨立 max_ram 欄位) ========
 def parse_amd_row(r):
     name = pick(r, "name", "model", "processorname")
     if not name: return None, None
+    if not name.lower().startswith("amd"): name = f"AMD {name}"
     cores, threads = parse_int(pick(r, "ofcpucores", "numberofcores", "cores")), parse_int(pick(r, "ofthreads", "numberofthreads", "threads"))
-    arch, code, sk = pick(r, "microarchitecture", "architecture", "zen"), pick(r, "codename", "family"), pick(r, "cpusocket", "socket")
-    series, plat, mod = detect_meta(name, f"{arch} {code}", sk, cores)
-    mtype, mspd = parse_mem_max(f"{pick(r, 'memorytype', 'supportedmemory')} {pick(r, 'memoryspeed', 'maxmemoryspeed')}")
-    pv, pl = pick(r, "pciexpressversion", "pcie"), pick(r, "nativepcielanestotalusable", "pcielanes")
-    raw_ig = re.sub(r"\(.*?\)", "", pick(r, "graphicsmodel", "graphics") or "").strip()
-    ig_m = None if (not raw_ig or any(x in raw_ig.lower() for x in ["discrete", "required", "none", "no graphics"])) else raw_ig
-    ig_f = pick(r, "graphicsfrequency", "gpuclock")
-    if ig_f and "hz" not in ig_f.lower(): ig_f = f"{ig_f} MHz"
+    sk = pick(r, "cpusocket", "socket")
+    series, plat, mod = detect_meta(name, pick(r, "architecture"), sk, cores)
+    mtype, mspd = parse_mem_max(f"{pick(r, 'systemmemorytype', 'memorytype')} {pick(r, 'systemmemoryspecification', 'memoryspeed')}")
+    max_ram = parse_cap_gb(pick(r, "maxmemory", "maxmemorysize", "memorysize"))
+    ig_m = pick(r, "graphicsmodel", "graphics")
+    if ig_m and any(x in ig_m.lower() for x in ["discrete", "required", "none", "no graphics"]): ig_m = None
     return norm_key(name), new_item(
-        type="CPU", brand="AMD", series=series, name=name, architecture=arch, codename=code,
-        cores=cores, threads=threads, boost_clock=pick(r, "boostclock", "maxboostclock"),
-        base_clock=pick(r, "baseclock", "clock"), l1_cache=pick(r, "l1cache", "totall1cache"),
-        l2_cache=pick(r, "l2cache", "totall2cache"), l3_cache=pick(r, "l3cache", "totall3cache", "cache"),
-        tdp=pick(r, "defaulttdp", "tdp"), process=pick(r, "process", "manufacturingprocess", "lithography"),
-        socket=sk, tjmax=pick(r, "maxoperatingtemperaturetjmax", "tjmax", "maxtemp"),
-        pcie=f"{pv} ({pl})" if (pv and pl) else (pv or pl), memory_type=mtype, max_memory_speed=mspd,
-        has_igpu=bool(ig_m), igpu_model=ig_m, igpu_cores=parse_int(pick(r, "graphicscorecount", "gpucores")),
-        igpu_clock=ig_f, module=mod, platform=plat
+        type="CPU", brand="AMD", series=series, name=name, architecture=pick(r, "architecture"),
+        codename=pick(r, "codename", "family"), cores=cores, threads=threads or cores,
+        boost_clock=pick(r, "maxboostclock", "boostclock"), base_clock=pick(r, "baseclock", "clock"),
+        l1_cache=pick(r, "l1cache", "totall1cache"), l2_cache=pick(r, "l2cache", "totall2cache"),
+        l3_cache=pick(r, "l3cache", "totall3cache"), tdp=pick(r, "defaulttdp", "tdp"),
+        process=pick(r, "processortechnologyforcpucores", "process"), socket=sk, tjmax=pick(r, "maxoperatingtemperaturetjmax", "tjmax"),
+        pcie=pick(r, "pciexpressversion", "pcie"), max_ram=max_ram, memory_type=mtype, max_memory_speed=mspd,
+        has_igpu=bool(ig_m), igpu_model=ig_m, igpu_cores=parse_int(pick(r, "graphicscorecount")),
+        igpu_clock=pick(r, "graphicsfrequency"), module=mod, platform=plat
     )
 
-
 def run():
-    store, sock_info = {}, {}
-    gh, wp = ".".join(["raw", "githubusercontent", "com"]), ".".join(["en", "wikipedia", "org"])
-    try:
-        raw = fetch_text(build_url(gh, "/felixsteinke/cpu-spec-dataset/main/dataset/amd-cpus.csv"))
-        for r in csv.DictReader(io.StringIO(raw)):
-            k, item = parse_amd_row(r)
-            if k: merge_item(store, k, item, source="GitHub")
-    except Exception as e: print(f"AMD GitHub 略過: {e}")
-
-    for page in ["List of AMD Ryzen processors", "Ryzen", "List of AMD EPYC processors", "List of AMD Threadripper processors"]:
+    store, gh, wp = {}, ".".join(["raw", "githubusercontent", "com"]), ".".join(["en", "wikipedia", "org"])
+    for p in ["/felixsteinke/cpu-spec-dataset/main/dataset/amd-cpus.csv", "/felixsteinke/cpu-spec-dataset/main/dataset/all-cpus.csv"]:
         try:
-            u = build_url(wp, "/w/api.php", urllib.parse.urlencode({"action": "parse", "page": page, "prop": "text", "format": "json"}))
-            plain = re.sub(r"<[^>]+>", " ", json.loads(fetch_text(u, timeout=25)).get("parse", {}).get("text", {}).get("*", ""))
-            for sk, mt, sp in re.findall(r"\b(AM[45]|sTR[45X]|SP[356]|FP[678])\b[^.]{0,160}?\b(LPDDR\dX?|DDR\d)[-\s]*(\d{4,5})", plain, re.I):
-                cur = sock_info.setdefault(sk.upper(), {"spd": 0, "mtype": mt.upper()})
-                if int(sp) > cur["spd"]: cur.update({"spd": int(sp), "mtype": mt.upper()})
+            for r in csv.DictReader(io.StringIO(fetch_text(build_url(gh, p), timeout=25))):
+                if "amd" not in f"{r.get('brand','')} {r.get('name','')} {r.get('model','')}".lower() and not re.search(r"\b(ryzen|epyc|threadripper|athlon|fx-)\b", str(r), re.I): continue
+                k, item = parse_amd_row(r)
+                if k: merge_item(store, k, item, source="GitHub")
         except Exception: pass
-
-    for it in store.values():
-        sk = (it.get("socket") or "").upper()
-        spd_n = parse_int(it.get("max_memory_speed")) or 0
-        if sk and spd_n > 0:
-            cur = sock_info.setdefault(sk, {"spd": 0, "mtype": it.get("memory_type")})
-            if spd_n > cur["spd"]: cur["spd"] = spd_n
-    for it in store.values():
-        sk = (it.get("socket") or "").upper()
-        if sk in sock_info and sock_info[sk]["spd"] > 0:
-            if not it.get("max_memory_speed"): it["max_memory_speed"] = f"{sock_info[sk]['spd']} MT/s"
-            if not it.get("memory_type"): it["memory_type"] = sock_info[sk]["mtype"]
-
-    sock_mem = {}
-    for it in store.values():
-        sk = (it.get("socket") or "").upper()
-        spd = parse_int(it.get("max_memory_speed")) or 0
-        if sk and spd > 0:
-            cur = sock_mem.setdefault(sk, {"spd": 0, "mtype": it.get("memory_type")})
-            if spd > cur["spd"]:
-                cur.update({"spd": spd, "mtype": it.get("memory_type") or cur["mtype"]})
-    for it in store.values():
-        sk = (it.get("socket") or "").upper()
-        if sk in sock_mem and sock_mem[sk]["spd"] > 0:
-            if not it.get("max_memory_speed"): it["max_memory_speed"] = f"{sock_mem[sk]['spd']} MT/s"
-            if not it.get("memory_type"): it["memory_type"] = sock_mem[sk]["mtype"]
-
-
-    with open("cache_cpu_amd.json", "w", encoding="utf-8") as f:
-        json.dump(list(store.values()), f, ensure_ascii=False, indent=2)
-    print(f"cache_cpu_amd.json 33 欄原子化合成完成: {len(store)} 筆")
+    for page in ["List of AMD Ryzen processors", "List of AMD EPYC processors", "List of AMD Threadripper processors"]:
+        try:
+            u = build_url(wp, "/w/api.php", urllib.parse.urlencode({"action": "parse", "page": page, "prop": "wikitext", "format": "json"}))
+            wt = json.loads(fetch_text(u, timeout=20)).get("parse", {}).get("wikitext", {}).get("*", "")
+            for row_raw in re.split(r"\n\|-", wt):
+                txt = re.sub(r"<[^>]+>|\[\[|\]\]|\{\{[^}]+\}\}", " ", row_raw.replace("\n|", " | ").replace("||", " | "))
+                m_mod = re.search(r"\b((?:Ryzen\s+(?:AI\s+)?[3579]|EPYC|Threadripper(?:\s+PRO)?)\s+[A-Z0-9-]{4,12})\b", txt, re.I)
+                if not m_mod: continue
+                mname = "AMD " + re.sub(r"\s+", " ", m_mod.group(1)).strip()
+                m_cap = re.search(r"\b(\d{2,4}\s*GB|\d+(?:\.\d+)?\s*TB)\b", txt, re.I)
+                mtype, mspd = parse_mem_max(txt)
+                merge_item(store, norm_key(mname), new_item(type="CPU", brand="AMD", name=mname, max_ram=parse_cap_gb(m_cap.group(1)) if m_cap else None, memory_type=mtype, max_memory_speed=mspd), source="Wikipedia")
+        except Exception: pass
+    with open("cache_cpu_amd.json", "w", encoding="utf-8") as f: json.dump(list(store.values()), f, ensure_ascii=False, indent=2)
+    print(f"cache_cpu_amd.json 38 欄原子化合成完成: {len(store)} 筆")
 
 if __name__ == "__main__": run()
+# ======== [2/2] 腳本結束 ========

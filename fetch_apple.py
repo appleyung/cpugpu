@@ -1,51 +1,48 @@
-# ======== [1/2] Apple CSV 與 Wikipedia OEM 核心變體解析 ========
+# ======== [1/2] Apple Silicon 38 欄動態 CSV 與 Wikipedia 解析器 ========
 import csv, io, json, re, urllib.parse
-from spec_utils import new_item, norm_key, fetch_text, build_url, pick, parse_int, parse_mem_max, merge_item
+from spec_utils import new_item, norm_key, fetch_text, build_url, pick, parse_int, parse_cap_gb, parse_mem_max, merge_item
+
+def build_apple_cpu(name, cores=None, gpu_cores=None, bw=None, mem_txt=None, proc=None, clk=None):
+    nl = name.lower()
+    m_gen = re.search(r"\bm(\d)\b", nl)
+    gen = m_gen.group(1) if m_gen else "1"
+    plat = "伺服器及工作站" if "ultra" in nl else "移動平台"
+    mtype, mspd = parse_mem_max(mem_txt or "Unified Memory")
+    caps = [parse_cap_gb(x) for x in re.findall(r"\b(\d{2,3}\s*GB)\b", mem_txt or "", re.I)]
+    return new_item(
+        type="CPU", brand="Apple", series=f"M{gen} Series", name=name, architecture=f"Apple M{gen}", isa="ARM64",
+        cores=cores, threads=cores, boost_clock=clk, process=proc, max_ram=max([c for c in caps if c], default=None),
+        memory_type=mtype or "Unified Memory", max_memory_speed=mspd, bandwidth=f"{bw} GB/s" if bw else None,
+        has_igpu=True, igpu_model=f"{name} GPU", igpu_cores=gpu_cores,
+        module="UltraFusion" if "ultra" in nl else "1 Monolithic", platform=plat
+    )
 
 def parse_apple_csv_row(r):
-    name = pick(r, "name", "model", "processorname", "cpuname")
-    brand = (pick(r, "brand", "vendor", "manufacturer") or "").lower()
-    if not name or ("apple" not in name.lower() and "apple" not in brand): return None, None
-    if not name.lower().startswith("apple"): name = f"Apple {name}"
-    mtype, mspd = parse_mem_max(f"{pick(r, 'memorytype', 'memory')} {pick(r, 'memoryspeed', 'maxmemoryspeed')}")
-    cores, g_cores = parse_int(pick(r, "cores", "totalcores")), parse_int(pick(r, "gpucores", "graphicscorecount"))
-    mod = "2 Die UltraFusion" if any(k in name.lower() for k in ["ultra", "extreme"]) else "1 Monolithic"
-    return norm_key(name), new_item(
-        type="CPU", brand="Apple", series="Apple Silicon", name=name, architecture=pick(r, "architecture"),
-        cores=cores, threads=parse_int(pick(r, "threads")) or cores, boost_clock=pick(r, "boostclock"),
-        base_clock=pick(r, "baseclock"), l2_cache=pick(r, "l2cache"), l3_cache=pick(r, "l3cache"),
-        tdp=pick(r, "tdp"), process=pick(r, "process", "lithography"), vram=parse_int(pick(r, "maxmemory")),
-        memory_type=mtype or "Unified Memory", max_memory_speed=mspd, has_igpu=True,
-        igpu_model=f"Apple {g_cores}-Core GPU" if g_cores else "Apple Integrated GPU", igpu_cores=g_cores, module=mod, platform="移動平台"
+    if "apple" not in f"{r.get('brand','')} {r.get('name','')} {r.get('model','')}".lower(): return None, None
+    nm = pick(r, "name", "model")
+    if not nm or not re.search(r"\bm\d\b", nm, re.I): return None, None
+    if not nm.lower().startswith("apple"): nm = f"Apple {nm}"
+    it = build_apple_cpu(
+        nm, cores=parse_int(pick(r, "cores")), gpu_cores=parse_int(pick(r, "gpucores")),
+        bw=pick(r, "bandwidth"), mem_txt=f"{pick(r, 'maxmemory')} {pick(r, 'memorytype')} {pick(r, 'memoryspeed')}",
+        proc=pick(r, "process"), clk=pick(r, "boostclock", "baseclock")
     )
+    return norm_key(nm), it
 
 def parse_apple_wt_dynamic(wt, store):
     for row_raw in re.split(r"\n\|-", wt):
-        cells = [re.sub(r"<[^>]+>|\[\[|\]\]|\{\{[^}]+\}\}", " ", c).strip() for c in re.split(r"\n\||\|\|", row_raw) if c.strip()]
-        if len(cells) < 3: continue
-        txt = " | ".join(cells)
-        if not re.search(r"(\d+\s*core|\d+\.\d+\s*GHz|\d+\s*GB/s)", txt, re.I): continue
-        raw_name = re.sub(r"^[!|]+", "", cells[0]).split("(")[0].strip()
-        if not raw_name or len(raw_name) > 28 or any(w in raw_name.lower() for w in ["model", "chip", "processor", "cores", "gpu", "memory", "release"]): continue
-        base = raw_name if raw_name.lower().startswith("apple") else f"Apple {raw_name}"
-        c_list = [int(x) for x in re.findall(r"\b(\d{1,2})[-\s]*core\s*CPU", txt, re.I)]
-        g_list = [int(x) for x in re.findall(r"\b(\d{1,3})[-\s]*core\s*GPU", txt, re.I)]
-        m_bw, m_clk = re.search(r"(\d{2,4}(?:\.\d+)?)\s*GB/s", txt, re.I), re.search(r"(\d+\.\d+)\s*GHz", txt, re.I)
-        caps = [int(x) for x in re.findall(r"\b(\d{2,4})\s*GB\b", txt, re.I) if int(x) >= 8]
-        pairs = list(zip(c_list, g_list)) if (len(c_list) == len(g_list) and len(c_list) > 1) else [(c_list[0] if c_list else None, g_list[0] if g_list else None)]
-        for cc, gc in pairs:
-            mname = f"{base} ({cc}-Core CPU / {gc}-Core GPU)" if (len(pairs) > 1 and cc and gc) else base
-            it = new_item(
-                type="CPU", brand="Apple", series="Apple Silicon", name=mname, cores=cc, threads=cc,
-                boost_clock=f"{m_clk.group(1)} GHz" if m_clk else None, vram=max(caps) if caps else None,
-                memory_type="Unified Memory", has_igpu=True, igpu_cores=gc,
-                igpu_model=f"Apple {gc}-Core GPU" if gc else "Apple Integrated GPU", platform="移動平台"
-            )
-            if m_bw: it["_bw"] = float(m_bw.group(1))
-            merge_item(store, norm_key(mname), it, source="Wikipedia")
-# ======== [1/2] Apple 解析區塊結束 ========
-
-
+        txt = re.sub(r"<[^>]+>|\[\[|\]\]|\{\{[^}]+\}\}", " ", row_raw.replace("\n|", " | ").replace("||", " | "))
+        m_mod = re.search(r"\b(M\d(?:\s+(?:Pro|Max|Ultra))?)\b", txt)
+        if not m_mod: continue
+        nm = f"Apple {re.sub(r'\s+', ' ', m_mod.group(1)).strip()}"
+        m_c = re.search(r"\b(\d{1,2})[-\s]*core\s*CPU\b", txt, re.I)
+        m_g = re.search(r"\b(\d{1,2})[-\s]*core\s*GPU\b", txt, re.I)
+        m_bw = re.search(r"(\d{2,3}(?:\.\d+)?)\s*GB/s", txt, re.I)
+        m_clk = re.search(r"(\d+\.\d+)\s*GHz", txt, re.I)
+        m_proc = re.search(r"\b([2345]\s*nm)\b", txt, re.I)
+        it = build_apple_cpu(nm, int(m_c.group(1)) if m_c else None, int(m_g.group(1)) if m_g else None, m_bw.group(1) if m_bw else None, txt, m_proc.group(1) if m_proc else None, f"{m_clk.group(1)} GHz" if m_clk else None)
+        merge_item(store, norm_key(nm), it, source="Wikipedia")
+# ======== [1/2] Apple 解析器結束 ========
 # ======== [2/2] 執行 Apple 多來源抓取與快取匯出 ========
 def run():
     cpu_store, gh, wp = {}, ".".join(["raw", "githubusercontent", "com"]), ".".join(["en", "wikipedia", "org"])
@@ -84,9 +81,7 @@ def run():
 
     with open("cache_apple.json", "w", encoding="utf-8") as f:
         json.dump({"cpu": list(cpu_store.values()), "gpu": []}, f, ensure_ascii=False, indent=2)
-    print(f"cache_apple.json 35 欄全線上動態合成完成: CPU {len(cpu_store)} 筆")
+    print(f"cache_apple.json 38 欄全線上動態合成完成: CPU {len(cpu_store)} 筆")
 
 if __name__ == "__main__": run()
 # ======== [2/2] 腳本結束 ========
-
-

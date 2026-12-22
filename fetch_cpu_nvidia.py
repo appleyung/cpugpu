@@ -1,3 +1,4 @@
+# ======== [1/2] NVIDIA GPU 規格解析與平台分類 ========
 import json, re, urllib.parse
 from spec_utils import new_item, norm_key, fetch_text, build_url, pick, parse_int, parse_mem_max, merge_item
 
@@ -39,6 +40,8 @@ def parse_nv_gpu_row(r):
     bw_raw = pick(r, "memorybandwidthgbs", "memorybandwidth", "bandwidth")
     if bw_raw: item["_bw"] = float(re.sub(r"[^\d.]", "", bw_raw) or 0)
     return norm_key(name), item
+# ======== [1/2] 解析邏輯結束 ========
+# ======== [2/2] NVIDIA GPU GitHub 與 Wikipedia 動態抓取 ========
 def run():
     store, gh, wp = {}, ".".join(["raw", "githubusercontent", "com"]), ".".join(["en", "wikipedia", "org"])
     srcs = [
@@ -79,7 +82,8 @@ def run():
 
     with open("cache_gpu_nvidia.json", "w", encoding="utf-8") as f:
         json.dump(list(store.values()), f, ensure_ascii=False, indent=2)
-    print(f"cache_gpu_nvidia.json 35 欄原子化合成完成: {len(store)} 筆")
+    print(f"cache_gpu_nvidia.json 38 欄原子化合成完成: {len(store)} 筆")
 
 if __name__ == "__main__":
     run()
+# ======== [2/2] 腳本結束 ========

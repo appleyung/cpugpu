@@ -1,10 +1,9 @@
-# ======== [1/2] Intel CPU 規格解析與插槽/平台判斷 ========
+# ======== [1/2] Intel CPU 規格解析與插槽/獨立 max_ram 欄位判斷 ========
 import csv, io, json, re, urllib.parse
-from spec_utils import new_item, norm_key, fetch_text, build_url, pick, parse_int, parse_mem_max, merge_item
+from spec_utils import new_item, norm_key, fetch_text, build_url, pick, parse_int, parse_cap_gb, parse_mem_max, merge_item
 
 def infer_intel_socket(nl):
-    if any(k in nl for k in ["core 2", "pentium d", "pentium dual-core", "celeron d"]) or re.search(r"\b(?:core\s*2|pentium|celeron)\s+(?:qx|q|e|x)\d{4}\b", nl):
-        return "LGA 775"
+    if any(k in nl for k in ["core 2", "pentium d", "pentium dual-core", "celeron d"]) or re.search(r"\b(?:core\s*2|pentium|celeron)\s+(?:qx|q|e|x)\d{4}\b", nl): return "LGA 775"
     if re.search(r"\bi[3579]-1[234]\d{3}", nl): return "LGA 1700"
     if re.search(r"\bcore\s+ultra\s+[579]\s+2\d{2}", nl): return "LGA 1851"
     if re.search(r"\bi[3579]-1[01]\d{3}", nl): return "LGA 1200"
@@ -31,6 +30,7 @@ def parse_intel_row(r):
     series, plat = detect_intel_meta(name, sk)
     cores, threads = parse_int(pick(r, "ofcpucores", "numberofcores", "cores")), parse_int(pick(r, "ofthreads", "numberofthreads", "threads"))
     mtype, mspd = parse_mem_max(f"{pick(r, 'memorytype', 'supportedmemory')} {pick(r, 'memoryspeed', 'maxmemoryspeed')}")
+    max_ram = parse_cap_gb(pick(r, "maxmemory", "maxmemorysize", "memorysize"))
     ig_m = pick(r, "graphicsmodel", "graphics")
     if ig_m and any(x in ig_m.lower() for x in ["none", "no graphics", "discrete"]): ig_m = None
     return norm_key(name), new_item(
@@ -39,10 +39,11 @@ def parse_intel_row(r):
         boost_clock=pick(r, "boostclock", "maxturbofrequency"), base_clock=pick(r, "baseclock", "clock"),
         l2_cache=pick(r, "l2cache", "totall2cache"), l3_cache=pick(r, "l3cache", "totall3cache", "cache"),
         tdp=pick(r, "defaulttdp", "tdp"), process=pick(r, "process", "lithography"), socket=sk,
-        memory_type=mtype, max_memory_speed=mspd, has_igpu=bool(ig_m), igpu_model=ig_m,
+        max_ram=max_ram, memory_type=mtype, max_memory_speed=mspd, has_igpu=bool(ig_m), igpu_model=ig_m,
         module="1 Monolithic" if cores else None, platform=plat
     )
-# ======== [1/2] 解析與插槽判斷結束 ========
+# ======== [1/2] 解析與最大記憶體判斷結束 ========
+
 
 
 # ======== [2/2] 執行 GitHub 與 Wikipedia 全世代 Intel 抓取 ========

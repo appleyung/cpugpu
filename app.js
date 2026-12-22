@@ -114,26 +114,11 @@ const filterDials = [
 ];
 // ==================== [2/5] 滾輪實例化結束 ====================
 
-// ==================== [3/5] 複合條件過濾 (,OR / .AND) 與全原子卡片渲染 ====================
+// ==================== [3/5] 複合條件過濾 (,OR / .AND) 與 38 欄獨立原子卡片渲染 ====================
 const fmtAiChip = v => { if (!v || v === "-") return "-"; const s = String(v).trim(); return s.startsWith("(") ? `(${s.slice(1).split(" ")[0]})` : s.split(" ")[0]; };
-function inferMemTokens(d) {
-  if (d.memory_type) return d.memory_type.toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean);
-  if (d.brand === "Apple") return ["UNIFIED"];
-  if (d.type !== "CPU") return [];
-  const sk = (d.socket || "").toUpperCase(), spd = numVal(d.max_memory_speed);
-  if (sk.includes("AM5") || sk.includes("1851") || sk.includes("SP5") || sk.includes("STR5")) return ["DDR5"];
-  if (sk.includes("1700")) return ["DDR5", "DDR4"];
-  if (sk.includes("FP7") || sk.includes("FP8")) return ["DDR5", "LPDDR5"];
-  if (sk.includes("AM4") || sk.includes("1200") || sk.includes("1151") || sk.includes("2066") || sk.includes("FM2") || sk.includes("FP4")) return ["DDR4"];
-  if (sk.includes("AM3") || sk.includes("1150") || sk.includes("1155") || sk.includes("1156") || sk.includes("2011") || sk.includes("1366")) return ["DDR3"];
-  if (sk.includes("775") || sk.includes("AM2")) return ["DDR3", "DDR2"];
-  return spd >= 4800 ? ["DDR5"] : (spd >= 2133 ? ["DDR4"] : (spd >= 1066 ? ["DDR3"] : (spd >= 400 ? ["DDR2"] : [])));
-}
-function getIsaTag(d) {
-  const b = `${d.brand || ""} ${d.name || ""} ${d.architecture || ""}`.toLowerCase();
-  if (b.includes("arm64") || b.includes("apple") || b.includes("grace") || b.includes("n1x") || b.includes("gb10")) return "ARM64";
-  return d.type === "GPU" ? "GPU" : (b.includes("x86-32") ? "x86-32" : "x86-64");
-}
+const fmtCapGB = v => !v ? null : (v >= 1024 ? `${(v / 1024).toFixed(1).replace(/\.0$/, "")}TB` : `${v}GB`);
+const memTokens = d => (d.memory_type || "").toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean);
+const getIsaTag = d => d.isa || (d.type === "GPU" ? "GPU" : "x86-64");
 function applyFilter() {
   const groups = state.q.split(/[,，]/).map(g => g.trim().toLowerCase()).filter(Boolean);
   FILTERED = ALL_DATA.filter(d => {
@@ -144,31 +129,31 @@ function applyFilter() {
     if (state.socket.size && (d.type !== "CPU" || ![...state.socket].some(s => (d.socket || "").toUpperCase().includes(s)))) return false;
     if (state.igpu.size && (d.type !== "CPU" || !state.igpu.has((d.has_igpu || d.igpu_model) ? "YES" : "NO"))) return false;
     if (state.isa.size && !state.isa.has(getIsaTag(d))) return false;
-    const mTokens = inferMemTokens(d);
+    const mTokens = memTokens(d);
     if (state.ram.size && ![...state.ram].some(r => mTokens.some(t => t === r || (r === "LPDDR5" && t === "LPDDR5X") || (r === "GDDR6" && t === "GDDR6X") || (r === "HBM" && t.startsWith("HBM"))))) return false;
     if (groups.length) {
-      const blob = [d.name, d.series, d.architecture, d.codename, d.socket, d.igpu_model, d.memory_type, d.max_memory_speed, d.bus_width, d.tdp, d.tjmax, d.process, d.l3_cache, d.module, getIsaTag(d), ...mTokens].join(" ").toLowerCase();
-      if (!groups.some(g => g.split(/(?<!\d)\.(?!\d)/).map(s => s.trim()).filter(Boolean).every(t => blob.includes(t)))) return false;
+      const blob = [d.name, d.series, d.architecture, d.isa, d.codename, d.socket, d.igpu_model, d.memory_type, d.max_memory_speed, d.bandwidth, fmtCapGB(d.vram), fmtCapGB(d.max_ram), d.bus_width, d.tdp, d.tjmax, d.process, d.l3_cache, d.module, ...mTokens].join(" ").toLowerCase();
+      if (!groups.some(g => g.replace(/\b(\d)\.(\d{1,2})\b/g, "$1\0$2").split(".").map(s => s.replace(/\0/g, ".").trim()).filter(Boolean).every(t => blob.includes(t)))) return false;
     }
     return true;
   });
-  const getters = { cpu: d => numVal(d.cpu_score), gpu: d => numVal(d.gpu_score), cores: d => d.cores || 0, threads: d => d.threads || 0, boost: d => numVal(d.boost_clock), l3: d => cacheMB(d.l3_cache), vram: d => d.vram || 0, memspeed: d => numVal(d.max_memory_speed), bw: estBW, tdp: d => numVal(d.tdp), ai8: d => numVal(d.ai_q4_8b), ai14: d => numVal(d.ai_q4_14b), ai32: d => numVal(d.ai_q4_32b), ai70: d => numVal(d.ai_q4_70b) };
+  const getters = { cpu: d => numVal(d.cpu_score), gpu: d => numVal(d.gpu_score), cores: d => d.cores || 0, threads: d => d.threads || 0, boost: d => numVal(d.boost_clock), l3: d => cacheMB(d.l3_cache), vram: d => (d.vram || d.max_ram || 0), memspeed: d => numVal(d.max_memory_speed), bw: d => (numVal(d.bandwidth) || estBW(d)), tdp: d => numVal(d.tdp), ai8: d => numVal(d.ai_q4_8b), ai14: d => numVal(d.ai_q4_14b), ai32: d => numVal(d.ai_q4_32b), ai70: d => numVal(d.ai_q4_70b) };
   FILTERED.sort((a, b) => state.sort === "name" ? state.dir * (a.name || "").localeCompare(b.name || "") : (state.dir === -1 ? getters[state.sort](b) - getters[state.sort](a) : getters[state.sort](a) - getters[state.sort](b)));
   SHOWN = 36; renderCards();
 }
 function cardHTML(d, idx) {
-  const isSel = SELECTED.some(x => x.name === d.name), isa = getIsaTag(d);
-  const archStr = (isa === "ARM64" && !(d.architecture || "").includes("ARM64")) ? (d.architecture ? `${d.architecture} (ARM64)` : "ARM64") : d.architecture;
-  const coreStr = d.type === "CPU" ? `${d.cores ? d.cores + "核" : "-"}${d.threads ? " / " + d.threads + "線程" : ""}` : `${d.cores ? d.cores + " 核心" : "-"}${d.vram ? " · " + d.vram + "GB" : ""}`;
+  const isSel = SELECTED.some(x => x.name === d.name);
+  const coreStr = d.type === "CPU" ? `${d.cores ? d.cores + "核" : "-"}${d.threads ? " / " + d.threads + "線程" : ""}` : `${d.cores ? d.cores + " 核心" : "-"}${d.vram ? " · " + fmtCapGB(d.vram) : ""}`;
   const clkStr = [d.boost_clock, d.base_clock].filter(Boolean).join(" / ") || "-";
   const igExtra = [d.igpu_cores && `${d.igpu_cores} CUs`, d.igpu_clock].filter(Boolean).join(", ");
   const igContent = (d.has_igpu || d.igpu_model) ? `<div>${d.igpu_model || "有"}</div>${igExtra ? `<div>(${igExtra})</div>` : ""}` : `<div>無</div>`;
   const igLine = d.type === "CPU" ? `<div style="display:flex;gap:4px;font-size:.75rem;color:#94a3b8;margin-top:4px;font-weight:500;line-height:1.35"><span style="white-space:nowrap">內顯:</span><div>${igContent}</div></div>` : "";
   const cacheStr = [d.l1_cache && `L1:${d.l1_cache}`, d.l2_cache && `L2:${d.l2_cache}`, d.l3_cache && `L3:${d.l3_cache}`].filter(Boolean).join(" ");
-  const memStr = [d.vram && `${d.vram}GB`, d.memory_type, d.max_memory_speed, d.bus_width].filter(Boolean).join(" ");
+  const capTag = d.vram ? `VRAM:${fmtCapGB(d.vram)}` : (d.max_ram ? `Max RAM:${fmtCapGB(d.max_ram)}` : null);
+  const memStr = [capTag, d.memory_type, d.max_memory_speed, d.bus_width].filter(Boolean).join(" ");
   const pcieStr = d.pcie ? (/pcie/i.test(d.pcie) ? d.pcie : `PCIe ${d.pcie}`) : null;
   const platTag = (d.platform || "").includes("伺服器") ? "伺服器及工作站" : (d.platform || "-");
-  const tags = [archStr, d.codename, d.module, d.socket, pcieStr, cacheStr, memStr, d.tdp, d.process, d.tjmax && `TjMax:${d.tjmax}`].filter(Boolean);
+  const tags = [d.architecture, d.isa, d.codename, d.module, d.socket, pcieStr, cacheStr, memStr, d.tdp, d.process, d.tjmax && `TjMax:${d.tjmax}`].filter(Boolean);
   return `<article class="hw-card ${isSel ? "selected" : ""}"><div><div class="card-top"><div><div class="badges"><span class="badge" style="background:${brandColor(d.brand)};color:#fff">${d.brand || "-"}</span><span class="badge">${d.type} · ${platTag}</span>${d.series ? `<span class="badge">${d.series}</span>` : ""}</div><h3 class="hw-title">${d.name}</h3></div><button class="cmp-btn ${isSel ? "active" : ""}" onclick="toggleCmp(${idx})">${isSel ? "已選" : "+ 對比"}</button></div><div class="metrics-box"><div style="min-width:0"><div class="metric-lbl">${d.type === "CPU" ? "核心數與時脈" : "核心數與顯存"}</div><div class="metric-val">${coreStr} &nbsp;${clkStr}</div>${igLine}</div><div style="text-align:left;white-space:nowrap"><div class="metric-lbl">PassMark 基準跑分</div><div class="metric-val">CPU: ${fmtScore(d.cpu_score)}\nGPU: ${fmtScore(d.gpu_score)}</div></div></div><div class="meta-tags">${tags.map(t => `<span class="meta-tag">${t}</span>`).join("")}</div></div><div class="ai-strip"><div class="ai-chip"><span class="ai-chip-name">AI 8B Q4</span><span class="ai-chip-val">${fmtAiChip(d.ai_q4_8b)}</span></div><div class="ai-chip"><span class="ai-chip-name">AI 14B Q4</span><span class="ai-chip-val" style="color:var(--ai1)">${fmtAiChip(d.ai_q4_14b)}</span></div><div class="ai-chip"><span class="ai-chip-name">AI 32B Q4</span><span class="ai-chip-val" style="color:var(--ai2)">${fmtAiChip(d.ai_q4_32b)}</span></div><div class="ai-chip"><span class="ai-chip-name">AI 70B Q4</span><span class="ai-chip-val" style="color:var(--ai3)">${fmtAiChip(d.ai_q4_70b)}</span></div></div></article>`;
 }
 function renderCards() {
@@ -179,8 +164,7 @@ function renderCards() {
   document.getElementById("statusPill").textContent = `顯示 ${slice.length} / ${FILTERED.length} 筆 (總庫 ${ALL_DATA.length})`;
 }
 // ==================== [3/5] 複合條件過濾與卡片渲染結束 ====================
-
-// ==================== [4/5] 比較艙全規格引擎、即時拖曳移動與限幅縮放 ====================
+// ==================== [4/5] 比較艙 38 欄獨立引擎、即時拖曳移動與限幅縮放 ====================
 let CMP_OPEN = true, CMP_DIFF = false, CMP_CAT = "all", cmpDial = null;
 const CMP_GROUPS = {
   score: [
@@ -194,16 +178,17 @@ const CMP_GROUPS = {
   arch: [
     ["類型 / 平台", d => `${d.type} · ${(d.platform || "").includes("伺服器") ? "伺服器及工作站" : (d.platform || "-")}`],
     ["品牌 / 系列", d => (d.series || "").toLowerCase().startsWith((d.brand || "").toLowerCase()) ? d.series : `${d.brand || "-"} ${d.series || ""}`.trim()],
-    ["架構 / 指令集", d => d.architecture || "-"], ["研發代號 / 封裝", d => `${d.codename || "-"} · ${d.module || "-"}`],
+    ["微架構 / 指令集", d => `${d.architecture || "-"} / ${d.isa || "-"}`], ["研發代號 / 封裝", d => `${d.codename || "-"} · ${d.module || "-"}`],
     ["核心 / 執行緒", d => d.type === "CPU" ? `${d.cores || "-"} / ${d.threads || "-"}` : `${d.cores || "-"} 核心`, d => d.cores || 0, 1],
     ["最高 / 基礎時脈", d => `${d.boost_clock || "-"} / ${d.base_clock || "-"}`, d => numVal(d.boost_clock), 1],
     ["L1 / L2 / L3 快取", d => `${d.l1_cache || "-"} / ${d.l2_cache || "-"} / ${d.l3_cache || "-"}`, d => cacheMB(d.l3_cache), 1]
   ],
   mem: [
-    ["插槽介面", d => d.socket || "-"], ["PCIe 通道", d => d.pcie || "-"],
-    ["顯存 / 記憶體", d => `${d.vram ? d.vram + " GB " : ""}${d.memory_type || "-"}`, d => d.vram || 0, 1],
-    ["最高速率 / 位寬", d => `${d.max_memory_speed || "-"} / ${d.bus_width || "-"}`, d => numVal(d.max_memory_speed), 1],
-    ["理論記憶體頻寬", d => estBW(d) > 0 ? `${estBW(d).toFixed(1)} GB/s` : "-", d => estBW(d), 1, true]
+    ["插槽 / PCIe", d => `${d.socket || "-"} / ${d.pcie || "-"}`],
+    ["最大支援 RAM", d => fmtCapGB(d.max_ram) || "-", d => d.max_ram || 0, 1],
+    ["GPU 顯存容量", d => fmtCapGB(d.vram) || "-", d => d.vram || 0, 1],
+    ["記憶體類型 / 速率", d => `${d.memory_type || "-"} / ${d.max_memory_speed || "-"}`, d => numVal(d.max_memory_speed), 1],
+    ["匯流排位寬 / 頻寬", d => `${d.bus_width || "-"} / ${d.bandwidth || "-"}`, d => numVal(d.bandwidth), 1, true]
   ],
   power: [
     ["TDP / TjMax", d => `${d.tdp || "-"} / ${d.tjmax || "-"}`, d => numVal(d.tdp), -1], ["製程工藝", d => d.process || "-"],
@@ -238,6 +223,7 @@ function bindDockMoveResize(dock) {
   dock.querySelectorAll(".rz").forEach(el => el.onpointerdown = e => startDrag(e, "rz", el.dataset.dir));
 }
 // ==================== [4/5] 比較艙引擎結束 ====================
+
 
 
 // ==================== [5/5] 右側收合比較艙渲染 (✕ 改為收起) 與啟動 ====================
