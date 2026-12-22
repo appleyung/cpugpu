@@ -27,10 +27,11 @@ def norm_key(name):
     s = re.sub(r"\b(?:with|w/)\s+radeon.*$", " ", s)
     s = re.sub(r"\b\d{1,3}[-\s]*core\b", " ", s)
     s = re.sub(r"\s+@\s+.*$", " ", s)
-    for w in ["processor", "graphics", "laptop gpu", "desktop", "mobile", "dual edition", "apu", "cpu", "gpu"]:
+    for w in ["processor", "graphics", "laptop gpu", "desktop", "mobile", "dual edition", "embedded", "apu", "cpu", "gpu"]:
         s = s.replace(w, " ")
     return " ".join(re.sub(r"[^a-z0-9]+", " ", s).split())
 # ======== [1/2] 38 欄結構定義結束 ========
+
 # ======== [2/2] 網路抓取、容量換算與 38 欄合併工具 ========
 def fetch_text(url, timeout=20):
     req = urllib.request.Request(url, headers={"User-Agent": "SiliconBenchPro/3.8 (https://github.com)"})

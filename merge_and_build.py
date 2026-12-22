@@ -71,24 +71,18 @@ def calc_bandwidth(item):
         return bw
     sk = (item.get("socket") or "").upper()
     if "apple m" in nl:
-        if not item.get("memory_type"): item["memory_type"] = "(Unified Memory)"
-        if not item.get("max_memory_speed"): item["max_memory_speed"] = "(8533 MT/s)" if any(x in nl for x in ["m4", "m5"]) else ("(7500 MT/s)" if "m3" in nl else "(6400 MT/s)")
+        item["memory_type"] = item.get("memory_type") or "(Unified Memory)"
+        item["max_memory_speed"] = item.get("max_memory_speed") or ("(8533 MT/s)" if any(x in nl for x in ["m4", "m5"]) else ("(7500 MT/s)" if "m3" in nl else "(6400 MT/s)"))
         bw = 546.0 if ("m4 max" in nl or "m5 max" in nl) else (800.0 if "ultra" in nl else (400.0 if "max" in nl else (273.0 if "pro" in nl else 120.0)))
         item["bandwidth"] = f"({bw} GB/s)"; return bw
+    if not sk and "epyc" in nl: sk = "SP5" if re.search(r"\b9\d{3}", nl) else "SP3"
+    if not sk and "threadripper" in nl: sk = "STR5" if re.search(r"\b[79]\d{3}", nl) else "STRX4"
     if not spd:
-        if "epyc" in nl or "sp5" in sk: spd, sk = 6000, "SP5"
-        elif "sp3" in sk or "sp6" in sk or "strx4" in sk: spd = 3200
-        elif "threadripper" in nl or "str5" in sk: spd, sk = 5200, "STR5"
-        elif any(k in nl for k in ["ryzen 9 9", "ryzen 7 9", "ryzen 5 9", "core ultra 2"]) or "AM5" in sk or "1851" in sk: spd = 5600
-        elif any(k in nl for k in ["ryzen 9 7", "ryzen 7 7", "ryzen 5 7", "i9-14", "i7-14", "i9-13", "i7-13"]) or "1700" in sk: spd = 5200
-        elif any(x in sk for x in ["AM4", "1200", "1151", "2066", "FM2", "FP4"]): spd = 2400 if "FP4" in sk else 3200
-        elif any(x in sk for x in ["AM3", "1150", "1155", "1156", "2011", "1366"]): spd = 1866 if "AM3" in sk else 1600
-        elif any(x in sk for x in ["775", "AM2", "SOCKET P"]): spd = 1333 if "775" in sk else 800
+        spd = 6000 if "SP5" in sk else (5200 if "STR5" in sk else (3200 if any(x in sk for x in ["SP3", "SP6", "STRX4"]) else (5600 if any(k in nl for k in ["ryzen 9 9", "ryzen 7 9", "ryzen 5 9", "core ultra 2"]) or any(x in sk for x in ["AM5", "1851"]) else (5200 if any(k in nl for k in ["ryzen 9 7", "ryzen 7 7", "ryzen 5 7", "i9-14", "i7-14", "i9-13", "i7-13"]) or "1700" in sk else (2400 if "FP4" in sk else (3200 if any(x in sk for x in ["AM4", "1200", "1151", "2066", "FM2"]) else (1866 if "AM3" in sk else (1600 if any(x in sk for x in ["1150", "1155", "1156", "2011", "1366"]) else (1333 if "775" in sk else (800 if any(x in sk for x in ["AM2", "SOCKET P"]) else 0))))))))))
     if spd <= 0: return 0.0
     ch = 12 if "SP5" in sk else (8 if any(x in sk for x in ["SP3", "SP6", "STR5", "STRX4"]) else (4 if any(x in sk for x in ["2066", "2011"]) else 2))
     if not item.get("max_memory_speed"): item["max_memory_speed"] = f"({spd} MT/s)"
-    if not item.get("memory_type"):
-        item["memory_type"] = "(DDR5 / DDR4)" if "1700" in sk else ("(DDR3 / DDR2)" if "775" in sk else ("(DDR5)" if spd >= 4800 else ("(DDR4)" if spd >= 2133 else ("(DDR3)" if spd >= 1066 else "(DDR2)"))))
+    if not item.get("memory_type"): item["memory_type"] = "(DDR5 / DDR4)" if "1700" in sk else ("(DDR3 / DDR2)" if "775" in sk else ("(DDR5)" if spd >= 4800 else ("(DDR4)" if spd >= 2133 else ("(DDR3)" if spd >= 1066 else "(DDR2)"))))
     bw = round(ch * spd * 8 / 1000.0, 1); item["bandwidth"] = f"({bw} GB/s)"; return bw
 
 def fill_ai_metrics(item):
@@ -96,10 +90,9 @@ def fill_ai_metrics(item):
     if bw <= 0: return
     eff, vram = (0.80 if item["type"] == "GPU" else 0.65), (item.get("vram") or 0)
     for col, div_gb, min_v in [("ai_q4_8b", 6.0, 6), ("ai_q4_14b", 8.0, 10), ("ai_q4_32b", 2.8, 20), ("ai_q4_70b", 2.2, 42)]:
-        if not item.get(col):
-            warn = " 需分載RAM" if (item["type"] == "GPU" and 0 < vram < min_v) else ""
-            item[col] = f"({(bw * eff / div_gb):.1f} t/s{warn})"
+        if not item.get(col): item[col] = f"({(bw * eff / div_gb):.1f} t/s{' 需分載RAM' if (item['type'] == 'GPU' and 0 < vram < min_v) else ''})"
 # ======== [2/4] 獨立頻寬與 AI 指標結束 ========
+
 # ======== [3/4] 名稱清洗、獨立 ISA 欄位寫入與插槽/OEM 繼承 ========
 def clean_display_name(name):
     s = re.sub(r"\[.*?\]", " ", str(name)).replace("™", "").replace("®", "")
@@ -128,21 +121,24 @@ def inherit_oem_specs(oem_item, cmap):
     base_name = re.sub(r"\s*\([^)]*\)", "", oem_item["name"]).strip()
     parent = cmap.get(norm_key(base_name))
     if not parent:
-        m_code = re.search(r"\b(m\d(?:\s+(?:pro|max|ultra))?|i[3579]-\d{4,5}[a-z0-9]*|ultra\s+[579]\s+\d{3}[a-z]*|ryzen\s+[3579]\s+\d{4}[a-z]*|(?:qx|q|e|t)\d{4})\b", base_name, re.I)
+        m_code = re.search(r"\b(m\d(?:\s+(?:pro|max|ultra))?|i[3579]-\d{4,5}[a-z0-9]*|ultra\s+[579]\s+\d{3}[a-z]*|ryzen\s+[3579]\s+\d{4}[a-z]*|a(?:4|6|8|10|12)-\d{4}[a-z]*|fx-\d{4}[a-z]*|(?:qx|q|e|t)\d{4})\b", base_name, re.I)
         if m_code: parent = next((v for k, v in cmap.items() if norm_key(m_code.group(1)) in k), None)
     if parent:
         for k in SCHEMA_38:
             if oem_item[k] in (None, False) and parent.get(k) not in (None, False) and k not in ("name", "source", "cpu_score", "gpu_score"):
                 oem_item[k] = parent[k]
     if not oem_item.get("cores"):
-        if any(k in nl for k in ["quad-core", "core 2 quad"]) or re.search(r"\bq\d{4}\b", nl): oem_item["cores"] = oem_item["threads"] = 4
-        elif any(k in nl for k in ["dual-core", "core 2 duo"]) or re.search(r"\b[et]\d{4}\b", nl): oem_item["cores"] = oem_item["threads"] = 2
+        if re.search(r"\ba(?:8|10|12)-\d{4}", nl) or any(k in nl for k in ["quad-core", "core 2 quad"]) or re.search(r"\bq\d{4}\b", nl): oem_item["cores"] = oem_item["threads"] = 4
+        elif re.search(r"\ba[46]-\d{4}", nl) or any(k in nl for k in ["dual-core", "core 2 duo"]) or re.search(r"\b[et]\d{4}\b", nl): oem_item["cores"] = oem_item["threads"] = 2
     if not oem_item.get("socket"):
-        if re.search(r"\bt\d{4}\b", nl): oem_item["socket"], oem_item["platform"] = "(Socket P)", "移動平台"
+        if re.search(r"\ba(?:4|6|8|10|12)-\d{4}m\b", nl): oem_item["socket"], oem_item["platform"] = "(FS1r2)", "移動平台"
+        elif re.search(r"\ba(?:4|6|8|10|12)-[56789]\d{3}", nl): oem_item["socket"] = "(FM2+)"
+        elif re.search(r"\bt\d{4}\b", nl): oem_item["socket"], oem_item["platform"] = "(Socket P)", "移動平台"
         elif any(k in nl for k in ["core 2", "pentium d", "celeron d"]) or re.search(r"\b(?:qx|q|e)\d{4}\b", nl): oem_item["socket"] = "(LGA 775)"
     if not oem_item.get("isa"): oem_item["isa"] = detect_isa(oem_item)
     if oem_item.get("platform") != "移動平台": oem_item["platform"] = normalize_platform(oem_item)
 # ======== [3/4] 獨立 ISA 與繼承結束 ========
+
 
 # ======== [4/4] 執行全量收錄與 38 欄獨立輸出建庫 ========
 def load_base_caches():
