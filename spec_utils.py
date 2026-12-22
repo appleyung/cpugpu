@@ -40,11 +40,12 @@ def pick(row, *keys):
 
 def parse_mem_max(row):
     mem_txt = " | ".join(f"{k}: {v}" for k, v in row.items() if k and v and any(w in str(k).lower() for w in ["mem", "ddr", "channel", "bandwidth", "speed"]))
-    caps = [int(x) * (1024 if u.upper() == "TB" else 1) for x, u in re.findall(r'(\d{1,4})\s*(GB|TB)\b', mem_txt, re.I)]
+    caps = [int(float(x) * (1024 if u.upper() == "TB" else 1)) for x, u in re.findall(r'(\d+(?:\.\d+)?)\s*(GB|TB)\b', mem_txt, re.I)]
     max_cap = f"{max(caps)} GB" if caps else ""
     m_type = re.search(r'(DDR\d[A-Z]*|LPDDR\d[A-Z]*|HBM\d[A-Z]*|GDDR\d[A-Z]*)', mem_txt, re.I)
     chs = [int(x) for x in re.findall(r'channel[^:|]*:\s*(\d+)', mem_txt, re.I)]
     spds = [int(x) for x in re.findall(r'(?<!\d)(\d{4,5})(?!\d)', mem_txt) if 1600 <= int(x) <= 12800]
+    m_bw = re.search(r'bw[^:|]*:\s*(\d+(?:\.\d+)?)', mem_txt, re.I)
     top_spd, ch_n = (max(spds) if spds else 0), (max(chs) if chs else 2)
-    bw = f"{(ch_n * top_spd * 8 / 1000.0):.1f}" if (ch_n > 0 and top_spd > 0) else ""
+    bw = m_bw.group(1) if m_bw else (f"{(ch_n * top_spd * 8 / 1000.0):.1f}" if (ch_n > 0 and top_spd > 0) else "")
     return max_cap, (m_type.group(1).upper() if m_type else ""), (f"{top_spd} MT/s" if top_spd > 0 else ""), bw
