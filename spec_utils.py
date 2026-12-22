@@ -33,6 +33,7 @@ def fetch_text(url, timeout=20):
 
 def build_url(host, path, query=""):
     return f"https://{host}{path}?{query}" if query else f"https://{host}{path}"
+
 def pick(row, *keys):
     clean = {re.sub(r"[^a-z0-9]", "", k.lower()): str(v).strip() for k, v in row.items() if v is not None}
     for k in keys:

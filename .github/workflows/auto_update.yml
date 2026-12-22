@@ -15,21 +15,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Run 7 Modular Fetchers & Build 18-Col CSV
+      - name: Run Modular Fetchers & Build 35-Col Schema
         run: |
-          python fetch_passmark.py
-          python fetch_cpu_amd.py
-          python fetch_cpu_nvidia.py
-          python fetch_cpu_intel.py
-          python fetch_gpu_amd.py
-          python fetch_gpu_nvidia.py
-          python fetch_gpu_intel.py
-          python fetch_apple.py
-          python merge_and_build.py
+          python run_all.py
       - name: Commit & Push Updated Data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@https://github.com"
-          git add cache_*.json data.csv
-          git diff --staged --quiet || git commit -m "chore: auto update 18-col hardware specs & AI benchmarks"
+          git add cache_*.json data.csv data.json
+          git diff --staged --quiet || git commit -m "chore: auto update 35-col atomic hardware specs & benchmarks"
           git push

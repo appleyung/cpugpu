@@ -36,7 +36,8 @@ def parse_amd_row(r):
         has_igpu=bool(ig_m), igpu_model=ig_m, igpu_cores=parse_int(pick(r, "graphicscorecount", "gpucores")),
         igpu_clock=ig_f, module=mod, platform=plat
     )
-    def run():
+
+def run():
     store, sock_info = {}, {}
     gh, wp = ".".join(["raw", "githubusercontent", "com"]), ".".join(["en", "wikipedia", "org"])
     try:
