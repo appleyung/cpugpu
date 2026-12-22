@@ -27,10 +27,36 @@ class DialWheel {
   }
   bind() {
     const g = this.el.closest(".dial-group") || this.el;
-    g.addEventListener("pointerdown", e => { this.dragging = true; this.moved = false; this.startX = this.lastX = e.clientX; });
-    window.addEventListener("pointermove", e => { if (!this.dragging) return; const dx = e.clientX - this.lastX; if (Math.abs(e.clientX - this.startX) > 10) this.moved = true; if (Math.abs(dx) >= 24) { this.step(dx < 0 ? 1 : -1); this.lastX = e.clientX; } });
-    window.addEventListener("pointerup", e => { if (!this.dragging) return; this.dragging = false; if (this.moved) return; const s = e.target?.closest?.(".dial-slot"); if (s?.dataset.pos === "prev") this.step(-1); else if (s?.dataset.pos === "next") this.step(1); else openDialPopover(this); });
-    window.addEventListener("pointercancel", () => { this.dragging = false; });
+    g.addEventListener("pointerdown", e => {
+      if (!e.isPrimary || e.button !== 0) return;
+      this.dragging = true; this.moved = false; this.pointerId = e.pointerId;
+      this.startX = e.clientX; this.startY = e.clientY; this.appliedSteps = 0;
+      this.startSlot = e.target?.closest?.(".dial-slot");
+      g.setPointerCapture(e.pointerId);
+    });
+    g.addEventListener("pointermove", e => {
+      if (!this.dragging || e.pointerId !== this.pointerId) return;
+      const dx = e.clientX - this.startX, dy = e.clientY - this.startY;
+      if (!this.moved && Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      if (Math.abs(dy) > Math.abs(dx)) { this.dragging = false; return; }
+      this.moved = true;
+      const steps = -Math.trunc(dx / 18);
+      while (this.appliedSteps !== steps) {
+        const direction = steps > this.appliedSteps ? 1 : -1;
+        this.step(direction);
+        this.appliedSteps += direction;
+      }
+    });
+    g.addEventListener("pointerup", e => {
+      if (!this.dragging || e.pointerId !== this.pointerId) return;
+      this.dragging = false;
+      if (this.moved) return;
+      const s = this.startSlot;
+      if (s?.dataset.pos === "prev") this.step(-1);
+      else if (s?.dataset.pos === "next") this.step(1);
+      else openDialPopover(this);
+    });
+    g.addEventListener("pointercancel", () => { this.dragging = false; });
   }
   render() {
     if (!this.el) return;
