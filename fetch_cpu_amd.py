@@ -13,7 +13,7 @@ def fmt_igpu(model, cores, freq):
     return f"{model} ({', '.join(extra)})" if extra else model
 
 def run():
-    store, sock_spd, gh, wp = {}, {}, ".".join(["raw", "githubusercontent", "com"]), ".".join(["en", "wikipedia", "org"])
+    store, sock_info, gh, wp = {}, {}, ".".join(["raw", "githubusercontent", "com"]), ".".join(["en", "wikipedia", "org"])
     try:
         raw = fetch_text(build_url(gh, "/felixsteinke/cpu-spec-dataset/main/dataset/amd-cpus.csv"))
         for r in csv.DictReader(io.StringIO(raw)):
@@ -29,27 +29,27 @@ def run():
     for page in ["List of AMD Ryzen processors", "Ryzen", "List of AMD EPYC processors", "List of AMD Threadripper processors"]:
         try:
             u = build_url(wp, "/w/api.php", urllib.parse.urlencode({"action": "parse", "page": page, "prop": "text", "format": "json"}))
-            html = json.loads(fetch_text(u, timeout=25)).get("parse", {}).get("text", {}).get("*", "")
-            for sk, sp in re.findall(r'\b(AM[45]|sTR[45X]|SP[356]|FP[678])\b[^.]{0,120}?\bDDR\d[-\s]*(\d{4,5})', re.sub(r'<[^>]+>', ' ', html), re.I):
-                if int(sp) > sock_spd.get(sk, 0): sock_spd[sk] = int(sp)
-            for tr in re.findall(r'<tr[^>]*>(.*?)</tr>', html, re.S):
-                txt = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', tr)).strip()
-                m_mod = re.search(r'\b((?:Ryzen|EPYC|Threadripper)\s+(?:AI\s+)?(?:\d\s+)?(?:PRO\s+)?\d{3,4}[A-Z0-9]{0,5})', txt)
-                if not m_mod: continue
-                mname = "AMD " + m_mod.group(1).strip()
-                m_ct, m_clk, m_tdp = re.search(r'(\d{1,3})\s*\((\d{1,3})\)', txt), re.findall(r'(\d+\.\d+)\s*GHz', txt), re.search(r'(\d{2,3})\s*W\b', txt)
-                m_l3, m_sock = re.search(r'(\d{1,3}\s*MB)\s*(?:L3|\b)', txt), re.search(r'\b(AM[45]|sTR[45X]|SP[356]|FP[678])\b', txt)
-                m_ddr = re.search(r'(DDR\d)[-\s]*(\d{4,5})', txt, re.I)
-                spd, cores = (int(m_ddr.group(2)) if m_ddr else 0), (m_ct.group(1) if m_ct else "")
-                ig_wp = "AMD Radeon Graphics (2 CUs, 2200 MHz)" if (re.search(r'\b[789]\d{3}(?!F\b)[A-Z0-9]*\b', mname) and "ryzen" in mname.lower()) else ""
-                merge_item(store, norm_key(mname), {"name": mname, "cores": cores, "threads": m_ct.group(2) if m_ct else "", "ccd": calc_ccd(mname, "", cores), "baseclock": f"{m_clk[0]} GHz" if len(m_clk) >= 1 else "", "boostclock": f"{m_clk[1]} GHz" if len(m_clk) >= 2 else "", "l3cache": m_l3.group(1) if m_l3 else "", "socket": m_sock.group(1) if m_sock else "", "tdp": m_tdp.group(1) if m_tdp else "", "igpu": ig_wp, "memorytype": m_ddr.group(1).upper() if m_ddr else "", "memoryspeed": f"{spd} MT/s" if spd > 0 else "", "bandwidth": f"{(2 * spd * 8 / 1000.0):.1f}" if spd > 0 else ""}, source="Wikipedia")
+            plain = re.sub(r'<[^>]+>', ' ', json.loads(fetch_text(u, timeout=25)).get("parse", {}).get("text", {}).get("*", ""))
+            for sk, sp in re.findall(r'\b(AM[45]|sTR[45X]|SP[356]|FP[678])\b[^.]{0,160}?\bDDR\d[-\s]*(\d{4,5})', plain, re.I):
+                cur = sock_info.setdefault(sk, {"spd": 0, "cap": 0})
+                if int(sp) > cur["spd"]: cur["spd"] = int(sp)
+            for sk, cp in re.findall(r'\b(AM[45]|sTR[45X]|SP[356]|FP[678])\b[^.]{0,200}?\bMaximum memory:\s*(\d{2,4})\s*GB', plain, re.I):
+                cur = sock_info.setdefault(sk, {"spd": 0, "cap": 0})
+                if int(cp) > cur["cap"]: cur["cap"] = int(cp)
         except Exception: pass
 
     for it in store.values():
+        sk, spd_n = it.get("socket", ""), int(re.sub(r'[^\d]', '', it.get("memoryspeed", "")) or 0)
+        if sk and spd_n > 0:
+            cur = sock_info.setdefault(sk, {"spd": 0, "cap": 0})
+            if spd_n > cur["spd"]: cur["spd"] = spd_n
+    for it in store.values():
         sk = it.get("socket", "")
-        if not it.get("bandwidth") and sk in sock_spd:
-            ch = 12 if "SP5" in sk else (8 if any(x in sk for x in ["SP3", "SP6", "sTR5", "sTRX4"]) else 2)
-            it["memoryspeed"], it["bandwidth"] = f"{sock_spd[sk]} MT/s", f"{(ch * sock_spd[sk] * 8 / 1000.0):.1f}"
+        if sk in sock_info:
+            if not it.get("maxmemory") and sock_info[sk]["cap"] > 0: it["maxmemory"] = f"{sock_info[sk]['cap']} GB"
+            if not it.get("bandwidth") and sock_info[sk]["spd"] > 0:
+                ch = 12 if "SP5" in sk else (8 if any(x in sk for x in ["SP3", "SP6", "sTR5", "sTRX4"]) else 2)
+                it["memoryspeed"], it["bandwidth"] = f"{sock_info[sk]['spd']} MT/s", f"{(ch * sock_info[sk]['spd'] * 8 / 1000.0):.1f}"
 
     with open("cache_cpu_amd.json", "w", encoding="utf-8") as f: json.dump(list(store.values()), f, ensure_ascii=False, indent=2)
     print(f"cache_cpu_amd.json 雙源合成完成: {len(store)} 筆")
