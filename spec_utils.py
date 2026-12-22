@@ -21,8 +21,13 @@ def new_item(**kwargs):
 
 def norm_key(name):
     if not name: return ""
-    s = re.sub(r"\(.*?\)|\[.*?\]", " ", str(name).lower())
-    for w in ["processor", "graphics", "laptop gpu", "desktop", "mobile", "with radeon", "dual edition", "apu", "cpu", "gpu"]:
+    s = str(name).lower()
+    s = s.replace("™", " ").replace("®", " ").replace("(r)", " ").replace("(tm)", " ")
+    s = re.sub(r"\[.*?\]|\(.*?\)", " ", s)
+    s = re.sub(r"\b(?:with|w/)\s+radeon.*$", " ", s)
+    s = re.sub(r"\b\d{1,3}[-\s]*core\b", " ", s)
+    s = re.sub(r"\s+@\s+.*$", " ", s)
+    for w in ["processor", "graphics", "laptop gpu", "desktop", "mobile", "dual edition", "apu", "cpu", "gpu"]:
         s = s.replace(w, " ")
     return " ".join(re.sub(r"[^a-z0-9]+", " ", s).split())
 
@@ -46,11 +51,16 @@ def parse_int(val):
     m = re.search(r"(\d+)", str(val).replace(",", ""))
     return int(m.group(1)) if m else None
 
+# ==================== [補丁] 支援雙記憶體代別保留與最高速率擷取 ====================
 def parse_mem_max(text):
     if not text: return None, None
-    mt = re.search(r"\b(LPDDR5X|LPDDR5|LPDDR4X|LPDDR4|DDR5|DDR4|DDR3|GDDR7|GDDR6X|GDDR6|HBM3e|HBM3)\b", text, re.I)
+    types = re.findall(r"\b(LPDDR5X|LPDDR5|LPDDR4X|LPDDR4|DDR5|DDR4|DDR3|GDDR7|GDDR6X|GDDR6|GDDR5X|GDDR5|HBM3e|HBM3|HBM2e|HBM2)\b", text, re.I)
+    uniq_types = list(dict.fromkeys(t.upper() for t in types))
+    mtype = " / ".join(uniq_types) if uniq_types else None
     spds = [int(x) for x in re.findall(r"(\d{4,5})", text) if 800 <= int(x) <= 36000]
-    return (mt.group(1).upper() if mt else None), (f"{max(spds)} MT/s" if spds else None)
+    return mtype, (f"{max(spds)} MT/s" if spds else None)
+# ==================== [補丁結束] ====================
+
 
 def merge_item(store, key, item, source=""):
     if not key: return

@@ -4,9 +4,12 @@ from spec_utils import new_item, norm_key, fetch_text, build_url, pick, parse_in
 def detect_meta(name, arch, socket, cores):
     nl, sl = name.lower(), (socket or "").lower()
     series = "EPYC" if "epyc" in nl else ("Threadripper" if "threadripper" in nl else ("Ryzen" if "ryzen" in nl else ("Athlon" if "athlon" in nl else "AMD CPU")))
-    if "epyc" in nl or any(x in sl for x in ["sp3", "sp5", "sp6"]): plat = "伺服器"
-    elif re.search(r"\b\d{4}(hx|hs|h|u|m|z1)\b", nl) or any(x in sl for x in ["fp6", "fp7", "fp8", "fl1"]): plat = "移動平台"
-    else: plat = "個人電腦"
+    if any(k in nl for k in ["epyc", "threadripper"]) or any(x in sl for x in ["sp3", "sp5", "sp6", "str4", "str5", "strx4", "swrx8"]):
+        plat = "伺服器及工作站"
+    elif re.search(r"\b\d{4}(hx|hs|h|u|m|z1|z2)\b", nl) or any(x in sl for x in ["fp6", "fp7", "fp8", "fl1"]):
+        plat = "移動平台"
+    else:
+        plat = "個人電腦"
     if not cores: mod = None
     elif plat == "移動平台" or re.search(r"\b\d{4}ge?\b", nl): mod = "1 Monolithic"
     else:
@@ -22,7 +25,8 @@ def parse_amd_row(r):
     series, plat, mod = detect_meta(name, f"{arch} {code}", sk, cores)
     mtype, mspd = parse_mem_max(f"{pick(r, 'memorytype', 'supportedmemory')} {pick(r, 'memoryspeed', 'maxmemoryspeed')}")
     pv, pl = pick(r, "pciexpressversion", "pcie"), pick(r, "nativepcielanestotalusable", "pcielanes")
-    ig_m = re.sub(r"\(.*?\)", "", pick(r, "graphicsmodel", "graphics") or "").strip() or None
+    raw_ig = re.sub(r"\(.*?\)", "", pick(r, "graphicsmodel", "graphics") or "").strip()
+    ig_m = None if (not raw_ig or any(x in raw_ig.lower() for x in ["discrete", "required", "none", "no graphics"])) else raw_ig
     ig_f = pick(r, "graphicsfrequency", "gpuclock")
     if ig_f and "hz" not in ig_f.lower(): ig_f = f"{ig_f} MHz"
     return norm_key(name), new_item(
@@ -36,6 +40,7 @@ def parse_amd_row(r):
         has_igpu=bool(ig_m), igpu_model=ig_m, igpu_cores=parse_int(pick(r, "graphicscorecount", "gpucores")),
         igpu_clock=ig_f, module=mod, platform=plat
     )
+
 
 def run():
     store, sock_info = {}, {}
@@ -67,6 +72,21 @@ def run():
         if sk in sock_info and sock_info[sk]["spd"] > 0:
             if not it.get("max_memory_speed"): it["max_memory_speed"] = f"{sock_info[sk]['spd']} MT/s"
             if not it.get("memory_type"): it["memory_type"] = sock_info[sk]["mtype"]
+
+    sock_mem = {}
+    for it in store.values():
+        sk = (it.get("socket") or "").upper()
+        spd = parse_int(it.get("max_memory_speed")) or 0
+        if sk and spd > 0:
+            cur = sock_mem.setdefault(sk, {"spd": 0, "mtype": it.get("memory_type")})
+            if spd > cur["spd"]:
+                cur.update({"spd": spd, "mtype": it.get("memory_type") or cur["mtype"]})
+    for it in store.values():
+        sk = (it.get("socket") or "").upper()
+        if sk in sock_mem and sock_mem[sk]["spd"] > 0:
+            if not it.get("max_memory_speed"): it["max_memory_speed"] = f"{sock_mem[sk]['spd']} MT/s"
+            if not it.get("memory_type"): it["memory_type"] = sock_mem[sk]["mtype"]
+
 
     with open("cache_cpu_amd.json", "w", encoding="utf-8") as f:
         json.dump(list(store.values()), f, ensure_ascii=False, indent=2)

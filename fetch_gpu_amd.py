@@ -3,8 +3,8 @@ from spec_utils import new_item, norm_key, fetch_text, build_url, pick, parse_in
 
 def detect_amd_gpu_meta(name, arch):
     nl, al = name.lower(), (arch or "").lower()
-    if "instinct" in nl: series, plat = "Instinct", "伺服器"
-    elif "pro" in nl or "firepro" in nl: series, plat = "Radeon PRO", "個人電腦"
+    if "instinct" in nl: series, plat = "Instinct", "伺服器及工作站"
+    elif "pro" in nl or "firepro" in nl: series, plat = "Radeon PRO", "伺服器及工作站"
     elif "rx" in nl: series, plat = "Radeon RX", ("移動平台" if re.search(r"\b\d{4}(m|s|xtm)\b", nl) else "個人電腦")
     else: series, plat = "Radeon", ("移動平台" if re.search(r"\b\d{4}m\b", nl) else "個人電腦")
     mod = "Chiplet (GCD + MCD)" if any(k in al for k in ["rdna 3", "cdna 3", "navi 31", "navi 32"]) else "1 Monolithic"
@@ -23,7 +23,7 @@ def parse_amd_gpu_row(r):
     series, plat, mod = detect_amd_gpu_meta(name, f"{arch} {pick(r, 'codename')}")
     mtype, mspd = parse_mem_max(f"{pick(r, 'memorytype', 'memtype')} {pick(r, 'memoryclockmhz', 'memoryspeed')}")
     bus = parse_int(pick(r, "memorybusbits", "memorybus", "buswidth"))
-    return norm_key(name), new_item(
+    item = new_item(
         type="GPU", brand="AMD", series=series, name=name, architecture=arch,
         codename=pick(r, "codename", "gpu"), cores=parse_int(pick(r, "shadingunits", "shaders", "streamprocessors")),
         boost_clock=fmt_mhz(pick(r, "boostclockmhz", "boostclock")), base_clock=fmt_mhz(pick(r, "baseclockmhz", "baseclock")),
@@ -33,6 +33,9 @@ def parse_amd_gpu_row(r):
         vram=parse_int(pick(r, "memorysizegb", "memorysize", "vram")), bus_width=f"{bus}-bit" if bus else None,
         memory_type=mtype, max_memory_speed=mspd, has_igpu=False, module=mod, platform=plat
     )
+    bw_raw = pick(r, "memorybandwidthgbs", "memorybandwidth", "bandwidth")
+    if bw_raw: item["_bw"] = float(re.sub(r"[^\d.]", "", bw_raw) or 0)
+    return norm_key(name), item
 def run():
     store, gh, wp = {}, ".".join(["raw", "githubusercontent", "com"]), ".".join(["en", "wikipedia", "org"])
     srcs = [
@@ -60,14 +63,14 @@ def run():
             mname = "AMD " + re.sub(r"\s+", " ", m_mod.group(1)).strip()
             series, plat, mod = detect_amd_gpu_meta(mname, "")
             m_vram = re.search(r"(\d{1,3})\s*GB\s*(GDDR\dX?|HBM\dE?)", txt, re.I)
-            m_bus, m_tdp = re.search(r"(\d{2,4})[-\s]*bit", txt, re.I), re.search(r"(\d{2,3})\s*W\b", txt)
+            m_bus, m_tdp, m_bw = re.search(r"(\d{2,4})[-\s]*bit", txt, re.I), re.search(r"(\d{2,3})\s*W\b", txt), re.search(r"(\d{2,4}(?:\.\d+)?)\s*GB/s", txt, re.I)
             item = new_item(
                 type="GPU", brand="AMD", series=series, name=mname,
-                vram=int(m_vram.group(1)) if m_vram else None,
-                bus_width=f"{m_bus.group(1)}-bit" if m_bus else None,
+                vram=int(m_vram.group(1)) if m_vram else None, bus_width=f"{m_bus.group(1)}-bit" if m_bus else None,
                 memory_type=m_vram.group(2).upper() if m_vram else None,
                 tdp=f"{m_tdp.group(1)} W" if m_tdp else None, module=mod, platform=plat
             )
+            if m_bw: item["_bw"] = float(m_bw.group(1))
             merge_item(store, norm_key(mname), item, source="Wikipedia")
     except Exception: pass
 

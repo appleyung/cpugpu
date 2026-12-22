@@ -4,185 +4,92 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SiliconBench Pro | 企業級 CPU & GPU 效能與本地 AI 推論評估平台</title>
-  <link rel="stylesheet" href="style.css" />
+  <!-- ==================== [1/2] 儀錶盤深色主題與三視窗滾輪樣式 ==================== -->
+  <style>
+    :root{--bg:#0b0f19;--card:#0f131e;--subtle:#151b2b;--border:#1e2536;--text:#f8fafc;--sub:#64748b;--pri:#3b82f6;--amd:#ef4444;--nv:#22c55e;--intel:#0ea5e9;--apple:#a1a1aa;--ai1:#fb923c;--ai2:#f43f5e;--ai3:#38bdf8}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.45;padding-bottom:72px}
+    .topbar{position:sticky;top:0;z-index:25;background:rgba(11,15,25,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:10px 16px}
+    .topbar-inner,.container,.dock-inner{max-width:1360px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .container{display:block;padding:12px 16px}.brand-logo{font-weight:800;font-size:1.1rem}.brand-tag{background:var(--pri);color:#fff;font-size:.68rem;padding:2px 6px;border-radius:4px;margin-left:4px}
+    .status-pill{font-size:.76rem;color:#94a3b8;background:var(--subtle);border:1px solid var(--border);padding:4px 10px;border-radius:99px}
+    .filter-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:14px;position:relative}
+    .search-row{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+    .search-input{flex:1;min-width:180px;background:var(--subtle);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:7px 11px;font-size:.85rem}
+    .btn-outline,.btn-primary{border-radius:8px;padding:7px 11px;font-size:.82rem;font-weight:600;cursor:pointer;border:1px solid var(--border);background:var(--subtle);color:var(--text)}
+    .btn-primary{background:var(--pri);border-color:var(--pri);color:#fff}
+    .sort-bubble{display:inline-flex;align-items:center;gap:5px;padding:6px 14px;border-radius:99px;font-size:.8rem;font-weight:700;cursor:pointer;background:linear-gradient(135deg,#1e293b,#151b2b);color:var(--text);border:1px solid var(--pri);box-shadow:0 0 12px rgba(59,130,246,.35);transition:all .18s ease;white-space:nowrap}
+    .sort-bubble:hover{box-shadow:0 0 16px rgba(59,130,246,.55);transform:translateY(-1px)}.sort-bubble:active{transform:scale(.95)}
+    .sort-bubble.asc{border-color:#38bdf8;box-shadow:0 0 12px rgba(56,189,248,.4);color:#38bdf8}
+    .dials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}
+    .dial-group{display:flex;align-items:center;gap:6px;background:rgba(21,27,43,.55);border:1px solid var(--border);border-radius:10px;padding:4px 8px;position:relative;cursor:pointer}
+    .dial-lbl{font-size:.72rem;color:#94a3b8;font-weight:700;min-width:28px;white-space:nowrap}
+    .dial-viewport{flex:1;display:grid;grid-template-columns:1fr 1.35fr 1fr;align-items:center;gap:4px;overflow:hidden;cursor:pointer;user-select:none;touch-action:pan-y;padding:2px 0;-webkit-mask-image:linear-gradient(to right,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(to right,transparent,#000 18%,#000 82%,transparent)}
+    .dial-slot{display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:7px;padding:4px 6px;transition:all .18s cubic-bezier(.22,1,.36,1)}
+    .dial-slot.side{font-size:.72rem;color:var(--sub);opacity:.48;transform:scale(.9)}.dial-slot.side:hover{opacity:.85}
+    .dial-slot.center{font-size:.8rem;font-weight:600;color:var(--text);background:var(--subtle);border:1px solid var(--pri);box-shadow:0 0 12px rgba(59,130,246,.35);position:relative}
+    .dial-slot.center::after{content:"";position:absolute;bottom:1px;left:22%;right:22%;height:2px;background:var(--pri);border-radius:2px}
+    .dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}.multi-dot{width:5px;height:5px;border-radius:50%;background:var(--pri);box-shadow:0 0 6px var(--pri)}
+    .dial-popover{position:fixed;z-index:60;background:rgba(15,19,30,.94);backdrop-filter:blur(12px);border:1px solid var(--pri);box-shadow:0 10px 30px rgba(0,0,0,.65),0 0 16px rgba(59,130,246,.25);border-radius:11px;padding:10px;display:none;flex-wrap:wrap;gap:6px;max-width:340px}
+    .dial-popover.open{display:flex}.pop-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:7px;font-size:.78rem;background:var(--subtle);color:#94a3b8;border:1px solid var(--border);cursor:pointer}
+    .pop-chip.active{background:rgba(59,130,246,.22);color:#fff;border-color:var(--pri);font-weight:600}
+    .cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}.hw-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+    .hw-card.selected{border-color:var(--pri);box-shadow:0 0 0 1px var(--pri)}.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.badges{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+    .badge{font-size:.7rem;font-weight:700;padding:2px 7px;border-radius:5px;background:var(--subtle);color:#94a3b8}.hw-title{font-size:1rem;font-weight:700}
+    .cmp-btn{font-size:.75rem;padding:4px 9px;border-radius:6px;border:1px solid var(--border);background:var(--subtle);color:var(--text);cursor:pointer;white-space:nowrap}.cmp-btn.active{background:var(--pri);border-color:var(--pri)}
+    .metrics-box{display:grid;grid-template-columns:1fr auto;gap:12px;background:var(--subtle);border-radius:9px;padding:9px 11px;margin:8px 0}.metric-lbl{font-size:.7rem;color:#94a3b8;margin-bottom:2px}.metric-val{font-size:.86rem;font-weight:700;white-space:pre-line}
+    .meta-tags{display:flex;flex-wrap:wrap;gap:5px}.meta-tag{font-size:.72rem;color:#94a3b8;background:rgba(255,255,255,.04);border:1px solid var(--border);padding:2px 7px;border-radius:5px}
+    .ai-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.ai-chip{background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:5px 4px;text-align:center}.ai-chip-name{display:block;font-size:.65rem;color:#94a3b8}.ai-chip-val{font-size:.82rem;font-weight:800}
+    .load-more-wrap{text-align:center;margin-top:16px}.compare-dock{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--border);padding:10px 16px;display:none;z-index:30}.compare-dock.visible{display:block}
+    .dock-items{display:flex;gap:6px;flex-wrap:wrap}.dock-chip{font-size:.76rem;background:var(--subtle);padding:4px 8px;border-radius:6px;display:inline-flex;align-items:center;gap:6px}.dock-rm{background:none;border:none;color:#94a3b8;cursor:pointer}
+    .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}.modal-backdrop.open{display:flex}
+    .modal-card{background:var(--card);border:1px solid var(--border);border-radius:12px;max-width:960px;width:100%;max-height:85vh;overflow:auto;padding:16px}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+    .matrix-table{width:100%;border-collapse:collapse;font-size:.82rem}.matrix-table th,.matrix-table td{border:1px solid var(--border);padding:7px 9px;text-align:left;white-space:pre-line}
+  </style>
+  <!-- ==================== [1/2] 樣式區結束 ==================== -->
 </head>
+
+<!-- ==================== [2/2] 頁面 HTML 結構骨架 ==================== -->
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand-logo">SiliconBench <span class="brand-tag">PRO 35</span></div>
-      <div class="status-pill" id="statusPill">載入 35 欄原子資料庫中...</div>
+      <div class="status-pill" id="statusPill">介面預覽模式（載入資料中...）</div>
     </div>
   </header>
   <main class="container">
     <section class="filter-card">
+      <!-- 搜尋框 + 右側排序指標三視窗滾輪 + 三態方向鍵 -->
       <div class="search-row">
-        <input id="qInput" class="search-input" type="search" placeholder="搜尋型號 / 架構 / 代號 / 插槽 (如 9950X3D, RTX 5090, Zen 5)..." />
-        <select id="sortSel" class="select-box">
-          <option value="cpu">CPU 分數</option>
-          <option value="gpu">GPU 分數</option>
-          <option value="ai8">AI 8B 速度</option>
-          <option value="ai70">AI 70B 速度</option>
-        </select>
-        <button id="advBtn" class="btn-outline" type="button">篩選</button>
+        <input id="qInput" class="search-input" type="search" placeholder="搜尋型號 / 架構 / 代號 / 插槽 / 內顯..." />
+        <div class="dial-group" style="min-width:255px;max-width:310px;flex:0 1 290px">
+          <span class="dial-lbl">排序</span>
+          <div id="sortDial" class="dial-viewport"></div>
+        </div>
+        <button id="sortDirBtn" class="sort-bubble asc" type="button" title="第1下：降序 ↓｜第2下：重置為型號名稱升序 ↑">升序 ↑</button>
       </div>
-      <div class="pill-row" id="brandRow">
-        <span class="pill-label">品牌</span>
-        <button class="pill active" data-brand="ALL">全部</button>
-        <button class="pill" data-brand="AMD"><span class="dot" style="background:var(--amd)"></span>AMD</button>
-        <button class="pill" data-brand="NVIDIA"><span class="dot" style="background:var(--nvidia)"></span>NVIDIA</button>
-        <button class="pill" data-brand="Intel"><span class="dot" style="background:var(--intel)"></span>Intel</button>
-        <button class="pill" data-brand="Apple"><span class="dot" style="background:var(--apple)"></span>Apple</button>
-      </div>
-      <div class="pill-row" id="typeRow">
-        <span class="pill-label">類型</span>
-        <button class="pill active" data-type="ALL">全部</button>
-        <button class="pill" data-type="CPU">CPU</button>
-        <button class="pill" data-type="GPU">GPU</button>
-        <button class="pill" data-plat="個人電腦">個人電腦</button>
-        <button class="pill" data-plat="移動平台">移動平台</button>
-        <button class="pill" data-plat="伺服器">伺服器</button>
-      </div>
-      <div class="adv-panel" id="advPanel">
-        <div class="adv-field"><label>內顯支援</label><select id="igpuSel" class="select-box"><option value="ALL">全部</option><option value="YES">有內顯 (has_igpu)</option><option value="NO">無內顯</option></select></div>
-        <div class="adv-field"><label>記憶體 / 顯存</label><select id="memSel" class="select-box"><option value="ALL">全部</option><option value="DDR5">DDR5</option><option value="LPDDR5">LPDDR5 / 5X</option><option value="GDDR7">GDDR7</option><option value="GDDR6">GDDR6 / 6X</option><option value="HBM">HBM3 / 3e</option></select></div>
+      <!-- 五大篩選維度三視窗滾輪組 -->
+      <div class="dials-grid">
+        <div class="dial-group"><span class="dial-lbl">類型</span><div id="typeDial" class="dial-viewport"></div></div>
+        <div class="dial-group"><span class="dial-lbl">品牌</span><div id="brandDial" class="dial-viewport"></div></div>
+        <div class="dial-group"><span class="dial-lbl">平台</span><div id="platDial" class="dial-viewport"></div></div>
+        <div class="dial-group"><span class="dial-lbl">來源</span><div id="srcDial" class="dial-viewport"></div></div>
+        <div class="dial-group"><span class="dial-lbl">RAM</span><div id="ramDial" class="dial-viewport"></div></div>
       </div>
     </section>
-    <section class="cards-grid" id="cardsGrid"></section>
+    <!-- 硬體卡片列表（含離線預覽卡） -->
+    <section class="cards-grid" id="cardsGrid">
+      <article class="hw-card"><div><div class="card-top"><div><div class="badges"><span class="badge" style="background:var(--amd);color:#fff">AMD</span><span class="badge">CPU · 個人電腦</span><span class="badge">Ryzen</span></div><h3 class="hw-title">版面結構預覽卡（無資料狀態）</h3></div><button class="cmp-btn" disabled>+ 對比</button></div><div class="metrics-box"><div><div class="metric-lbl">核心數與時脈</div><div class="metric-val">--核 / --線程 &nbsp;-- GHz / -- GHz</div><div style="display:flex;gap:4px;font-size:.75rem;color:#94a3b8;margin-top:4px"><span>內顯:</span><div><div>Integrated Graphics</div><div>(-- CUs, -- MHz)</div></div></div></div><div><div class="metric-lbl">PassMark 基準跑分</div><div class="metric-val">CPU: -&#10;GPU: -</div></div></div><div class="meta-tags"><span class="meta-tag">Architecture</span><span class="meta-tag">Socket</span><span class="meta-tag">DDR5</span><span class="meta-tag">TDP</span></div></div><div class="ai-strip"><div class="ai-chip"><span class="ai-chip-name">AI 8B Q4</span><span class="ai-chip-val">-</span></div><div class="ai-chip"><span class="ai-chip-name">AI 14B Q4</span><span class="ai-chip-val" style="color:var(--ai1)">-</span></div><div class="ai-chip"><span class="ai-chip-name">AI 32B Q4</span><span class="ai-chip-val" style="color:var(--ai2)">-</span></div><div class="ai-chip"><span class="ai-chip-name">AI 70B Q4</span><span class="ai-chip-val" style="color:var(--ai3)">-</span></div></div></article>
+    </section>
     <div class="load-more-wrap"><button id="moreBtn" class="btn-outline" type="button" style="display:none">載入更多硬體</button></div>
   </main>
-  <div class="compare-dock" id="cmpDock">
-    <div class="dock-inner">
-      <div class="dock-items" id="dockItems"></div>
-      <div style="display:flex;gap:6px">
-        <button id="clearCmpBtn" class="btn-outline" type="button">清空</button>
-        <button id="openModalBtn" class="btn-primary" type="button">深度對比 (35欄)</button>
-      </div>
-    </div>
-  </div>
-  <div class="modal-backdrop" id="cmpModal">
-    <div class="modal-card">
-      <div class="modal-head"><strong>硬體 35 欄原子規格深度對比</strong><button id="closeModalBtn" class="btn-outline" type="button">關閉</button></div>
-      <div class="modal-body" id="modalBody"></div>
-    </div>
-  </div>
-<script>
-let ALL_DATA = [], FILTERED = [], SHOWN = 36, SELECTED = [];
-const state = { q: "", brand: "ALL", type: "ALL", plat: "ALL", igpu: "ALL", mem: "ALL", sort: "cpu" };
-const fmtScore = v => (v && Number(v) > 0) ? Number(v).toLocaleString() : "-";
-const numVal = s => { const m = String(s || "").match(/\d+(?:\.\d+)?/); return m ? parseFloat(m[0]) : 0; };
-const brandColor = b => ({ AMD: "var(--amd)", NVIDIA: "var(--nvidia)", Intel: "var(--intel)", Apple: "var(--apple)" }[b] || "var(--primary)");
-
-function applyFilter() {
-  const q = state.q.trim().toLowerCase();
-  FILTERED = ALL_DATA.filter(d => {
-    if (state.brand !== "ALL" && d.brand !== state.brand) return false;
-    if (state.type !== "ALL" && d.type !== state.type) return false;
-    if (state.plat !== "ALL" && d.platform !== state.plat) return false;
-    if (state.igpu === "YES" && !d.has_igpu) return false;
-    if (state.igpu === "NO" && d.has_igpu) return false;
-    if (state.mem !== "ALL" && !(d.memory_type || "").toUpperCase().includes(state.mem)) return false;
-    if (q) {
-      const hay = [d.name, d.series, d.architecture, d.codename, d.socket, d.igpu_model, d.memory_type].join(" ").toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
-    return true;
-  });
-  FILTERED.sort((a, b) => {
-    if (state.sort === "cpu") return (b.cpu_score || 0) - (a.cpu_score || 0);
-    if (state.sort === "gpu") return (b.gpu_score || 0) - (a.gpu_score || 0);
-    if (state.sort === "ai8") return numVal(b.ai_q4_8b) - numVal(a.ai_q4_8b);
-    return numVal(b.ai_q4_70b) - numVal(a.ai_q4_70b);
-  });
-  SHOWN = 36; renderCards();
-}
-function cardHTML(d, idx) {
-  const isSel = SELECTED.some(x => x.name === d.name);
-  const coreStr = d.type === "CPU"
-    ? `${d.cores ? d.cores + "核" : "-"}${d.threads ? " / " + d.threads + "線程" : ""}`
-    : `${d.cores ? d.cores + " 核心" : "-"}${d.vram ? " · " + d.vram + "GB" : ""}`;
-  const clkStr = [d.boost_clock, d.base_clock].filter(Boolean).join(" / ") || "-";
-  const tags = [d.architecture, d.codename, d.process, d.socket, d.tdp, d.memory_type && d.max_memory_speed ? `${d.memory_type} ${d.max_memory_speed}` : d.memory_type, d.has_igpu && d.igpu_model ? `內顯: ${d.igpu_model}` : null].filter(Boolean);
-  return `<article class="hw-card ${isSel ? "selected" : ""}">
-    <div>
-      <div class="card-top">
-        <div>
-          <div class="badges">
-            <span class="badge" style="background:${brandColor(d.brand)};color:#fff">${d.brand || "-"}</span>
-            <span class="badge" style="background:var(--bg-subtle);color:var(--text-sub)">${d.type} · ${d.platform || "-"}</span>
-            ${d.series ? `<span class="badge" style="background:var(--bg-subtle);color:var(--text-sub)">${d.series}</span>` : ""}
-          </div>
-          <h3 class="hw-title">${d.name}</h3>
-        </div>
-        <button class="cmp-btn ${isSel ? "active" : ""}" onclick="toggleCmp(${idx})">${isSel ? "已選" : "+ 對比"}</button>
-      </div>
-      <div class="metrics-box">
-        <div>
-          <div class="metric-lbl">${d.type === "CPU" ? "核心數與時脈" : "核心數與顯存"}</div>
-          <div class="metric-val">${coreStr}\n${clkStr}</div>
-        </div>
-        <div>
-          <div class="metric-lbl">PassMark 基準跑分</div>
-          <div class="metric-val">CPU: ${fmtScore(d.cpu_score)}\nGPU: ${fmtScore(d.gpu_score)}</div>
-        </div>
-      </div>
-      <div class="meta-tags">${tags.map(t => `<span class="meta-tag">${t}</span>`).join("")}</div>
-    </div>
-    <div class="ai-strip">
-      <div class="ai-chip"><span class="ai-chip-name">AI 8B Q4</span><span class="ai-chip-val">${(d.ai_q4_8b || "-").split(" ")[0]}</span></div>
-      <div class="ai-chip"><span class="ai-chip-name">AI 14B Q4</span><span class="ai-chip-val" style="color:var(--ai-12b)">${(d.ai_q4_14b || "-").split(" ")[0]}</span></div>
-      <div class="ai-chip"><span class="ai-chip-name">AI 32B Q4</span><span class="ai-chip-val" style="color:var(--ai-26b)">${(d.ai_q4_32b || "-").split(" ")[0]}</span></div>
-      <div class="ai-chip"><span class="ai-chip-name">AI 70B Q4</span><span class="ai-chip-val" style="color:var(--ai-35b)">${(d.ai_q4_70b || "-").split(" ")[0]}</span></div>
-    </div>
-  </article>`;
-}
-
-function renderCards() {
-  const slice = FILTERED.slice(0, SHOWN);
-  document.getElementById("cardsGrid").innerHTML = slice.map((d, i) => cardHTML(d, i)).join("");
-  document.getElementById("moreBtn").style.display = SHOWN < FILTERED.length ? "inline-block" : "none";
-  document.getElementById("statusPill").textContent = `顯示 ${slice.length} / ${FILTERED.length} 筆 (總庫 ${ALL_DATA.length})`;
-}
-function toggleCmp(idx) {
-  const item = FILTERED[idx];
-  const pos = SELECTED.findIndex(x => x.name === item.name);
-  if (pos >= 0) SELECTED.splice(pos, 1);
-  else if (SELECTED.length < 3) SELECTED.push(item);
-  renderCards(); renderDock();
-}
-function renderDock() {
-  const dock = document.getElementById("cmpDock");
-  dock.classList.toggle("visible", SELECTED.length > 0);
-  document.getElementById("dockItems").innerHTML = SELECTED.map((x, i) => `<span class="dock-chip">${x.name}<button class="dock-rm" onclick="SELECTED.splice(${i},1);renderCards();renderDock()">×</button></span>`).join("");
-}
-function openMatrix() {
-  const rows = [
-    ["類型 / 品牌", d => `${d.type} / ${d.brand} (${d.series || "-"})`], ["平台 / 模組", d => `${d.platform || "-"} | ${d.module || "-"}`],
-    ["架構 / 代號", d => `${d.architecture || "-"} / ${d.codename || "-"}`], ["製程 / TjMax", d => `${d.process || "-"} / ${d.tjmax || "-"}`],
-    ["核心 / 線程", d => `${d.cores || "-"} / ${d.threads || "-"}`], ["加速 / 基礎時脈", d => `${d.boost_clock || "-"} / ${d.base_clock || "-"}`],
-    ["L1 / L2 / L3", d => `${d.l1_cache || "-"} / ${d.l2_cache || "-"} / ${d.l3_cache || "-"}`], ["TDP / 插槽供電", d => `${d.tdp || "-"} / ${d.socket || "-"}`],
-    ["PCIe / 記憶體", d => `${d.pcie || "-"} | ${d.memory_type || "-"} ${d.max_memory_speed || ""}`], ["顯存 / 位寬", d => `${d.vram ? d.vram + " GB" : "-"} / ${d.bus_width || "-"}`],
-    ["內顯支援", d => d.has_igpu ? `${d.igpu_model || "有"} (${d.igpu_cores || "-"} 核心 @ ${d.igpu_clock || "-"})` : "無"],
-    ["CPU / GPU 跑分", d => `CPU: ${fmtScore(d.cpu_score)}\nGPU: ${fmtScore(d.gpu_score)}`],
-    ["AI Q4 (8B/14B)", d => `${d.ai_q4_8b || "-"} / ${d.ai_q4_14b || "-"}`], ["AI Q4 (32B/70B)", d => `${d.ai_q4_32b || "-"} / ${d.ai_q4_70b || "-"}`],
-    ["資料來源", d => d.source || "-"]
-  ];
-  const thead = `<tr><th>規格項目</th>${SELECTED.map(d => `<td><strong>${d.name}</strong></td>`).join("")}</tr>`;
-  const tbody = rows.map(([lbl, fn]) => `<tr><th>${lbl}</th>${SELECTED.map(d => `<td>${fn(d)}</td>`).join("")}</tr>`).join("");
-  document.getElementById("modalBody").innerHTML = `<table class="matrix-table">${thead}${tbody}</table>`;
-  document.getElementById("cmpModal").classList.add("open");
-}
-document.getElementById("qInput").oninput = e => { state.q = e.target.value; applyFilter(); };
-document.getElementById("sortSel").onchange = e => { state.sort = e.target.value; applyFilter(); };
-document.getElementById("igpuSel").onchange = e => { state.igpu = e.target.value; applyFilter(); };
-document.getElementById("memSel").onchange = e => { state.mem = e.target.value; applyFilter(); };
-document.getElementById("advBtn").onclick = () => document.getElementById("advPanel").classList.toggle("open");
-document.getElementById("moreBtn").onclick = () => { SHOWN += 36; renderCards(); };
-document.getElementById("clearCmpBtn").onclick = () => { SELECTED = []; renderCards(); renderDock(); };
-document.getElementById("openModalBtn").onclick = openMatrix;
-document.getElementById("closeModalBtn").onclick = () => document.getElementById("cmpModal").classList.remove("open");
-document.querySelectorAll("#brandRow .pill").forEach(b => b.onclick = () => { document.querySelectorAll("#brandRow .pill").forEach(x => x.classList.remove("active")); b.classList.add("active"); state.brand = b.dataset.brand; applyFilter(); });
-document.querySelectorAll("#typeRow .pill").forEach(b => b.onclick = () => { document.querySelectorAll("#typeRow .pill").forEach(x => x.classList.remove("active")); b.classList.add("active"); state.type = b.dataset.type || "ALL"; state.plat = b.dataset.plat || "ALL"; applyFilter(); });
-fetch("data.json").then(r => r.json()).then(d => { ALL_DATA = d; applyFilter(); }).catch(() => { document.getElementById("statusPill").textContent = "請先執行 merge_and_build.py 產生 data.json"; });
-</script>
+  <!-- 毛玻璃多選 / 快速跳轉浮層面板 -->
+  <div id="dialPopover" class="dial-popover"></div>
+  <!-- 底部浮動對比列與 35 欄對比彈窗 -->
+  <div class="compare-dock" id="cmpDock"><div class="dock-inner"><div class="dock-items" id="dockItems"></div><div style="display:flex;gap:6px"><button id="clearCmpBtn" class="btn-outline" type="button">清空</button><button id="openModalBtn" class="btn-primary" type="button">深度對比 (35欄)</button></div></div></div>
+  <div class="modal-backdrop" id="cmpModal"><div class="modal-card"><div class="modal-head"><strong>硬體 35 欄原子規格深度對比</strong><button id="closeModalBtn" class="btn-outline" type="button">關閉</button></div><div class="modal-body" id="modalBody"></div></div></div>
+  <script src="app.js"></script>
 </body>
 </html>
+<!-- ==================== [2/2] HTML 結構結束 ==================== -->
+

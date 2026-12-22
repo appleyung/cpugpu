@@ -1,68 +1,85 @@
-import csv, io, json, re, urllib.parse
+import json, re, urllib.parse
 from spec_utils import new_item, norm_key, fetch_text, build_url, pick, parse_int, parse_mem_max, merge_item
 
-def detect_nv_meta(name):
+def detect_nv_gpu_meta(name):
     nl = name.lower()
-    if "grace" in nl or "vera" in nl: return "Grace / Vera", "伺服器"
-    if "gb10" in nl or "digits" in nl or "n1" in nl: return "Project DIGITS / N1", "個人電腦"
-    if "thor" in nl or "orin" in nl or "tegra" in nl: return "Tegra / Drive", "移動平台"
-    return "NVIDIA CPU", "伺服器"
+    if any(k in nl for k in ["h100", "h200", "b100", "b200", "a100", "v100", "l40", "tesla"]):
+        return "Data Center GPU", "伺服器及工作站", ("2 Die CoWoS" if any(x in nl for x in ["b100", "b200"]) else "1 Monolithic")
+    if "quadro" in nl or "rtx pro" in nl or re.search(r"\brtx\s+[a2456]\d{3}\b", nl):
+        return "RTX PRO / Quadro", ("移動平台" if "laptop" in nl else "伺服器及工作站"), "1 Monolithic"
+    if "geforce" in nl or "rtx" in nl or "gtx" in nl:
+        series = "GeForce RTX" if "rtx" in nl else "GeForce GTX"
+        plat = "移動平台" if any(k in nl for k in ["laptop", "mobile", "max-q"]) else "個人電腦"
+        return series, plat, "1 Monolithic"
+    return "NVIDIA GPU", "個人電腦", "1 Monolithic"
 
-def parse_nv_row(r):
-    name = pick(r, "name", "model", "processorname", "cpuname")
-    if not name or not any(k in name.lower() for k in ["nvidia", "grace", "vera", "tegra", "gb10", "n1x", "orin", "thor"]): return None, None
+def fmt_mhz(val):
+    if not val: return None
+    s = str(val).strip()
+    return s if "hz" in s.lower() else f"{s} MHz"
+
+def parse_nv_gpu_row(r):
+    name = pick(r, "name", "model", "gpuname", "title")
+    if not name or not any(k in name.lower() for k in ["nvidia", "geforce", "rtx", "gtx", "quadro", "tesla", "h100", "h200", "b100", "b200", "a100", "v100"]): return None, None
     if not name.lower().startswith("nvidia"): name = f"NVIDIA {name}"
-    series, plat = detect_nv_meta(name)
-    mtype, mspd = parse_mem_max(f"{pick(r, 'memorytype', 'memory')} {pick(r, 'memoryspeed', 'maxmemoryspeed')}")
-    return norm_key(name), new_item(
-        type="CPU", brand="NVIDIA", series=series, name=name,
-        architecture=pick(r, "architecture", "microarchitecture"), codename=pick(r, "codename"),
-        cores=parse_int(pick(r, "cores", "totalcores")), threads=parse_int(pick(r, "threads", "totalthreads")),
-        boost_clock=pick(r, "boostclock", "maxturbofrequency"), base_clock=pick(r, "baseclock", "clock"),
-        l2_cache=pick(r, "l2cache", "totall2cache"), l3_cache=pick(r, "l3cache", "totall3cache", "cache"),
-        tdp=pick(r, "tdp", "defaulttdp"), process=pick(r, "process", "lithography"),
-        memory_type=mtype, max_memory_speed=mspd, has_igpu=("gb10" in name.lower() or "tegra" in name.lower()),
-        module="1 Superchip" if "superchip" in name.lower() else "1 Monolithic", platform=plat
+    series, plat, mod = detect_nv_gpu_meta(name)
+    mtype, mspd = parse_mem_max(f"{pick(r, 'memorytype', 'memtype')} {pick(r, 'memoryclockmhz', 'memoryspeed')}")
+    bus = parse_int(pick(r, "memorybusbits", "memorybus", "buswidth"))
+    item = new_item(
+        type="GPU", brand="NVIDIA", series=series, name=name,
+        architecture=pick(r, "architecture", "generation"), codename=pick(r, "codename", "gpu"),
+        cores=parse_int(pick(r, "shadingunits", "shaders", "cudacores")),
+        boost_clock=fmt_mhz(pick(r, "boostclockmhz", "boostclock")), base_clock=fmt_mhz(pick(r, "baseclockmhz", "baseclock")),
+        l2_cache=pick(r, "l2cache"), tdp=pick(r, "thermaldesignpowerw", "tdp"),
+        process=pick(r, "processsize", "process", "foundry"), socket=pick(r, "powerconnectors", "powerconnector"),
+        pcie=pick(r, "businterface", "pcie"), vram=parse_int(pick(r, "memorysizegb", "memorysize", "vram")),
+        bus_width=f"{bus}-bit" if bus else None, memory_type=mtype, max_memory_speed=mspd,
+        has_igpu=False, module=mod, platform=plat
     )
-
-
+    bw_raw = pick(r, "memorybandwidthgbs", "memorybandwidth", "bandwidth")
+    if bw_raw: item["_bw"] = float(re.sub(r"[^\d.]", "", bw_raw) or 0)
+    return norm_key(name), item
 def run():
     store, gh, wp = {}, ".".join(["raw", "githubusercontent", "com"]), ".".join(["en", "wikipedia", "org"])
-    for p in ["/felixsteinke/cpu-spec-dataset/main/dataset/ampere-cpus.csv", "/openbenchmarking/test-profiles/master/pts/cpu-specs.csv"]:
+    srcs = [
+        "/PloraAI/gpu-database/main/data/all.json",
+        "/RightNow-AI/RightNow-GPU-Database/main/data/all-gpus.json",
+        "/voidful/gpu-info-api/master/gpu.json"
+    ]
+    for p in srcs:
         try:
-            for r in csv.DictReader(io.StringIO(fetch_text(build_url(gh, p), timeout=20))):
-                k, item = parse_nv_row(r)
+            data = json.loads(fetch_text(build_url(gh, p)))
+            items = data if isinstance(data, list) else (data.get("gpus") or list(data.values()))
+            for r in items:
+                if not isinstance(r, dict): continue
+                k, item = parse_nv_gpu_row(r)
                 if k: merge_item(store, k, item, source="GitHub")
         except Exception: pass
 
-    for q in ["Nvidia Grace", "Project Digits GB10", "Nvidia Tegra", "Nvidia Vera CPU"]:
-        try:
-            s_url = build_url(wp, "/w/api.php", urllib.parse.urlencode({"action": "query", "list": "search", "srsearch": q, "srlimit": 2, "format": "json"}))
-            for hit in json.loads(fetch_text(s_url, timeout=15)).get("query", {}).get("search", []):
-                p_url = build_url(wp, "/w/api.php", urllib.parse.urlencode({"action": "parse", "page": hit["title"], "prop": "wikitext", "format": "json"}))
-                wt = json.loads(fetch_text(p_url, timeout=15)).get("parse", {}).get("wikitext", {}).get("*", "")
-                for row_raw in re.split(r"\n\|-", wt):
-                    txt = re.sub(r"<[^>]+>|\[\[|\]\]|\{\{[^}]+\}\}", " ", row_raw.replace("\n|", " | ").replace("||", " | "))
-                    m_mod = re.search(r"\b((?:Nvidia\s+)?(?:Grace|Vera|GB10|N1X?|Tegra\s+[A-Z0-9]+|Orin|Thor)[^|]{0,25})", txt, re.I)
-                    if not m_mod: continue
-                    mname = re.sub(r"\s+", " ", m_mod.group(1)).strip()
-                    if not mname.lower().startswith("nvidia"): mname = "NVIDIA " + mname
-                    series, plat = detect_nv_meta(mname)
-                    m_cores, m_tdp = re.search(r"(\d{1,3})\s*(?:×\s*)?(?:cores?|Neoverse|Cortex)", txt, re.I), re.search(r"(\d{2,3})\s*W\b", txt)
-                    mtype, mspd = parse_mem_max(txt)
-                    if m_cores or mtype or m_tdp:
-                        item = new_item(
-                            type="CPU", brand="NVIDIA", series=series, name=mname,
-                            architecture="ARM Neoverse / Blackwell", cores=int(m_cores.group(1)) if m_cores else None,
-                            tdp=f"{m_tdp.group(1)} W" if m_tdp else None, memory_type=mtype, max_memory_speed=mspd,
-                            has_igpu=("gb10" in mname.lower() or "tegra" in mname.lower()), platform=plat
-                        )
-                        merge_item(store, norm_key(mname), item, source="Wikipedia")
-        except Exception: pass
+    try:
+        u = build_url(wp, "/w/api.php", urllib.parse.urlencode({"action": "parse", "page": "List of Nvidia graphics processing units", "prop": "wikitext", "format": "json"}))
+        wt = json.loads(fetch_text(u, timeout=20)).get("parse", {}).get("wikitext", {}).get("*", "")
+        for row_raw in re.split(r"\n\|-", wt):
+            txt = re.sub(r"<[^>]+>|\[\[|\]\]|\{\{[^}]+\}\}", " ", row_raw.replace("\n|", " | ").replace("||", " | "))
+            m_mod = re.search(r"\b((?:GeForce\s+(?:RTX|GTX)|RTX\s+PRO|Quadro|Tesla|H100|H200|B100|B200)[^|]{2,28})", txt, re.I)
+            if not m_mod: continue
+            mname = "NVIDIA " + re.sub(r"\s+", " ", m_mod.group(1)).strip()
+            series, plat, mod = detect_nv_gpu_meta(mname)
+            m_vram = re.search(r"(\d{1,3})\s*GB\s*(GDDR\dX?|HBM\dE?)", txt, re.I)
+            m_bus, m_tdp, m_bw = re.search(r"(\d{2,4})[-\s]*bit", txt, re.I), re.search(r"(\d{2,3})\s*W\b", txt), re.search(r"(\d{2,4}(?:\.\d+)?)\s*GB/s", txt, re.I)
+            item = new_item(
+                type="GPU", brand="NVIDIA", series=series, name=mname,
+                vram=int(m_vram.group(1)) if m_vram else None, bus_width=f"{m_bus.group(1)}-bit" if m_bus else None,
+                memory_type=m_vram.group(2).upper() if m_vram else None,
+                tdp=f"{m_tdp.group(1)} W" if m_tdp else None, module=mod, platform=plat
+            )
+            if m_bw: item["_bw"] = float(m_bw.group(1))
+            merge_item(store, norm_key(mname), item, source="Wikipedia")
+    except Exception: pass
 
-    with open("cache_cpu_nvidia.json", "w", encoding="utf-8") as f:
+    with open("cache_gpu_nvidia.json", "w", encoding="utf-8") as f:
         json.dump(list(store.values()), f, ensure_ascii=False, indent=2)
-    print(f"cache_cpu_nvidia.json 33 欄原子化合成完成: {len(store)} 筆")
+    print(f"cache_gpu_nvidia.json 35 欄原子化合成完成: {len(store)} 筆")
 
 if __name__ == "__main__":
     run()
