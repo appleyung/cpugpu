@@ -1,9 +1,9 @@
-<!-- ======== [1/4] 頁面宣告與深色科技風全域樣式 (每行4個篩選器) ======== -->
+<!-- ======== [1/4] 頁面宣告與深色科技風全域樣式 (禁止手機縮放 + 支援水平撥動) ======== -->
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>SiliconBench Pro — CPU & GPU 35欄原子規格與本地 AI 基準庫</title>
   <style>
     :root {
@@ -11,18 +11,20 @@
       --amd: #ef4444; --nv: #22c55e; --intel: #3b82f6; --apple: #a855f7;
       --ai1: #38bdf8; --ai2: #f87171; --ai3: #60a5fa;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: var(--bg); color: #f8fafc; font-family: system-ui, -apple-system, sans-serif; padding: 14px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body { background: var(--bg); color: #f8fafc; font-family: system-ui, -apple-system, sans-serif; padding: 14px; touch-action: manipulation; overscroll-behavior-x: none; }
     .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
     .logo { font-size: 1.15rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
     .logo span { background: #1e3a8a; color: #93c5fd; font-size: .7rem; padding: 2px 7px; border-radius: 6px; }
     .status-pill { background: #1e293b; color: #94a3b8; font-size: .78rem; padding: 5px 12px; border-radius: 99px; border: 1px solid #334155; }
-    .control-panel { background: #0f172a; border: 1px solid #1e293b; border-radius: 14px; padding: 10px; margin-bottom: 14px; }
+    .control-panel { position: sticky; top: 8px; z-index: 500; background: rgba(15, 23, 42, .92); backdrop-filter: blur(14px); border: 1px solid #1e293b; border-radius: 14px; padding: 10px; margin-bottom: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.45); }
     .search-sort-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; align-items: center; }
-    #searchInput { flex: 1; min-width: 200px; background: #0b0f19; border: 1px solid #1e293b; color: #f8fafc; padding: 8px 12px; border-radius: 10px; font-size: .85rem; outline: none; }
+    #searchInput { flex: 1; min-width: 200px; background: #0b0f19; border: 1px solid #1e293b; color: #f8fafc; padding: 8px 12px; border-radius: 10px; font-size: 16px; outline: none; }
     #searchInput:focus { border-color: var(--pri); }
     .filter-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .dial-group, .dial-wheel { touch-action: pan-y; }
     @media (max-width: 900px) { .filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
 
 
     /* ======== [2/4] 三視窗滾輪、浮層與硬體卡片樣式 ======== */

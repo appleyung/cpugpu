@@ -1,4 +1,4 @@
-// ==================== [1/5] 全域狀態與三視窗滾輪 (3-Slot Dial) 核心引擎 ====================
+// ==================== [1/5] 全域狀態與三視窗滾輪引擎 (手機/電腦左右撥動切換) ====================
 let ALL_DATA = [], FILTERED = [], SHOWN = 36, SELECTED = [], ACTIVE_DIAL = null;
 const state = { q: "", sort: "name", dir: 1, type: new Set(), brand: new Set(), plat: new Set(), src: new Set(), ram: new Set(), socket: new Set(), igpu: new Set(), isa: new Set() };
 const fmtScore = v => { if (!v) return "-"; const s = String(v).trim(); const n = Number(s.replace(/[()]/g, "")); return n > 0 ? (s.startsWith("(") ? `(${n.toLocaleString()})` : n.toLocaleString()) : "-"; };
@@ -12,7 +12,7 @@ class DialWheel {
     if (!el) return;
     this.el = el; this.items = items; this.multi = !!opts.multi; this.selected = opts.selected || new Set();
     this.idx = opts.idx || 0; this.onChange = opts.onChange || (() => {});
-    this.dragX = 0; this.startX = 0; this.dragging = false; this.wheelAcc = 0;
+    this.startX = 0; this.lastX = 0; this.dragging = false; this.moved = false;
     const lbl = this.el.closest(".dial-group")?.querySelector(".dial-label, label, span");
     if (lbl) { this.lblEl = lbl; this.baseTitle = lbl.textContent.replace(/\s*\(\d+\)$/, "").trim(); }
     this.bind(); this.render();
@@ -29,17 +29,22 @@ class DialWheel {
   }
   bind() {
     const group = this.el.closest(".dial-group") || this.el;
-    this.el.addEventListener("wheel", e => { e.preventDefault(); this.wheelAcc += e.deltaY; if (Math.abs(this.wheelAcc) >= 28) { this.step(this.wheelAcc > 0 ? 1 : -1); this.wheelAcc = 0; } }, { passive: false });
-    group.addEventListener("pointerdown", e => { this.dragging = true; this.startX = e.clientX; this.dragX = 0; });
-    window.addEventListener("pointermove", e => { if (this.dragging) this.dragX = e.clientX - this.startX; });
-    window.addEventListener("pointerup", e => {
+    group.addEventListener("pointerdown", e => { this.dragging = true; this.moved = false; this.startX = this.lastX = e.clientX; });
+    window.addEventListener("pointermove", e => {
+      if (!this.dragging) return;
+      const dx = e.clientX - this.lastX;
+      if (Math.abs(e.clientX - this.startX) > 10) this.moved = true;
+      if (Math.abs(dx) >= 24) { this.step(dx < 0 ? 1 : -1); this.lastX = e.clientX; }
+    });
+    const endDrag = e => {
       if (!this.dragging) return; this.dragging = false;
-      if (Math.abs(this.dragX) > 12) { this.step(this.dragX < 0 ? 1 : -1); return; }
-      const slot = e.target.closest(".dial-slot");
+      if (this.moved) return;
+      const slot = e.target?.closest?.(".dial-slot");
       if (slot && slot.dataset.pos === "prev") this.step(-1);
       else if (slot && slot.dataset.pos === "next") this.step(1);
       else openDialPopover(this);
-    });
+    };
+    window.addEventListener("pointerup", endDrag); window.addEventListener("pointercancel", () => { this.dragging = false; });
   }
   render() {
     if (!this.el) return;
@@ -53,6 +58,8 @@ class DialWheel {
   }
 }
 // ==================== [1/5] 三視窗滾輪引擎結束 ====================
+
+
 
 // ==================== [2/5] 毛玻璃多選浮層與滾輪實例化 ====================
 const popEl = document.getElementById("dialPopover");
