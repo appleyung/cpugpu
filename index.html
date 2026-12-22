@@ -45,8 +45,7 @@
     .hw-card { background: var(--card); border: 1px solid var(--card-bd); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
     .hw-card.selected { border-color: var(--pri); box-shadow: 0 0 0 1px var(--pri); }
 
-
-    /* ======== [3/4] 卡片指標、AI 晶片與對比矩陣樣式 ======== */
+/* ======== [3/4] 卡片指標、全方向限幅比較艙與雙向凍結表頭樣式 ======== */
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .badges { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 5px; }
     .badge { font-size: .68rem; font-weight: 700; padding: 2px 6px; border-radius: 5px; background: #1e293b; color: #cbd5e1; }
@@ -62,17 +61,31 @@
     .ai-chip { background: #0b0f19; border: 1px solid #1e293b; border-radius: 8px; padding: 5px 4px; text-align: center; }
     .ai-chip-name { display: block; font-size: .64rem; color: #64748b; }
     .ai-chip-val { font-size: .8rem; font-weight: 800; color: #f8fafc; }
-    #compareSection { background: #0f172a; border: 1px solid #334155; border-radius: 14px; padding: 12px; margin-bottom: 14px; display: none; overflow-x: auto; }
-    #cmpTable { width: 100%; border-collapse: collapse; font-size: .8rem; margin-top: 8px; }
-    #cmpTable th, #cmpTable td { border-bottom: 1px solid #1e293b; padding: 6px 8px; text-align: left; }
-    .k-col { color: #94a3b8; font-weight: 600; white-space: nowrap; }
-    #moreBtn { display: block; margin: 18px auto; background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 10px 24px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+    #moreBtn { display: block; margin: 18px auto 36px; background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 10px 24px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+    #compareDock { position: fixed; z-index: 900; background: rgba(15, 19, 30, .96); backdrop-filter: blur(16px); border: 1px solid #334155; box-shadow: 0 16px 40px rgba(0,0,0,.75); display: none; flex-direction: column; overflow: hidden; }
+    #compareDock.mini { right: 16px; bottom: 24px; height: 48px; width: auto; border-radius: 999px; padding: 0 12px; justify-content: center; border-color: var(--pri); }
+    #compareDock.expanded { top: var(--dock-t, 16px); left: var(--dock-l, auto); right: var(--dock-r, 16px); width: var(--dock-w, min(92vw, 480px)); height: var(--dock-h, calc(100vh - 32px)); min-width: min(92vw, 340px); max-width: calc(100vw - 16px); min-height: 260px; max-height: calc(100vh - 16px); border-radius: 16px; padding: 10px 10px 10px 12px; }
+    .dock-header { display: flex; justify-content: space-between; align-items: center; gap: 6px; cursor: move; user-select: none; padding-bottom: 4px; }
+    .rz { position: absolute; z-index: 10; }
+    .rz.l { left: 0; top: 8px; bottom: 8px; width: 6px; cursor: ew-resize; } .rz.r { right: 0; top: 8px; bottom: 8px; width: 6px; cursor: ew-resize; }
+    .rz.t { top: 0; left: 8px; right: 8px; height: 6px; cursor: ns-resize; } .rz.b { bottom: 0; left: 8px; right: 8px; height: 6px; cursor: ns-resize; }
+    .rz:hover, .rz:active { background: rgba(59, 130, 246, .4); }
+    .th-del { background: #1e293b; border: 1px solid #334155; color: #94a3b8; border-radius: 5px; padding: 1px 5px; font-size: .7rem; cursor: pointer; margin-left: 4px; flex-shrink: 0; }
+    .th-del:hover { background: #ef4444; color: #fff; border-color: #ef4444; }
+    .cmp-scroll { flex: 1; overflow: auto; margin-top: 8px; border: 1px solid #1e293b; border-radius: 10px; background: #0b0f19; }
+    #cmpTable { width: max-content; min-width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: .76rem; }
+    #cmpTable th, #cmpTable td { border-bottom: 1px solid #1e293b; border-right: 1px solid rgba(30,41,59,.6); padding: 6px; text-align: left; vertical-align: top; min-width: 105px; max-width: 165px; min-height: 32px; word-break: break-word; overflow-wrap: anywhere; }
+    #cmpTable thead th { position: sticky; top: 0; background: #111827; z-index: 3; border-bottom: 1px solid #334155; color: #f8fafc; }
+    #cmpTable th:first-child, #cmpTable td:first-child { position: sticky; left: 0; background: #0f131e; z-index: 2; color: #94a3b8; font-weight: 600; min-width: 72px; width: 76px; max-width: 84px; white-space: normal; line-height: 1.25; padding: 6px 5px; border-right: 1px solid #334155; }
+    #cmpTable thead th:first-child { z-index: 5; background: #111827; }
+    .win-val { color: #3b82f6; font-weight: 800; background: rgba(59,130,246,.08); }
+    .prog-bg { width: 100%; height: 4px; background: #1e293b; border-radius: 99px; margin-top: 4px; overflow: hidden; }
+    .prog-fill { height: 100%; background: #3b82f6; border-radius: 99px; }
   </style>
 </head>
 
 
-
-<!-- ======== [4/4] 頁面主體結構 (8大篩選滾輪) 與腳本引入 ======== -->
+<!-- ======== [4/4] 頁面主體結構 (多關鍵字搜尋 + 8大滾輪 + 比較艙) ======== -->
 <body>
   <header class="topbar">
     <div class="logo">SiliconBench <span>PRO 35</span></div>
@@ -80,7 +93,7 @@
   </header>
   <section class="control-panel">
     <div class="search-sort-row">
-      <input type="text" id="searchInput" placeholder="搜尋型號 / 架構 / 代號 / 插槽 / 內顯..." />
+      <input type="text" id="searchInput" placeholder="搜尋型號 / 架構 / 插槽 / 內顯（支援多個字，用 , 分隔）..." />
       <div class="dial-group" style="min-width:210px">
         <span class="dial-label">排序</span>
         <div class="dial-wheel" id="sortDial"></div>
@@ -98,15 +111,9 @@
       <div class="dial-group"><span class="dial-label">架構</span><div class="dial-wheel" id="isaDial"></div></div>
     </div>
   </section>
-  <section id="compareSection">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <div id="cmpChips" style="display:flex;gap:6px;flex-wrap:wrap"></div>
-      <button type="button" class="dir-btn" id="clearCmpBtn">清空對比</button>
-    </div>
-    <table id="cmpTable"></table>
-  </section>
   <main class="cards-grid" id="cardsGrid"></main>
   <button type="button" id="moreBtn">載入更多硬體</button>
+  <aside id="compareDock" class="mini"></aside>
   <div id="dialPopover"></div>
   <script src="app.js"></script>
 </body>

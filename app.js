@@ -1,4 +1,4 @@
-// ==================== [1/4] 全域狀態與三視窗滾輪 (3-Slot Dial) 核心引擎 ====================
+// ==================== [1/5] 全域狀態與三視窗滾輪 (3-Slot Dial) 核心引擎 ====================
 let ALL_DATA = [], FILTERED = [], SHOWN = 36, SELECTED = [], ACTIVE_DIAL = null;
 const state = { q: "", sort: "name", dir: 1, type: new Set(), brand: new Set(), plat: new Set(), src: new Set(), ram: new Set(), socket: new Set(), igpu: new Set(), isa: new Set() };
 const fmtScore = v => { if (!v) return "-"; const s = String(v).trim(); const n = Number(s.replace(/[()]/g, "")); return n > 0 ? (s.startsWith("(") ? `(${n.toLocaleString()})` : n.toLocaleString()) : "-"; };
@@ -52,9 +52,9 @@ class DialWheel {
     this.el.innerHTML = `<div class="dial-slot side" data-pos="prev">${dot(p)}${p.label}</div><div class="dial-slot center" data-pos="center">${dot(curItem)}${curItem.label}${extra}</div><div class="dial-slot side" data-pos="next">${dot(nx)}${nx.label}</div>`;
   }
 }
-// ==================== [1/4] 三視窗滾輪引擎結束 ====================
+// ==================== [1/5] 三視窗滾輪引擎結束 ====================
 
-// ==================== [2/4] 毛玻璃多選浮層與滾輪實例化 ====================
+// ==================== [2/5] 毛玻璃多選浮層與滾輪實例化 ====================
 const popEl = document.getElementById("dialPopover");
 function openDialPopover(dial, forceKeep = false) {
   if (!popEl || !dial) return;
@@ -105,9 +105,9 @@ const filterDials = [
   new DialWheel(document.getElementById("igpuDial"), [{ val: "ALL", label: "All" }, { val: "YES", label: "有內顯" }, { val: "NO", label: "無內顯" }], { multi: true, selected: state.igpu, onChange: applyFilter }),
   new DialWheel(document.getElementById("isaDial"), [{ val: "ALL", label: "All" }, { val: "x86-64", label: "x86-64" }, { val: "ARM64", label: "ARM64" }, { val: "x86-32", label: "x86-32" }, { val: "GPU", label: "GPU" }], { multi: true, selected: state.isa, onChange: applyFilter })
 ];
-// ==================== [2/4] 滾輪實例化結束 ====================
+// ==================== [2/5] 滾輪實例化結束 ====================
 
-// ==================== [3/4] 多維度過濾排序與硬體卡片渲染 ====================
+// ==================== [3/5] 多維度過濾排序與硬體卡片渲染 ====================
 const fmtAiChip = v => { if (!v || v === "-") return "-"; const s = String(v).trim(); return s.startsWith("(") ? `(${s.slice(1).split(" ")[0]})` : s.split(" ")[0]; };
 function inferMemTokens(d) {
   if (d.memory_type) return d.memory_type.toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean);
@@ -133,23 +133,23 @@ function getIsaTag(d) {
   return "x86-64";
 }
 function applyFilter() {
-  const q = state.q.trim().toLowerCase();
+  const terms = state.q.split(/[,，]/).map(s => s.trim().toLowerCase()).filter(Boolean);
   FILTERED = ALL_DATA.filter(d => {
     if (state.type.size && !state.type.has(d.type)) return false;
     if (state.brand.size && !state.brand.has(d.brand)) return false;
     if (state.plat.size && ![...state.plat].some(x => (d.platform || "").includes(x))) return false;
     if (state.src.size && ![...state.src].some(x => (d.source || "").includes(x))) return false;
     if (state.socket.size && (d.type !== "CPU" || ![...state.socket].some(s => (d.socket || "").toUpperCase().includes(s)))) return false;
-    if (state.igpu.size) {
-      const hasIg = !!(d.has_igpu || d.igpu_model);
-      if (d.type !== "CPU" || !state.igpu.has(hasIg ? "YES" : "NO")) return false;
-    }
+    if (state.igpu.size && (d.type !== "CPU" || !state.igpu.has((d.has_igpu || d.igpu_model) ? "YES" : "NO"))) return false;
     if (state.isa.size && !state.isa.has(getIsaTag(d))) return false;
     if (state.ram.size) {
       const mTokens = inferMemTokens(d);
       if (![...state.ram].some(r => mTokens.some(t => t === r || (r === "LPDDR5" && t === "LPDDR5X") || (r === "GDDR6" && t === "GDDR6X") || (r === "HBM" && t.startsWith("HBM"))))) return false;
     }
-    if (q && ![d.name, d.series, d.architecture, d.codename, d.socket, d.igpu_model, d.memory_type, d.module].join(" ").toLowerCase().includes(q)) return false;
+    if (terms.length) {
+      const blob = [d.name, d.series, d.architecture, d.codename, d.socket, d.igpu_model, d.memory_type, d.module].join(" ").toLowerCase();
+      if (!terms.some(t => blob.includes(t))) return false;
+    }
     return true;
   });
   const getters = { cpu: d => numVal(d.cpu_score), gpu: d => numVal(d.gpu_score), cores: d => d.cores || 0, threads: d => d.threads || 0, boost: d => numVal(d.boost_clock), l3: d => cacheMB(d.l3_cache), vram: d => d.vram || 0, memspeed: d => numVal(d.max_memory_speed), bw: estBW, tdp: d => numVal(d.tdp), ai8: d => numVal(d.ai_q4_8b), ai14: d => numVal(d.ai_q4_14b), ai32: d => numVal(d.ai_q4_32b), ai70: d => numVal(d.ai_q4_70b) };
@@ -177,57 +177,103 @@ function renderCards() {
   if (mb) mb.style.display = SHOWN < FILTERED.length ? "inline-block" : "none";
   document.getElementById("statusPill").textContent = `顯示 ${slice.length} / ${FILTERED.length} 筆 (總庫 ${ALL_DATA.length})`;
 }
-// ==================== [3/4] 過濾與卡片渲染結束 ====================
+// ==================== [3/5] 過濾與卡片渲染結束 ====================
 
-
-
-// ==================== [4/4] 深度對比矩陣、自動無限滾動與啟動初始化 ====================
+// ==================== [4/5] 比較艙全規格引擎、即時拖曳移動與限幅縮放 ====================
+let CMP_OPEN = true, CMP_DIFF = false, CMP_CAT = "all", cmpDial = null;
+const CMP_GROUPS = {
+  score: [
+    ["PassMark CPU", d => fmtScore(d.cpu_score), d => numVal(d.cpu_score), 1, true],
+    ["PassMark GPU", d => fmtScore(d.gpu_score), d => numVal(d.gpu_score), 1, true],
+    ["AI 8B Q4", d => d.ai_q4_8b || "-", d => numVal(d.ai_q4_8b), 1, true],
+    ["AI 14B Q4", d => d.ai_q4_14b || "-", d => numVal(d.ai_q4_14b), 1, true],
+    ["AI 32B Q4", d => d.ai_q4_32b || "-", d => numVal(d.ai_q4_32b), 1, true],
+    ["AI 70B Q4", d => d.ai_q4_70b || "-", d => numVal(d.ai_q4_70b), 1, true]
+  ],
+  arch: [
+    ["類型 / 平台", d => `${d.type} · ${(d.platform || "").includes("伺服器") ? "伺服器及工作站" : (d.platform || "-")}`],
+    ["品牌 / 系列", d => (d.series || "").toLowerCase().startsWith((d.brand || "").toLowerCase()) ? d.series : `${d.brand || "-"} ${d.series || ""}`.trim()],
+    ["架構 / 指令集", d => d.architecture || "-"], ["研發代號 / 封裝", d => `${d.codename || "-"} · ${d.module || "-"}`],
+    ["核心 / 執行緒", d => d.type === "CPU" ? `${d.cores || "-"} / ${d.threads || "-"}` : `${d.cores || "-"} 核心`, d => d.cores || 0, 1],
+    ["最高 / 基礎時脈", d => `${d.boost_clock || "-"} / ${d.base_clock || "-"}`, d => numVal(d.boost_clock), 1],
+    ["L1 / L2 / L3 快取", d => `${d.l1_cache || "-"} / ${d.l2_cache || "-"} / ${d.l3_cache || "-"}`, d => cacheMB(d.l3_cache), 1]
+  ],
+  mem: [
+    ["插槽介面", d => d.socket || "-"], ["PCIe 通道", d => d.pcie || "-"],
+    ["顯存 / 記憶體", d => `${d.vram ? d.vram + " GB " : ""}${d.memory_type || "-"}`, d => d.vram || 0, 1],
+    ["最高速率 / 位寬", d => `${d.max_memory_speed || "-"} / ${d.bus_width || "-"}`, d => numVal(d.max_memory_speed), 1],
+    ["理論記憶體頻寬", d => estBW(d) > 0 ? `${estBW(d).toFixed(1)} GB/s` : "-", d => estBW(d), 1, true]
+  ],
+  power: [
+    ["TDP 功耗", d => d.tdp || "-", d => numVal(d.tdp), -1], ["製程工藝", d => d.process || "-"],
+    ["內顯型號", d => (d.has_igpu || d.igpu_model) ? (d.igpu_model || "有") : "無"],
+    ["內顯核心 / 時脈", d => (d.has_igpu || d.igpu_model) ? `${d.igpu_cores ? d.igpu_cores + " CUs" : "-"} / ${d.igpu_clock || "-"}` : "-"]
+  ]
+};
+CMP_GROUPS.all = [...CMP_GROUPS.score, ...CMP_GROUPS.arch, ...CMP_GROUPS.mem, ...CMP_GROUPS.power];
 function toggleCmp(idx) {
   const item = FILTERED[idx]; if (!item) return;
   const pos = SELECTED.findIndex(x => x.name === item.name);
-  if (pos >= 0) SELECTED.splice(pos, 1);
-  else if (SELECTED.length < 4) SELECTED.push(item);
+  if (pos >= 0) SELECTED.splice(pos, 1); else if (SELECTED.length < 4) { SELECTED.push(item); CMP_OPEN = true; }
   renderCards(); renderCompare();
 }
+function bindDockMoveResize(dock) {
+  const hdr = dock.querySelector(".dock-header"), minW = Math.min(window.innerWidth - 16, 340), maxW = window.innerWidth - 16, minH = 260, maxH = window.innerHeight - 16;
+  const startDrag = (e, mode, dir = "") => {
+    if (mode === "move" && e.target.closest("button")) return;
+    e.preventDefault(); const r = dock.getBoundingClientRect(), ox = e.clientX - r.left, oy = e.clientY - r.top;
+    const onMove = ev => {
+      dock.style.setProperty("--dock-r", "auto");
+      if (mode === "move") { dock.style.setProperty("--dock-l", `${Math.min(window.innerWidth - r.width - 8, Math.max(8, ev.clientX - ox))}px`); dock.style.setProperty("--dock-t", `${Math.min(window.innerHeight - 60, Math.max(8, ev.clientY - oy))}px`); }
+      if (dir === "l") { const nl = Math.min(r.right - minW, Math.max(8, ev.clientX)); dock.style.setProperty("--dock-l", `${nl}px`); dock.style.setProperty("--dock-w", `${Math.min(maxW, r.right - nl)}px`); }
+      if (dir === "r") { dock.style.setProperty("--dock-l", `${r.left}px`); dock.style.setProperty("--dock-w", `${Math.min(window.innerWidth - r.left - 8, Math.max(minW, ev.clientX - r.left))}px`); }
+      if (dir === "t") { const nt = Math.min(r.bottom - minH, Math.max(8, ev.clientY)); dock.style.setProperty("--dock-t", `${nt}px`); dock.style.setProperty("--dock-h", `${Math.min(maxH, r.bottom - nt)}px`); }
+      if (dir === "b") { dock.style.setProperty("--dock-t", `${r.top}px`); dock.style.setProperty("--dock-h", `${Math.min(window.innerHeight - r.top - 8, Math.max(minH, ev.clientY - r.top))}px`); }
+    };
+    const onUp = () => { window.removeEventListener("pointermove", onMove); window.removeEventListener("pointerup", onUp); };
+    window.addEventListener("pointermove", onMove); window.addEventListener("pointerup", onUp);
+  };
+  if (hdr) hdr.onpointerdown = e => startDrag(e, "move");
+  dock.querySelectorAll(".rz").forEach(el => el.onpointerdown = e => startDrag(e, "rz", el.dataset.dir));
+}
+// ==================== [4/5] 比較艙引擎結束 ====================
+
+// ==================== [5/5] 右側收合比較艙渲染 (✕ 改為收起) 與啟動 ====================
 function renderCompare() {
-  const sec = document.getElementById("compareSection"), bar = document.getElementById("cmpChips"), tbl = document.getElementById("cmpTable");
-  if (!SELECTED.length) { sec.style.display = "none"; return; }
-  sec.style.display = "block";
-  bar.innerHTML = SELECTED.map((s, i) => `<span class="cmp-chip">${s.name}<button onclick="SELECTED.splice(${i},1);renderCards();renderCompare()">✕</button></span>`).join("");
-  const rows = [
-    ["類型 / 平台", d => `${d.type} · ${(d.platform || "").includes("伺服器") ? "伺服器及工作站" : (d.platform || "-")}`],
-    ["品牌 / 系列", d => `${d.brand || "-"} ${d.series || ""}`], ["架構 / 指令集", d => d.architecture || "-"], ["研發代號", d => d.codename || "-"],
-    ["模組封裝", d => d.module || "-"], ["核心 / 執行緒", d => d.type === "CPU" ? `${d.cores || "-"} / ${d.threads || "-"}` : `${d.cores || "-"} 核心`],
-    ["最高 / 基礎時脈", d => `${d.boost_clock || "-"} / ${d.base_clock || "-"}`], ["L1 / L2 / L3 快取", d => `${d.l1_cache || "-"} / ${d.l2_cache || "-"} / ${d.l3_cache || "-"}`],
-    ["插槽 / 供電介面", d => d.socket || "-"], ["PCIe 通道", d => d.pcie || "-"], ["顯存 / 記憶體", d => `${d.vram ? d.vram + " GB " : ""}${d.memory_type || "-"}`],
-    ["最高速率 / 位寬", d => `${d.max_memory_speed || "-"} / ${d.bus_width || "-"}`], ["內顯型號", d => (d.has_igpu || d.igpu_model) ? (d.igpu_model || "有") : "無"],
-    ["內顯核心 / 時脈", d => (d.has_igpu || d.igpu_model) ? `${d.igpu_cores ? d.igpu_cores + " CUs" : "-"} / ${d.igpu_clock || "-"}` : "-"],
-    ["TDP / 製程", d => `${d.tdp || "-"} / ${d.process || "-"}`], ["PassMark CPU / GPU", d => `${fmtScore(d.cpu_score)} / ${fmtScore(d.gpu_score)}`],
-    ["AI 8B / 14B Q4", d => `${d.ai_q4_8b || "-"} / ${d.ai_q4_14b || "-"}`], ["AI 32B / 70B Q4", d => `${d.ai_q4_32b || "-"} / ${d.ai_q4_70b || "-"}`]
-  ];
-  tbl.innerHTML = `<thead><tr><th>規格項目</th>${SELECTED.map(s => `<th>${s.name}</th>`).join("")}</tr></thead><tbody>${rows.map(([k, fn]) => `<tr><td class="k-col">${k}</td>${SELECTED.map(s => `<td>${fn(s)}</td>`).join("")}</tr>`).join("")}</tbody>`;
+  const dock = document.getElementById("compareDock"); if (!dock) return;
+  if (!SELECTED.length) { dock.style.display = "none"; return; }
+  dock.style.display = "flex"; dock.className = CMP_OPEN ? "expanded" : "mini";
+  if (!CMP_OPEN) {
+    dock.innerHTML = `<div style="display:flex;align-items:center;gap:8px"><button class="cmp-btn active" onclick="CMP_OPEN=true;renderCompare()">◀ 展開對比 (${SELECTED.length}/4)</button><button class="cmp-btn" onclick="SELECTED=[];renderCards();renderCompare()">清空</button></div>`;
+    return;
+  }
+  const rows = (CMP_GROUPS[CMP_CAT] || CMP_GROUPS.all).filter(r => !CMP_DIFF || SELECTED.length < 2 || new Set(SELECTED.map(s => r[1](s))).size > 1);
+  const body = rows.map(([k, fn, numFn, dir, bar]) => {
+    const vals = numFn ? SELECTED.map(numFn) : [], best = numFn && SELECTED.length > 1 ? (dir === -1 ? Math.min(...vals.filter(v => v > 0)) : Math.max(...vals)) : 0, maxV = bar ? Math.max(...vals, 1) : 1;
+    return `<tr><td>${k}</td>${SELECTED.map((s, idx) => {
+      const txt = fn(s), v = numFn ? vals[idx] : 0, win = best > 0 && v === best;
+      const pBar = bar && v > 0 ? `<div class="prog-bg"><div class="prog-fill" style="width:${Math.round(v / maxV * 100)}%"></div></div>` : "";
+      return `<td class="${win ? "win-val" : ""}">${txt}${pBar}</td>`;
+    }).join("")}</tr>`;
+  }).join("");
+  const thCols = SELECTED.map((s, i) => `<th><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:4px"><span>${s.name.replace(/\s+with\s+.*$/i, "")}</span><button type="button" class="th-del" onclick="SELECTED.splice(${i},1);renderCards();renderCompare()">✕</button></div></th>`).join("");
+  dock.innerHTML = `<div class="rz l" data-dir="l"></div><div class="rz r" data-dir="r"></div><div class="rz t" data-dir="t"></div><div class="rz b" data-dir="b"></div><div class="dock-header" title="按住即時拖曳移動視窗"><span style="font-size:.75rem;color:#94a3b8;font-weight:700">☰ 已選 ${SELECTED.length}/4 項對比</span><div style="display:flex;gap:5px;align-items:center"><button class="cmp-btn ${CMP_DIFF ? "active" : ""}" onclick="CMP_DIFF=!CMP_DIFF;renderCompare()">只看差異</button><button class="cmp-btn" onclick="SELECTED=[];renderCards();renderCompare()">清空</button><button class="th-del" style="padding:3px 7px;font-size:.75rem" title="收起為右側浮動條" onclick="CMP_OPEN=false;renderCompare()">✕</button></div></div><div class="dial-group" style="margin-top:6px"><span class="dial-label">維度</span><div class="dial-wheel" id="cmpTabDial"></div></div><div class="cmp-scroll"><table id="cmpTable"><thead><tr><th>項目</th>${thCols}</tr></thead><tbody>${body || `<tr><td colspan="${SELECTED.length + 1}" style="text-align:center;color:#64748b;padding:16px">所有項目規格完全相同</td></tr>`}</tbody></table></div>`;
+  const tabs = [{ val: "all", label: "全部規格" }, { val: "score", label: "核心跑分" }, { val: "arch", label: "運算架構" }, { val: "mem", label: "記憶體介面" }, { val: "power", label: "功耗與內顯" }];
+  cmpDial = new DialWheel(document.getElementById("cmpTabDial"), tabs, { idx: Math.max(0, tabs.findIndex(t => t.val === CMP_CAT)), onChange: it => { CMP_CAT = it.val; renderCompare(); } });
+  bindDockMoveResize(dock);
 }
 function syncSortBubble(isReset) {
-  const b = document.getElementById("sortDirBtn");
-  if (!b) return;
-  b.textContent = isReset ? "已重置 ↑" : (state.dir === 1 ? "升序 ↑" : "降序 ↓");
-  b.classList.toggle("reset-state", !!isReset);
+  const b = document.getElementById("sortDirBtn"); if (!b) return;
+  b.textContent = isReset ? "已重置 ↑" : (state.dir === 1 ? "升序 ↑" : "降序 ↓"); b.classList.toggle("reset-state", !!isReset);
 }
-const sDirBtn = document.getElementById("sortDirBtn");
-if (sDirBtn) sDirBtn.onclick = () => {
+if (document.getElementById("sortDirBtn")) document.getElementById("sortDirBtn").onclick = () => {
   if (state.sort === "name" && state.dir === 1) { state.dir = -1; syncSortBubble(false); }
   else if (state.dir === -1) { state.dir = 1; syncSortBubble(false); }
   else { state.sort = "name"; state.dir = 1; sortDial.idx = 0; sortDial.render(); syncSortBubble(true); }
   applyFilter();
 };
-const sInput = document.getElementById("searchInput");
-if (sInput) sInput.oninput = e => { state.q = e.target.value; applyFilter(); };
+if (document.getElementById("searchInput")) document.getElementById("searchInput").oninput = e => { state.q = e.target.value; applyFilter(); };
 const moreEl = document.getElementById("moreBtn");
-if (moreEl) {
-  moreEl.onclick = () => { SHOWN += 36; renderCards(); };
-  new IntersectionObserver(entries => { if (entries[0].isIntersecting && SHOWN < FILTERED.length) { SHOWN += 36; renderCards(); } }, { rootMargin: "300px" }).observe(moreEl);
-}
-const clrBtn = document.getElementById("clearCmpBtn");
-if (clrBtn) clrBtn.onclick = () => { SELECTED = []; renderCards(); renderCompare(); };
+if (moreEl) { moreEl.onclick = () => { SHOWN += 36; renderCards(); }; new IntersectionObserver(e => { if (e[0].isIntersecting && SHOWN < FILTERED.length) { SHOWN += 36; renderCards(); } }, { rootMargin: "300px" }).observe(moreEl); }
 fetch("data.json?t=" + Date.now()).then(r => r.json()).then(data => { ALL_DATA = data; applyFilter(); }).catch(err => { document.getElementById("statusPill").textContent = "資料載入失敗: " + err.message; });
-// ==================== [4/4] 初始化與自動無限滾動結束 ====================
+// ==================== [5/5] 初始化結束 ====================
