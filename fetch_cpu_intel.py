@@ -27,8 +27,19 @@ def parse_intel_wt_row(row_raw, page_ctx, sec_arch=None):
     m_mod = re.search(r"\b((?:Core\s+2\s+(?:Duo|Quad|Extreme)|Pentium(?:\s+Dual-Core|\s+D)?|Celeron(?:\s+D)?|Core\s+i[3579]|Core\s+Ultra\s+[3579]|Xeon(?:\s+(?:Platinum|Gold|Silver|Bronze|W|D|E|6))?)[-\s]+[A-Z0-9-]{3,12})\b", txt, re.I)
     if not m_mod: return None, None
     mname = "Intel " + re.sub(r"\s+", " ", m_mod.group(1)).strip()
+    # 核心數/執行緒數：嘗試多種格式（P+E(T)、P(T)、純數字）
     m3, m2, m1 = re.search(r"\b(\d{1,2})\s*\+\s*(\d{1,2})\s*\+\s*(\d{1,2})\s*\((\d{1,3})\)", txt), re.search(r"\b(\d{1,2})\s*\+\s*(\d{1,2})\s*\((\d{1,3})\)", txt), re.search(r"\b(\d{1,3})\s*\((\d{1,3})\)", txt)
     cores, threads = (int(m3.group(1)) + int(m3.group(2)) + int(m3.group(3)), int(m3.group(4))) if m3 else ((int(m2.group(1)) + int(m2.group(2)), int(m2.group(3))) if m2 else ((int(m1.group(1)), int(m1.group(2))) if m1 else (None, None)))
+    # 若仍無核心數，嘗試從時脈欄位反推（Wikipedia 表格有時核心數為空但時脈有值）
+    if not cores:
+        # 尋找 "P: X / Y E: A / B" 或 "X (Y)" 格式
+        m_pcore = re.search(r"\b(?:P[- ]?cores?:?\s*)?(\d{1,2})\s*(?:/|\()\s*(\d{1,3})", txt, re.I)
+        m_ecore = re.search(r"\b(?:E[- ]?cores?:?\s*)?(\d{1,2})\s*(?:/|\()\s*(\d{1,3})", txt, re.I)
+        if m_pcore and m_ecore:
+            cores = int(m_pcore.group(1)) + int(m_ecore.group(1))
+            threads = int(m_pcore.group(2)) + int(m_ecore.group(2))
+        elif m_pcore:
+            cores, threads = int(m_pcore.group(1)), int(m_pcore.group(2))
     clks = sorted([float(x) for x in re.findall(r"\b(\d+(?:\.\d+)?)\s*GHz\b", txt, re.I) if 0.8 <= float(x) <= 6.5])
     m_sk = re.search(r"\b(LGA\s*\d{3,4}|FCBGA\d{4}|BGA\d{4}|Socket\s*P)\b", f"{txt} {page_ctx}", re.I)
     sk = m_sk.group(1).upper().replace("LGA", "LGA ").replace("  ", " ") if m_sk else None
@@ -52,17 +63,18 @@ def parse_intel_row(r):
     if not name.lower().startswith("intel"): name = f"Intel {name}"
     sk = pick(r, "cpusocket", "socket")
     series, plat = detect_intel_meta(name, sk)
-    cores, threads = parse_int(pick(r, "ofcpucores", "numberofcores", "cores")), parse_int(pick(r, "ofthreads", "numberofthreads", "threads"))
-    mtype, mspd = parse_mem_max(f"{pick(r, 'memorytype', 'supportedmemory')} {pick(r, 'memoryspeed', 'maxmemoryspeed')}")
-    max_ram = parse_cap_gb(pick(r, "maxmemory", "maxmemorysize", "memorysize"))
-    ig_m = pick(r, "graphicsmodel", "graphics")
+    # GitHub CSV 欄位為駝峰式（CoreCount/ThreadCount/ClockSpeed/ClockSpeedMax），需匹配正確鍵名
+    cores, threads = parse_int(pick(r, "corecount", "numberofcores", "cores")), parse_int(pick(r, "threadcount", "numberofthreads", "threads"))
+    mtype, mspd = parse_mem_max(f"{pick(r, 'memorytypes', 'supportedmemory')} {pick(r, 'memorymaxspeedmhz', 'maxmemoryspeed')}")
+    max_ram = parse_cap_gb(pick(r, "maxmem", "maxmemorysize", "memorysize"))
+    ig_m = pick(r, "processorgraphicsmodelid", "graphics")
     if ig_m and any(x in ig_m.lower() for x in ["none", "no graphics", "discrete"]): ig_m = None
     return norm_key(name), new_item(
         type="CPU", brand="Intel", series=series, name=name, architecture=pick(r, "microarchitecture", "architecture"),
-        codename=pick(r, "codename", "family"), cores=cores, threads=threads or cores,
-        boost_clock=pick(r, "boostclock", "maxturbofrequency"), base_clock=pick(r, "baseclock", "clock"),
-        l2_cache=pick(r, "l2cache", "totall2cache"), l3_cache=pick(r, "l3cache", "totall3cache", "cache"),
-        tdp=pick(r, "defaulttdp", "tdp"), process=pick(r, "process", "lithography"), socket=sk,
+        codename=pick(r, "codenametext", "family"), cores=cores, threads=threads or cores,
+        boost_clock=pick(r, "clockspeedmax", "maxturbofrequency"), base_clock=pick(r, "clockspeed", "clock"),
+        l2_cache=pick(r, "totall2cache", "l2cache"), l3_cache=pick(r, "cache", "totall3cache"),
+        tdp=pick(r, "defaulttdp", "tdp", "processortdp"), process=pick(r, "lithography", "process"), socket=sk,
         max_ram=max_ram, memory_type=mtype, max_memory_speed=mspd, has_igpu=bool(ig_m), igpu_model=ig_m,
         module="1 Monolithic" if cores else None, platform=plat
     )

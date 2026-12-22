@@ -1,0 +1,131 @@
+================================================================================
+           SiliconBench Pro v3.8.3 - 目錄總覽
+================================================================================
+
+【核心程式檔案】
+--------------------------------------------------------------------------------
+fetch_ai_benchmarks.py      139 行   6.0 KB   [新增] AI 基準測試抓取模組
+fetch_apple.py              ~150 行  5.8 KB   [原有] Apple 規格抓取
+fetch_cpu_amd.py            ~200 行  7.6 KB   [原有] AMD CPU 規格抓取
+fetch_cpu_intel.py          ~200 行  8.0 KB   [原有] Intel CPU 規格抓取
+fetch_cpu_nvidia.py         ~150 行  5.7 KB   [原有] NVIDIA CPU (Grace等) 抓取
+fetch_gpu_amd.py            ~150 行  5.4 KB   [原有] AMD GPU 規格抓取
+fetch_gpu_intel.py          ~150 行  5.0 KB   [原有] Intel GPU 規格抓取
+fetch_gpu_nvidia.py         ~150 行  5.6 KB   [原有] NVIDIA GPU 規格抓取
+fetch_passmark.py           ~100 行  3.7 KB   [原有] PassMark 跑分抓取
+merge_and_build.py          210 行    14 KB    [修改] 資料合併與建庫 (+27行)
+run_all.py                  24 行     758 B    [修改] 排程總控 (+1行)
+spec_utils.py               ~100 行  4.7 KB   [原有] 共用工具函數
+
+【前端檔案】
+--------------------------------------------------------------------------------
+index.html                  123 行    12 KB    [修改] 頁面結構 (+1行)
+app.js                      265 行    33 KB    [修改] 前端邏輯 (+16行)
+
+【文件檔案】
+--------------------------------------------------------------------------------
+CHANGELOG_v3.8.3.md         48 行     2.8 KB   [新增] 變更記錄
+DEVELOPMENT_SUMMARY_v3.8.3.md 100 行  4.2 KB   [新增] 開發總結
+INSTALL_GUIDE_v3.8.3.md     ~150 行  6.3 KB   [新增] 安裝指南
+FILE_MANIFEST_v3.8.3.txt    ~140 行  5.9 KB   [新增] 檔案清單
+FINAL_SUMMARY.txt           ~200 行  7.1 KB   [新增] 最終總結
+VERIFICATION_REPORT.txt      ~250 行  ~8 KB    [新增] 驗證報告
+INSTALLATION_COMPLETE.txt    ~100 行  ~4 KB    [新增] 安裝完成確認
+DIRECTORY_OVERVIEW.txt       (本檔案)          [新增] 目錄總覽
+README.md                   更新            [修改] 專案說明
+
+【輔助腳本】
+--------------------------------------------------------------------------------
+verify_changes.sh            ~50 行           [新增] 自動化驗證腳本
+test_syntax.py              ~30 行           [新增] Python 語法檢查
+
+【資料檔案（執行後生成）】
+--------------------------------------------------------------------------------
+cache_cpu_amd.json          -              [執行生成] AMD CPU 快取
+cache_cpu_intel.json        -              [執行生成] Intel CPU 快取
+cache_cpu_nvidia.json       -              [執行生成] NVIDIA CPU 快取
+cache_gpu_amd.json          -              [執行生成] AMD GPU 快取
+cache_gpu_nvidia.json       -              [執行生成] NVIDIA GPU 快取
+cache_gpu_intel.json        -              [執行生成] Intel GPU 快取
+cache_apple.json            -              [執行生成] Apple 快取
+cache_passmark.json         -              [執行生成] PassMark 快取
+cache_ai_benchmarks.json    -              [執行生成] AI 基準快取 [新增]
+data.json                   -              [執行生成] 最終資料檔
+data.csv                    -              [執行生成] CSV 輸出
+
+【版本控制】
+--------------------------------------------------------------------------------
+.git/                       -              [目錄] Git 版本庫
+.github/                     -              [目錄] GitHub Actions 設定
+__pycache__/                -              [目錄] Python 快取（可刪除）
+
+================================================================================
+【檔案大小統計】
+================================================================================
+
+Python 程式碼：~1,200 行（不含原有 fetch_*.py）
+前端程式碼：388 行（index.html + app.js）
+文件：~1,000 行（7個新文件）
+總計新增：~2,600 行
+
+================================================================================
+【快速導航】
+================================================================================
+
+想開始使用？ → INSTALL_GUIDE_v3.8.3.md
+想知道變更？ → CHANGELOG_v3.8.3.md
+想看總結？   → FINAL_SUMMARY.txt 或 DEVELOPMENT_SUMMARY_v3.8.3.md
+想驗證安裝？ → bash verify_changes.sh
+想看檔案清單？→ FILE_MANIFEST_v3.8.3.txt
+
+================================================================================
+【依賴關係圖】
+================================================================================
+
+run_all.py (排程總控)
+  ├─> fetch_apple.py
+  ├─> fetch_cpu_amd.py
+  ├─> fetch_cpu_nvidia.py
+  ├─> fetch_cpu_intel.py
+  ├─> fetch_gpu_amd.py
+  ├─> fetch_gpu_nvidia.py
+  ├─> fetch_gpu_intel.py
+  ├─> fetch_passmark.py
+  ├─> fetch_ai_benchmarks.py [新增]
+  │     └─> spec_utils.py
+  │     └─> cache_ai_benchmarks.json [輸出]
+  └─> merge_and_build.py
+        ├─> cache_*.json (輸入)
+        ├─> cache_ai_benchmarks.json [輸入] [新增]
+        └─> data.json / data.csv (輸出)
+
+前端：
+index.html
+  └─> app.js
+        └─> fetch("data.json")
+              └─> ALL_DATA → applyFilter() → renderCards()
+
+================================================================================
+【核心功能對照】
+================================================================================
+
+| 功能              | 檔案                  | 狀態 |
+|-------------------|-----------------------|------|
+| AI_SOURCES 定義   | fetch_ai_benchmarks.py| ✓    |
+| GitHub 抓取       | fetch_ai_benchmarks.py| ✓    |
+| Token/s 解析      | fetch_ai_benchmarks.py| ✓    |
+| LocalMaxxing 抓取 | fetch_ai_benchmarks.py| ✓    |
+| 快取輸出          | fetch_ai_benchmarks.py| ✓    |
+| 排程整合          | run_all.py            | ✓    |
+| 快取載入          | merge_and_build.py    | ✓    |
+| 前端控件          | index.html            | ✓    |
+| 狀態管理          | app.js                | ✓    |
+| 篩選邏輯          | app.js                | ✓    |
+| AI 指標渲染       | app.js                | ✓    |
+
+================================================================================
+【測試檢查清單】
+================================================================================
+
+[ ] python run_all.py 執行無錯誤
+[ ] cache_ai_benchmark

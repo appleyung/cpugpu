@@ -1,0 +1,22 @@
+{
+  "sources": [
+    "lifeidle_qwen4",
+    "baem1n_llm_bench",
+    "incept5_gemma4",
+    "kr4ckhe4d_local",
+    "local_llm_coding",
+    "heilcheng_openevals",
+    "localmaxxing",
+    "mbijon_consolidated"
+  ],
+  "data": {
+    "lifeidle_qwen4": [
+      {
+        "hardware_raw": "GB RTX 5060 Ti measured at 100",
+        "hardware_key": "gb rtx 5060 ti measured at 100",
+        "tps": 139.0,
+        "model_slot": null
+      }
+    ]
+  }
+}

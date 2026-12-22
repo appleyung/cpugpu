@@ -27,6 +27,36 @@ def load_ai_real_bench(store):
                 if slot and norm_key(hw) in store and not store[norm_key(hw)].get(slot): store[norm_key(hw)][slot] = f"{tps:.1f} t/s"
         except Exception: pass
 
+def load_ai_benchmarks_cache(store):
+    """載入 AI 基準測試快取並合併到 store"""
+    if not os.path.exists("cache_ai_benchmarks.json"):
+        return
+    try:
+        with open("cache_ai_benchmarks.json", "r", encoding="utf-8") as f:
+            cache = json.load(f)
+        
+        # 為每個來源建立獨立欄位 (ai_sources)
+        for src_id, entries in cache.get("data", {}).items():
+            if not entries: continue
+            for entry in entries:
+                hw_key = entry.get("hardware_key")
+                if not hw_key or hw_key not in store: continue
+                
+                tps = entry.get("tps", 0)
+                slot = entry.get("slot")  # 可能為 None，需動態判斷
+                
+                # 如果沒有指定 slot，嘗試從硬體名稱推斷（通常無法推斷，留給前端處理）
+                if not slot:
+                    # 先跳過，讓 fill_ai_metrics 用公式推算
+                    continue
+                
+                # 合併實測數據（不加括號）
+                cur_val = store[hw_key].get(slot)
+                if cur_val is None or str(cur_val).startswith("("):
+                    store[hw_key][slot] = f"{tps:.1f} t/s"
+    except Exception as e:
+        print(f"⚠️ 載入 AI 基準快取失敗: {e}")
+
 def load_all_caches():
     store = {}
     for fname in ["cache_cpu_amd.json", "cache_cpu_intel.json", "cache_cpu_nvidia.json", "cache_gpu_amd.json", "cache_gpu_nvidia.json", "cache_gpu_intel.json", "cache_apple.json"]:
@@ -38,6 +68,7 @@ def load_all_caches():
             merge_item(store, norm_key(it["name"]), it, source=it.get("source") or "GitHub")
             if it.get("_bw"): store[norm_key(it["name"])]["_bw"] = it["_bw"]
     load_ai_real_bench(store)
+    load_ai_benchmarks_cache(store)  # ← 新增：載入 AI 基準測試快取
     pm_cpu, pm_gpu, pm_gpu_norm = {}, {}, {}
     if os.path.exists("cache_passmark.json"):
         with open("cache_passmark.json", "r", encoding="utf-8") as f:
@@ -168,6 +199,11 @@ def run_build():
     final_items.sort(key=lambda x: (-(safe_float(x.get("cpu_score")) or safe_float(x.get("gpu_score"))), x.get("name") or ""))
     with open("data.json", "w", encoding="utf-8") as f:
         json.dump(final_items, f, ensure_ascii=False, indent=2)
+    # 同步產出 data.js（JSONP 形式），供本機 file:// 雙擊開啟時以 <script> 注入（fetch 在 file:// 會被 CORS 封鎖）
+    with open("data.js", "w", encoding="utf-8") as f:
+        f.write("window.__SILICONBENCH_DATA__ = ")
+        json.dump(final_items, f, ensure_ascii=False)
+        f.write(";")
     with open("data.csv", "w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=SCHEMA_38)
         w.writeheader()

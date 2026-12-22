@@ -1,0 +1,135 @@
+================================================================================
+SiliconBench Pro v3.8.3 - 檔案清單與變更摘要
+================================================================================
+
+【新增檔案】
+--------------------------------------------------------------------------------
+1. fetch_ai_benchmarks.py (139 行)
+   - AI 基準測試庫動態抓取引擎
+   - 3段式架構：[1/3] 定義與基礎函數、[2/3] GitHub 抓取、[3/3] 主流程
+   - 支援 8 個公開基準測試來源
+
+2. CHANGELOG_v3.8.3.md (48 行)
+   - 詳細變更記錄
+   - 核心鐵則遵守情況檢查表
+
+3. DEVELOPMENT_SUMMARY_v3.8.3.md (100 行)
+   - 開發總結與待辦事項
+   - 已知限制與未來改進方向
+
+4. INSTALL_GUIDE_v3.8.3.md (新增)
+   - 安裝與使用指南
+   - 疑難排解與效能優化建議
+
+5. verify_changes.sh (新增)
+   - 自動化驗證腳本
+   - 檢查所有關鍵修改是否正確
+
+6. FILE_MANIFEST_v3.8.3.txt (本檔案)
+   - 完整檔案清單與變更摘要
+
+【修改檔案】
+--------------------------------------------------------------------------------
+1. run_all.py (24 行，+1 行)
+   变更：在 scripts 清单中加入 "fetch_ai_benchmarks.py"
+   位置：第 10 行（fetch_passmark.py 之后、merge_and_build.py 之前）
+
+2. merge_and_build.py (210 行，+27 行)
+   变更：
+   - 新增 load_ai_benchmarks_cache(store) 函数（约 25 行）
+   - 在 load_all_caches() 中呼叫 load_ai_benchmarks_cache(store)
+   位置：第 35-60 行（新函数）、第 72 行（呼叫处）
+
+3. index.html (123 行，+1 行)
+   变更：在 filter-grid 中加入新的滚轮控件容器
+   位置：第 118 行（架构滚轮之后）
+   内容：<div class="dial-group"><span class="dial-label">AI來源</span><div class="dial-wheel" id="aiSourceDial"></div></div>
+
+4. app.js (265 行，+16 行)
+   变更：
+   - state 物件加入 aiSource: new Set()（第 3 行）
+   - filterDials 阵列加入新的 DialWheel 实例（第 98-99 行）
+   - applyFilter() 加入 AI 来源筛选逻辑（第 120-123 行）
+   - aiCell() 函数签名改为 (lbl, raw, sourceKey)（第 147-156 行）
+   - cardHTML() 中呼叫 aiCell 时传入 sourceKey（第 157 行）
+   - resetAllFilters() 加入 state.aiSource.clear()（第 245 行）
+   - 清除筛选按钮计数逻辑加入 state.aiSource（第 259 行）
+
+【核心功能對照表】
+--------------------------------------------------------------------------------
+| 功能                | 檔案                  | 行數範圍     | 狀態 |
+|---------------------|-----------------------|--------------|------|
+| AI_SOURCES 定义     | fetch_ai_benchmarks.py| 5-14         | ✓    |
+| GitHub README 抓取   | fetch_ai_benchmarks.py| 16-25        | ✓    |
+| Token/s 解析        | fetch_ai_benchmarks.py| 27-45        | ✓    |
+| LocalMaxxing 抓取   | fetch_ai_benchmarks.py| 47-58        | ✓    |
+| 快取輸出            | fetch_ai_benchmarks.py| 120-135      | ✓    |
+| 排程整合            | run_all.py            | 10           | ✓    |
+| 快取載入            | merge_and_build.py    | 35-60        | ✓    |
+| 前端控件容器        | index.html            | 118          | ✓    |
+| 前端状态管理        | app.js                | 3            | ✓    |
+| 前端滚轮实例        | app.js                | 98-99        | ✓    |
+| 前端筛选逻辑        | app.js                | 120-123      | ✓    |
+| AI 指标渲染         | app.js                | 147-157      | ✓    |
+
+【依賴關係圖】
+--------------------------------------------------------------------------------
+run_all.py
+  ├─> fetch_apple.py
+  ├─> fetch_cpu_amd.py
+  ├─> fetch_cpu_nvidia.py
+  ├─> fetch_cpu_intel.py
+  ├─> fetch_gpu_amd.py
+  ├─> fetch_gpu_nvidia.py
+  ├─> fetch_gpu_intel.py
+  ├─> fetch_passmark.py
+  ├─> fetch_ai_benchmarks.py  ← 新增
+  │     └─> spec_utils.py (fetch_text, norm_key)
+  │     └─> cache_ai_benchmarks.json (输出)
+  └─> merge_and_build.py
+        ├─> cache_*.json (输入)
+        ├─> cache_ai_benchmarks.json (输入) ← 新增
+        ├─> data.json (输出)
+        └─> data.csv (输出)
+
+前端依赖：
+index.html
+  └─> app.js
+        └─> data.json (fetch)
+              └─> 包含 ai_q4_8b, ai_q4_14b, ai_q4_32b, ai_q4_70b 欄位
+              └─> 可能包含 ai_lifeidle_qwen4 等來源特定欄位（未来扩展）
+
+【測試檢查清單】
+--------------------------------------------------------------------------------
+[ ] python run_all.py 执行无错误
+[ ] cache_ai_benchmarks.json 成功生成（如果网络正常）
+[ ] data.json 包含所有 38 个标准栏位
+[ ] index.html 在浏览器中正常显示
+[ ] 「AI來源」滚轮控件出现在筛选列中
+[ ] 点击滚轮弹出毛玻璃浮层
+[ ] 选择特定来源后，卡片列表正确过滤
+[ ] 清除筛选按钮计数包含 AI 来源筛选
+[ ] 切换来源时，AI 指标显示正确更新
+
+【效能指標】
+--------------------------------------------------------------------------------
+- fetch_ai_benchmarks.py 预计执行时间：10-30 秒（取决于网络速度）
+- cache_ai_benchmarks.json 预计大小：5-50 KB（取决于抓取到的数据量）
+- data.json 预计增加大小：0-100 KB（如果成功抓取 AI 基准数据）
+- 前端加载时间影响： negligible（AI 来源筛选是客户端过滤）
+
+【版本歷史】
+--------------------------------------------------------------------------------
+v3.8.3 (2026-12-22)
+  - 新增 AI 基准测试来源切换器功能
+  - 新增 fetch_ai_benchmarks.py 抓取 8 个公开基准库
+  - 前端加入「AI來源」滚轮控件
+  - 支援多来源筛选与显示逻辑
+
+v3.8.2 (之前版本)
+  - 38 栏独立原子架构 (SCHEMA_38)
+  - OpenBenchmarking llama.cpp 实测整合
+  - PassMark 双向映射
+  - OEM 规格继承引擎
+
+================================================================================

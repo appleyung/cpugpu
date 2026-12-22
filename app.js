@@ -1,6 +1,6 @@
 // ==================== [1/5] 全域狀態、語意分級配色與三視窗滾輪引擎 ====================
 let ALL_DATA = [], FILTERED = [], SHOWN = 36, SELECTED = [], ACTIVE_DIAL = null;
-const state = { q: "", sort: "cpu", dir: -1, type: new Set(), brand: new Set(), plat: new Set(), src: new Set(), ram: new Set(), socket: new Set(), igpu: new Set(), isa: new Set() };
+const state = { q: "", sort: "cpu", dir: -1, type: new Set(), brand: new Set(), plat: new Set(), src: new Set(), ram: new Set(), socket: new Set(), igpu: new Set(), isa: new Set(), aiSource: new Set() };
 const fmtScore = v => { if (!v) return "-"; const s = String(v).trim(); const n = Number(s.replace(/[()]/g, "")); return n > 0 ? (s.startsWith("(") ? `(${n.toLocaleString()})` : n.toLocaleString()) : "-"; };
 const numVal = s => { const m = String(s || "").match(/\d+(?:\.\d+)?/); return m ? parseFloat(m[0]) : 0; };
 const cacheMB = s => { const v = numVal(s); return /kb/i.test(s || "") ? v / 1024 : (/gb/i.test(s || "") ? v * 1024 : v); };
@@ -92,7 +92,8 @@ const filterDials = [
   new DialWheel(document.getElementById("ramDial"), [{ val: "ALL", label: "All" }, { val: "DDR5", label: "DDR5" }, { val: "DDR4", label: "DDR4" }, { val: "DDR3", label: "DDR3" }, { val: "DDR2", label: "DDR2" }, { val: "LPDDR5", label: "LPDDR5" }, { val: "GDDR7", label: "GDDR7" }, { val: "GDDR6", label: "GDDR6" }, { val: "HBM", label: "HBM" }, { val: "UNIFIED", label: "Unified" }], { multi: true, selected: state.ram, onChange: applyFilter }),
   new DialWheel(document.getElementById("socketDial"), [{ val: "ALL", label: "All" }, { val: "1851", label: "LGA1851", grp: "Intel", color: "var(--intel)" }, { val: "1700", label: "LGA1700", grp: "Intel", color: "var(--intel)" }, { val: "1200", label: "LGA1200", grp: "Intel", color: "var(--intel)" }, { val: "1151", label: "LGA1151", grp: "Intel", color: "var(--intel)" }, { val: "775", label: "LGA775", grp: "Intel", color: "var(--intel)" }, { val: "4677", label: "LGA4677", grp: "Intel", color: "var(--intel)" }, { val: "AM5", label: "AM5", grp: "AMD", color: "var(--amd)" }, { val: "AM4", label: "AM4", grp: "AMD", color: "var(--amd)" }, { val: "AM3", label: "AM3/AM3+", grp: "AMD", color: "var(--amd)" }, { val: "SP5", label: "SP5", grp: "AMD", color: "var(--amd)" }, { val: "STR5", label: "sTR5", grp: "AMD", color: "var(--amd)" }], { multi: true, selected: state.socket, onChange: applyFilter }),
   new DialWheel(document.getElementById("igpuDial"), [{ val: "ALL", label: "All" }, { val: "YES", label: "有內顯" }, { val: "NO", label: "無內顯" }], { multi: true, selected: state.igpu, onChange: applyFilter }),
-  new DialWheel(document.getElementById("isaDial"), [{ val: "ALL", label: "All" }, { val: "x86-64", label: "x86-64" }, { val: "ARM64", label: "ARM64" }, { val: "x86-32", label: "x86-32" }, { val: "GPU", label: "GPU" }], { multi: true, selected: state.isa, onChange: applyFilter })
+  new DialWheel(document.getElementById("isaDial"), [{ val: "ALL", label: "All" }, { val: "x86-64", label: "x86-64" }, { val: "ARM64", label: "ARM64" }, { val: "x86-32", label: "x86-32" }, { val: "GPU", label: "GPU" }], { multi: true, selected: state.isa, onChange: applyFilter }),
+  new DialWheel(document.getElementById("aiSourceDial"), [{ val: "ALL", label: "全部" }, { val: "lifeidle_qwen4", label: "Qwen4-35B" }, { val: "baem1n_llm_bench", label: "BAEM1N" }, { val: "incept5_gemma4", label: "Gemma4" }, { val: "kr4ckhe4d_local", label: "Local Bench" }, { val: "local_llm_coding", label: "Coding Test" }, { val: "heilcheng_openevals", label: "OpenEvals" }, { val: "localmaxxing", label: "LocalMaxxing" }, { val: "mbijon_consolidated", label: "Consolidated" }], { multi: true, selected: state.aiSource, onChange: applyFilter })
 ];
 // ==================== [2/5] 滾輪實例化結束 ====================
 
@@ -116,6 +117,11 @@ function applyFilter() {
     if (state.socket.size && (d.type !== "CPU" || ![...state.socket].some(s => (d.socket || "").toUpperCase().includes(s)))) return false;
     if (state.igpu.size && (d.type !== "CPU" || !state.igpu.has((d.has_igpu || d.igpu_model) ? "YES" : "NO"))) return false;
     if (state.isa.size && !state.isa.has(getIsaTag(d))) return false;
+    // AI 來源篩選：如果選擇了特定來源，只顯示該來源有實測數據的硬體
+    if (state.aiSource.size > 0) {
+      const hasAnySource = [...state.aiSource].some(src => d[`ai_${src}`]);
+      if (!hasAnySource) return false;
+    }
     const mTokens = memTokens(d);
     if (state.ram.size && ![...state.ram].some(r => mTokens.some(t => t === r || (r === "LPDDR5" && t === "LPDDR5X") || (r === "GDDR6" && t === "GDDR6X") || (r === "HBM" && t.startsWith("HBM"))))) return false;
     if (groups.length) {
@@ -138,8 +144,17 @@ function cardHTML(d, idx) {
   const capTag = d.vram ? `VRAM:${fmtCapGB(d.vram)}` : (d.max_ram ? `Max RAM:${fmtCapGB(d.max_ram)}` : null), memStr = [capTag, d.memory_type, d.max_memory_speed, d.bus_width].filter(Boolean).join(" ");
   const tags = [d.architecture, d.isa, d.codename, d.module, d.socket, d.pcie ? (/pcie/i.test(d.pcie) ? d.pcie : `PCIe ${d.pcie}`) : null, cacheStr, memStr, d.bandwidth, d.tdp, d.process, d.tjmax && `TjMax:${d.tjmax}`].filter(Boolean);
   const cN = numVal(d.cpu_score), gN = numVal(d.gpu_score), maxSc = Math.max(cN, gN), barW = scorePct(maxSc);
-  const aiCell = (lbl, raw) => { const s = String(raw || "").trim(), n = numVal(s), col = aiTier(n), numTxt = s.startsWith("(") ? `(${n.toFixed(1)})` : n.toFixed(1), val = n > 0 ? `<span class="tnum" style="font-size:14px;font-weight:700;color:${col}">${numTxt}</span><span style="font-size:10px;color:#64748b;margin-left:2px">t/s</span>` : `<span style="color:#475569">-</span>`; return `<div class="ai-chip"><span class="ai-chip-name" style="color:#64748b;white-space:nowrap">${lbl}</span><div class="ai-chip-val">${val}</div></div>`; };
-  return `<article class="hw-card ${isSel ? "selected" : ""}"><div><div class="card-top"><div><div class="badges"><span class="badge clk-tag ${isOn(d.brand)}" style="${brandStyle(d.brand)}" onclick="toggleTagFilter('${d.brand}')">${d.brand || "-"}</span><span class="badge clk-tag ${isOn(d.platform)}" onclick="toggleTagFilter('${d.platform}')">${d.type} · ${d.platform || "-"}</span>${d.series ? mkTag(d.series, "badge") : ""}</div><h3 class="hw-title">${d.name}</h3></div><button class="cmp-btn ${isSel ? "active" : ""}" onclick="toggleCmp(${idx})">${isSel ? "✓ 已選" : "+ 對比"}</button></div><div class="metrics-box"><div style="min-width:0"><div class="metric-lbl">${d.type === "CPU" ? "核心數與時脈" : "核心數與顯存"}</div><div class="metric-val tnum">${coreStr}${clkStr ? ` &nbsp;${clkStr}` : ""}</div>${igLine}</div><div style="text-align:right;white-space:nowrap"><div class="metric-lbl">PassMark 基準跑分</div><div class="metric-val tnum"><div style="${scoreTier(cN)}">CPU: ${fmtScore(d.cpu_score)}</div><div style="${scoreTier(gN)}">GPU: ${fmtScore(d.gpu_score)}</div></div>${barW > 0 ? `<div style="height:2px;background:#1e293b;border-radius:2px;margin-top:4px;overflow:hidden"><div style="height:100%;width:${barW}%;background:${maxSc > 72000 ? "#F59E0B" : "#38BDF8"}"></div></div>` : ""}</div></div><div class="meta-tags">${tags.map(t => mkTag(t, "meta-tag")).join("")}</div></div><div class="ai-strip">${aiCell("Q3.5 9B", d.ai_q4_8b)}${aiCell("G4 12B", d.ai_q4_14b)}${aiCell("G4 26BA4B", d.ai_q4_32b)}${aiCell("Q4 35BA3B", d.ai_q4_70b)}</div></article>`;
+  const aiCell = (lbl, raw, sourceKey) => { 
+    // 如果有 AI 來源篩選且該來源有數據，優先顯示來源數據（無括號）
+    let displayVal = raw;
+    if (state.aiSource.size > 0 && sourceKey) {
+      const srcData = d[`ai_${sourceKey}`];
+      if (srcData) displayVal = srcData;  // 使用來源實測數據
+    }
+    const s = String(displayVal || "").trim(), n = numVal(s), col = aiTier(n), numTxt = s.startsWith("(") ? `(${n.toFixed(1)})` : n.toFixed(1), val = n > 0 ? `<span class="tnum" style="font-size:14px;font-weight:700;color:${col}">${numTxt}</span><span style="font-size:10px;color:#64748b;margin-left:2px">t/s</span>` : `<span style="color:#475569">-</span>`; 
+    return `<div class="ai-chip"><span class="ai-chip-name" style="color:#64748b;white-space:nowrap">${lbl}</span><div class="ai-chip-val">${val}</div></div>`; 
+  };
+  return `<article class="hw-card ${isSel ? "selected" : ""}"><div><div class="card-top"><div><div class="badges"><span class="badge clk-tag ${isOn(d.brand)}" style="${brandStyle(d.brand)}" onclick="toggleTagFilter('${d.brand}')">${d.brand || "-"}</span><span class="badge clk-tag ${isOn(d.platform)}" onclick="toggleTagFilter('${d.platform}')">${d.type} · ${d.platform || "-"}</span>${d.series ? mkTag(d.series, "badge") : ""}</div><h3 class="hw-title">${d.name}</h3></div><button class="cmp-btn ${isSel ? "active" : ""}" onclick="toggleCmp(${idx})">${isSel ? "✓ 已選" : "+ 對比"}</button></div><div class="metrics-box"><div style="min-width:0"><div class="metric-lbl">${d.type === "CPU" ? "核心數與時脈" : "核心數與顯存"}</div><div class="metric-val tnum">${coreStr}${clkStr ? ` &nbsp;${clkStr}` : ""}</div>${igLine}</div><div style="text-align:right;white-space:nowrap"><div class="metric-lbl">PassMark 基準跑分</div><div class="metric-val tnum"><div style="${scoreTier(cN)}">CPU: ${fmtScore(d.cpu_score)}</div><div style="${scoreTier(gN)}">GPU: ${fmtScore(d.gpu_score)}</div></div>${barW > 0 ? `<div style="height:2px;background:#1e293b;border-radius:2px;margin-top:4px;overflow:hidden"><div style="height:100%;width:${barW}%;background:${maxSc > 72000 ? "#F59E0B" : "#38BDF8"}"></div></div>` : ""}</div></div><div class="meta-tags">${tags.map(t => mkTag(t, "meta-tag")).join("")}</div></div><div class="ai-strip">${aiCell("Q3.5 9B", d.ai_q4_8b, "lifeidle_qwen4")}${aiCell("G4 12B", d.ai_q4_14b, "baem1n_llm_bench")}${aiCell("G4 26BA4B", d.ai_q4_32b, "incept5_gemma4")}${aiCell("Q4 35BA3B", d.ai_q4_70b, "kr4ckhe4d_local")}</div></article>`;
 }
 function renderCards() {
   const slice = FILTERED.slice(0, SHOWN);
@@ -227,7 +242,7 @@ function syncSortBubble(isReset) {
 }
 function resetAllFilters() {
   const inp = document.getElementById("searchInput"); if (inp) inp.value = "";
-  state.q = ""; [state.type, state.brand, state.plat, state.src, state.ram, state.socket, state.igpu, state.isa].forEach(s => s.clear());
+  state.q = ""; [state.type, state.brand, state.plat, state.src, state.ram, state.socket, state.igpu, state.isa, state.aiSource].forEach(s => s.clear());
   filterDials.forEach(d => { d.idx = 0; d.render(); }); applyFilter();
 }
 syncSortBubble(false);
@@ -241,10 +256,24 @@ if (searchEl) {
   clrBtn.style.cssText = "display:none;white-space:nowrap;border-color:rgba(244,63,94,.45);background:rgba(244,63,94,.14);color:#FDA4AF;padding:6px 10px;border-radius:10px;font-weight:600";
   clrBtn.onclick = resetAllFilters; searchEl.insertAdjacentElement("afterend", clrBtn);
   const origApply = applyFilter;
-  applyFilter = () => { origApply(); const cnt = (state.q.trim() ? state.q.split(/[.,，]/).filter(Boolean).length : 0) + [state.type, state.brand, state.plat, state.src, state.ram, state.socket, state.igpu, state.isa].reduce((a, s) => a + s.size, 0); clrBtn.style.display = cnt > 0 ? "inline-flex" : "none"; clrBtn.textContent = `✕ 清除篩選 (${cnt})`; };
+  applyFilter = () => { origApply(); const cnt = (state.q.trim() ? state.q.split(/[.,，]/).filter(Boolean).length : 0) + [state.type, state.brand, state.plat, state.src, state.ram, state.socket, state.igpu, state.isa, state.aiSource].reduce((a, s) => a + s.size, 0); clrBtn.style.display = cnt > 0 ? "inline-flex" : "none"; clrBtn.textContent = `✕ 清除篩選 (${cnt})`; };
   searchEl.oninput = e => { state.q = e.target.value; applyFilter(); };
 }
 const moreEl = document.getElementById("moreBtn");
 if (moreEl) { moreEl.onclick = () => { SHOWN += 36; renderCards(); }; new IntersectionObserver(e => { if (e[0].isIntersecting && SHOWN < FILTERED.length) { SHOWN += 36; renderCards(); } }, { rootMargin: "300px" }).observe(moreEl); }
-fetch("data.json?t=" + Date.now()).then(r => r.json()).then(data => { ALL_DATA = data; applyFilter(); }).catch(err => { document.getElementById("statusPill").textContent = "資料載入失敗: " + err.message; });
+// ======== [5/5] 資料載入：http(s) 用 fetch；file:// 本機雙擊時 fetch 被 CORS 封鎖，自動改用 data.js (JSONP script 注入) ========
+function bootData(data) { ALL_DATA = data; applyFilter(); }
+function bootFail(err) { const p = document.getElementById("statusPill"); if (p) p.textContent = "資料載入失敗: " + err.message; }
+if (location.protocol === "file:") {
+  // 本機雙擊開啟：fetch/XHR 被瀏覽器安全政策封鎖，改以 <script src="data.js"> 注入 window.__SILICONBENCH_DATA__
+  const s = document.createElement("script");
+  s.src = "data.js?t=" + Date.now();
+  s.onload = () => { if (window.__SILICONBENCH_DATA__) bootData(window.__SILICONBENCH_DATA__); else bootFail(new Error("data.js 未定義資料")); };
+  s.onerror = () => bootFail(new Error("找不到 data.js（請先執行 python run_all.py 產生資料檔）"));
+  document.head.appendChild(s);
+} else {
+  // GitHub Pages / 本機伺服器：維持 fetch，並保留 ?t= 快透過程式規避快取
+  fetch("data.json?t=" + Date.now()).then(r => r.json()).then(bootData).catch(bootFail);
+}
+// ======== [5/5] 資料載入結束 ========
 // ==================== [5/5] 初始化結束 ====================
