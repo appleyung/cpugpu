@@ -1,51 +1,68 @@
-import urllib.request, urllib.parse, json, re
+import re, json, urllib.request, urllib.parse
 
-HEADERS = {"User-Agent": "SiliconBenchBot/1.0 (https://github.com; contact@github.com)"}
+SCHEMA_27 = [
+    "type", "brand", "series", "name", "source",
+    "architecture", "codename", "cores", "threads",
+    "boost_clock", "base_clock", "l1_cache", "l2_cache", "l3_cache",
+    "tdp", "process", "socket", "tjmax", "pcie",
+    "memory_type", "max_memory_speed", "has_igpu",
+    "igpu_model", "igpu_cores", "igpu_clock", "module", "platform"
+]
 
-def norm_key(s):
-    x = re.sub(r'\s+0\s*mhz\b', '', str(s or "").lower().split("@")[0])
-    x = re.sub(r'\bwith\s+radeon.*$', '', x)
-    x = re.sub(r'\b(dual\s+edition|processor|graphics|apu|cpu|gpu|arm)\b', ' ', x)
-    x = re.sub(r'\b\d+\s*core\b', '', x)
-    for w in ["amd", "intel", "nvidia", "geforce", "radeon", "(r)", "(tm)", "®", "™"]:
-        x = x.replace(w, " ")
-    return re.sub(r'[^a-z0-9]+', '', x)
+def empty_spec(hw_type="CPU", brand="", name="", source=""):
+    item = {k: None for k in SCHEMA_27}
+    item.update({"type": hw_type, "brand": brand, "name": name, "source": source, "has_igpu": False})
+    return item
 
-def fetch_text(url, timeout=25):
-    req = urllib.request.Request(url, headers=HEADERS)
+def norm_key(name):
+    if not name:
+        return ""
+    s = str(name).lower()
+    s = re.sub(r"\(.*?\)|\[.*?\]", " ", s)
+    for w in ["processor", "graphics", "laptop gpu", "desktop", "mobile", "with radeon", "dual edition", "apu", "cpu", "gpu"]:
+        s = s.replace(w, " ")
+    s = re.sub(r"[^a-z0-9]+", " ", s)
+    return " ".join(s.split())
+
+def fetch_text(url, timeout=20):
+    req = urllib.request.Request(url, headers={"User-Agent": "SiliconBenchPro/2.0"})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read().decode("utf-8", errors="ignore")
 
-def build_url(host, path, query=""):
-    return urllib.parse.urlunparse(("https", host, path, "", query, ""))
+def build_url(base, params):
+    return f"{base}?{urllib.parse.urlencode(params)}"
+def parse_num(val, as_float=False):
+    if val is None:
+        return None
+    m = re.search(r"(\d+(?:\.\d+)?)", str(val).replace(",", ""))
+    if not m:
+        return None
+    return float(m.group(1)) if as_float else int(float(m.group(1)))
 
-def merge_item(store, key, item, source="GitHub"):
-    if not key: return
-    clean = {k: str(v).strip() for k, v in item.items() if v is not None and str(v).strip() not in ["", "None", "null", "N/A", "na", "-"]}
-    if not clean: return
-    if key not in store:
-        clean["source"] = source; store[key] = clean
-    else:
-        old_src = store[key].get("source", "")
-        if source and source not in old_src: store[key]["source"] = f"{old_src} + {source}" if old_src else source
-        for k, v in clean.items():
-            if k != "source" and not store[key].get(k): store[key][k] = v
+def parse_mem_max(text):
+    if not text:
+        return None, None
+    s = str(text)
+    m_type = re.search(r"\b(LPDDR5X|LPDDR5|LPDDR4X|LPDDR4|DDR5|DDR4|DDR3|GDDR7|GDDR6X|GDDR6|GDDR5X|GDDR5|HBM3e|HBM3|HBM2e|HBM2)\b", s, re.I)
+    speeds = [int(x) for x in re.findall(r"(\d{4,5})\s*(?:MT/s|MHz|Mbps)?", s)]
+    valid_speeds = [x for x in speeds if 800 <= x <= 36000]
+    mem_type = m_type.group(1).upper() if m_type else None
+    max_spd = f"{max(valid_speeds)} MT/s" if valid_speeds else None
+    return mem_type, max_spd
 
-def pick(row, *keys):
-    low_map = {re.sub(r'[^a-z0-9]+', '', str(k).lower()): v for k, v in row.items() if k}
-    for kw in keys:
-        ck = re.sub(r'[^a-z0-9]+', '', kw.lower())
-        if ck in low_map and str(low_map[ck]).strip() not in ["", "None", "null", "N/A", "na", "-"]: return str(low_map[ck]).strip()
-    return ""
+def pick(*vals):
+    for v in vals:
+        if v not in (None, "", "N/A", "-", "None", False):
+            return v
+    return None
 
-def parse_mem_max(row):
-    mem_txt = " | ".join(f"{k}: {v}" for k, v in row.items() if k and v and any(w in str(k).lower() for w in ["mem", "ddr", "channel", "bandwidth", "speed"]))
-    caps = [int(float(x) * (1024 if u.upper() == "TB" else 1)) for x, u in re.findall(r'(\d+(?:\.\d+)?)\s*(GB|TB)\b', mem_txt, re.I)]
-    max_cap = f"{max(caps)} GB" if caps else ""
-    m_type = re.search(r'(DDR\d[A-Z]*|LPDDR\d[A-Z]*|HBM\d[A-Z]*|GDDR\d[A-Z]*)', mem_txt, re.I)
-    chs = [int(x) for x in re.findall(r'channel[^:|]*:\s*(\d+)', mem_txt, re.I)]
-    spds = [int(x) for x in re.findall(r'(?<!\d)(\d{4,5})(?!\d)', mem_txt) if 1600 <= int(x) <= 12800]
-    m_bw = re.search(r'bw[^:|]*:\s*(\d+(?:\.\d+)?)', mem_txt, re.I)
-    top_spd, ch_n = (max(spds) if spds else 0), (max(chs) if chs else 2)
-    bw = m_bw.group(1) if m_bw else (f"{(ch_n * top_spd * 8 / 1000.0):.1f}" if (ch_n > 0 and top_spd > 0) else "")
-    return max_cap, (m_type.group(1).upper() if m_type else ""), (f"{top_spd} MT/s" if top_spd > 0 else ""), bw
+def merge_item(base, extra):
+    out = dict(base)
+    for k in SCHEMA_27:
+        if out.get(k) in (None, "", "N/A", "-") and extra.get(k) not in (None, "", "N/A", "-"):
+            out[k] = extra[k]
+    if extra.get("has_igpu") is True or out.get("igpu_model"):
+        out["has_igpu"] = True
+    if base.get("source") and extra.get("source") and extra["source"] not in base["source"]:
+        out["source"] = f"{base['source']} + {extra['source']}"
+    return out
