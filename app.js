@@ -1,6 +1,6 @@
 // ==================== [1/4] 全域狀態與三視窗滾輪 (3-Slot Dial) 核心引擎 ====================
 let ALL_DATA = [], FILTERED = [], SHOWN = 36, SELECTED = [], ACTIVE_DIAL = null;
-const state = { q: "", sort: "name", dir: 1, type: new Set(), brand: new Set(), plat: new Set(), src: new Set(), ram: new Set(), socket: new Set() };
+const state = { q: "", sort: "name", dir: 1, type: new Set(), brand: new Set(), plat: new Set(), src: new Set(), ram: new Set(), socket: new Set(), igpu: new Set(), isa: new Set() };
 const fmtScore = v => { if (!v) return "-"; const s = String(v).trim(); const n = Number(s.replace(/[()]/g, "")); return n > 0 ? (s.startsWith("(") ? `(${n.toLocaleString()})` : n.toLocaleString()) : "-"; };
 const numVal = s => { const m = String(s || "").match(/\d+(?:\.\d+)?/); return m ? parseFloat(m[0]) : 0; };
 const cacheMB = s => { const v = numVal(s); return /kb/i.test(s || "") ? v / 1024 : (/gb/i.test(s || "") ? v * 1024 : v); };
@@ -63,11 +63,16 @@ function openDialPopover(dial, forceKeep = false) {
   const r = dial.el.getBoundingClientRect();
   popEl.style.left = `${Math.min(window.innerWidth - 350, Math.max(10, r.left))}px`;
   popEl.style.top = `${r.bottom + 6}px`;
-  popEl.innerHTML = dial.items.map((it, i) => {
+  const chipHtml = (it, i) => {
     const act = dial.multi ? (it.val === "ALL" ? dial.selected.size === 0 : dial.selected.has(it.val)) : dial.idx === i;
     const dot = it.color ? `<span class="dot" style="background:${it.color}"></span>` : "";
     return `<button type="button" class="pop-chip ${act ? "active" : ""}" data-i="${i}">${dot}${it.full || it.label}</button>`;
-  }).join("");
+  };
+  if (dial.el.id === "socketDial") {
+    const intelCol = dial.items.map((it, i) => it.grp === "Intel" ? chipHtml(it, i) : "").join("");
+    const amdCol = dial.items.map((it, i) => it.grp === "AMD" ? chipHtml(it, i) : "").join("");
+    popEl.innerHTML = `<div style="width:100%">${chipHtml(dial.items[0], 0)}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:2px"><div style="display:flex;flex-direction:column;gap:5px"><span style="font-size:.7rem;color:var(--intel);font-weight:700">Intel (新 → 舊)</span>${intelCol}</div><div style="display:flex;flex-direction:column;gap:5px"><span style="font-size:.7rem;color:var(--amd);font-weight:700">AMD (新 → 舊)</span>${amdCol}</div></div>`;
+  } else popEl.innerHTML = dial.items.map((it, i) => chipHtml(it, i)).join("");
   popEl.querySelectorAll(".pop-chip").forEach(btn => btn.onclick = e => {
     e.stopPropagation();
     const i = Number(btn.dataset.i), it = dial.items[i];
@@ -85,22 +90,20 @@ function openDialPopover(dial, forceKeep = false) {
 document.addEventListener("click", e => { if (popEl && !e.target.closest(".dial-group") && !e.target.closest("#dialPopover")) popEl.classList.remove("open"); });
 
 const SORT_ITEMS = [
-  { val: "name", label: "型號名稱" }, { val: "cpu", label: "CPU 分數" }, { val: "gpu", label: "GPU 分數" },
-  { val: "cores", label: "核心數" }, { val: "threads", label: "執行緒數" }, { val: "boost", label: "最高時脈" },
-  { val: "l3", label: "L3 快取" }, { val: "vram", label: "顯存 / 記憶體容量" }, { val: "memspeed", label: "記憶體速率 (MT/s)" },
-  { val: "bw", label: "記憶體頻寬 (GB/s)" }, { val: "tdp", label: "TDP 功耗" }, { val: "ai8", label: "AI 8B Q4 (t/s)" },
-  { val: "ai14", label: "AI 14B Q4 (t/s)" }, { val: "ai32", label: "AI 32B Q4 (t/s)" }, { val: "ai70", label: "AI 70B Q4 (t/s)" }
+  { val: "name", label: "型號名稱" }, { val: "cpu", label: "CPU 分數" }, { val: "gpu", label: "GPU 分數" }, { val: "cores", label: "核心數" }, { val: "threads", label: "執行緒數" },
+  { val: "boost", label: "最高時脈" }, { val: "l3", label: "L3 快取" }, { val: "vram", label: "顯存 / 記憶體容量" }, { val: "memspeed", label: "記憶體速率 (MT/s)" }, { val: "bw", label: "記憶體頻寬 (GB/s)" },
+  { val: "tdp", label: "TDP 功耗" }, { val: "ai8", label: "AI 8B Q4 (t/s)" }, { val: "ai14", label: "AI 14B Q4 (t/s)" }, { val: "ai32", label: "AI 32B Q4 (t/s)" }, { val: "ai70", label: "AI 70B Q4 (t/s)" }
 ];
-const sortDial = new DialWheel(document.getElementById("sortDial"), SORT_ITEMS, {
-  onChange: it => { state.sort = it.val; state.dir = it.val === "name" ? 1 : -1; syncSortBubble(false); applyFilter(); }
-});
+const sortDial = new DialWheel(document.getElementById("sortDial"), SORT_ITEMS, { onChange: it => { state.sort = it.val; state.dir = it.val === "name" ? 1 : -1; syncSortBubble(false); applyFilter(); } });
 const filterDials = [
   new DialWheel(document.getElementById("typeDial"), [{ val: "ALL", label: "All" }, { val: "CPU", label: "CPU" }, { val: "GPU", label: "GPU" }], { multi: true, selected: state.type, onChange: applyFilter }),
   new DialWheel(document.getElementById("brandDial"), [{ val: "ALL", label: "All" }, { val: "AMD", label: "AMD", color: "var(--amd)" }, { val: "NVIDIA", label: "NVIDIA", color: "var(--nv)" }, { val: "Intel", label: "Intel", color: "var(--intel)" }, { val: "Apple", label: "Apple", color: "var(--apple)" }], { multi: true, selected: state.brand, onChange: applyFilter }),
   new DialWheel(document.getElementById("platDial"), [{ val: "ALL", label: "All" }, { val: "個人", label: "個人" }, { val: "移動", label: "移動" }, { val: "伺服器", label: "伺服器及工作站" }], { multi: true, selected: state.plat, onChange: applyFilter }),
   new DialWheel(document.getElementById("srcDial"), [{ val: "ALL", label: "All" }, { val: "GitHub", label: "GitHub" }, { val: "Wikipedia", label: "Wikipedia" }, { val: "PassMark", label: "PassMark" }], { multi: true, selected: state.src, onChange: applyFilter }),
   new DialWheel(document.getElementById("ramDial"), [{ val: "ALL", label: "All" }, { val: "DDR5", label: "DDR5" }, { val: "DDR4", label: "DDR4" }, { val: "DDR3", label: "DDR3" }, { val: "DDR2", label: "DDR2" }, { val: "LPDDR5", label: "LPDDR5" }, { val: "GDDR7", label: "GDDR7" }, { val: "GDDR6", label: "GDDR6" }, { val: "HBM", label: "HBM" }, { val: "UNIFIED", label: "Unified" }], { multi: true, selected: state.ram, onChange: applyFilter }),
-  new DialWheel(document.getElementById("socketDial"), [{ val: "ALL", label: "All" }, { val: "AM5", label: "AM5" }, { val: "AM4", label: "AM4" }, { val: "AM3", label: "AM3/AM3+" }, { val: "1851", label: "LGA1851" }, { val: "1700", label: "LGA1700" }, { val: "1200", label: "LGA1200" }, { val: "1151", label: "LGA1151" }, { val: "775", label: "LGA775" }, { val: "SP5", label: "SP5" }, { val: "STR5", label: "sTR5" }, { val: "4677", label: "LGA4677" }], { multi: true, selected: state.socket, onChange: applyFilter })
+  new DialWheel(document.getElementById("socketDial"), [{ val: "ALL", label: "All" }, { val: "1851", label: "LGA1851", grp: "Intel", color: "var(--intel)" }, { val: "1700", label: "LGA1700", grp: "Intel", color: "var(--intel)" }, { val: "1200", label: "LGA1200", grp: "Intel", color: "var(--intel)" }, { val: "1151", label: "LGA1151", grp: "Intel", color: "var(--intel)" }, { val: "775", label: "LGA775", grp: "Intel", color: "var(--intel)" }, { val: "4677", label: "LGA4677", grp: "Intel", color: "var(--intel)" }, { val: "AM5", label: "AM5", grp: "AMD", color: "var(--amd)" }, { val: "AM4", label: "AM4", grp: "AMD", color: "var(--amd)" }, { val: "AM3", label: "AM3/AM3+", grp: "AMD", color: "var(--amd)" }, { val: "SP5", label: "SP5", grp: "AMD", color: "var(--amd)" }, { val: "STR5", label: "sTR5", grp: "AMD", color: "var(--amd)" }], { multi: true, selected: state.socket, onChange: applyFilter }),
+  new DialWheel(document.getElementById("igpuDial"), [{ val: "ALL", label: "All" }, { val: "YES", label: "有內顯" }, { val: "NO", label: "無內顯" }], { multi: true, selected: state.igpu, onChange: applyFilter }),
+  new DialWheel(document.getElementById("isaDial"), [{ val: "ALL", label: "All" }, { val: "x86-64", label: "x86-64" }, { val: "ARM64", label: "ARM64" }, { val: "x86-32", label: "x86-32" }, { val: "GPU", label: "GPU" }], { multi: true, selected: state.isa, onChange: applyFilter })
 ];
 // ==================== [2/4] 滾輪實例化結束 ====================
 
@@ -122,6 +125,13 @@ function inferMemTokens(d) {
   if (spd >= 800 && spd < 2133) return ["DDR3"];
   return [];
 }
+function getIsaTag(d) {
+  if (d.type === "GPU") return "GPU";
+  const b = `${d.brand || ""} ${d.name || ""} ${d.architecture || ""}`.toLowerCase();
+  if (b.includes("arm64") || b.includes("apple") || b.includes("grace") || b.includes("n1x")) return "ARM64";
+  if (b.includes("x86-32")) return "x86-32";
+  return "x86-64";
+}
 function applyFilter() {
   const q = state.q.trim().toLowerCase();
   FILTERED = ALL_DATA.filter(d => {
@@ -129,24 +139,20 @@ function applyFilter() {
     if (state.brand.size && !state.brand.has(d.brand)) return false;
     if (state.plat.size && ![...state.plat].some(x => (d.platform || "").includes(x))) return false;
     if (state.src.size && ![...state.src].some(x => (d.source || "").includes(x))) return false;
-    if (state.socket.size) {
-      const sk = (d.socket || "").toUpperCase();
-      if (d.type !== "CPU" || ![...state.socket].some(s => sk.includes(s))) return false;
+    if (state.socket.size && (d.type !== "CPU" || ![...state.socket].some(s => (d.socket || "").toUpperCase().includes(s)))) return false;
+    if (state.igpu.size) {
+      const hasIg = !!(d.has_igpu || d.igpu_model);
+      if (d.type !== "CPU" || !state.igpu.has(hasIg ? "YES" : "NO")) return false;
     }
+    if (state.isa.size && !state.isa.has(getIsaTag(d))) return false;
     if (state.ram.size) {
       const mTokens = inferMemTokens(d);
-      const hitRam = [...state.ram].some(r => mTokens.some(t => t === r || (r === "LPDDR5" && t === "LPDDR5X") || (r === "GDDR6" && t === "GDDR6X") || (r === "HBM" && t.startsWith("HBM"))));
-      if (!hitRam) return false;
+      if (![...state.ram].some(r => mTokens.some(t => t === r || (r === "LPDDR5" && t === "LPDDR5X") || (r === "GDDR6" && t === "GDDR6X") || (r === "HBM" && t.startsWith("HBM"))))) return false;
     }
     if (q && ![d.name, d.series, d.architecture, d.codename, d.socket, d.igpu_model, d.memory_type, d.module].join(" ").toLowerCase().includes(q)) return false;
     return true;
   });
-  const getters = {
-    cpu: d => numVal(d.cpu_score), gpu: d => numVal(d.gpu_score), cores: d => d.cores || 0, threads: d => d.threads || 0,
-    boost: d => numVal(d.boost_clock), l3: d => cacheMB(d.l3_cache), vram: d => d.vram || 0,
-    memspeed: d => numVal(d.max_memory_speed), bw: estBW, tdp: d => numVal(d.tdp),
-    ai8: d => numVal(d.ai_q4_8b), ai14: d => numVal(d.ai_q4_14b), ai32: d => numVal(d.ai_q4_32b), ai70: d => numVal(d.ai_q4_70b)
-  };
+  const getters = { cpu: d => numVal(d.cpu_score), gpu: d => numVal(d.gpu_score), cores: d => d.cores || 0, threads: d => d.threads || 0, boost: d => numVal(d.boost_clock), l3: d => cacheMB(d.l3_cache), vram: d => d.vram || 0, memspeed: d => numVal(d.max_memory_speed), bw: estBW, tdp: d => numVal(d.tdp), ai8: d => numVal(d.ai_q4_8b), ai14: d => numVal(d.ai_q4_14b), ai32: d => numVal(d.ai_q4_32b), ai70: d => numVal(d.ai_q4_70b) };
   FILTERED.sort((a, b) => state.sort === "name" ? state.dir * (a.name || "").localeCompare(b.name || "") : (state.dir === -1 ? getters[state.sort](b) - getters[state.sort](a) : getters[state.sort](a) - getters[state.sort](b)));
   SHOWN = 36; renderCards();
 }
@@ -172,7 +178,6 @@ function renderCards() {
   document.getElementById("statusPill").textContent = `顯示 ${slice.length} / ${FILTERED.length} 筆 (總庫 ${ALL_DATA.length})`;
 }
 // ==================== [3/4] 過濾與卡片渲染結束 ====================
-
 
 
 

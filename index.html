@@ -1,4 +1,4 @@
-<!-- ======== [1/4] 頁面宣告與深色科技風全域樣式 ======== -->
+<!-- ======== [1/4] 頁面宣告與深色科技風全域樣式 (每行4個篩選器) ======== -->
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -21,8 +21,9 @@
     .search-sort-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; align-items: center; }
     #searchInput { flex: 1; min-width: 200px; background: #0b0f19; border: 1px solid #1e293b; color: #f8fafc; padding: 8px 12px; border-radius: 10px; font-size: .85rem; outline: none; }
     #searchInput:focus { border-color: var(--pri); }
-    .filter-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-    @media (max-width: 768px) { .filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .filter-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 900px) { .filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
 
     /* ======== [2/4] 三視窗滾輪、浮層與硬體卡片樣式 ======== */
     .dial-group { display: flex; align-items: center; gap: 6px; background: #0b0f19; border: 1px solid #1e293b; border-radius: 10px; padding: 4px 8px; min-width: 0; user-select: none; cursor: pointer; }
@@ -71,7 +72,7 @@
 
 
 
-<!-- ======== [4/4] 頁面主體結構 (每行3個篩選滾輪) 與腳本引入 ======== -->
+<!-- ======== [4/4] 頁面主體結構 (8大篩選滾輪) 與腳本引入 ======== -->
 <body>
   <header class="topbar">
     <div class="logo">SiliconBench <span>PRO 35</span></div>
@@ -93,6 +94,8 @@
       <div class="dial-group"><span class="dial-label">來源</span><div class="dial-wheel" id="srcDial"></div></div>
       <div class="dial-group"><span class="dial-label">RAM</span><div class="dial-wheel" id="ramDial"></div></div>
       <div class="dial-group"><span class="dial-label">插槽</span><div class="dial-wheel" id="socketDial"></div></div>
+      <div class="dial-group"><span class="dial-label">內顯</span><div class="dial-wheel" id="igpuDial"></div></div>
+      <div class="dial-group"><span class="dial-label">架構</span><div class="dial-wheel" id="isaDial"></div></div>
     </div>
   </section>
   <section id="compareSection">
