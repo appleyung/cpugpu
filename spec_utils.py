@@ -1,17 +1,17 @@
 import re, urllib.request
 
-SCHEMA_33 = [
+SCHEMA_35 = [
     "type", "brand", "series", "name", "source",
     "architecture", "codename", "cores", "threads",
     "boost_clock", "base_clock", "l1_cache", "l2_cache", "l3_cache",
     "tdp", "process", "socket", "tjmax", "pcie",
-    "memory_type", "max_memory_speed", "has_igpu",
+    "vram", "bus_width", "memory_type", "max_memory_speed", "has_igpu",
     "igpu_model", "igpu_cores", "igpu_clock", "module", "platform",
     "cpu_score", "gpu_score", "ai_q4_8b", "ai_q4_14b", "ai_q4_32b", "ai_q4_70b"
 ]
 
 def new_item(**kwargs):
-    item = {k: (False if k == "has_igpu" else None) for k in SCHEMA_33}
+    item = {k: (False if k == "has_igpu" else None) for k in SCHEMA_35}
     for k, v in kwargs.items():
         if k in item and v not in ("", None):
             item[k] = v
@@ -27,13 +27,12 @@ def norm_key(name):
     return " ".join(re.sub(r"[^a-z0-9]+", " ", s).split())
 
 def fetch_text(url, timeout=20):
-    req = urllib.request.Request(url, headers={"User-Agent": "SiliconBenchPro/3.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "SiliconBenchPro/3.5 (https://github.com)"})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read().decode("utf-8", errors="ignore")
 
 def build_url(host, path, query=""):
     return f"https://{host}{path}?{query}" if query else f"https://{host}{path}"
-
 def pick(row, *keys):
     clean = {re.sub(r"[^a-z0-9]", "", k.lower()): str(v).strip() for k, v in row.items() if v is not None}
     for k in keys:
@@ -58,7 +57,7 @@ def merge_item(store, key, item, source=""):
     if key not in store:
         store[key] = new_item()
     cur = store[key]
-    for k in SCHEMA_33:
+    for k in SCHEMA_35:
         if cur[k] in (None, False) and item.get(k) not in (None, False):
             cur[k] = item[k]
     if cur["igpu_model"] or item.get("has_igpu") is True:
@@ -67,4 +66,3 @@ def merge_item(store, key, item, source=""):
         srcs = [s.strip() for s in (cur["source"] or "").split("+") if s.strip()]
         if source not in srcs: srcs.append(source)
         cur["source"] = " + ".join(srcs)
-
