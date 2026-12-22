@@ -114,7 +114,7 @@ const filterDials = [
 ];
 // ==================== [2/5] 滾輪實例化結束 ====================
 
-// ==================== [3/5] 多維度過濾排序與硬體卡片渲染 ====================
+// ==================== [3/5] 複合條件過濾 (,OR / .AND) 與硬體卡片渲染 ====================
 const fmtAiChip = v => { if (!v || v === "-") return "-"; const s = String(v).trim(); return s.startsWith("(") ? `(${s.slice(1).split(" ")[0]})` : s.split(" ")[0]; };
 function inferMemTokens(d) {
   if (d.memory_type) return d.memory_type.toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean);
@@ -133,14 +133,14 @@ function inferMemTokens(d) {
   return [];
 }
 function getIsaTag(d) {
-  if (d.type === "GPU") return "GPU";
   const b = `${d.brand || ""} ${d.name || ""} ${d.architecture || ""}`.toLowerCase();
-  if (b.includes("arm64") || b.includes("apple") || b.includes("grace") || b.includes("n1x")) return "ARM64";
+  if (b.includes("arm64") || b.includes("apple") || b.includes("grace") || b.includes("n1x") || b.includes("gb10")) return "ARM64";
+  if (d.type === "GPU") return "GPU";
   if (b.includes("x86-32")) return "x86-32";
   return "x86-64";
 }
 function applyFilter() {
-  const terms = state.q.split(/[,，]/).map(s => s.trim().toLowerCase()).filter(Boolean);
+  const groups = state.q.split(/[,，]/).map(g => g.trim().toLowerCase()).filter(Boolean);
   FILTERED = ALL_DATA.filter(d => {
     if (state.type.size && !state.type.has(d.type)) return false;
     if (state.brand.size && !state.brand.has(d.brand)) return false;
@@ -149,13 +149,11 @@ function applyFilter() {
     if (state.socket.size && (d.type !== "CPU" || ![...state.socket].some(s => (d.socket || "").toUpperCase().includes(s)))) return false;
     if (state.igpu.size && (d.type !== "CPU" || !state.igpu.has((d.has_igpu || d.igpu_model) ? "YES" : "NO"))) return false;
     if (state.isa.size && !state.isa.has(getIsaTag(d))) return false;
-    if (state.ram.size) {
-      const mTokens = inferMemTokens(d);
-      if (![...state.ram].some(r => mTokens.some(t => t === r || (r === "LPDDR5" && t === "LPDDR5X") || (r === "GDDR6" && t === "GDDR6X") || (r === "HBM" && t.startsWith("HBM"))))) return false;
-    }
-    if (terms.length) {
-      const blob = [d.name, d.series, d.architecture, d.codename, d.socket, d.igpu_model, d.memory_type, d.module].join(" ").toLowerCase();
-      if (!terms.some(t => blob.includes(t))) return false;
+    const mTokens = inferMemTokens(d);
+    if (state.ram.size && ![...state.ram].some(r => mTokens.some(t => t === r || (r === "LPDDR5" && t === "LPDDR5X") || (r === "GDDR6" && t === "GDDR6X") || (r === "HBM" && t.startsWith("HBM"))))) return false;
+    if (groups.length) {
+      const blob = [d.name, d.series, d.architecture, d.codename, d.socket, d.igpu_model, d.memory_type, d.module, getIsaTag(d), ...mTokens].join(" ").toLowerCase();
+      if (!groups.some(g => g.split(/(?<!\d)\.(?!\d)/).map(s => s.trim()).filter(Boolean).every(t => blob.includes(t)))) return false;
     }
     return true;
   });
@@ -164,7 +162,8 @@ function applyFilter() {
   SHOWN = 36; renderCards();
 }
 function cardHTML(d, idx) {
-  const isSel = SELECTED.some(x => x.name === d.name);
+  const isSel = SELECTED.some(x => x.name === d.name), isa = getIsaTag(d);
+  const archStr = (isa === "ARM64" && !(d.architecture || "").includes("ARM64")) ? (d.architecture ? `${d.architecture} (ARM64)` : "ARM64") : d.architecture;
   const coreStr = d.type === "CPU" ? `${d.cores ? d.cores + "核" : "-"}${d.threads ? " / " + d.threads + "線程" : ""}` : `${d.cores ? d.cores + " 核心" : "-"}${d.vram ? " · " + d.vram + "GB" : ""}`;
   const clkStr = [d.boost_clock, d.base_clock].filter(Boolean).join(" / ") || "-";
   const igExtra = [d.igpu_cores && `${d.igpu_cores} CUs`, d.igpu_clock].filter(Boolean).join(", ");
@@ -174,7 +173,7 @@ function cardHTML(d, idx) {
   const memStr = [d.vram && `${d.vram}GB`, d.memory_type, d.max_memory_speed, d.bus_width].filter(Boolean).join(" ");
   const pcieStr = d.pcie ? (/pcie/i.test(d.pcie) ? d.pcie : `PCIe ${d.pcie}`) : null;
   const platTag = (d.platform || "").includes("伺服器") ? "伺服器及工作站" : (d.platform || "-");
-  const tags = [d.architecture, d.codename, d.module, d.socket, pcieStr, cacheStr, memStr, d.tdp].filter(Boolean);
+  const tags = [archStr, d.codename, d.module, d.socket, pcieStr, cacheStr, memStr, d.tdp].filter(Boolean);
   return `<article class="hw-card ${isSel ? "selected" : ""}"><div><div class="card-top"><div><div class="badges"><span class="badge" style="background:${brandColor(d.brand)};color:#fff">${d.brand || "-"}</span><span class="badge">${d.type} · ${platTag}</span>${d.series ? `<span class="badge">${d.series}</span>` : ""}</div><h3 class="hw-title">${d.name}</h3></div><button class="cmp-btn ${isSel ? "active" : ""}" onclick="toggleCmp(${idx})">${isSel ? "已選" : "+ 對比"}</button></div><div class="metrics-box"><div style="min-width:0"><div class="metric-lbl">${d.type === "CPU" ? "核心數與時脈" : "核心數與顯存"}</div><div class="metric-val">${coreStr} &nbsp;${clkStr}</div>${igLine}</div><div style="text-align:left;white-space:nowrap"><div class="metric-lbl">PassMark 基準跑分</div><div class="metric-val">CPU: ${fmtScore(d.cpu_score)}\nGPU: ${fmtScore(d.gpu_score)}</div></div></div><div class="meta-tags">${tags.map(t => `<span class="meta-tag">${t}</span>`).join("")}</div></div><div class="ai-strip"><div class="ai-chip"><span class="ai-chip-name">AI 8B Q4</span><span class="ai-chip-val">${fmtAiChip(d.ai_q4_8b)}</span></div><div class="ai-chip"><span class="ai-chip-name">AI 14B Q4</span><span class="ai-chip-val" style="color:var(--ai1)">${fmtAiChip(d.ai_q4_14b)}</span></div><div class="ai-chip"><span class="ai-chip-name">AI 32B Q4</span><span class="ai-chip-val" style="color:var(--ai2)">${fmtAiChip(d.ai_q4_32b)}</span></div><div class="ai-chip"><span class="ai-chip-name">AI 70B Q4</span><span class="ai-chip-val" style="color:var(--ai3)">${fmtAiChip(d.ai_q4_70b)}</span></div></div></article>`;
 }
 function renderCards() {
@@ -184,7 +183,8 @@ function renderCards() {
   if (mb) mb.style.display = SHOWN < FILTERED.length ? "inline-block" : "none";
   document.getElementById("statusPill").textContent = `顯示 ${slice.length} / ${FILTERED.length} 筆 (總庫 ${ALL_DATA.length})`;
 }
-// ==================== [3/5] 過濾與卡片渲染結束 ====================
+// ==================== [3/5] 複合條件過濾與卡片渲染結束 ====================
+
 
 // ==================== [4/5] 比較艙全規格引擎、即時拖曳移動與限幅縮放 ====================
 let CMP_OPEN = true, CMP_DIFF = false, CMP_CAT = "all", cmpDial = null;

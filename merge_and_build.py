@@ -102,12 +102,12 @@ def detect_brand(name):
     n = name.lower()
     if "apple" in n: return "Apple"
     if any(k in n for k in ["amd", "ryzen", "epyc", "threadripper", "radeon", "rx ", "instinct"]) or re.search(r"\ba(?:4|6|8|10|12)-\d{4}", n): return "AMD"
-    if any(k in n for k in ["nvidia", "geforce", "rtx", "gtx", "quadro", "tesla", "h100", "h200", "b200", "n1x", "grace"]): return "NVIDIA"
+    if any(k in n for k in ["nvidia", "geforce", "rtx", "gtx", "quadro", "tesla", "h100", "h200", "b200", "n1x", "gb10", "grace"]): return "NVIDIA"
     return "Intel" if any(k in n for k in ["intel", "core ", "xeon", "pentium", "celeron", "arc "]) else "Other"
 
 def detect_isa(item):
     blob = f"{item.get('brand','')} {item.get('name','')} {item.get('architecture','')}".lower()
-    if any(k in blob for k in ["apple", "grace", "vera", "n1x", "arm", "snapdragon", "cortex"]): return "ARM64"
+    if any(k in blob for k in ["apple", "grace", "vera", "n1x", "gb10", "arm", "snapdragon", "cortex"]) or re.search(r"\bn1\b", blob): return "ARM64"
     if any(k in blob for k in ["pentium iii", "pentium 4", "athlon xp", "sempron", "x86-32"]): return "x86-32"
     return "x86-64" if item.get("type") == "CPU" else "GPU ISA"
 
@@ -135,9 +135,7 @@ def inherit_oem_specs(oem_item, cmap):
         oem_item["architecture"] = f"{oem_item['architecture']} ({isa})" if oem_item.get("architecture") else isa
     if oem_item.get("platform") != "移動平台": oem_item["platform"] = normalize_platform(oem_item)
 # ======== [3/4] 名稱清洗與插槽繼承結束 ========
-
-
-# ======== [4/4] 執行全量收錄、ISA 寫入與安全排序輸出 ========
+# ======== [4/4] 執行全量收錄、ISA 寫入 (含 N1X ARM64) 與輸出建庫 ========
 def load_base_caches():
     cmap, gmap = {}, {}
     for fn in CPU_CACHES:
@@ -177,7 +175,9 @@ def run_build():
         fill_ai_metrics(it); out.append(it)
     for k, raw in gmap.items():
         if not k or not raw.get("name"): continue
-        it = dict(raw); it["name"] = clean_display_name(it["name"]); it["cpu_score"] = None
+        it = dict(raw); it["name"] = clean_display_name(it["name"]); it["cpu_score"] = None; isa = detect_isa(it)
+        if isa == "ARM64" and "ARM64" not in (it.get("architecture") or ""):
+            it["architecture"] = f"{it['architecture']} (ARM64)" if it.get("architecture") else "ARM64"
         it["gpu_score"] = pm_gpu.get(k) or it.get("gpu_score"); fill_ai_metrics(it); out.append(it)
     out.sort(key=lambda x: max(safe_float(x.get("cpu_score")), safe_float(x.get("gpu_score"))), reverse=True)
     with open(OUTPUT_CSV, "w", encoding="utf-8", newline="") as f:
@@ -188,4 +188,3 @@ def run_build():
 
 if __name__ == "__main__": run_build()
 # ======== [4/4] 腳本結束 ========
-
