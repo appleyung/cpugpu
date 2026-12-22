@@ -1,9 +1,15 @@
+# ======== [1/2] AMD CPU 系列、平台與 CCD 模組判斷 ========
 import csv, io, json, re, urllib.parse
 from spec_utils import new_item, norm_key, fetch_text, build_url, pick, parse_int, parse_mem_max, merge_item
 
 def detect_meta(name, arch, socket, cores):
     nl, sl = name.lower(), (socket or "").lower()
-    series = "EPYC" if "epyc" in nl else ("Threadripper" if "threadripper" in nl else ("Ryzen" if "ryzen" in nl else ("Athlon" if "athlon" in nl else "AMD CPU")))
+    if "epyc" in nl: series = "EPYC"
+    elif "threadripper" in nl: series = "Threadripper"
+    elif "ryzen" in nl: series = "Ryzen"
+    elif "athlon" in nl: series = "Athlon"
+    elif re.search(r"\ba(?:4|6|8|10|12)-\d{4}", nl): series = "A-Series"
+    else: series = "AMD CPU"
     if any(k in nl for k in ["epyc", "threadripper"]) or any(x in sl for x in ["sp3", "sp5", "sp6", "str4", "str5", "strx4", "swrx8"]):
         plat = "伺服器及工作站"
     elif re.search(r"\b\d{4}(hx|hs|h|u|m|z1|z2)\b", nl) or any(x in sl for x in ["fp6", "fp7", "fp8", "fl1"]):
@@ -16,6 +22,8 @@ def detect_meta(name, arch, socket, cores):
         step = 16 if any(k in f"{nl} {(arch or '').lower()}" for k in ["bergamo", "siena", "dense", "4c", "5c"]) else 8
         mod = f"{max(1, (cores + step - 1) // step)} CCD"
     return series, plat, mod
+# ======== [1/2] 判斷邏輯結束 ========
+
 
 def parse_amd_row(r):
     name = pick(r, "name", "model", "processorname")

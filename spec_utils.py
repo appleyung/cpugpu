@@ -1,3 +1,4 @@
+# ======== [1/2] 35 欄架構定義與型號鍵值標準化 ========
 import re, urllib.request
 
 SCHEMA_35 = [
@@ -24,13 +25,16 @@ def norm_key(name):
     s = str(name).lower()
     s = s.replace("™", " ").replace("®", " ").replace("(r)", " ").replace("(tm)", " ")
     s = re.sub(r"\[.*?\]|\(.*?\)", " ", s)
+    s = re.sub(r"\b\d+(?:st|nd|rd|th)\s+gen\b", " ", s)
     s = re.sub(r"\b(?:with|w/)\s+radeon.*$", " ", s)
     s = re.sub(r"\b\d{1,3}[-\s]*core\b", " ", s)
     s = re.sub(r"\s+@\s+.*$", " ", s)
     for w in ["processor", "graphics", "laptop gpu", "desktop", "mobile", "dual edition", "apu", "cpu", "gpu"]:
         s = s.replace(w, " ")
     return " ".join(re.sub(r"[^a-z0-9]+", " ", s).split())
+# ======== [1/2] 標準化區塊結束 ========
 
+# ======== [2/2] 網路抓取與原子化欄位解析合併 ========
 def fetch_text(url, timeout=20):
     req = urllib.request.Request(url, headers={"User-Agent": "SiliconBenchPro/3.5 (https://github.com)"})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -38,6 +42,7 @@ def fetch_text(url, timeout=20):
 
 def build_url(host, path, query=""):
     return f"https://{host}{path}?{query}" if query else f"https://{host}{path}"
+
 def pick(row, *keys):
     clean = {re.sub(r"[^a-z0-9]", "", k.lower()): str(v).strip() for k, v in row.items() if v is not None}
     for k in keys:
@@ -51,7 +56,6 @@ def parse_int(val):
     m = re.search(r"(\d+)", str(val).replace(",", ""))
     return int(m.group(1)) if m else None
 
-# ==================== [補丁] 支援雙記憶體代別保留與最高速率擷取 ====================
 def parse_mem_max(text):
     if not text: return None, None
     types = re.findall(r"\b(LPDDR5X|LPDDR5|LPDDR4X|LPDDR4|DDR5|DDR4|DDR3|GDDR7|GDDR6X|GDDR6|GDDR5X|GDDR5|HBM3e|HBM3|HBM2e|HBM2)\b", text, re.I)
@@ -59,20 +63,18 @@ def parse_mem_max(text):
     mtype = " / ".join(uniq_types) if uniq_types else None
     spds = [int(x) for x in re.findall(r"(\d{4,5})", text) if 800 <= int(x) <= 36000]
     return mtype, (f"{max(spds)} MT/s" if spds else None)
-# ==================== [補丁結束] ====================
-
 
 def merge_item(store, key, item, source=""):
     if not key: return
-    if key not in store:
-        store[key] = new_item()
+    if key not in store: store[key] = new_item()
     cur = store[key]
     for k in SCHEMA_35:
         if cur[k] in (None, False) and item.get(k) not in (None, False):
             cur[k] = item[k]
-    if cur["igpu_model"] or item.get("has_igpu") is True:
-        cur["has_igpu"] = True
+    if cur["igpu_model"] or item.get("has_igpu") is True: cur["has_igpu"] = True
     if source:
         srcs = [s.strip() for s in (cur["source"] or "").split("+") if s.strip()]
         if source not in srcs: srcs.append(source)
         cur["source"] = " + ".join(srcs)
+# ======== [2/2] 腳本結束 ========
+

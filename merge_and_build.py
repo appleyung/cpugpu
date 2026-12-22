@@ -1,3 +1,4 @@
+# ======== [1/4] 匯入設定與平台正規化升級 ========
 import json, csv, re, os
 from spec_utils import SCHEMA_35, new_item, norm_key, parse_int, parse_mem_max
 
@@ -34,16 +35,14 @@ def upgrade_record(r, default_type="CPU"):
     item["platform"] = normalize_platform(item)
     item["_bw"] = safe_float(r.get("bandwidth") or r.get("_bw"))
     return item
+# ======== [1/4] 平台與記錄升級結束 ========
 
+# ======== [2/4] 頻寬推算與 AI Q4 推論速度計算 ========
 def lookup_igpu_score(igpu_model, cpu_name, pm_gpu_norm):
     if not igpu_model: return None
     cpu_short = re.sub(r"^(amd|intel|apple)\s+", "", cpu_name, flags=re.I).strip()
     cpu_base = re.sub(r"\s+(dual\s+edition|x3d2?)\b", "", cpu_short, flags=re.I).strip()
-    cands = [
-        f"{igpu_model} {cpu_name}", f"Radeon {cpu_short}", f"Radeon {cpu_base}",
-        f"Intel {cpu_short}", f"Intel {cpu_base}", igpu_model
-    ]
-    for cand in cands:
+    for cand in [f"{igpu_model} {cpu_name}", f"Radeon {cpu_short}", f"Radeon {cpu_base}", f"Intel {cpu_short}", f"Intel {cpu_base}", igpu_model]:
         k = norm_key(cand)
         if k in pm_gpu_norm: return int(pm_gpu_norm[k])
     short_k = norm_key(cpu_base)
@@ -52,115 +51,119 @@ def lookup_igpu_score(igpu_model, cpu_name, pm_gpu_norm):
             if short_k in k: return int(sc)
     return None
 
-
 def calc_bandwidth(item):
     if item.get("_bw", 0) > 0: return item["_bw"]
-    nl = (item.get("name") or "").lower()
-    spd = parse_int(item.get("max_memory_speed")) or 0
+    nl, spd = (item.get("name") or "").lower(), parse_int(item.get("max_memory_speed")) or 0
     if item["type"] == "GPU":
         bus = parse_int(item.get("bus_width")) or 0
         if spd > 0 and bus > 0: return round(bus * spd / 8000.0, 1)
-        if "5090" in nl: return 1792.0
-        if "4090" in nl or "5080" in nl: return 1008.0
-        if "7900 xtx" in nl: return 960.0
-        return 0.0
+        return 1792.0 if "5090" in nl else (1008.0 if ("4090" in nl or "5080" in nl) else (960.0 if "7900 xtx" in nl else 0.0))
     sk = (item.get("socket") or "").upper()
     if not spd:
         if "epyc" in nl or "sp5" in sk: spd, sk = 6000, "SP5"
         elif "threadripper" in nl or "str5" in sk: spd, sk = 5200, "STR5"
-        elif any(k in nl for k in ["ryzen 9 9", "ryzen 7 9", "ryzen 5 9", "core ultra 2"]): spd = 5600
-        elif any(k in nl for k in ["ryzen 9 7", "ryzen 7 7", "ryzen 5 7", "i9-14", "i7-14", "i9-13", "i7-13"]): spd = 5200
-        elif "apple m" in nl: return 400.0 if "max" in nl else (800.0 if "ultra" in nl else 150.0)
+        elif any(k in nl for k in ["ryzen 9 9", "ryzen 7 9", "ryzen 5 9", "core ultra 2"]) or "AM5" in sk or "1851" in sk: spd = 5600
+        elif any(k in nl for k in ["ryzen 9 7", "ryzen 7 7", "ryzen 5 7", "i9-14", "i7-14", "i9-13", "i7-13"]) or "1700" in sk: spd = 5200
+        elif any(x in sk for x in ["AM4", "1200", "1151", "FM2"]): spd = 3200
+        elif "apple m" in nl:
+            if not item.get("memory_type"): item["memory_type"] = "Unified Memory"
+            return 400.0 if "max" in nl else (800.0 if "ultra" in nl else 150.0)
     if spd <= 0: return 0.0
     ch = 12 if "SP5" in sk else (8 if any(x in sk for x in ["SP3", "SP6", "STR5", "STRX4"]) else 2)
     if not item.get("max_memory_speed"): item["max_memory_speed"] = f"{spd} MT/s"
-    if not item.get("memory_type"): item["memory_type"] = "DDR5" if spd >= 4800 else "DDR4"
+    if not item.get("memory_type"):
+        item["memory_type"] = "DDR5 / DDR4" if "1700" in sk else ("DDR5" if spd >= 4800 else "DDR4")
     return round(ch * spd * 8 / 1000.0, 1)
 
 def fill_ai_metrics(item):
-    bw = calc_bandwidth(item)
-    item["_bw"] = bw
+    bw = calc_bandwidth(item); item["_bw"] = bw
     if bw <= 0: return
-    eff = 0.80 if item["type"] == "GPU" else 0.65
-    vram = item.get("vram") or 0
+    eff, vram = (0.80 if item["type"] == "GPU" else 0.65), (item.get("vram") or 0)
     for col, div_gb, min_v in [("ai_q4_8b", 6.0, 6), ("ai_q4_14b", 8.0, 10), ("ai_q4_32b", 2.8, 20), ("ai_q4_70b", 2.2, 42)]:
-        if item.get(col): continue
-        warn = " (需分載RAM)" if (item["type"] == "GPU" and 0 < vram < min_v) else ""
-        item[col] = f"{(bw * eff / div_gb):.1f} t/s{warn}"
+        if not item.get(col):
+            warn = " (需分載RAM)" if (item["type"] == "GPU" and 0 < vram < min_v) else ""
+            item[col] = f"{(bw * eff / div_gb):.1f} t/s{warn}"
+# ======== [2/4] 頻寬與 AI 指標區塊結束 ========
 
-def load_all_caches():
-    cmap, gmap = {}, {}
-    for fn in CPU_CACHES:
-        if os.path.exists(fn):
-            for r in json.load(open(fn, "r", encoding="utf-8")):
-                it = upgrade_record(r, "CPU")
-                if norm_key(it["name"]): cmap[norm_key(it["name"])] = it
-    for fn in GPU_CACHES:
-        if os.path.exists(fn):
-            for r in json.load(open(fn, "r", encoding="utf-8")):
-                it = upgrade_record(r, "GPU")
-                if norm_key(it["name"]): gmap[norm_key(it["name"])] = it
-    if os.path.exists(APPLE_CACHE):
-        ap = json.load(open(APPLE_CACHE, "r", encoding="utf-8"))
-        for r in ap.get("cpu", []):
-            it = upgrade_record(r, "CPU")
-            if norm_key(it["name"]): cmap[norm_key(it["name"])] = it
-    return cmap, gmap
 
+# ======== [3/4] OEM 規格繼承引擎與 PassMark 字典建立 ========
+def clean_display_name(name):
+    s = re.sub(r"\[.*?\]", " ", str(name)).replace("™", "").replace("®", "")
+    return " ".join(re.sub(r"\b\d{1,3}[-\s]*Core\s+Processor\b", "", s, flags=re.I).split())
 
 def detect_brand(name):
     n = name.lower()
     if "apple" in n: return "Apple"
-    if any(k in n for k in ["amd", "ryzen", "epyc", "threadripper", "radeon", "rx ", "instinct"]): return "AMD"
+    if any(k in n for k in ["amd", "ryzen", "epyc", "threadripper", "radeon", "rx ", "instinct"]) or re.search(r"\ba(?:4|6|8|10|12)-\d{4}", n): return "AMD"
     if any(k in n for k in ["nvidia", "geforce", "rtx", "gtx", "quadro", "tesla", "h100", "h200", "b200"]): return "NVIDIA"
-    if any(k in n for k in ["intel", "core ", "xeon", "pentium", "celeron", "arc "]): return "Intel"
-    return "Other"
+    return "Intel" if any(k in n for k in ["intel", "core ", "xeon", "pentium", "celeron", "arc "]) else "Other"
 
-def clean_display_name(name):
-    s = re.sub(r"\[.*?\]", " ", str(name)).replace("™", "").replace("®", "")
-    s = re.sub(r"\b\d{1,3}[-\s]*Core\s+Processor\b", "", s, flags=re.I)
-    return " ".join(s.split())
+def inherit_oem_specs(oem_item, cmap):
+    m_c = re.search(r"\b(\d{1,2})[-\s]*Core\b", oem_item["name"], re.I)
+    if m_c and not oem_item.get("cores"): oem_item["cores"] = oem_item["threads"] = int(m_c.group(1))
+    base_name = re.sub(r"\s*\([^)]*\)", "", oem_item["name"]).strip()
+    parent = cmap.get(norm_key(base_name))
+    if not parent:
+        m_code = re.search(r"\b(m\d(?:\s+(?:pro|max|ultra))?|i[3579]-\d{4,5}[a-z0-9]*|ultra\s+[579]\s+\d{3}[a-z]*|ryzen\s+[3579]\s+\d{4}[a-z]*)\b", base_name, re.I)
+        if m_code: parent = next((v for k, v in cmap.items() if norm_key(m_code.group(1)) in k), None)
+    if parent:
+        for k in SCHEMA_35:
+            if oem_item[k] in (None, False) and parent.get(k) not in (None, False) and k not in ("name", "source", "cpu_score", "gpu_score"):
+                oem_item[k] = parent[k]
+    oem_item["platform"] = normalize_platform(oem_item)
 
-def build_pm_lookup(raw_dict, is_cpu=True):
-    lut = {}
-    for name, sc in raw_dict.items():
-        if is_cpu and re.search(r"\[(dual|quad|octa)\s*cpu\]", name, re.I): continue
-        k = norm_key(clean_display_name(name))
-        if k and int(sc or 0) > 0:
-            lut[k] = max(lut.get(k, 0), int(sc))
-    return lut
+def load_base_caches():
+    cmap, gmap = {}, {}
+    for fn in CPU_CACHES:
+        if os.path.exists(fn):
+            for r in json.load(open(fn, "r", encoding="utf-8")):
+                it = upgrade_record(r, "CPU"); cmap[norm_key(it["name"])] = it
+    for fn in GPU_CACHES:
+        if os.path.exists(fn):
+            for r in json.load(open(fn, "r", encoding="utf-8")):
+                it = upgrade_record(r, "GPU"); gmap[norm_key(it["name"])] = it
+    if os.path.exists(APPLE_CACHE):
+        for r in json.load(open(APPLE_CACHE, "r", encoding="utf-8")).get("cpu", []):
+            it = upgrade_record(r, "CPU"); cmap[norm_key(it["name"])] = it
+    return cmap, gmap
+# ======== [3/4] OEM 繼承引擎結束 ========
 
+
+# ======== [4/4] 執行全量收錄與輸出 data.json / data.csv ========
 def run_build():
     pm = json.load(open(PASSMARK_FILE, "r", encoding="utf-8")) if os.path.exists(PASSMARK_FILE) else {"cpu": {}, "gpu": {}}
-    pm_cpu = build_pm_lookup(pm.get("cpu", {}), is_cpu=True)
-    pm_gpu = build_pm_lookup(pm.get("gpu", {}), is_cpu=False)
-    cmap, gmap = load_all_caches()
-    out, seen_c, seen_g = [], set(), set()
-
-    for k, raw_it in cmap.items():
-        if not k or k in seen_c or not raw_it.get("name"): continue
-        seen_c.add(k); it = dict(raw_it)
-        it["name"] = clean_display_name(it["name"])
-        if not it.get("brand"): it["brand"] = detect_brand(it["name"])
-        it["cpu_score"] = pm_cpu.get(k) or it.get("cpu_score")
+    cmap, gmap = load_base_caches()
+    pm_cpu, pm_gpu, out = {}, {}, []
+    for name, sc in pm.get("cpu", {}).items():
+        if re.search(r"\[(dual|quad|octa)\s*cpu\]", name, re.I) or int(sc or 0) <= 0: continue
+        cn = clean_display_name(name); k = norm_key(cn); pm_cpu[k] = max(pm_cpu.get(k, 0), int(sc))
+        nb = norm_key(re.sub(r"^(amd|intel|apple)\s+", "", cn, flags=re.I))
+        if nb: pm_cpu[nb] = max(pm_cpu.get(nb, 0), int(sc))
+        if k not in cmap and nb not in cmap:
+            oem = new_item(type="CPU", brand=detect_brand(cn), name=cn, source="PassMark", cpu_score=int(sc))
+            inherit_oem_specs(oem, cmap); cmap[k] = oem
+    for name, sc in pm.get("gpu", {}).items():
+        if int(sc or 0) > 0:
+            k = norm_key(clean_display_name(name)); pm_gpu[k] = max(pm_gpu.get(k, 0), int(sc))
+    for k, raw in cmap.items():
+        if not k or not raw.get("name"): continue
+        it = dict(raw); it["name"] = clean_display_name(it["name"])
+        nb = norm_key(re.sub(r"^(amd|intel|apple)\s+", "", it["name"], flags=re.I))
+        it["cpu_score"] = pm_cpu.get(k) or pm_cpu.get(nb) or it.get("cpu_score")
         it["gpu_score"] = it.get("gpu_score") or lookup_igpu_score(it.get("igpu_model"), it["name"], pm_gpu)
         fill_ai_metrics(it); out.append(it)
-
-    for k, raw_it in gmap.items():
-        if not k or k in seen_g or not raw_it.get("name"): continue
-        seen_g.add(k); it = dict(raw_it)
-        it["name"] = clean_display_name(it["name"])
-        if not it.get("brand"): it["brand"] = detect_brand(it["name"])
-        it["cpu_score"] = None
-        it["gpu_score"] = pm_gpu.get(k) or it.get("gpu_score")
-        fill_ai_metrics(it); out.append(it)
-
+    for k, raw in gmap.items():
+        if not k or not raw.get("name"): continue
+        it = dict(raw); it["name"] = clean_display_name(it["name"]); it["cpu_score"] = None
+        it["gpu_score"] = pm_gpu.get(k) or it.get("gpu_score"); fill_ai_metrics(it); out.append(it)
     out.sort(key=lambda x: (x.get("cpu_score") or x.get("gpu_score") or 0), reverse=True)
     with open(OUTPUT_CSV, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=SCHEMA_35, extrasaction="ignore"); w.writeheader(); w.writerows(out)
     with open(OUTPUT_JSON, "w", encoding="utf-8") as f:
         json.dump([{k: v for k, v in r.items() if k in SCHEMA_35} for r in out], f, ensure_ascii=False, indent=2)
-    print(f"純規格主導建庫完成: CPU {len(seen_c)} 筆 + GPU {len(seen_g)} 筆 = 共 {len(out)} 筆")
+    print(f"全量規格+OEM建庫完成: CPU {len(cmap)} 筆 + GPU {len(gmap)} 筆 = 共 {len(out)} 筆")
 
 if __name__ == "__main__": run_build()
+# ======== [4/4] 腳本結束 ========
+
 

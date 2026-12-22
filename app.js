@@ -12,15 +12,15 @@ class DialWheel {
     this.el = el; this.items = items; this.multi = !!opts.multi; this.selected = opts.selected || new Set();
     this.idx = opts.idx || 0; this.onChange = opts.onChange || (() => {});
     this.dragX = 0; this.startX = 0; this.dragging = false; this.wheelAcc = 0;
+    const lbl = this.el.closest(".dial-group")?.querySelector(".dial-label, label, span");
+    if (lbl) { this.lblEl = lbl; this.baseTitle = lbl.textContent.replace(/\s*\(\d+\)$/, "").trim(); }
     this.bind(); this.render();
   }
   step(delta) {
-    const n = this.items.length;
-    this.idx = (this.idx + delta % n + n) % n;
+    const n = this.items.length; this.idx = (this.idx + delta % n + n) % n;
     if (!this.multi) this.onChange(this.items[this.idx], this.selected);
     else if (this.selected.size <= 1) {
-      this.selected.clear();
-      const cur = this.items[this.idx];
+      this.selected.clear(); const cur = this.items[this.idx];
       if (cur.val !== "ALL") this.selected.add(cur.val);
       this.onChange(cur, this.selected);
     }
@@ -44,23 +44,22 @@ class DialWheel {
     });
   }
   render() {
+    if (this.multi && this.selected.size >= this.items.length - 1) { this.selected.clear(); this.idx = 0; }
+    if (this.lblEl && this.multi) this.lblEl.textContent = this.selected.size > 0 ? `${this.baseTitle} (${this.selected.size})` : this.baseTitle;
     const n = this.items.length, p = this.items[(this.idx - 1 + n) % n], c = this.items[this.idx], nx = this.items[(this.idx + 1) % n];
     const dot = it => it.color ? `<span class="dot" style="background:${it.color}"></span>` : "";
-    let cLabel = c.label, extra = "";
-    if (this.multi && this.selected.size > 1) {
-      const first = this.items.find(x => this.selected.has(x.val)) || c;
-      cLabel = `${first.label} +${this.selected.size - 1}`;
-      extra = `<span class="multi-dot"></span>`;
-    }
-    this.el.innerHTML = `<div class="dial-slot side" data-pos="prev">${dot(p)}${p.label}</div><div class="dial-slot center" data-pos="center">${dot(c)}${cLabel}${extra}</div><div class="dial-slot side" data-pos="next">${dot(nx)}${nx.label}</div>`;
+    const curItem = (this.multi && this.selected.size > 0) ? (this.items.find(x => this.selected.has(x.val)) || c) : c;
+    const extra = (this.multi && this.selected.size > 1) ? `<span class="multi-dot"></span>` : "";
+    this.el.innerHTML = `<div class="dial-slot side" data-pos="prev">${dot(p)}${p.label}</div><div class="dial-slot center" data-pos="center">${dot(curItem)}${curItem.label}${extra}</div><div class="dial-slot side" data-pos="next">${dot(nx)}${nx.label}</div>`;
   }
 }
 // ==================== [1/4] 三視窗滾輪引擎結束 ====================
 
+
 // ==================== [2/4] 毛玻璃多選浮層與滾輪實例化 ====================
 const popEl = document.getElementById("dialPopover");
-function openDialPopover(dial) {
-  if (ACTIVE_DIAL === dial && popEl.classList.contains("open")) { popEl.classList.remove("open"); return; }
+function openDialPopover(dial, forceKeep = false) {
+  if (!forceKeep && ACTIVE_DIAL === dial && popEl.classList.contains("open")) { popEl.classList.remove("open"); return; }
   ACTIVE_DIAL = dial;
   const r = dial.el.getBoundingClientRect();
   popEl.style.left = `${Math.min(window.innerWidth - 350, Math.max(10, r.left))}px`;
@@ -70,12 +69,17 @@ function openDialPopover(dial) {
     const dot = it.color ? `<span class="dot" style="background:${it.color}"></span>` : "";
     return `<button type="button" class="pop-chip ${act ? "active" : ""}" data-i="${i}">${dot}${it.full || it.label}</button>`;
   }).join("");
-  popEl.querySelectorAll(".pop-chip").forEach(btn => btn.onclick = () => {
+  popEl.querySelectorAll(".pop-chip").forEach(btn => btn.onclick = e => {
+    e.stopPropagation();
     const i = Number(btn.dataset.i), it = dial.items[i];
     if (!dial.multi) { dial.idx = i; dial.onChange(it); dial.render(); popEl.classList.remove("open"); return; }
     if (it.val === "ALL") { dial.selected.clear(); dial.idx = 0; }
-    else { dial.selected.has(it.val) ? dial.selected.delete(it.val) : dial.selected.add(it.val); dial.idx = dial.selected.size ? i : 0; }
-    dial.onChange(it, dial.selected); dial.render(); openDialPopover(dial); popEl.classList.add("open");
+    else {
+      dial.selected.has(it.val) ? dial.selected.delete(it.val) : dial.selected.add(it.val);
+      if (dial.selected.size >= dial.items.length - 1) { dial.selected.clear(); dial.idx = 0; }
+      else dial.idx = dial.selected.size ? dial.items.findIndex(x => dial.selected.has(x.val)) : 0;
+    }
+    dial.render(); dial.onChange(it, dial.selected); openDialPopover(dial, true);
   });
   popEl.classList.add("open");
 }
@@ -93,7 +97,7 @@ const sortDial = new DialWheel(document.getElementById("sortDial"), SORT_ITEMS, 
 });
 const filterDials = [
   new DialWheel(document.getElementById("typeDial"), [{ val: "ALL", label: "All" }, { val: "CPU", label: "CPU" }, { val: "GPU", label: "GPU" }], { multi: true, selected: state.type, onChange: applyFilter }),
-  new DialWheel(document.getElementById("brandDial"), [{ val: "ALL", label: "All" }, { val: "AMD", label: "A", full: "AMD", color: "var(--amd)" }, { val: "NVIDIA", label: "N", full: "NVIDIA", color: "var(--nv)" }, { val: "Intel", label: "I", full: "Intel", color: "var(--intel)" }, { val: "Apple", label: "Apple", color: "var(--apple)" }], { multi: true, selected: state.brand, idx: 1, onChange: applyFilter }),
+  new DialWheel(document.getElementById("brandDial"), [{ val: "ALL", label: "All" }, { val: "AMD", label: "AMD", color: "var(--amd)" }, { val: "NVIDIA", label: "NVIDIA", color: "var(--nv)" }, { val: "Intel", label: "Intel", color: "var(--intel)" }, { val: "Apple", label: "Apple", color: "var(--apple)" }], { multi: true, selected: state.brand, idx: 1, onChange: applyFilter }),
   new DialWheel(document.getElementById("platDial"), [{ val: "ALL", label: "All" }, { val: "個人", label: "個人" }, { val: "移動", label: "移動" }, { val: "伺服器", label: "伺服器及工作站" }], { multi: true, selected: state.plat, idx: 1, onChange: applyFilter }),
   new DialWheel(document.getElementById("srcDial"), [{ val: "ALL", label: "All" }, { val: "GitHub", label: "GitHub" }, { val: "Wikipedia", label: "Wikipedia" }, { val: "PassMark", label: "PassMark" }], { multi: true, selected: state.src, onChange: applyFilter }),
   new DialWheel(document.getElementById("ramDial"), [{ val: "ALL", label: "All" }, { val: "DDR5", label: "DDR5" }, { val: "DDR4", label: "DDR4" }, { val: "LPDDR5", label: "LPDDR5" }, { val: "GDDR7", label: "GDDR7" }, { val: "GDDR6", label: "GDDR6" }, { val: "HBM", label: "HBM" }, { val: "UNIFIED", label: "Unified" }], { multi: true, selected: state.ram, onChange: applyFilter })
@@ -101,6 +105,19 @@ const filterDials = [
 // ==================== [2/4] 滾輪實例化結束 ====================
 
 // ==================== [3/4] 多維度過濾排序與硬體卡片渲染 ====================
+function inferMemTokens(d) {
+  if (d.memory_type) return d.memory_type.toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean);
+  if (d.brand === "Apple") return ["UNIFIED"];
+  if (d.type !== "CPU") return [];
+  const sk = (d.socket || "").toUpperCase(), spd = numVal(d.max_memory_speed);
+  if (sk.includes("AM5") || sk.includes("1851") || sk.includes("SP5") || sk.includes("STR5")) return ["DDR5"];
+  if (sk.includes("1700")) return ["DDR5", "DDR4"];
+  if (sk.includes("FP7") || sk.includes("FP8")) return ["DDR5", "LPDDR5"];
+  if (sk.includes("AM4") || sk.includes("1200") || sk.includes("1151") || sk.includes("FM2")) return ["DDR4"];
+  if (spd >= 4800) return ["DDR5"];
+  if (spd >= 2133 && spd < 4800) return ["DDR4"];
+  return [];
+}
 function applyFilter() {
   const q = state.q.trim().toLowerCase();
   FILTERED = ALL_DATA.filter(d => {
@@ -109,7 +126,7 @@ function applyFilter() {
     if (state.plat.size && ![...state.plat].some(x => (d.platform || "").includes(x))) return false;
     if (state.src.size && ![...state.src].some(x => (d.source || "").includes(x))) return false;
     if (state.ram.size) {
-      const mTokens = (d.memory_type || "").toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean);
+      const mTokens = inferMemTokens(d);
       const hitRam = [...state.ram].some(r => mTokens.some(t => t === r || (r === "LPDDR5" && t === "LPDDR5X") || (r === "GDDR6" && t === "GDDR6X") || (r === "HBM" && t.startsWith("HBM"))));
       if (!hitRam) return false;
     }
