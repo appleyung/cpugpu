@@ -9,7 +9,7 @@ SCHEMA_39 = [
     "vram", "max_ram", "bus_width", "memory_type", "max_memory_speed", "bandwidth",
     "has_igpu", "igpu_model", "igpu_cores", "igpu_clock", "module", "platform",
     "cpu_score", "cpu_single_score", "gpu_score", "ai_q4_8b", "ai_q4_14b", "ai_q4_32b", "ai_q4_70b",
-    "ai_sources"
+    "ai_sources", "p_cores", "e_cores", "lp_cores"
 ]
 
 def safe_float(val):
@@ -95,4 +95,15 @@ def merge_item(store, key, item, source=""):
         srcs = [s.strip() for s in (cur["source"] or "").split("+") if s.strip()]
         if source not in srcs: srcs.append(source)
         cur["source"] = " + ".join(srcs)
+
+def format_core_count(p_cores, e_cores, lp_cores):
+    """格式化核心數顯示：6P+4E (LP=0 時不顯示)"""
+    parts = []
+    if p_cores and p_cores > 0:
+        parts.append(f"{p_cores}P")
+    if e_cores and e_cores > 0:
+        parts.append(f"{e_cores}E")
+    if lp_cores and lp_cores > 0:
+        parts.append(f"{lp_cores}LP")
+    return "+".join(parts) if parts else None
 # ======== [2/2] 網路抓取與合併工具結束 ========
