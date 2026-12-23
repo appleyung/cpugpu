@@ -89,7 +89,7 @@ class DialWheel {
 // ==================== [2/8] 1:1 跟手滾輪引擎結束 ====================
 
 
-// ==================== [3/8] 毛玻璃多選浮層與開源來源滾輪實例化 ====================
+// ==================== [3/8] 毛玻璃多選浮層與滾輪實例化（補齊 AI來源 All 全選按鈕） ====================
 const popEl = document.getElementById("dialPopover");
 function openDialPopover(dial, forceKeep = false) {
   if (!popEl || !dial) return;
@@ -124,7 +124,7 @@ document.addEventListener("click", e => { if (popEl && !e.target.closest(".dial-
 const SORT_ITEMS = [
   { val: "name", label: "型號名稱", grp: "CPU" }, { val: "cpu", label: "CPU 多核", grp: "CPU" }, { val: "cores", label: "核心數", grp: "CPU" }, { val: "threads", label: "執行緒數", grp: "CPU" }, { val: "boost", label: "最高時脈", grp: "CPU" }, { val: "l3", label: "L3 快取", grp: "CPU" }, { val: "tdp", label: "TDP 功耗", grp: "CPU" },
   { val: "gpu", label: "GPU 分數", grp: "GPU" }, { val: "vram", label: "顯存 / 記憶體", grp: "GPU" }, { val: "memspeed", label: "記憶體速率", grp: "GPU" }, { val: "bw", label: "記憶體頻寬", grp: "GPU" },
-  { val: "ai8", label: "Q3.5 9B (t/s)", grp: "AI" }, { val: "ai14", label: "G4 12B (t/s)", grp: "AI" }, { val: "ai32", label: "G4 26BA4B", grp: "AI" }, { val: "ai70", label: "Q4 35BA3B", grp: "AI" }
+  { val: "ai8", label: "Qwen3.5 9B", grp: "AI" }, { val: "ai14", label: "Gemma4 31B", grp: "AI" }, { val: "ai32", label: "Gemma4 26BA4B", grp: "AI" }, { val: "ai70", label: "Qwen4 35BA3B", grp: "AI" }
 ];
 const sortDial = new DialWheel(document.getElementById("sortDial"), SORT_ITEMS, { idx: 1, onChange: it => { state.sort = it.val; state.dir = it.val === "name" ? 1 : -1; syncSortBubble(false); applyFilter(); } });
 const filterDials = [
@@ -136,9 +136,10 @@ const filterDials = [
   new DialWheel(document.getElementById("socketDial"), [{ val: "ALL", label: "All" }, { val: "1851", label: "LGA1851", grp: "Intel", color: "var(--intel)" }, { val: "1700", label: "LGA1700", grp: "Intel", color: "var(--intel)" }, { val: "1200", label: "LGA1200", grp: "Intel", color: "var(--intel)" }, { val: "1151", label: "LGA1151", grp: "Intel", color: "var(--intel)" }, { val: "775", label: "LGA775", grp: "Intel", color: "var(--intel)" }, { val: "4677", label: "LGA4677", grp: "Intel", color: "var(--intel)" }, { val: "AM5", label: "AM5", grp: "AMD", color: "var(--amd)" }, { val: "AM4", label: "AM4", grp: "AMD", color: "var(--amd)" }, { val: "AM3", label: "AM3/AM3+", grp: "AMD", color: "var(--amd)" }, { val: "SP5", label: "SP5", grp: "AMD", color: "var(--amd)" }, { val: "STR5", label: "sTR5", grp: "AMD", color: "var(--amd)" }], { multi: true, selected: state.socket, onChange: applyFilter }),
   new DialWheel(document.getElementById("igpuDial"), [{ val: "ALL", label: "All" }, { val: "YES", label: "有內顯" }, { val: "NO", label: "無內顯" }], { multi: true, selected: state.igpu, onChange: applyFilter }),
   new DialWheel(document.getElementById("isaDial"), [{ val: "ALL", label: "All" }, { val: "x86-64", label: "x86-64" }, { val: "ARM64", label: "ARM64" }, { val: "x86-32", label: "x86-32" }, { val: "GPU", label: "GPU" }], { multi: true, selected: state.isa, onChange: applyFilter }),
-  new DialWheel(document.getElementById("aiSourceDial"), [{ val: "ALL", label: "llama.cpp 預設" }, { val: "llamacpp_discussions", label: "llama.cpp 實測" }, { val: "lifeidle_qwen4", label: "Qwen4-35B" }, { val: "baem1n_llm_bench", label: "BAEM1N" }, { val: "incept5_gemma4", label: "Gemma4" }, { val: "kr4ckhe4d_local", label: "Local Bench" }], { multi: true, selected: state.aiSource, onChange: applyFilter })
+  new DialWheel(document.getElementById("aiSourceDial"), [{ val: "ALL", label: "All" }, { val: "llamacpp_discussions", label: "llama.cpp 實測" }, { val: "hf_datasets", label: "HuggingFace" }, { val: "openbenchmarking", label: "OpenBench" }, { val: "github_docs", label: "GitHub Docs" }, { val: "github_issues", label: "GitHub Issues" }], { multi: true, selected: state.aiSource, onChange: applyFilter })
 ];
 // ==================== [3/8] 毛玻璃多選浮層與滾輪實例化結束 ====================
+
 
 
 
@@ -264,7 +265,7 @@ function bindDockMoveResize(dock) {
 // ==================== [6/8] 比較艙引擎結束 ====================
 
 
-// ==================== [7/8] 右側收合比較艙渲染與排序/清除按鈕綁定 ====================
+// ==================== [7/8] 右側收合比較艙渲染與純升/降序按鈕綁定 ====================
 function renderCompare() {
   const dock = document.getElementById("compareDock"); if (!dock) return;
   if (!SELECTED.length) { dock.style.display = "none"; return; }
@@ -284,18 +285,20 @@ function renderCompare() {
   cmpDial = new DialWheel(document.getElementById("cmpTabDial"), tabs, { idx: Math.max(0, tabs.findIndex(t => t.val === CMP_CAT)), onChange: it => { CMP_CAT = it.val; renderCompare(); } });
   bindDockMoveResize(dock);
 }
-function syncSortBubble(isReset) {
+function syncSortBubble() {
   const b = document.getElementById("sortDirBtn"); if (!b) return;
-  b.textContent = isReset ? "已重置 ↑" : (state.dir === 1 ? "升序 ↑" : "降序 ↓"); b.classList.toggle("reset-state", !!isReset);
+  b.textContent = state.dir === 1 ? "升序 ↑" : "降序 ↓";
+  b.classList.remove("reset-state");
 }
 function resetAllFilters() {
   const inp = document.getElementById("searchInput"); if (inp) inp.value = "";
   state.q = ""; [state.type, state.brand, state.plat, state.src, state.ram, state.socket, state.igpu, state.isa, state.aiSource].forEach(s => s.clear());
   filterDials.forEach(d => { d.idx = 0; d.render(); }); applyFilter();
 }
-syncSortBubble(false);
+syncSortBubble();
 if (document.getElementById("sortDirBtn")) document.getElementById("sortDirBtn").onclick = () => {
-  if (state.sort === "name" && state.dir === 1) { state.dir = -1; syncSortBubble(false); } else if (state.dir === -1) { state.dir = 1; syncSortBubble(false); } else { state.sort = "name"; state.dir = 1; sortDial.idx = 0; sortDial.render(); syncSortBubble(true); }
+  state.dir = state.dir === -1 ? 1 : -1;
+  syncSortBubble();
   applyFilter();
 };
 // ==================== [7/8] 比較艙渲染與排序按鈕綁定結束 ====================

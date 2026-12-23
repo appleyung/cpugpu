@@ -68,9 +68,10 @@ def parse_cap_gb(val):
 
 def classify_platform(*ctx_parts):
     blob = " ".join(str(x) for x in ctx_parts if x).lower()
-    if any(k in blob for k in ["server", "workstation", "data center", "datacenter", "enterprise", "hpc", "xeon", "epyc", "threadripper", "quadro", "rtx pro", "instinct", "tesla", "grace", "vera", "ultra"]): return "伺服器及工作站"
+    if any(k in blob for k in ["server", "data center", "datacenter", "enterprise", "hpc", "xeon", "epyc", "threadripper", "quadro", "rtx pro", "instinct", "tesla", "grace", "vera"]) or re.search(r"apple\s+m\d\s+ultra", blob): return "伺服器及工作站"
     if any(k in blob for k in ["mobile", "laptop", "notebook", "ultrabook", "handheld", "embedded"]): return "移動平台"
-    return "個人電腦"
+    if any(k in blob for k in ["desktop", "pc/client", "core ultra", "core i", "ryzen", "pentium", "celeron", "athlon"]): return "個人電腦"
+    return "伺服器及工作站" if "workstation" in blob else "個人電腦"
 
 def parse_mem_max(text):
     if not text: return None, None

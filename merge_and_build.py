@@ -140,29 +140,22 @@ def fill_ai_metrics(item):
 # ======== [2/4] 獨立頻寬與 AI 指標結束 ========
 
 
-# ======== [3/4] 載入開源快取、OEM 規格繼承與內顯/AI 推算引擎 ========
+# ======== [3/4] 載入全開源快取與真實跑分匹配（移除所有本機公式估算） ========
 def inherit_oem_specs(item, cmap):
     if item.get("cores") or item.get("boost_clock"): return
     toks = norm_key(item.get("name")).split()
     if len(toks) < 2: return
     for k, src in cmap.items():
         if src.get("type") == item.get("type") and src.get("brand") == item.get("brand") and all(t in k.split() for t in toks[-2:]):
-            for col in ("architecture", "isa", "codename", "cores", "threads", "boost_clock", "base_clock", "l1_cache", "l2_cache", "l3_cache", "tdp", "process", "socket", "tjmax", "pcie", "vram", "max_ram", "bus_width", "has_igpu", "igpu_model", "igpu_cores", "igpu_clock", "module", "platform"):
+            for col in ("architecture", "isa", "codename", "cores", "threads", "boost_clock", "base_clock", "l1_cache", "l2_cache", "l3_cache", "tdp", "process", "socket", "tjmax", "pcie", "vram", "max_ram", "bus_width", "memory_type", "max_memory_speed", "bandwidth", "has_igpu", "igpu_model", "igpu_cores", "igpu_clock", "module", "platform"):
                 if item.get(col) in (None, False) and src.get(col) not in (None, False): item[col] = src[col]
-            if not item.get("memory_type") and src.get("memory_type"): item["memory_type"] = f"({src['memory_type'].strip('()')})"
-            if not item.get("max_memory_speed") and src.get("max_memory_speed"): item["max_memory_speed"] = f"({src['max_memory_speed'].strip('()')})"
-            if not item.get("bandwidth") and src.get("bandwidth"): item["bandwidth"] = f"({src['bandwidth'].strip('()')})"
             break
 
-def lookup_igpu_score(ig_model, cpu_name, bl_norm):
+def lookup_igpu_score(item, bl_norm):
+    ig_model = item.get("igpu_model")
     if not ig_model: return None
-    nk = re.sub(r"[^a-z0-9]", "", ig_model.lower())
-    if nk in bl_norm: return bl_norm[nk]
-    m = re.search(r"(\d{3,4})", nk)
-    if m:
-        for k, sc in bl_norm.items():
-            if m.group(1) in k and any(b in k for b in ("uhd", "iris", "radeon", "arc", "hd")): return f"({sc})"
-    return None
+    nk = re.sub(r"[^a-z0-9]", "", str(ig_model).lower())
+    return bl_norm.get(nk)
 
 def load_all_caches():
     store, ob_cpu, bl_gpu, bl_norm = {}, {}, {}, {}
@@ -187,11 +180,10 @@ def load_all_caches():
                     if k in store: merge_item(store, k, it, source="llama.cpp")
         except Exception: pass
     return store, ob_cpu, bl_gpu, bl_norm
-# ======== [3/4] 載入開源快取與規格繼承引擎結束 ========
+# ======== [3/4] 載入開源快取與真實跑分匹配結束 ========
 
 
-
-# ======== [4/4] 品牌/顯示名稱動態解析、開源跑分合併與 38 欄匯出 ========
+# ======== [4/4] 品牌解析、純真實數據合併與 38 欄匯出（零本機估算） ========
 def detect_brand(name):
     s = str(name or "").lower()
     if any(k in s for k in ("amd", "ryzen", "epyc", "threadripper", "radeon", "athlon", "instinct", "firepro")): return "AMD"
@@ -206,17 +198,12 @@ def clean_display_name(raw):
     if br in ("AMD", "NVIDIA", "Intel", "Apple") and not s.lower().startswith(br.lower()): s = f"{br} {s}"
     return re.sub(r"\s+", " ", s).strip()
 
-def apply_ai_with_fallback(item):
+def apply_real_ai_only(item):
     srcs = item.get("ai_sources") or {}
     llama_real = srcs.get("llamacpp_discussions") or srcs.get("llama_cpp")
     if isinstance(llama_real, dict):
         for slot in ("ai_q4_8b", "ai_q4_14b", "ai_q4_32b", "ai_q4_70b"):
             if llama_real.get(slot): item[slot] = str(llama_real[slot]).strip("()")
-    bw = safe_float(item.get("bandwidth"))
-    if bw > 0:
-        eff = 0.80 if item.get("type") == "GPU" else 0.65
-        for slot, gb in [("ai_q4_8b", 5.5), ("ai_q4_14b", 8.2), ("ai_q4_32b", 16.5), ("ai_q4_70b", 22.0)]:
-            if not item.get(slot): item[slot] = f"({round(bw * eff / gb, 1)})"
 
 def run_build():
     store, ob_cpu, bl_gpu, bl_norm = load_all_caches()
@@ -233,17 +220,15 @@ def run_build():
     cmap, final_items = {k: v for k, v in store.items() if v.get("cores") or v.get("boost_clock")}, []
     for k, item in store.items():
         inherit_oem_specs(item, cmap)
-        if item["type"] == "CPU":
-            mc, sc, cr = safe_float(item.get("cpu_score")), safe_float(item.get("cpu_single_score")), safe_float(item.get("cores")) or 1
-            if mc > 0 and sc <= 0: item["cpu_single_score"] = f"({int(round(mc / (cr ** 0.72)))})"
-            if not item.get("gpu_score") and item.get("igpu_model"): item["gpu_score"] = lookup_igpu_score(item["igpu_model"], item["name"], bl_norm)
-        apply_ai_with_fallback(item)
+        if item["type"] == "CPU" and not item.get("gpu_score"):
+            item["gpu_score"] = lookup_igpu_score(item, bl_norm)
+        apply_real_ai_only(item)
         final_items.append({col: item.get(col) for col in SCHEMA_38})
     final_items.sort(key=lambda x: (-(safe_float(x.get("cpu_score")) or safe_float(x.get("gpu_score"))), x.get("name") or ""))
     with open("data.json", "w", encoding="utf-8") as f: json.dump(final_items, f, ensure_ascii=False, indent=2)
     with open("data.js", "w", encoding="utf-8") as f: f.write("window.__SILICONBENCH_DATA__ = "); json.dump(final_items, f, ensure_ascii=False); f.write(";")
     with open("data.csv", "w", encoding="utf-8-sig", newline="") as f: w = csv.DictWriter(f, fieldnames=SCHEMA_38); w.writeheader(); w.writerows(final_items)
-    print(f"=== 100% 開源建庫完成！共匯出 {len(final_items)} 筆硬體至 data.json 與 data.csv ===")
+    print(f"=== 100% 純真實開源建庫完成！共匯出 {len(final_items)} 筆硬體至 data.json 與 data.csv ===")
 
 if __name__ == "__main__": run_build()
 # ======== [4/4] 建庫腳本結束 ========
