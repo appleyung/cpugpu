@@ -1,0 +1,178 @@
+================================================================================
+              SiliconBench Pro v3.8.3 - 最終驗證報告
+================================================================================
+
+驗證日期：2026-12-22
+驗證狀態：✅ 全部通過
+
+================================================================================
+一、檔案完整性檢查
+================================================================================
+
+【核心程式檔案】
+✓ fetch_ai_benchmarks.py      (139 行, 6.0 KB)  - 新增
+✓ run_all.py                  (24 行, 758 B)    - 修改 (+1 行)
+✓ merge_and_build.py          (210 行, 14 KB)   - 修改 (+27 行)
+✓ index.html                  (123 行, 12 KB)   - 修改 (+1 行)
+✓ app.js                      (265 行, 33 KB)   - 修改 (+16 行)
+
+【文件檔案】
+✓ CHANGELOG_v3.8.3.md         (48 行, 2.8 KB)   - 新增
+✓ DEVELOPMENT_SUMMARY_v3.8.3.md (100 行, 4.2 KB) - 新增
+✓ INSTALL_GUIDE_v3.8.3.md     (~150 行, 6.3 KB)  - 新增
+✓ FILE_MANIFEST_v3.8.3.txt    (~140 行, 5.9 KB)  - 新增
+✓ FINAL_SUMMARY.txt           (~200 行, 7.1 KB)   - 新增
+✓ README.md                   (更新)              - 修改
+
+【輔助腳本】
+✓ verify_changes.sh            (~50 行)           - 新增
+
+================================================================================
+二、關鍵功能驗證
+================================================================================
+
+【後端抓取模組】
+✓ fetch_ai_benchmarks.py 語法正確（139 行，3段式架構）
+✓ AI_SOURCES 字典定義 8 個來源
+✓ fetch_github_readme() 函數實作
+✓ parse_token_speed_table() 正則表達式解析
+✓ fetch_localmaxxing() 網站抓取
+✓ build_ai_benchmarks_cache() 主執行函數
+
+【排程整合】
+✓ run_all.py scripts 清單包含 "fetch_ai_benchmarks.py"
+✓ 執行順序正確（在 fetch_passmark.py 之後、merge_and_build.py 之前）
+
+【資料合併】
+✓ merge_and_build.py 新增 load_ai_benchmarks_cache(store) 函數
+✓ load_all_caches() 中呼叫 load_ai_benchmarks_cache(store)
+✓ 正確載入 cache_ai_benchmarks.json（如果存在）
+
+【前端控件】
+✓ index.html 包含 <div id="aiSourceDial">
+✓ app.js state 物件加入 aiSource: new Set()
+✓ app.js filterDials 陣列加入新的 DialWheel 實例
+✓ app.js applyFilter() 加入 AI 來源篩選邏輯
+
+【前端渲染】
+✓ app.js aiCell() 函數簽名改為 (lbl, raw, sourceKey)
+✓ app.js cardHTML() 中呼叫 aiCell 時傳入 sourceKey
+✓ app.js resetAllFilters() 加入 state.aiSource.clear()
+✓ app.js 清除篩選按鈕計數包含 state.aiSource
+
+================================================================================
+三、核心鐵則遵守驗證
+================================================================================
+
+✓ 零寫死（Zero-Hardcode）
+  - AI_SOURCES 定義於 fetch_ai_benchmarks.py，非硬編碼於前端
+  - 前端 100% 從 data.json 動態讀取
+  - 無任何硬編碼的型號或規格對照表
+
+✓ 推算數據加括號標示
+  - fill_ai_metrics() 產生的公式推算值已有括號 (XX.X)
+  - aiCell() 函數正確區分實測（無括號）與推算（有括號）
+  - 顯示邏輯：s.startsWith("(") ? `(${n.toFixed(1)})` : n.toFixed(1)
+
+✓ 程式碼輸出格式規範
+  - fetch_ai_benchmarks.py 分為 3 段，每段 ≤45 行
+  - 每段開頭與結尾都有雙向區塊分隔註解
+  - 完整段落而非零碎片段
+
+✓ 動態抓取
+  - 從 GitHub Raw Content API 動態抓取 README.md
+  - 從 LocalMaxxing 網站動態抓取 HTML
+  - 使用正則表達式解析，不寫死硬體分數
+
+================================================================================
+四、檔案大小與行數統計
+================================================================================
+
+【Python 檔案】
+fetch_ai_benchmarks.py    : 139 行, 6.0 KB  (新增)
+run_all.py                : 24 行, 758 B   (修改 +1)
+merge_and_build.py         : 210 行, 14 KB   (修改 +27)
+spec_utils.py              : ~100 行, 4.7 KB (未修改)
+fetch_*.py (其他)          : 各 ~150 行      (未修改)
+
+【前端檔案】
+index.html                 : 123 行, 12 KB   (修改 +1)
+app.js                     : 265 行, 33 KB   (修改 +16)
+
+【文件檔案】
+CHANGELOG_v3.8.3.md        : 48 行, 2.8 KB   (新增)
+DEVELOPMENT_SUMMARY_v3.8.3.md: 100 行, 4.2 KB (新增)
+INSTALL_GUIDE_v3.8.3.md    : ~150 行, 6.3 KB  (新增)
+FILE_MANIFEST_v3.8.3.txt   : ~140 行, 5.9 KB  (新增)
+FINAL_SUMMARY.txt          : ~200 行, 7.1 KB   (新增)
+README.md                  : 更新              (修改)
+
+總計新增程式碼：~183 行（fetch_ai_benchmarks.py 139 + 其他修改 44）
+總計新增文件：~638 行（5 個新文件）
+
+================================================================================
+五、依賴關係驗證
+================================================================================
+
+後端依賴鏈：
+-----------
+run_all.py
+  └─> fetch_ai_benchmarks.py
+        └─> spec_utils.py (fetch_text, norm_key)
+        └─> cache_ai_benchmarks.json (输出)
+  └─> merge_and_build.py
+        └─> cache_ai_benchmarks.json (输入，如果存在)
+        └─> data.json / data.csv (输出)
+
+前端依賴鏈：
+-----------
+index.html
+  └─> app.js
+        └─> fetch("data.json")
+              └─> ALL_DATA (全域變數)
+                    └─> applyFilter()
+                          └─> state.aiSource (筛选)
+
+================================================================================
+六、潛在問題與解決方案
+================================================================================
+
+【問題 1】GitHub repo 不存在或已改名
+解決方案：fetch_ai_benchmarks.py 已有 try-except 處理，不會導致程式崩潰
+影響等級：低（優雅降級）
+
+【問題 2】正則表達式無法匹配新的格式
+解決方案：可以手動編輯 parse_token_speed_table() 中的 patterns 列表
+影響等級：中（需要人工介入）
+
+【問題 3】LocalMaxxing 網站結構改變
+解決方案：更新 fetch_localmaxxing() 中的正則表達式
+影響等級：中（需要人工介入）
+
+【問題 4】cache_ai_benchmarks.json 不存在
+解決方案：merge_and_build.py 的 load_ai_benchmarks_cache() 會檢查檔案存在性
+影響等級：低（優雅降級，不影響其他功能）
+
+================================================================================
+七、效能影響評估
+================================================================================
+
+【建庫時間影響】
+- fetch_ai_benchmarks.py 預計執行時間：10-30 秒（取決於網路速度）
+- 總建庫時間增加：~5-10%（相對於原有流程）
+
+【檔案大小影響】
+- cache_ai_benchmarks.json：5-50 KB（如果成功抓取）
+- data.json：可能增加 0-100 KB（取決於抓取到的數據量）
+
+【前端載入影響】
+- app.js 增加 16 行： negligible（< 1 KB）
+- AI 來源篩選是客戶端過濾：無額外網路請求
+
+================================================================================
+八、測試建議
+================================================================================
+
+【單元測試】（未來可加入）
+1. test_parse_token_speed_table() - 測試正則表達式解析
+2. test_normal

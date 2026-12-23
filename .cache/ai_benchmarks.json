@@ -1,0 +1,56 @@
+[
+  {
+    "name": "RX 9070 XT",
+    "ai_sources": {
+      "github_issues": {
+        "ai_q4_8b": "159.0"
+      }
+    },
+    "ai_q4_8b": "159.0"
+  },
+  {
+    "name": "RX 9070",
+    "ai_sources": {
+      "github_issues": {
+        "ai_q4_8b": "100.0"
+      }
+    },
+    "ai_q4_8b": "100.0"
+  },
+  {
+    "name": "RTX 4060",
+    "ai_sources": {
+      "github_issues": {
+        "ai_q4_8b": "57.0"
+      }
+    },
+    "ai_q4_8b": "57.0"
+  },
+  {
+    "name": "V100",
+    "ai_sources": {
+      "github_issues": {
+        "ai_q4_14b": "8.0"
+      }
+    },
+    "ai_q4_14b": "8.0"
+  },
+  {
+    "name": "RTX 4070",
+    "ai_sources": {
+      "github_issues": {
+        "ai_q4_32b": "30.0"
+      }
+    },
+    "ai_q4_32b": "30.0"
+  },
+  {
+    "name": "Ryzen 7 5700G",
+    "ai_sources": {
+      "github_issues": {
+        "ai_q4_70b": "110.3"
+      }
+    },
+    "ai_q4_70b": "110.3"
+  }
+]

@@ -34,11 +34,13 @@
       "module": "1 Monolithic",
       "platform": "移動平台",
       "cpu_score": null,
+      "cpu_single_score": null,
       "gpu_score": null,
       "ai_q4_8b": null,
       "ai_q4_14b": null,
       "ai_q4_32b": null,
-      "ai_q4_70b": null
+      "ai_q4_70b": null,
+      "ai_sources": null
     },
     {
       "type": "CPU",
@@ -74,11 +76,13 @@
       "module": "1 Monolithic",
       "platform": "移動平台",
       "cpu_score": null,
+      "cpu_single_score": null,
       "gpu_score": null,
       "ai_q4_8b": null,
       "ai_q4_14b": null,
       "ai_q4_32b": null,
-      "ai_q4_70b": null
+      "ai_q4_70b": null,
+      "ai_sources": null
     },
     {
       "type": "CPU",
@@ -114,11 +118,13 @@
       "module": "1 Monolithic",
       "platform": "移動平台",
       "cpu_score": null,
+      "cpu_single_score": null,
       "gpu_score": null,
       "ai_q4_8b": null,
       "ai_q4_14b": null,
       "ai_q4_32b": null,
-      "ai_q4_70b": null
+      "ai_q4_70b": null,
+      "ai_sources": null
     },
     {
       "type": "CPU",
@@ -154,11 +160,13 @@
       "module": "1 Monolithic",
       "platform": "移動平台",
       "cpu_score": null,
+      "cpu_single_score": null,
       "gpu_score": null,
       "ai_q4_8b": null,
       "ai_q4_14b": null,
       "ai_q4_32b": null,
-      "ai_q4_70b": null
+      "ai_q4_70b": null,
+      "ai_sources": null
     },
     {
       "type": "CPU",
@@ -194,11 +202,13 @@
       "module": "1 Monolithic",
       "platform": "移動平台",
       "cpu_score": null,
+      "cpu_single_score": null,
       "gpu_score": null,
       "ai_q4_8b": null,
       "ai_q4_14b": null,
       "ai_q4_32b": null,
-      "ai_q4_70b": null
+      "ai_q4_70b": null,
+      "ai_sources": null
     },
     {
       "type": "CPU",
@@ -234,11 +244,13 @@
       "module": "UltraFusion",
       "platform": "伺服器及工作站",
       "cpu_score": null,
+      "cpu_single_score": null,
       "gpu_score": null,
       "ai_q4_8b": null,
       "ai_q4_14b": null,
       "ai_q4_32b": null,
-      "ai_q4_70b": null
+      "ai_q4_70b": null,
+      "ai_sources": null
     },
     {
       "type": "CPU",
@@ -274,11 +286,13 @@
       "module": "1 Monolithic",
       "platform": "移動平台",
       "cpu_score": null,
+      "cpu_single_score": null,
       "gpu_score": null,
       "ai_q4_8b": null,
       "ai_q4_14b": null,
       "ai_q4_32b": null,
-      "ai_q4_70b": null
+      "ai_q4_70b": null,
+      "ai_sources": null
     },
     {
       "type": "CPU",
@@ -314,11 +328,13 @@
       "module": "1 Monolithic",
       "platform": "移動平台",
       "cpu_score": null,
+      "cpu_single_score": null,
       "gpu_score": null,
       "ai_q4_8b": null,
       "ai_q4_14b": null,
       "ai_q4_32b": null,
-      "ai_q4_70b": null
+      "ai_q4_70b": null,
+      "ai_sources": null
     },
     {
       "type": "CPU",
@@ -354,11 +370,13 @@
       "module": "UltraFusion",
       "platform": "伺服器及工作站",
       "cpu_score": null,
+      "cpu_single_score": null,
       "gpu_score": null,
       "ai_q4_8b": null,
       "ai_q4_14b": null,
       "ai_q4_32b": null,
-      "ai_q4_70b": null
+      "ai_q4_70b": null,
+      "ai_sources": null
     },
     {
       "type": "CPU",
@@ -369,36 +387,38 @@
       "architecture": "Apple M3",
       "isa": "ARM64",
       "codename": null,
-      "cores": 8,
-      "threads": 8,
+      "cores": null,
+      "threads": null,
       "boost_clock": null,
       "base_clock": null,
       "l1_cache": null,
       "l2_cache": null,
       "l3_cache": null,
       "tdp": null,
-      "process": "3 nm",
+      "process": null,
       "socket": null,
       "tjmax": null,
       "pcie": null,
       "vram": null,
       "max_ram": 24,
       "bus_width": null,
-      "memory_type": "LPDDR5",
-      "max_memory_speed": "6400 MT/s",
+      "memory_type": "Unified Memory",
+      "max_memory_speed": "2023 MT/s",
       "bandwidth": "102.4 GB/s",
       "has_igpu": true,
       "igpu_model": "Apple M3 GPU",
-      "igpu_cores": 10,
+      "igpu_cores": null,
       "igpu_clock": null,
       "module": "1 Monolithic",
       "platform": "移動平台",
       "cpu_score": null,
+      "cpu_single_score": null,
       "gpu_score": null,
       "ai_q4_8b": null,
       "ai_q4_14b": null,
       "ai_q4_32b": null,
-      "ai_q4_70b": null
+      "ai_q4_70b": null,
+      "ai_sources": null
     },
     {
       "type": "CPU",
@@ -434,11 +454,13 @@
       "module": "1 Monolithic",
       "platform": "移動平台",
       "cpu_score": null,
+      "cpu_single_score": null,
       "gpu_score": null,
       "ai_q4_8b": null,
       "ai_q4_14b": null,
       "ai_q4_32b": null,
-      "ai_q4_70b": null
+      "ai_q4_70b": null,
+      "ai_sources": null
     },
     {
       "type": "CPU",
@@ -474,11 +496,13 @@
       "module": "1 Monolithic",
       "platform": "移動平台",
       "cpu_score": null,
+      "cpu_single_score": null,
       "gpu_score": null,
       "ai_q4_8b": null,
       "ai_q4_14b": null,
       "ai_q4_32b": null,
-      "ai_q4_70b": null
+      "ai_q4_70b": null,
+      "ai_sources": null
     },
     {
       "type": "CPU",
@@ -514,11 +538,13 @@
       "module": "UltraFusion",
       "platform": "伺服器及工作站",
       "cpu_score": null,
+      "cpu_single_score": null,
       "gpu_score": null,
       "ai_q4_8b": null,
       "ai_q4_14b": null,
       "ai_q4_32b": null,
-      "ai_q4_70b": null
+      "ai_q4_70b": null,
+      "ai_sources": null
     },
     {
       "type": "CPU",
@@ -554,11 +580,13 @@
       "module": "1 Monolithic",
       "platform": "移動平台",
       "cpu_score": null,
+      "cpu_single_score": null,
       "gpu_score": null,
       "ai_q4_8b": null,
       "ai_q4_14b": null,
       "ai_q4_32b": null,
-      "ai_q4_70b": null
+      "ai_q4_70b": null,
+      "ai_sources": null
     },
     {
       "type": "CPU",
@@ -594,11 +622,13 @@
       "module": "1 Monolithic",
       "platform": "移動平台",
       "cpu_score": null,
+      "cpu_single_score": null,
       "gpu_score": null,
       "ai_q4_8b": null,
       "ai_q4_14b": null,
       "ai_q4_32b": null,
-      "ai_q4_70b": null
+      "ai_q4_70b": null,
+      "ai_sources": null
     },
     {
       "type": "CPU",
@@ -634,11 +664,13 @@
       "module": "1 Monolithic",
       "platform": "移動平台",
       "cpu_score": null,
+      "cpu_single_score": null,
       "gpu_score": null,
       "ai_q4_8b": null,
       "ai_q4_14b": null,
       "ai_q4_32b": null,
-      "ai_q4_70b": null
+      "ai_q4_70b": null,
+      "ai_sources": null
     },
     {
       "type": "CPU",
@@ -674,11 +706,13 @@
       "module": "1 Monolithic",
       "platform": "移動平台",
       "cpu_score": null,
+      "cpu_single_score": null,
       "gpu_score": null,
       "ai_q4_8b": null,
       "ai_q4_14b": null,
       "ai_q4_32b": null,
-      "ai_q4_70b": null
+      "ai_q4_70b": null,
+      "ai_sources": null
     },
     {
       "type": "CPU",
@@ -714,11 +748,13 @@
       "module": "1 Monolithic",
       "platform": "移動平台",
       "cpu_score": null,
+      "cpu_single_score": null,
       "gpu_score": null,
       "ai_q4_8b": null,
       "ai_q4_14b": null,
       "ai_q4_32b": null,
-      "ai_q4_70b": null
+      "ai_q4_70b": null,
+      "ai_sources": null
     },
     {
       "type": "CPU",
@@ -754,11 +790,13 @@
       "module": "1 Monolithic",
       "platform": "移動平台",
       "cpu_score": null,
+      "cpu_single_score": null,
       "gpu_score": null,
       "ai_q4_8b": null,
       "ai_q4_14b": null,
       "ai_q4_32b": null,
-      "ai_q4_70b": null
+      "ai_q4_70b": null,
+      "ai_sources": null
     },
     {
       "type": "CPU",
@@ -794,11 +832,13 @@
       "module": "UltraFusion",
       "platform": "伺服器及工作站",
       "cpu_score": null,
+      "cpu_single_score": null,
       "gpu_score": null,
       "ai_q4_8b": null,
       "ai_q4_14b": null,
       "ai_q4_32b": null,
-      "ai_q4_70b": null
+      "ai_q4_70b": null,
+      "ai_sources": null
     },
     {
       "type": "CPU",
@@ -834,11 +874,13 @@
       "module": "1 Monolithic",
       "platform": "移動平台",
       "cpu_score": null,
+      "cpu_single_score": null,
       "gpu_score": null,
       "ai_q4_8b": null,
       "ai_q4_14b": null,
       "ai_q4_32b": null,
-      "ai_q4_70b": null
+      "ai_q4_70b": null,
+      "ai_sources": null
     },
     {
       "type": "CPU",
@@ -874,11 +916,13 @@
       "module": "1 Monolithic",
       "platform": "移動平台",
       "cpu_score": null,
+      "cpu_single_score": null,
       "gpu_score": null,
       "ai_q4_8b": null,
       "ai_q4_14b": null,
       "ai_q4_32b": null,
-      "ai_q4_70b": null
+      "ai_q4_70b": null,
+      "ai_sources": null
     }
   ],
   "gpu": []

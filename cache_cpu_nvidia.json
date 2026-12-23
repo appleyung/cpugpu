@@ -33,11 +33,13 @@
     "module": "1 Monolithic",
     "platform": "移動平台",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "CPU",
@@ -73,10 +75,12 @@
     "module": "1 Monolithic",
     "platform": "移動平台",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   }
 ]

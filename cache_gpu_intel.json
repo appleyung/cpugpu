@@ -33,11 +33,13 @@
     "module": "1 Monolithic",
     "platform": "個人電腦",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -73,11 +75,13 @@
     "module": "1 Monolithic",
     "platform": "個人電腦",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -113,11 +117,13 @@
     "module": "1 Monolithic",
     "platform": "個人電腦",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -153,11 +159,13 @@
     "module": "1 Monolithic",
     "platform": "個人電腦",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -193,11 +201,13 @@
     "module": "1 Monolithic",
     "platform": "移動平台",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -233,11 +243,13 @@
     "module": "1 Monolithic",
     "platform": "移動平台",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -273,11 +285,13 @@
     "module": "1 Monolithic",
     "platform": "個人電腦",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -313,11 +327,13 @@
     "module": "1 Monolithic",
     "platform": "移動平台",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -353,11 +369,13 @@
     "module": "1 Monolithic",
     "platform": "移動平台",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -393,11 +411,13 @@
     "module": "1 Monolithic",
     "platform": "個人電腦",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -433,11 +453,13 @@
     "module": "1 Monolithic",
     "platform": "個人電腦",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -473,11 +495,13 @@
     "module": "1 Monolithic",
     "platform": "移動平台",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -513,11 +537,13 @@
     "module": "1 Monolithic",
     "platform": "伺服器及工作站",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -553,11 +579,13 @@
     "module": "1 Monolithic",
     "platform": "伺服器及工作站",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -593,11 +621,13 @@
     "module": "1 Monolithic",
     "platform": "伺服器及工作站",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -633,11 +663,13 @@
     "module": "Multi-Tile",
     "platform": "伺服器及工作站",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -673,11 +705,13 @@
     "module": "Multi-Tile",
     "platform": "伺服器及工作站",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -713,11 +747,13 @@
     "module": "1 Monolithic",
     "platform": "移動平台",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -753,11 +789,13 @@
     "module": "1 Monolithic",
     "platform": "移動平台",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -793,11 +831,13 @@
     "module": "1 Monolithic",
     "platform": "移動平台",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -833,11 +873,13 @@
     "module": "1 Monolithic",
     "platform": "個人電腦",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -873,11 +915,13 @@
     "module": "1 Monolithic",
     "platform": "個人電腦",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -913,11 +957,13 @@
     "module": "1 Monolithic",
     "platform": "個人電腦",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -953,11 +999,13 @@
     "module": "1 Monolithic",
     "platform": "個人電腦",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -993,11 +1041,13 @@
     "module": "1 Monolithic",
     "platform": "個人電腦",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -1033,11 +1083,13 @@
     "module": "1 Monolithic",
     "platform": "伺服器及工作站",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -1073,11 +1125,13 @@
     "module": "1 Monolithic",
     "platform": "伺服器及工作站",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -1113,11 +1167,13 @@
     "module": "Multi-Tile",
     "platform": "伺服器及工作站",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -1153,11 +1209,13 @@
     "module": "Multi-Tile",
     "platform": "伺服器及工作站",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -1193,11 +1251,13 @@
     "module": "Multi-Tile",
     "platform": "伺服器及工作站",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -1233,11 +1293,13 @@
     "module": "Multi-Tile",
     "platform": "伺服器及工作站",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -1273,11 +1335,13 @@
     "module": "1 Monolithic",
     "platform": "個人電腦",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -1313,11 +1377,13 @@
     "module": "1 Monolithic",
     "platform": "個人電腦",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -1353,11 +1419,13 @@
     "module": "1 Monolithic",
     "platform": "個人電腦",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -1393,11 +1461,13 @@
     "module": "1 Monolithic",
     "platform": "個人電腦",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -1433,11 +1503,13 @@
     "module": "1 Monolithic",
     "platform": "個人電腦",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -1473,11 +1545,13 @@
     "module": "1 Monolithic",
     "platform": "個人電腦",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -1513,11 +1587,13 @@
     "module": "1 Monolithic",
     "platform": "個人電腦",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -1553,11 +1629,13 @@
     "module": "1 Monolithic",
     "platform": "個人電腦",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -1593,11 +1671,13 @@
     "module": "1 Monolithic",
     "platform": "伺服器及工作站",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -1633,11 +1713,13 @@
     "module": "1 Monolithic",
     "platform": "伺服器及工作站",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -1673,11 +1755,13 @@
     "module": "1 Monolithic",
     "platform": "伺服器及工作站",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -1713,11 +1797,13 @@
     "module": "1 Monolithic",
     "platform": "伺服器及工作站",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -1753,11 +1839,13 @@
     "module": "1 Monolithic",
     "platform": "伺服器及工作站",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -1793,11 +1881,13 @@
     "module": "1 Monolithic",
     "platform": "伺服器及工作站",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -1833,11 +1923,13 @@
     "module": "1 Monolithic",
     "platform": "伺服器及工作站",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -1873,11 +1965,13 @@
     "module": "1 Monolithic",
     "platform": "個人電腦",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -1913,11 +2007,13 @@
     "module": "1 Monolithic",
     "platform": "個人電腦",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -1953,11 +2049,13 @@
     "module": "1 Monolithic",
     "platform": "個人電腦",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -1993,11 +2091,13 @@
     "module": "1 Monolithic",
     "platform": "個人電腦",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -2033,11 +2133,13 @@
     "module": "1 Monolithic",
     "platform": "個人電腦",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -2073,11 +2175,13 @@
     "module": "1 Monolithic",
     "platform": "個人電腦",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   },
   {
     "type": "GPU",
@@ -2113,10 +2217,12 @@
     "module": "1 Monolithic",
     "platform": "個人電腦",
     "cpu_score": null,
+    "cpu_single_score": null,
     "gpu_score": null,
     "ai_q4_8b": null,
     "ai_q4_14b": null,
     "ai_q4_32b": null,
-    "ai_q4_70b": null
+    "ai_q4_70b": null,
+    "ai_sources": null
   }
 ]

@@ -8,8 +8,13 @@ SCHEMA_38 = [
     "tdp", "process", "socket", "tjmax", "pcie",
     "vram", "max_ram", "bus_width", "memory_type", "max_memory_speed", "bandwidth",
     "has_igpu", "igpu_model", "igpu_cores", "igpu_clock", "module", "platform",
-    "cpu_score", "gpu_score", "ai_q4_8b", "ai_q4_14b", "ai_q4_32b", "ai_q4_70b"
+    "cpu_score", "cpu_single_score", "gpu_score", "ai_q4_8b", "ai_q4_14b", "ai_q4_32b", "ai_q4_70b",
+    "ai_sources"
 ]
+
+def safe_float(val):
+    m = re.search(r"(\d+(?:\.\d+)?)", str(val).replace(",", "")) if val is not None else None
+    return float(m.group(1)) if m else 0.0
 
 def new_item(**kwargs):
     item = {k: (False if k == "has_igpu" else None) for k in SCHEMA_38}
@@ -32,6 +37,7 @@ def norm_key(name):
         s = s.replace(w, " ")
     return " ".join(re.sub(r"[^a-z0-9]+", " ", s).split())
 # ======== [1/2] 38 欄結構定義結束 ========
+
 
 
 # ======== [2/2] 網路抓取、容量換算、動態平台分類與 38 欄合併工具 ========

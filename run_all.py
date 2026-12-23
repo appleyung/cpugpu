@@ -9,7 +9,8 @@ scripts = [
     "fetch_gpu_amd.py",
     "fetch_gpu_nvidia.py",
     "fetch_gpu_intel.py",
-    "fetch_passmark.py",
+    "fetch_opensource_bench.py",
+    "fetch_ai_benchmarks.py",
     "merge_and_build.py"
 ]
 

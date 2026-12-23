@@ -1,0 +1,146 @@
+=== SiliconBench Pro v3.8.3 檔案索引 ===
+
+【核心程式碼檔案】
+
+1. app.js (291 行)
+   - 前端邏輯與卡片渲染
+   - 三視窗滾輪引擎
+   - 比較艙功能
+   - AI 基準測試顯示
+
+2. index.html (123 行)
+   - 頁面結構與樣式
+   - 深色科技風設計
+   - 響應式佈局
+
+3. spec_utils.py (92 行)
+   - SCHEMA_38 定義（39 個欄位）
+   - 共用工具函數
+   - 資料標準化
+
+4. run_all.py (24 行)
+   - 建庫腳本總控
+   - 執行順序管理
+
+5. merge_and_build.py (226 行)
+   - 資料合併與建庫
+   - PassMark 映射
+   - AI 基準測試整合
+
+6. fetch_ai_benchmarks.py (139 行)
+   - AI 基準測試抓取
+   - 8 大公開來源解析
+
+【資料抓取模組】
+
+7. fetch_apple.py
+   - Apple Silicon 資料抓取
+
+8. fetch_cpu_amd.py
+   - AMD CPU 資料抓取
+
+9. fetch_cpu_intel.py
+   - Intel CPU 資料抓取
+
+10. fetch_cpu_nvidia.py
+    - NVIDIA CPU 資料抓取
+
+11. fetch_gpu_amd.py
+    - AMD GPU 資料抓取
+
+12. fetch_gpu_nvidia.py
+    - NVIDIA GPU 資料抓取
+
+13. fetch_gpu_intel.py
+    - Intel GPU 資料抓取
+
+14. fetch_passmark.py
+    - PassMark 跑分抓取
+
+【資料檔案】
+
+15. data.json (3.2 MB)
+    - 最終資料檔（3,129 筆）
+    - 39 個欄位
+    - 包含 ai_sources
+
+16. data.csv
+    - CSV 格式輸出
+
+17. data.js
+    - JSONP 格式（供本機開啟）
+
+【快取檔案】
+
+18. cache_apple.json
+19. cache_cpu_amd.json
+20. cache_cpu_intel.json
+21. cache_cpu_nvidia.json
+22. cache_gpu_amd.json
+23. cache_gpu_intel.json
+24. cache_passmark.json
+25. .cache/ai_benchmarks.json
+
+【文件檔案】
+
+26. .log/SYSTEM_PROMPT_FOR_NEXT_AI.txt
+    - 系統提示字（主文件）
+
+27. .log/PROJECT_HANDOVER_v3.8.3_COMPLETE.md
+    - 完整交接文件
+
+28. .log/HANDOVER_COMPLETE.txt
+    - 交接完成確認
+
+29. .log/CHANGELOG_ai_sources_fix.md
+    - ai_sources 修正記錄
+
+【AI 基準測試來源】
+
+1. lifeidle/Qwen4-35B-A3B-Benchmarks
+2. BAEM1N/llm-bench
+3. Incept5/gemma4-benchmark
+4. kr4ckhe4d/local-llm-benchmarks
+5. Local LLM Coding Harder Test
+6. heilcheng/openevals
+7. LocalMaxxing
+8. mbijon Consolidated LLM Benchmarks
+
+【SCHEMA_38 欄位清單】
+
+基本資訊（5 個）：
+- type, brand, series, name, source
+
+架構資訊（3 個）：
+- architecture, isa, codename
+
+核心規格（4 個）：
+- cores, threads, boost_clock, base_clock
+
+快取層級（3 個）：
+- l1_cache, l2_cache, l3_cache
+
+功耗規格（4 個）：
+- tdp, process, socket, tjmax
+
+介面規格（5 個）：
+- pcie, vram, max_ram, bus_width, memory_type
+
+記憶體規格（2 個）：
+- max_memory_speed, bandwidth
+
+內顯資訊（4 個）：
+- has_igpu, igpu_model, igpu_cores, igpu_clock
+
+平台分類（2 個）：
+- module, platform
+
+跑分資料（2 個）：
+- cpu_score, gpu_score
+
+AI 基準（5 個）：
+- ai_q4_8b, ai_q4_14b, ai_q4_32b, ai_q4_70b, ai_sources
+
+總計：39 個欄位
+
+=== 檔案索引完成 ===
