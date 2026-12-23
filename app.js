@@ -332,3 +332,4 @@ if (location.protocol === "file:") {
   fetch("data.json?t=" + Date.now()).then(r => r.json()).then(bootData).catch(bootFail);
 }
 // ==================== [8/8] 全部初始化結束 ====================
+
