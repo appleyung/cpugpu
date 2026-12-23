@@ -1,6 +1,6 @@
 # ======== [1/4] 38 欄資料匯總、OpenBenchmarking llama.cpp 實測與 PassMark 映射 ========
 import csv, json, os, re
-from spec_utils import SCHEMA_38, new_item, norm_key, fetch_text, build_url, pick, parse_int, parse_cap_gb, merge_item
+from spec_utils import SCHEMA_39, new_item, norm_key, fetch_text, build_url, pick, parse_int, parse_cap_gb, merge_item
 
 def safe_float(val):
     if val is None: return 0.0
@@ -234,11 +234,11 @@ def run_build():
         inherit_oem_specs(item, cmap)
         if item["type"] == "CPU" and not item.get("gpu_score"): item["gpu_score"] = lookup_igpu_score(item, bl_norm)
         apply_ai_with_fallback(item)
-        final_items.append({col: item.get(col) for col in SCHEMA_38})
+        final_items.append({col: item.get(col) for col in SCHEMA_39})
     final_items.sort(key=lambda x: (-(safe_float(x.get("cpu_score")) or safe_float(x.get("gpu_score"))), x.get("name") or ""))
     with open("data.json", "w", encoding="utf-8") as f: json.dump(final_items, f, ensure_ascii=False, indent=2)
     with open("data.js", "w", encoding="utf-8") as f: f.write("window.__SILICONBENCH_DATA__ = "); json.dump(final_items, f, ensure_ascii=False); f.write(";")
-    with open("data.csv", "w", encoding="utf-8-sig", newline="") as f: w = csv.DictWriter(f, fieldnames=SCHEMA_38); w.writeheader(); w.writerows(final_items)
+    with open("data.csv", "w", encoding="utf-8-sig", newline="") as f: w = csv.DictWriter(f, fieldnames=SCHEMA_39); w.writeheader(); w.writerows(final_items)
     print(f"=== 建庫完成（實測無括號 + 預計速度加括號）！共匯出 {len(final_items)} 筆 ===")
 
 if __name__ == "__main__": run_build()

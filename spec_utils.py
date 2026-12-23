@@ -1,7 +1,7 @@
 # ======== [1/2] 38 欄全獨立原子架構定義與型號鍵值標準化 ========
 import re, urllib.request
 
-SCHEMA_38 = [
+SCHEMA_39 = [
     "type", "brand", "series", "name", "source",
     "architecture", "isa", "codename", "cores", "threads",
     "boost_clock", "base_clock", "l1_cache", "l2_cache", "l3_cache",
@@ -17,7 +17,7 @@ def safe_float(val):
     return float(m.group(1)) if m else 0.0
 
 def new_item(**kwargs):
-    item = {k: (False if k == "has_igpu" else None) for k in SCHEMA_38}
+    item = {k: (False if k == "has_igpu" else None) for k in SCHEMA_39}
     for k, v in kwargs.items():
         if k in item and v not in ("", None): item[k] = v
     if item.get("igpu_model"): item["has_igpu"] = True
@@ -88,7 +88,7 @@ def merge_item(store, key, item, source=""):
     if not key: return
     if key not in store: store[key] = new_item()
     cur = store[key]
-    for k in SCHEMA_38:
+    for k in SCHEMA_39:
         if cur[k] in (None, False) and item.get(k) not in (None, False): cur[k] = item[k]
     if cur["igpu_model"] or item.get("has_igpu") is True: cur["has_igpu"] = True
     if source:
