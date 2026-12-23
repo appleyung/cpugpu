@@ -3,54 +3,72 @@
     "name": "RX 9070 XT",
     "ai_sources": {
       "github_issues": {
-        "ai_q4_8b": "159.0"
+        "ai_q4_8b": "75.0 t/s"
       }
     },
-    "ai_q4_8b": "159.0"
+    "ai_q4_8b": "75.0 t/s"
   },
   {
-    "name": "RX 9070",
+    "name": "NVIDIA GeForce RTX 3090",
     "ai_sources": {
       "github_issues": {
-        "ai_q4_8b": "100.0"
+        "ai_q4_8b": "2.0 t/s"
       }
     },
-    "ai_q4_8b": "100.0"
+    "ai_q4_8b": "2.0 t/s"
+  },
+  {
+    "name": "RTX 3090",
+    "ai_sources": {
+      "github_issues": {
+        "ai_q4_8b": "4.0 t/s"
+      }
+    },
+    "ai_q4_8b": "4.0 t/s"
   },
   {
     "name": "RTX 4060",
     "ai_sources": {
       "github_issues": {
-        "ai_q4_8b": "57.0"
+        "ai_q4_8b": "57.0 t/s"
       }
     },
-    "ai_q4_8b": "57.0"
+    "ai_q4_8b": "57.0 t/s"
   },
   {
-    "name": "V100",
+    "name": "RTX 3070 Ti",
     "ai_sources": {
       "github_issues": {
-        "ai_q4_14b": "8.0"
+        "ai_q4_70b": "10.0 t/s"
       }
     },
-    "ai_q4_14b": "8.0"
+    "ai_q4_70b": "10.0 t/s"
   },
   {
-    "name": "RTX 4070",
+    "name": "RTX 3060",
     "ai_sources": {
       "github_issues": {
-        "ai_q4_32b": "30.0"
+        "ai_q4_70b": "16.0 t/s"
       }
     },
-    "ai_q4_32b": "30.0"
+    "ai_q4_70b": "16.0 t/s"
   },
   {
-    "name": "Ryzen 7 5700G",
+    "name": "P40",
     "ai_sources": {
       "github_issues": {
-        "ai_q4_70b": "110.3"
+        "ai_q4_70b": "100.0 t/s"
       }
     },
-    "ai_q4_70b": "110.3"
+    "ai_q4_70b": "100.0 t/s"
+  },
+  {
+    "name": "RX 6800 XT",
+    "ai_sources": {
+      "github_issues": {
+        "ai_q4_70b": "49.0 t/s"
+      }
+    },
+    "ai_q4_70b": "49.0 t/s"
   }
 ]
