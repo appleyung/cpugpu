@@ -9,15 +9,6 @@
     "ai_q4_8b": "75.0 t/s"
   },
   {
-    "name": "NVIDIA GeForce RTX 3090",
-    "ai_sources": {
-      "github_issues": {
-        "ai_q4_8b": "2.0 t/s"
-      }
-    },
-    "ai_q4_8b": "2.0 t/s"
-  },
-  {
     "name": "RTX 3090",
     "ai_sources": {
       "github_issues": {
