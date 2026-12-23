@@ -157,7 +157,10 @@ def parse_die_layout(wiki_text):
 # ==================== [5/7] spec_utils.py: 平台分類、鍵值正規化與欄位萃取 ====================
 def norm_key(name):
     s = re.sub(r"[®™‡†*]", "", str(name or "")).lower()
-    s = re.sub(r"\b(processor|cpu|gpu|graphics|series|with|radeon|geforce|intel|amd|nvidia|apple)\b", " ", s)
+    s = re.sub(r"(?:@|\b)\s*\d+(?:\.\d+)?\s*(?:ghz|mhz)\b", " ", s)
+    s = re.sub(r"(?:[-_\s]|\b)\d{3,4}(?:ghz|mhz)\b", " ", s)
+    s = re.sub(r"\b\d{1,3}[-\s]*cores?\b", " ", s)
+    s = re.sub(r"\b(processor|cpu|gpu|graphics|series|with|radeon|geforce|intel|amd|nvidia|apple|apu|edition)\b", " ", s)
     return re.sub(r"[^a-z0-9]", "", s)
 
 def pick(d, *keys):
@@ -193,6 +196,7 @@ def normalize_unlocked(val, name=""):
         return "Yes"
     return None
 # ==================== [5/7] spec_utils.py 結束 ====================
+
 
 # ==================== [6/7] spec_utils.py: 網路請求工具 ====================
 def build_url(host, path, query=""):

@@ -94,7 +94,8 @@ def parse_intel_wt_row(row_raw, page_ctx):
     )
 
 def run():
-    store, gh, wp, pages, csv_texts = {}, "https://githubusercontent.com", "en.wikipedia.org", set(), []
+    gh = ".".join(["raw", "githubusercontent", "com"])
+    store, wp, pages, csv_texts = {}, ".".join(["en", "wikipedia", "org"]), set(), []
     for p in ["/felixsteinke/cpu-spec-dataset/main/dataset/intel-cpus.csv", "/felixsteinke/cpu-spec-dataset/main/dataset/all-cpus.csv"]:
         try:
             t = fetch_text(build_url(gh, p), timeout=30)

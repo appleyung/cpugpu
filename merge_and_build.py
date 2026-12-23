@@ -137,7 +137,7 @@ def detect_brand(name):
     return "Apple" if any(k in s for k in ("apple", "m1", "m2", "m3", "m4", "m5")) else "Other"
 
 def clean_display_name(raw):
-    s = re.sub(r"\s+@\s+.*$", "", re.sub(r"[®™]", "", str(raw or ""))).strip()
+    s = re.sub(r"(?:@|\b)\s*\d+(?:\.\d+)?\s*(?:ghz|mhz)\b.*$", "", re.sub(r"[®™]", "", str(raw or "")), flags=re.I).strip()
     s = re.sub(r"\s+(?:Processor|CPU|APU)\b", "", s, flags=re.I)
     br = detect_brand(s)
     if br in ("AMD", "NVIDIA", "Intel", "Apple") and not s.lower().startswith(br.lower()):
@@ -156,14 +156,14 @@ def run_build():
     store, ob_cpu, bl_gpu, bl_norm = load_all_caches()
     for pm_name, sc_obj in ob_cpu.items():
         k = norm_key(pm_name)
-        if not k:
+        if not k or k not in store:
             continue
         mc = sc_obj.get("multi", 0) if isinstance(sc_obj, dict) else int(sc_obj)
         sc = sc_obj.get("single", 0) if isinstance(sc_obj, dict) else 0
         merge_item(store, k, new_item(type="CPU", brand=detect_brand(pm_name), name=clean_display_name(pm_name), cpu_score=mc or None, cpu_single_score=sc or None), source="OpenBenchmarking")
     for gpu_name, sc in bl_gpu.items():
         k = norm_key(gpu_name)
-        if not k:
+        if not k or k not in store:
             continue
         merge_item(store, k, new_item(type="GPU", brand=detect_brand(gpu_name), name=clean_display_name(gpu_name), gpu_score=int(sc)), source="Blender")
     cmap = {k: v for k, v in store.items() if v.get("cores") or v.get("boost_clock") or v.get("igpu_cores")}
@@ -192,5 +192,3 @@ def run_build():
 if __name__ == "__main__":
     run_build()
 # ==================== [4/4] merge_and_build.py 結束 ====================
-
-
