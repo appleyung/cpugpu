@@ -22,10 +22,11 @@ const scorePct = (n, kind = "cpu") => {
 const scoreTier = (n, kind = "cpu") => {
   const pct = scorePct(n, kind);
   if (n <= 0) return "color:#475569";
-  if (pct >= 75) return "color:#F59E0B;text-shadow:0 0 10px rgba(245,158,11,.3)";
-  if (pct >= 40) return "color:#A78BFA";
-  if (pct >= 25) return "color:#38BDF8";
-  return "color:#FB7185";
+  // 漸變色彩：紅(0%) → 橙(25%) → 紫(50%) → 藍(75%) → 綠(100%)
+  const hue = pct * 1.2; // 0-120 (紅到綠)
+  const sat = 85 + pct * 0.1; // 85-95%
+  const light = 55 + pct * 0.1; // 55-65%
+  return `color:hsl(${hue},${sat}%,${light}%);text-shadow:0 0 ${pct > 75 ? 12 : 8}px hsla(${hue},${sat}%,${light}%,.4)`;
 };
 const aiTier = n => n <= 0 ? "#475569" : (n > 60 ? "#34D399" : (n >= 10 ? "#60A5FA" : "#FB7185"));
 const SB_CSS_A = [
@@ -315,7 +316,14 @@ function cardHTML(d, idx) {
     pwrStr, thermOc, d.npu_ai, d.bandwidth
   ];
   const cN = numVal(d.cpu_score), sN = numVal(d.cpu_single_score), gN = numVal(d.gpu_score), barM = scorePct(cN, "cpu"), barS = scorePct(sN, "single"), barG = scorePct(gN, "gpu");
-  const mkBar = (w) => { const col = w >= 75 ? "#F59E0B" : (w >= 40 ? "#A78BFA" : (w >= 25 ? "#38BDF8" : "#FB7185")); return `<div style="width:100%;height:2.5px;background:#1e293b;border-radius:2px;margin:3px 0 4px;overflow:hidden"><div style="height:100%;width:${w}%;background:${col}"></div></div>`; };
+  const mkBar = (w) => {
+    // 漸變色彩：紅(0%) → 橙(25%) → 紫(50%) → 藍(75%) → 綠(100%)
+    const hue = w * 1.2; // 0-120 (紅到綠)
+    const sat = 85 + w * 0.1;
+    const light = 55 + w * 0.1;
+    const col = `hsl(${hue},${sat}%,${light}%)`;
+    return `<div style="width:100%;height:2.5px;background:#1e293b;border-radius:2px;margin:3px 0 4px;overflow:hidden"><div style="height:100%;width:${w}%;background:${col};box-shadow:0 0 ${w > 75 ? 8 : 4}px hsla(${hue},${sat}%,${light}%,.5)"></div></div>`;
+  };
   const scoreCol = isGpu
     ? `<div class="score-col"><div class="metric-lbl" style="text-align:left">GPU 分數</div><div class="metric-val tnum score-line" style="color:#475569"><span>CPU:</span><span>-</span></div><div class="metric-val tnum score-line" style="margin-top:4px;${scoreTier(gN, "gpu")}"><span>GPU:</span><span>${fmtScore(d.gpu_score)}</span></div>${gN > 0 ? mkBar(barG) : ""}</div>`
     : `<div class="score-col"><div class="metric-lbl" style="text-align:left">CPU 分數</div><div class="metric-val tnum score-line" style="${scoreTier(cN, "cpu")}"><span>多核:</span><span>${fmtScore(d.cpu_score)}</span></div>${cN > 0 ? mkBar(barM) : ""}<div class="metric-val tnum score-line" style="${scoreTier(sN, "single")}"><span>單核:</span><span>${fmtScore(d.cpu_single_score)}</span></div>${sN > 0 ? mkBar(barS) : ""}</div>`;
