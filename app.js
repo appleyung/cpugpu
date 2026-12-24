@@ -508,13 +508,27 @@ function renderSearchChips() {
   });
   wrap.scrollTop = wrap.scrollHeight;
 }
+// ==================== [8/8] 搜尋泡泡生成引擎、無限滾動與雙模式資料載入 ====================
+
+// 搜尋框事件綁定 - 修正版本
 const searchEl = document.getElementById("searchInput");
 if (searchEl) {
   const clrBtn = document.createElement("button"); clrBtn.type = "button"; clrBtn.id = "clearFilterBtn"; clrBtn.className = "cmp-btn";
   clrBtn.style.cssText = "display:none;white-space:nowrap;border-color:rgba(244,63,94,.45);background:rgba(244,63,94,.14);color:#FDA4AF;padding:6px 10px;border-radius:10px;font-weight:600";
   clrBtn.onclick = resetAllFilters; (searchEl.closest(".sb-search-wrap") || searchEl).insertAdjacentElement("afterend", clrBtn);
-  const origApply = applyFilter;
-  applyFilter = () => { origApply(); const cnt = state.chips.length + (state.q.trim() ? 1 : 0) + [state.type, state.brand, state.plat, state.src, state.ram, state.socket, state.igpu, state.isa, state.aiSource, state.empty].reduce((a, s) => a + s.size, 0); clrBtn.style.display = cnt > 0 ? "inline-flex" : "none"; clrBtn.textContent = window.innerWidth <= 768 ? `✕ 清除 (${cnt})` : `✕ 清除篩選 (${cnt})`; };
+  
+  // 保存原始 applyFilter 引用
+  const originalApplyFilter = window.applyFilter || applyFilter;
+  
+  // 重新定義全域 applyFilter
+  window.applyFilter = function() {
+    originalApplyFilter();
+    const cnt = state.chips.length + (state.q.trim() ? 1 : 0) + [state.type, state.brand, state.plat, state.src, state.ram, state.socket, state.igpu, state.isa, state.aiSource, state.empty].reduce((a, s) => a + s.size, 0);
+    clrBtn.style.display = cnt > 0 ? "inline-flex" : "none";
+    clrBtn.textContent = window.innerWidth <= 768 ? `✕ 清除 (${cnt})` : `✕ 清除篩選 (${cnt})`;
+  };
+  
+  // 綁定輸入事件
   searchEl.oninput = e => {
     const val = e.target.value;
     if (/[,，、]/.test(val)) {
@@ -522,17 +536,30 @@ if (searchEl) {
       parts.map(s => s.trim()).filter(Boolean).forEach(t => { if (!state.chips.includes(t)) state.chips.push(t); });
       searchEl.value = state.q = tail; renderSearchChips();
     } else state.q = val;
-    applyFilter();
+    window.applyFilter();
   };
+  
+  // 綁定鍵盤事件
   searchEl.onkeydown = e => {
-    if (e.key === "Enter" && searchEl.value.trim()) { e.preventDefault(); const t = searchEl.value.trim(); if (!state.chips.includes(t)) state.chips.push(t); searchEl.value = state.q = ""; renderSearchChips(); applyFilter(); }
-    else if (e.key === "Backspace" && !searchEl.value && state.chips.length) { state.chips.pop(); renderSearchChips(); applyFilter(); }
+    if (e.key === "Enter" && searchEl.value.trim()) { 
+      e.preventDefault(); 
+      const t = searchEl.value.trim(); 
+      if (!state.chips.includes(t)) state.chips.push(t); 
+      searchEl.value = state.q = ""; 
+      renderSearchChips(); 
+      window.applyFilter(); 
+    }
+    else if (e.key === "Backspace" && !searchEl.value && state.chips.length) { 
+      state.chips.pop(); 
+      renderSearchChips(); 
+      window.applyFilter(); 
+    }
   };
 }
 const moreEl = document.getElementById("moreBtn");
 if (moreEl) { moreEl.onclick = () => { SHOWN += 36; renderCards(); }; new IntersectionObserver(e => { if (e[0].isIntersecting && SHOWN < FILTERED.length) { SHOWN += 36; renderCards(); } }, { rootMargin: "300px" }).observe(moreEl); }
 function bootData(data) { ALL_DATA = data; updateScoreScale(data); applyFilter(); }
 function bootFail(err) { const p = document.getElementById("statusPill"); if (p) p.textContent = "資料載入失敗: " + err.message; }
-if (location.protocol === "file:") { const s = document.createElement("script"); s.src = "data.js?t=" + Date.now(); s.onload = () => window.SILICONBENCH_DATA ? bootData(window.SILICONBENCH_DATA) : bootFail(new Error("data.js 未定義資料")); s.onerror = () => bootFail(new Error("找不到 data.js")); document.head.appendChild(s); }
+if (location.protocol === "file:") { const s = document.createElement("script"); s.src = "data.js?t=" + Date.now(); s.onload = () => { const data = window.__SILICONBENCH_DATA__ || window.SILICONBENCH_DATA; data ? bootData(data) : bootFail(new Error("data.js 未定義資料")); }; s.onerror = () => bootFail(new Error("找不到 data.js")); document.head.appendChild(s); }
 else fetch("data.json?t=" + Date.now()).then(r => r.json()).then(bootData).catch(bootFail);
 // ==================== [8/8] 全部初始化結束 ====================
