@@ -232,8 +232,16 @@ function matchItem(d, skipKey = "") {
   const mTokens = memTokens(d);
   if (skipKey !== "ramDial" && state.ram.size && ![...state.ram].some(r => mTokens.some(t => t === r || (r === "LPDDR5" && t === "LPDDR5X") || (r === "GDDR6" && t === "GDDR6X") || (r === "HBM" && t.startsWith("HBM"))))) return false;
   if (rawGroups.length) {
-    const blob = [d.name, d.series, d.architecture, d.isa, d.codename, d.die_layout, d.die_layout2, d.core_layout, d.socket, d.igpu_model, d.igpu_cores, d.memory_type, d.max_memory_speed, d.memory_type2, d.max_memory_speed2, d.bandwidth, fmtCapStr(d.vram), fmtCapStr(d.max_ram), d.bus_width, d.pcie, d.pcie2, d.tdp, d.max_turbo_power, d.tjmax, d.process, d.l3_cache, d.npu_ai, d.launch_date, d.platform, d.brand, ...mTokens].join(" ").replace(/[®™]/g, "").toLowerCase();
-    if (!rawGroups.some(g => g.replace(/\b(\d)\.(\d{1,2})\b/g, "$1\0$2").split(".").map(s => s.replace(/\0/g, ".").replace(/[®™]/g, "").trim()).filter(Boolean).every(t => blob.includes(t)))) return false;
+    const nameStr = String(d.name || "").toLowerCase();
+    const fullBlob = [d.name, d.series, d.architecture, d.isa, d.codename, d.die_layout, d.die_layout2, d.core_layout, d.socket, d.igpu_model, d.igpu_cores, d.memory_type, d.max_memory_speed, d.memory_type2, d.max_memory_speed2, d.bandwidth, fmtCapStr(d.vram), fmtCapStr(d.max_ram), d.bus_width, d.pcie, d.pcie2, d.tdp, d.max_turbo_power, d.tjmax, d.process, d.l3_cache, d.npu_ai, d.launch_date, d.platform, d.brand, ...mTokens].join(" ").replace(/[®™]/g, "").toLowerCase();
+    const matches = rawGroups.some(g => {
+      const terms = g.replace(/\b(\d)\.(\d{1,2})\b/g, "$1\0$2").split(".").map(s => s.replace(/\0/g, ".").replace(/[®™]/g, "").trim()).filter(Boolean);
+      // 優先檢查型號名稱（最精確）
+      if (terms.every(t => nameStr.includes(t))) return true;
+      // 其次檢查完整欄位組合
+      return terms.every(t => fullBlob.includes(t));
+    });
+    if (!matches) return false;
   }
   return true;
 }
