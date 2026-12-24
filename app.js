@@ -1,33 +1,21 @@
 // ==================== [1A/8] 全域狀態、工具函數與卡片/中欄三區塊樣式 ====================
-let ALL_DATA = [], FILTERED = [], SHOWN = 36, SELECTED = [], ACTIVE_DIAL = null, SCORE_SCALE = { cpuMultiMax: 7058, cpuSingleMax: 4500, gpuMax: 21000 };
+let ALL_DATA = [], FILTERED = [], SHOWN = 36, SELECTED = [], ACTIVE_DIAL = null, SCORE_SCALE = { cpuHi: 72000, cpuMax: 182000, gpuHi: 14000, gpuMax: 21000 };
 const state = { q: "", chips: [], sort: "cpu", dir: -1, type: new Set(), brand: new Set(), plat: new Set(), src: new Set(), ram: new Set(), socket: new Set(), igpu: new Set(), isa: new Set(), aiSource: new Set(), empty: new Set(), cascade: true };
-const fmtScore = v => { if (!v) return "-"; const s = String(v).trim(), n = Number(s.replace(/[()\[\]]/g, "")); if (!(n > 0)) return "-"; const num = n.toLocaleString(); return s.startsWith("(") ? `(${num})` : (s.startsWith("[") ? `[${num}]` : num); };
+const fmtScore = v => { if (!v) return "-"; const s = String(v).trim(), n = Number(s.replace(/[()]/g, "")); return n > 0 ? (s.startsWith("(") ? `(${n.toLocaleString()})` : n.toLocaleString()) : "-"; };
 const numVal = s => { const m = String(s || "").match(/\d+(?:\.\d+)?/); return m ? parseFloat(m[0]) : 0; };
 const cacheMB = s => { const v = numVal(s); return /kb/i.test(s || "") ? v / 1024 : (/tb/i.test(s || "") ? v * 1048576 : (/gb/i.test(s || "") ? v * 1024 : v)); };
 const fmtCapStr = v => { if (!v) return null; const s = String(v).trim(); return /[a-z]/i.test(s) ? s : (Number(s) >= 1024 ? `${(Number(s) / 1024).toFixed(1).replace(/\.0$/, "")}TB` : `${s}GB`); };
 const estBW = d => { const t = numVal(d.ai_q4_8b); return t > 0 ? t * 5.5 / (d.type === "GPU" ? 0.8 : 0.65) : 0; };
 const brandStyle = b => ({ AMD: "background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.4);color:#F87171", NVIDIA: "background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.4);color:#4ADE80", Intel: "background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.4);color:#60A5FA", Apple: "background:rgba(226,232,240,.15);border:1px solid rgba(226,232,240,.4);color:#F1F5F9" }[b] || "background:rgba(148,163,184,.15);border:1px solid rgba(148,163,184,.35);color:#CBD5E1");
 const updateScoreScale = list => {
-  const cpus = list.map(d => numVal(d.cpu_score)).filter(v => v > 0);
-  const singles = list.map(d => numVal(d.cpu_single_score)).filter(v => v > 0);
-  const gpus = list.map(d => numVal(d.gpu_score)).filter(v => v > 0);
-  if (cpus.length) SCORE_SCALE.cpuMultiMax = Math.max(...cpus);
-  if (singles.length) SCORE_SCALE.cpuSingleMax = Math.max(...singles);
-  if (gpus.length) SCORE_SCALE.gpuMax = Math.max(...gpus);
+  const cpus = list.map(d => numVal(d.cpu_score)).filter(v => v > 0).sort((a, b) => a - b);
+  const gpus = list.map(d => numVal(d.gpu_score)).filter(v => v > 0).sort((a, b) => a - b);
+  if (cpus.length) { const cMax = cpus[cpus.length - 1]; SCORE_SCALE.cpuHi = Math.min(72000, Math.round(cMax * 0.45)); SCORE_SCALE.cpuMax = Math.max(SCORE_SCALE.cpuHi + 10000, cMax); }
+  if (gpus.length) { const gMax = gpus[gpus.length - 1]; SCORE_SCALE.gpuHi = Math.max(8000, Math.round(gMax * 0.68)); SCORE_SCALE.gpuMax = Math.max(SCORE_SCALE.gpuHi + 2000, gMax); }
 };
-const scorePct = (n, kind = "cpu") => {
-  const maxVal = kind === "gpu" ? SCORE_SCALE.gpuMax : (kind === "single" ? SCORE_SCALE.cpuSingleMax : SCORE_SCALE.cpuMultiMax);
-  return n <= 0 || maxVal <= 0 ? 0 : Math.min(100, Math.round(n / maxVal * 100));
-};
-const scoreTier = (n, kind = "cpu") => {
-  const pct = scorePct(n, kind);
-  if (n <= 0) return "color:#475569";
-  // 漸變色彩：紅(0%) → 橙(25%) → 紫(50%) → 藍(75%) → 綠(100%)
-  const hue = pct * 1.2; // 0-120 (紅到綠)
-  const sat = 85 + pct * 0.1; // 85-95%
-  const light = 55 + pct * 0.1; // 55-65%
-  return `color:hsl(${hue},${sat}%,${light}%);text-shadow:0 0 ${pct > 75 ? 12 : 8}px hsla(${hue},${sat}%,${light}%,.4)`;
-};
+const isTopTier = (n, kind = "cpu") => n > (kind === "gpu" ? SCORE_SCALE.gpuHi : SCORE_SCALE.cpuHi);
+const scoreTier = (n, kind = "cpu") => { const hi = kind === "gpu" ? SCORE_SCALE.gpuHi : SCORE_SCALE.cpuHi, mid = kind === "gpu" ? Math.round(hi * 0.45) : 40000; return n <= 0 ? "color:#475569" : (n > hi ? "color:#F59E0B;text-shadow:0 0 10px rgba(245,158,11,.3)" : (n >= mid ? "color:#38BDF8" : "color:#E2E8F0")); };
+const scorePct = (n, kind = "cpu") => { const hi = kind === "gpu" ? SCORE_SCALE.gpuHi : SCORE_SCALE.cpuHi, mx = kind === "gpu" ? SCORE_SCALE.gpuMax : SCORE_SCALE.cpuMax; return n <= 0 ? 0 : (n <= hi ? Math.round(n / hi * 75) : Math.min(100, 75 + Math.round((n - hi) / Math.max(1, mx - hi) * 25))); };
 const aiTier = n => n <= 0 ? "#475569" : (n > 60 ? "#34D399" : (n >= 10 ? "#60A5FA" : "#FB7185"));
 const SB_CSS_A = [
   ".tnum{font-variant-numeric:tabular-nums}.clk-tag{cursor:pointer;transition:.15s}.clk-tag:hover{border-color:#38BDF8!important;color:#38BDF8!important}.clk-tag.on{border-color:#3B82F6!important;background:rgba(59,130,246,.22)!important;color:#93C5FD!important}",
@@ -53,15 +41,6 @@ const SB_CSS_B = [
   "@media(max-width:768px){html,body{max-width:100vw;overflow-x:hidden}.sb-sticky-bar{position:sticky;top:0;z-index:40;width:100%;max-width:100%;box-sizing:border-box;transition:transform .25s ease;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}.toolbar-hidden{transform:translateY(-105%)}.sb-top-row{flex-wrap:wrap!important}.sb-search-wrap{flex:1 1 100%!important;width:100%!important;max-height:92px!important}.sb-search-wrap #searchInput{font-size:16px!important}.sb-top-row .dial-group{flex:1 1 88px!important;width:auto!important;min-width:76px!important;max-width:none!important;min-height:32px!important;padding:2px 4px!important}.sb-top-row .dial-wheel{mask-image:none!important;-webkit-mask-image:none!important}.sb-top-row .dial-label,.sb-top-row .dial-group>span:first-child{display:none!important}.sb-top-row #sortDirBtn,.sb-top-row #clearFilterBtn,.sb-top-row #cascadeToggleBtn{min-height:32px!important;padding:4px 8px!important;font-size:.74rem!important}#mobileFilterToggle{display:inline-flex!important;align-items:center;gap:3px;min-height:32px!important;padding:4px 9px;border-radius:10px;font-size:.74rem;font-weight:600;background:rgba(30,41,59,.9);border:1px solid rgba(148,163,184,.3);color:#E2E8F0}#mobileFilterToggle.has-active{border-color:#3B82F6;background:rgba(59,130,246,.22);color:#93C5FD}.sb-drawer-closed{display:none!important}.sb-drawer-open{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;padding-top:6px;width:100%!important;max-width:100%!important;box-sizing:border-box!important}.sb-drawer-open .dial-group{flex-direction:column!important;align-items:center!important;justify-content:center!important;min-height:54px!important;padding:5px 4px!important;gap:2px!important;min-width:0!important;max-width:100%!important;overflow:hidden!important;box-sizing:border-box!important}.sb-drawer-open .dial-wheel{width:100%!important;height:28px!important;min-height:28px!important;flex:none!important}.sb-drawer-open .dial-center-frame{width:88%!important}.sb-drawer-open .dial-label,.sb-drawer-open .dial-group>span:first-child{font-size:.68rem!important;line-height:1.1!important;margin:0!important;text-align:center!important}#compareDock.expanded{left:6px!important;right:6px!important;top:auto!important;bottom:max(6px,env(safe-area-inset-bottom))!important;width:calc(100vw - 12px)!important;max-width:calc(100vw - 12px)!important;height:min(76dvh,560px)!important;max-height:82dvh!important;padding:10px!important;border-radius:14px!important}#compareDock.mini{left:auto!important;right:10px!important;top:auto!important;bottom:max(12px,env(safe-area-inset-bottom))!important;width:auto!important;height:auto!important}#compareDock .rz{display:none!important}#compareDock .dock-header{cursor:default!important;padding:2px 0 4px!important}#compareDock .dock-header button,#compareDock .th-del{min-height:30px;padding:4px 9px!important}#compareDock .dial-center-frame{width:118px!important;max-width:44%!important}#compareDock #cmpTable th:first-child,#compareDock #cmpTable td:first-child{min-width:96px;max-width:108px;font-size:.72rem}#compareDock #cmpTable th:not(:first-child),#compareDock #cmpTable td:not(:first-child){min-width:138px;font-size:.75rem}}"
 ];
 document.head.insertAdjacentHTML("beforeend", `<style>${SB_CSS_B.join("")}</style>`);
-
-// ==================== [1C/8] 卡片縮字、狀態膠囊靠右與內顯完整顯示樣式 ====================
-const SB_CSS_C = [
-  ".hw-card .badge{font-size:.58rem!important;padding:2px 4px!important}.hw-card .hw-title{font-size:.82rem!important}.hw-card .metric-lbl{font-size:.58rem!important}.hw-card .metric-val{font-size:.7rem!important}.hw-card .meta-tag{font-size:.6rem!important}.hw-card .ai-chip-name{font-size:.54rem!important}.hw-card .ai-chip .tnum{font-size:11px!important}.hw-card .cmp-btn{font-size:.62rem!important;padding:3px 6px!important}",
-  ".topbar{flex-wrap:nowrap!important;gap:8px!important}.logo{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:1rem!important}.status-pill{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62%;font-size:.68rem!important;padding:4px 10px;flex:0 1 auto;margin-left:auto}",
-  ".ig-col .metric-val{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;word-break:break-word}"
-];
-document.head.insertAdjacentHTML("beforeend", `<style>${SB_CSS_C.join("")}</style>`);
-// ==================== [1C/8] 卡片縮字樣式結束 ====================
 window.addEventListener("DOMContentLoaded", () => {
   document.title = document.title.replace(/35/g, "58");
   document.querySelectorAll(".pro-badge, .badge, span").forEach(el => { if (el.textContent.trim() === "PRO 35") el.textContent = "PRO 58"; });
@@ -232,16 +211,8 @@ function matchItem(d, skipKey = "") {
   const mTokens = memTokens(d);
   if (skipKey !== "ramDial" && state.ram.size && ![...state.ram].some(r => mTokens.some(t => t === r || (r === "LPDDR5" && t === "LPDDR5X") || (r === "GDDR6" && t === "GDDR6X") || (r === "HBM" && t.startsWith("HBM"))))) return false;
   if (rawGroups.length) {
-    const nameStr = String(d.name || "").toLowerCase();
-    const fullBlob = [d.name, d.series, d.architecture, d.isa, d.codename, d.die_layout, d.die_layout2, d.core_layout, d.socket, d.igpu_model, d.igpu_cores, d.memory_type, d.max_memory_speed, d.memory_type2, d.max_memory_speed2, d.bandwidth, fmtCapStr(d.vram), fmtCapStr(d.max_ram), d.bus_width, d.pcie, d.pcie2, d.tdp, d.max_turbo_power, d.tjmax, d.process, d.l3_cache, d.npu_ai, d.launch_date, d.platform, d.brand, ...mTokens].join(" ").replace(/[®™]/g, "").toLowerCase();
-    const matches = rawGroups.some(g => {
-      const terms = g.replace(/\b(\d)\.(\d{1,2})\b/g, "$1\0$2").split(".").map(s => s.replace(/\0/g, ".").replace(/[®™]/g, "").trim()).filter(Boolean);
-      // 優先檢查型號名稱（最精確）
-      if (terms.every(t => nameStr.includes(t))) return true;
-      // 其次檢查完整欄位組合
-      return terms.every(t => fullBlob.includes(t));
-    });
-    if (!matches) return false;
+    const blob = [d.name, d.series, d.architecture, d.isa, d.codename, d.die_layout, d.die_layout2, d.core_layout, d.socket, d.igpu_model, d.igpu_cores, d.memory_type, d.max_memory_speed, d.memory_type2, d.max_memory_speed2, d.bandwidth, fmtCapStr(d.vram), fmtCapStr(d.max_ram), d.bus_width, d.pcie, d.pcie2, d.tdp, d.max_turbo_power, d.tjmax, d.process, d.l3_cache, d.npu_ai, d.launch_date, d.platform, d.brand, ...mTokens].join(" ").replace(/[®™]/g, "").toLowerCase();
+    if (!rawGroups.some(g => g.replace(/\b(\d)\.(\d{1,2})\b/g, "$1\0$2").split(".").map(s => s.replace(/\0/g, ".").replace(/[®™]/g, "").trim()).filter(Boolean).every(t => blob.includes(t)))) return false;
   }
   return true;
 }
@@ -323,18 +294,11 @@ function cardHTML(d, idx) {
     capTag, memTypeTag, memSpdTag, chBusTag,
     pwrStr, thermOc, d.npu_ai, d.bandwidth
   ];
-  const cN = numVal(d.cpu_score), sN = numVal(d.cpu_single_score), gN = numVal(d.gpu_score), barM = scorePct(cN, "cpu"), barS = scorePct(sN, "single"), barG = scorePct(gN, "gpu");
-  const mkBar = (w) => {
-    // 漸變色彩：紅(0%) → 橙(25%) → 紫(50%) → 藍(75%) → 綠(100%)
-    const hue = w * 1.2; // 0-120 (紅到綠)
-    const sat = 85 + w * 0.1;
-    const light = 55 + w * 0.1;
-    const col = `hsl(${hue},${sat}%,${light}%)`;
-    return `<div style="width:100%;height:2.5px;background:#1e293b;border-radius:2px;margin:3px 0 4px;overflow:hidden"><div style="height:100%;width:${w}%;background:${col};box-shadow:0 0 ${w > 75 ? 8 : 4}px hsla(${hue},${sat}%,${light}%,.5)"></div></div>`;
-  };
+  const cN = numVal(d.cpu_score), sN = numVal(d.cpu_single_score), gN = numVal(d.gpu_score), barM = scorePct(cN, "cpu"), barS = Math.min(100, Math.round(sN / 4500 * 100)), barG = scorePct(gN, "gpu");
+  const mkBar = (w, hi) => `<div style="width:100%;height:2.5px;background:#1e293b;border-radius:2px;margin:3px 0 4px;overflow:hidden"><div style="height:100%;width:${w}%;background:${hi ? "#F59E0B" : "#38BDF8"}"></div></div>`;
   const scoreCol = isGpu
-    ? `<div class="score-col"><div class="metric-lbl" style="text-align:left">GPU 分數</div><div class="metric-val tnum score-line" style="color:#475569"><span>CPU:</span><span>-</span></div><div class="metric-val tnum score-line" style="margin-top:4px;${scoreTier(gN, "gpu")}"><span>GPU:</span><span>${fmtScore(d.gpu_score)}</span></div>${gN > 0 ? mkBar(barG) : ""}</div>`
-    : `<div class="score-col"><div class="metric-lbl" style="text-align:left">CPU 分數</div><div class="metric-val tnum score-line" style="${scoreTier(cN, "cpu")}"><span>多核:</span><span>${fmtScore(d.cpu_score)}</span></div>${cN > 0 ? mkBar(barM) : ""}<div class="metric-val tnum score-line" style="${scoreTier(sN, "single")}"><span>單核:</span><span>${fmtScore(d.cpu_single_score)}</span></div>${sN > 0 ? mkBar(barS) : ""}</div>`;
+    ? `<div class="score-col"><div class="metric-lbl" style="text-align:left">GPU 分數</div><div class="metric-val tnum score-line" style="color:#475569"><span>CPU:</span><span>-</span></div><div class="metric-val tnum score-line" style="margin-top:4px;${scoreTier(gN, "gpu")}"><span>GPU:</span><span>${fmtScore(d.gpu_score)}</span></div>${gN > 0 ? mkBar(barG, isTopTier(gN, "gpu")) : ""}</div>`
+    : `<div class="score-col"><div class="metric-lbl" style="text-align:left">CPU 分數</div><div class="metric-val tnum score-line" style="${scoreTier(cN, "cpu")}"><span>多核:</span><span>${fmtScore(d.cpu_score)}</span></div>${cN > 0 ? mkBar(barM, isTopTier(cN, "cpu")) : ""}<div class="metric-val tnum score-line" style="${sN > 3200 ? "color:#38BDF8" : (sN > 0 ? "color:#CBD5E1" : "color:#475569")}"><span>單核:</span><span>${fmtScore(d.cpu_single_score)}</span></div>${sN > 0 ? mkBar(barS, sN > 3800) : ""}</div>`;
   const hasCpuIgpu = !isGpu && Boolean(d.has_igpu || d.igpu_model);
   const igRow = isGpu ? "" : `<div class="ig-box"><div class="ig-left"><div class="ig-head"><span class="metric-lbl">內顯:</span><div class="ig-col"><div class="metric-val tnum" style="font-weight:600;color:${hasCpuIgpu ? "#CBD5E1" : "#64748b"}">${hasCpuIgpu ? (d.igpu_model || "有") : "無"}</div>${hasCpuIgpu && d.igpu_cores ? `<div class="metric-val tnum">${d.igpu_cores}</div>` : ""}</div></div>${hasCpuIgpu ? igClkLines : ""}</div><div class="score-col"><div class="metric-val tnum score-line" style="font-size:12px;font-weight:600;${scoreTier(gN, "gpu")}"><span>GPU:</span><span>${fmtScore(d.gpu_score)}</span></div>${gN > 0 ? mkBar(barG, isTopTier(gN, "gpu")) : ""}</div></div>`;
   const aiCell = (lbl, raw, slotKey) => {
@@ -516,27 +480,13 @@ function renderSearchChips() {
   });
   wrap.scrollTop = wrap.scrollHeight;
 }
-// ==================== [8/8] 搜尋泡泡生成引擎、無限滾動與雙模式資料載入 ====================
-
-// 搜尋框事件綁定 - 修正版本
 const searchEl = document.getElementById("searchInput");
 if (searchEl) {
   const clrBtn = document.createElement("button"); clrBtn.type = "button"; clrBtn.id = "clearFilterBtn"; clrBtn.className = "cmp-btn";
   clrBtn.style.cssText = "display:none;white-space:nowrap;border-color:rgba(244,63,94,.45);background:rgba(244,63,94,.14);color:#FDA4AF;padding:6px 10px;border-radius:10px;font-weight:600";
   clrBtn.onclick = resetAllFilters; (searchEl.closest(".sb-search-wrap") || searchEl).insertAdjacentElement("afterend", clrBtn);
-  
-  // 保存原始 applyFilter 引用（使用函數宣告的 hoisting 特性）
-  const originalApplyFilter = applyFilter;
-  
-  // 重新定義全域 applyFilter
-  window.applyFilter = function() {
-    originalApplyFilter();
-    const cnt = state.chips.length + (state.q.trim() ? 1 : 0) + [state.type, state.brand, state.plat, state.src, state.ram, state.socket, state.igpu, state.isa, state.aiSource, state.empty].reduce((a, s) => a + s.size, 0);
-    clrBtn.style.display = cnt > 0 ? "inline-flex" : "none";
-    clrBtn.textContent = window.innerWidth <= 768 ? `✕ 清除 (${cnt})` : `✕ 清除篩選 (${cnt})`;
-  };
-  
-  // 綁定輸入事件
+  const origApply = applyFilter;
+  applyFilter = () => { origApply(); const cnt = state.chips.length + (state.q.trim() ? 1 : 0) + [state.type, state.brand, state.plat, state.src, state.ram, state.socket, state.igpu, state.isa, state.aiSource, state.empty].reduce((a, s) => a + s.size, 0); clrBtn.style.display = cnt > 0 ? "inline-flex" : "none"; clrBtn.textContent = window.innerWidth <= 768 ? `✕ 清除 (${cnt})` : `✕ 清除篩選 (${cnt})`; };
   searchEl.oninput = e => {
     const val = e.target.value;
     if (/[,，、]/.test(val)) {
@@ -544,30 +494,17 @@ if (searchEl) {
       parts.map(s => s.trim()).filter(Boolean).forEach(t => { if (!state.chips.includes(t)) state.chips.push(t); });
       searchEl.value = state.q = tail; renderSearchChips();
     } else state.q = val;
-    window.applyFilter();
+    applyFilter();
   };
-  
-  // 綁定鍵盤事件
   searchEl.onkeydown = e => {
-    if (e.key === "Enter" && searchEl.value.trim()) { 
-      e.preventDefault(); 
-      const t = searchEl.value.trim(); 
-      if (!state.chips.includes(t)) state.chips.push(t); 
-      searchEl.value = state.q = ""; 
-      renderSearchChips(); 
-      window.applyFilter(); 
-    }
-    else if (e.key === "Backspace" && !searchEl.value && state.chips.length) { 
-      state.chips.pop(); 
-      renderSearchChips(); 
-      window.applyFilter(); 
-    }
+    if (e.key === "Enter" && searchEl.value.trim()) { e.preventDefault(); const t = searchEl.value.trim(); if (!state.chips.includes(t)) state.chips.push(t); searchEl.value = state.q = ""; renderSearchChips(); applyFilter(); }
+    else if (e.key === "Backspace" && !searchEl.value && state.chips.length) { state.chips.pop(); renderSearchChips(); applyFilter(); }
   };
 }
 const moreEl = document.getElementById("moreBtn");
 if (moreEl) { moreEl.onclick = () => { SHOWN += 36; renderCards(); }; new IntersectionObserver(e => { if (e[0].isIntersecting && SHOWN < FILTERED.length) { SHOWN += 36; renderCards(); } }, { rootMargin: "300px" }).observe(moreEl); }
 function bootData(data) { ALL_DATA = data; updateScoreScale(data); applyFilter(); }
 function bootFail(err) { const p = document.getElementById("statusPill"); if (p) p.textContent = "資料載入失敗: " + err.message; }
-if (location.protocol === "file:") { const s = document.createElement("script"); s.src = "data.js?t=" + Date.now(); s.onload = () => { const data = window.__SILICONBENCH_DATA__ || window.SILICONBENCH_DATA; data ? bootData(data) : bootFail(new Error("data.js 未定義資料")); }; s.onerror = () => bootFail(new Error("找不到 data.js")); document.head.appendChild(s); }
+if (location.protocol === "file:") { const s = document.createElement("script"); s.src = "data.js?t=" + Date.now(); s.onload = () => window.SILICONBENCH_DATA ? bootData(window.SILICONBENCH_DATA) : bootFail(new Error("data.js 未定義資料")); s.onerror = () => bootFail(new Error("找不到 data.js")); document.head.appendChild(s); }
 else fetch("data.json?t=" + Date.now()).then(r => r.json()).then(bootData).catch(bootFail);
 // ==================== [8/8] 全部初始化結束 ====================
