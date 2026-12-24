@@ -222,6 +222,12 @@ def run_build():
             continue
         merge_item(store, k, new_item(type="GPU", brand=store[k].get("brand"), name=store[k].get("name"), gpu_score=int(round(safe_float(val)))), source="Blender")
     cmap = {k: v for k, v in store.items() if v.get("cores") or v.get("boost_clock") or v.get("igpu_cores")}
+    igpu_plat = {}
+    for it in store.values():
+        if it.get("type") == "CPU" and it.get("igpu_model"):
+            k = re.sub(r"\b(amd|intel|radeon|graphics|iris|xe|uhd|eligible|capable|ready)\b|[^a-z0-9]", "", str(it["igpu_model"]).lower())
+            if k:
+                igpu_plat.setdefault(k, []).append(it.get("platform") or "")
     merged_final, final_alias = {}, {}
     for k, item in store.items():
         inherit_oem_specs(item, cmap)
@@ -230,7 +236,14 @@ def run_build():
         if item.get("igpu_model"):
             item["igpu_model"] = clean_igpu_model(item["igpu_model"])
         if item["type"] == "CPU" and not item.get("gpu_score"):
-            item["gpu_score"] = lookup_igpu_score(item, bl_norm)
+            sc = lookup_igpu_score(item, bl_norm)
+            if sc:
+                k = re.sub(r"\b(amd|intel|radeon|graphics|iris|xe|uhd|eligible|capable|ready)\b|[^a-z0-9]", "", str(item.get("igpu_model") or "").lower())
+                plats = [p for p in igpu_plat.get(k, []) if p]
+                own = item.get("platform") or ""
+                if plats and own and plats.count(own) * 2 < len(plats):
+                    sc = f"[{sc}]"
+            item["gpu_score"] = sc
         apply_ai_with_fallback(item)
         if not item.get("core_layout"):
             item["core_layout"] = build_core_layout(item.get("p_cores"), item.get("e_cores"), item.get("lp_cores"))
