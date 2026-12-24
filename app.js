@@ -30,6 +30,7 @@ document.head.insertAdjacentHTML("beforeend", `<style>${SB_CSS_A.join("")}</styl
 // ==================== [1A/8] 全域狀態與卡片樣式結束 ====================
 
 
+
 // ==================== [1B/8] 滾輪、搜尋泡泡、連動按鈕與手機工具列初始化 ====================
 const SB_CSS_B = [
   ".dial-wheel{position:relative;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;min-height:28px;height:28px;flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 82%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 82%,transparent 100%)}.dial-center-frame{position:absolute;top:2px;bottom:2px;width:78%;min-width:44px;border:1px solid #3B82F6;background:rgba(59,130,246,.14);border-radius:7px;pointer-events:none}.dial-track{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center}.dial-item{position:absolute;white-space:nowrap;font-size:.74rem;font-weight:600;display:inline-flex;align-items:center;gap:4px;will-change:transform,opacity;padding:4px 6px;cursor:pointer}",
@@ -255,17 +256,16 @@ function applyFilter() {
 
 // ==================== [5/8] 儀錶盤卡片渲染（SCHEMA_58 16格獨立原子標籤與雙端對齊） ====================
 function cardHTML(d, idx) {
-  const isSel = SELECTED.some(x => x.name === d.name), noSpec = !d.cores && !d.boost_clock && !d.base_clock && !d.igpu_cores && !d.igpu_maxclock, qParts = state.q.toLowerCase().split(".").map(s => s.trim());
+  const isSel = SELECTED.some(x => x.name === d.name), isGpu = d.type === "GPU", noSpec = !d.cores && !d.boost_clock && !d.base_clock && !d.igpu_cores && !d.igpu_maxclock, qParts = state.q.toLowerCase().split(".").map(s => s.trim());
   const isOn = t => qParts.includes(String(t || "").replace(/[®™()]/g, "").trim().toLowerCase()) ? "on" : "", mkTag = (txt, cls, filterVal) => txt ? `<span class="${cls} clk-tag ${isOn(filterVal || txt)}" title="${filterVal || txt}" onclick="toggleTagFilter('${String(filterVal || txt).replace(/'/g, "\\'")}')">${txt}</span>` : `<span class="${cls} empty-tag">-</span>`;
   const layoutBadge = d.core_layout ? ` (${d.core_layout})` : "";
-  const cBase = d.type === "CPU" ? d.base_clock : d.igpu_clock, cMax = d.type === "CPU" ? d.boost_clock : d.igpu_maxclock;
-  const maxLbl = d.type === "CPU" ? "加速:" : "最高:";
-  const coreLines = noSpec
-    ? `<div class="metric-val tnum">待補全 / OEM 規格</div><div class="metric-val tnum">-</div>`
-    : (d.type === "CPU"
-      ? `<div class="metric-val tnum"><span class="spec-k">核心:</span>${d.cores ? d.cores + "核" + layoutBadge : "-"}</div><div class="metric-val tnum"><span class="spec-k">線程:</span>${d.threads ? d.threads + "線程" : "-"}</div>`
-      : `<div class="metric-val tnum">${d.igpu_cores || "-"}</div>${d.vram ? `<div class="metric-val tnum" style="color:#93C5FD">${fmtCapStr(d.vram)}</div>` : ""}`);
-  const clkLines = noSpec ? "" : [
+  const coreLines = isGpu
+    ? `<div class="metric-val tnum">${d.igpu_cores || "-"}</div>${d.vram ? `<div class="metric-val tnum" style="color:#93C5FD">${fmtCapStr(d.vram)}</div>` : ""}`
+    : (noSpec
+      ? `<div class="metric-val tnum">待補全 / OEM 規格</div><div class="metric-val tnum">-</div>`
+      : `<div class="metric-val tnum"><span class="spec-k">核心:</span>${d.cores ? d.cores + "核" + layoutBadge : "-"}</div><div class="metric-val tnum"><span class="spec-k">線程:</span>${d.threads ? d.threads + "線程" : "-"}</div>`);
+  const cBase = isGpu ? d.igpu_clock : d.base_clock, cMax = isGpu ? d.igpu_maxclock : d.boost_clock, maxLbl = isGpu ? "最高:" : "加速:";
+  const clkLines = (!isGpu && noSpec) ? "" : [
     cBase ? `<div class="metric-val tnum"><span class="spec-k">基礎:</span>${cBase}</div>` : "",
     cMax ? `<div class="metric-val tnum"><span class="spec-k">${maxLbl}</span>${cMax}</div>` : "",
     (!cBase && !cMax) ? `<div class="metric-val tnum">-</div>` : ""
@@ -275,23 +275,32 @@ function cardHTML(d, idx) {
     d.igpu_maxclock ? `<div class="metric-val tnum"><span class="spec-k">最高:</span>${d.igpu_maxclock}</div>` : ""
   ].join("");
   const dieStr = [d.die_layout, d.die_layout2].filter(Boolean).join(" + ") || null;
-  const pcieVer = [d.pcie, d.pcie2].filter(Boolean).join("/"), pcieStr = pcieVer ? `${pcieVer}${d.pcie_lanes ? " x" + d.pcie_lanes : ""}` : null;
-  const capTag = d.vram ? `VRAM:${fmtCapStr(d.vram)}` : (d.max_ram ? `RAM:${fmtCapStr(d.max_ram)}` : null);
+  const rawLane = String(d.pcie_lanes || "").trim();
+  const laneTxt = rawLane ? (rawLane.startsWith("[") ? `[x${rawLane.slice(1, -1)}]` : `x${rawLane}`) : "";
+  const p1 = String(d.pcie || "").trim(), p2 = String(d.pcie2 || "").replace(/^PCIe\s*/i, "").trim();
+  const pcieVer = p1 ? (p2 ? `${p1}/${p2}` : p1) : (p2 ? `PCIe ${p2}` : "");
+  const pcieStr = pcieVer ? `${pcieVer}${laneTxt ? " " + laneTxt : ""}` : (laneTxt || null);
+  const capTag = d.vram ? `VRAM:${fmtCapStr(d.vram)}` : (d.max_ram ? `Max:${fmtCapStr(d.max_ram)}` : null);
   const memTypeTag = [d.memory_type, d.memory_type2].filter(Boolean).join(" / ") || null;
-  const memSpdTag = [d.max_memory_speed, d.max_memory_speed2].filter(Boolean).join(" / ") || null;
+  const sp1 = String(d.max_memory_speed || "").trim(), sp2 = String(d.max_memory_speed2 || "").trim();
+  const memSpdTag = (sp1 && sp2) ? `${sp1.replace(/\s*MT\/s/i, "")}/${sp2}` : (sp1 || sp2 || null);
   const chBusTag = [d.memory_channels ? `${d.memory_channels}ch` : null, d.bus_width].filter(Boolean).join(" · ") || null;
-  const pwrStr = (d.tdp || d.max_turbo_power) ? [d.tdp, d.max_turbo_power ? `Max:${d.max_turbo_power}` : null].filter(Boolean).join(" / ") : null;
-  const thermOc = [d.tjmax ? `TjMax:${d.tjmax}` : null, d.unlocked === "Yes" ? "不鎖頻" : (d.unlocked === "No" ? "鎖頻" : null)].filter(Boolean).join(" · ") || null;
+  const pw1 = String(d.tdp || "").replace(/\s*W$/i, "").trim(), pw2 = String(d.max_turbo_power || "").replace(/\s*W$/i, "").trim();
+  const pwrStr = (pw1 && pw2) ? `${pw1}/${pw2}W` : (pw1 ? `${pw1}W` : (pw2 ? `${pw2}W` : null));
+  const thermOc = [d.tjmax || null, d.unlocked === "Yes" ? "不鎖頻" : (d.unlocked === "No" ? "鎖頻" : null)].filter(Boolean).join(" · ") || null;
   const tagSlots = [
-    d.architecture, getIsaTag(d), d.codename, dieStr,
-    d.socket, pcieStr, d.process, d.launch_date,
+    getIsaTag(d), d.codename, pcieStr, d.launch_date,
+    d.socket, d.architecture, dieStr, d.process,
     capTag, memTypeTag, memSpdTag, chBusTag,
-    d.bandwidth, pwrStr, thermOc, d.npu_ai
+    pwrStr, thermOc, d.npu_ai, d.bandwidth
   ];
   const cN = numVal(d.cpu_score), sN = numVal(d.cpu_single_score), gN = numVal(d.gpu_score), barM = scorePct(cN, "cpu"), barS = Math.min(100, Math.round(sN / 4500 * 100)), barG = scorePct(gN, "gpu");
   const mkBar = (w, hi) => `<div style="width:100%;height:2.5px;background:#1e293b;border-radius:2px;margin:3px 0 4px;overflow:hidden"><div style="height:100%;width:${w}%;background:${hi ? "#F59E0B" : "#38BDF8"}"></div></div>`;
-  const scoreCol = d.type === "CPU" ? `<div class="score-col"><div class="metric-lbl" style="text-align:left">CPU 分數</div><div class="metric-val tnum score-line" style="${scoreTier(cN, "cpu")}"><span>多核:</span><span>${fmtScore(d.cpu_score)}</span></div>${mkBar(barM, isTopTier(cN, "cpu"))}<div class="metric-val tnum score-line" style="${sN > 3200 ? "color:#38BDF8" : "color:#CBD5E1"}"><span>單核:</span><span>${fmtScore(d.cpu_single_score)}</span></div>${mkBar(barS, sN > 3800)}</div>` : `<div class="score-col"><div class="metric-lbl" style="text-align:left">GPU 分數</div><div class="metric-val tnum score-line" style="${scoreTier(gN, "gpu")}"><span>渲染:</span><span>${fmtScore(d.gpu_score)}</span></div>${mkBar(barG, isTopTier(gN, "gpu"))}</div>`;
-  const igRow = d.type === "CPU" ? `<div class="ig-box"><div class="ig-left"><div class="ig-head"><span class="metric-lbl">內顯:</span><div class="ig-col"><div class="metric-val tnum" style="font-weight:600;color:#CBD5E1">${(d.has_igpu || d.igpu_model) ? (d.igpu_model || "有") : "無"}</div>${d.igpu_cores ? `<div class="metric-val tnum">${d.igpu_cores}</div>` : ""}</div></div>${igClkLines}</div><div class="score-col"><div class="metric-val tnum score-line" style="font-size:12px;font-weight:600;${scoreTier(gN, "gpu")}"><span>GPU:</span><span>${fmtScore(d.gpu_score)}</span></div>${gN > 0 ? mkBar(barG, isTopTier(gN, "gpu")) : ""}</div></div>` : "";
+  const scoreCol = isGpu
+    ? `<div class="score-col"><div class="metric-lbl" style="text-align:left">GPU 分數</div><div class="metric-val tnum score-line" style="color:#475569"><span>CPU:</span><span>-</span></div><div class="metric-val tnum score-line" style="margin-top:4px;${scoreTier(gN, "gpu")}"><span>GPU:</span><span>${fmtScore(d.gpu_score)}</span></div>${gN > 0 ? mkBar(barG, isTopTier(gN, "gpu")) : ""}</div>`
+    : `<div class="score-col"><div class="metric-lbl" style="text-align:left">CPU 分數</div><div class="metric-val tnum score-line" style="${scoreTier(cN, "cpu")}"><span>多核:</span><span>${fmtScore(d.cpu_score)}</span></div>${cN > 0 ? mkBar(barM, isTopTier(cN, "cpu")) : ""}<div class="metric-val tnum score-line" style="${sN > 3200 ? "color:#38BDF8" : (sN > 0 ? "color:#CBD5E1" : "color:#475569")}"><span>單核:</span><span>${fmtScore(d.cpu_single_score)}</span></div>${sN > 0 ? mkBar(barS, sN > 3800) : ""}</div>`;
+  const hasCpuIgpu = !isGpu && Boolean(d.has_igpu || d.igpu_model);
+  const igRow = isGpu ? "" : `<div class="ig-box"><div class="ig-left"><div class="ig-head"><span class="metric-lbl">內顯:</span><div class="ig-col"><div class="metric-val tnum" style="font-weight:600;color:${hasCpuIgpu ? "#CBD5E1" : "#64748b"}">${hasCpuIgpu ? (d.igpu_model || "有") : "無"}</div>${hasCpuIgpu && d.igpu_cores ? `<div class="metric-val tnum">${d.igpu_cores}</div>` : ""}</div></div>${hasCpuIgpu ? igClkLines : ""}</div><div class="score-col"><div class="metric-val tnum score-line" style="font-size:12px;font-weight:600;${scoreTier(gN, "gpu")}"><span>GPU:</span><span>${fmtScore(d.gpu_score)}</span></div>${gN > 0 ? mkBar(barG, isTopTier(gN, "gpu")) : ""}</div></div>`;
   const aiCell = (lbl, raw, slotKey) => {
     let displayVal = raw || (d.ai_sources && Object.values(d.ai_sources).find(x => x?.[slotKey])?.[slotKey]);
     if (state.aiSource.size > 0 && d.ai_sources) { for (const k of state.aiSource) if (d.ai_sources[k]?.[slotKey]) { displayVal = d.ai_sources[k][slotKey]; break; } }
@@ -299,7 +308,7 @@ function cardHTML(d, idx) {
     return `<div class="ai-chip"><span class="ai-chip-name" style="color:#64748b">${lbl}</span><div class="ai-chip-val">${val}</div></div>`;
   };
   const srcSlots = [["GitHub", "source_github", "GitHub"], ["Wikipedia", "source_wikipedia", "Wikipedia"], ["OpenBench", "source_openbenchmarking", "OpenBenchmarking"], ["Blender", "source_blender", "Blender"]].map(([lbl, key, raw]) => d[key] ? mkTag(lbl, "badge", raw) : `<span class="badge empty-tag">-</span>`).join("");
-  return `<article class="hw-card ${isSel ? "selected" : ""}"><div><div class="card-top"><div style="flex:1;min-width:0;overflow:hidden"><div class="badges badge-row-4"><span class="badge clk-tag ${isOn(d.type)}" onclick="toggleTagFilter('${d.type}')">${d.type || "-"}</span><span class="badge clk-tag ${isOn(d.brand)}" style="${brandStyle(d.brand)}" onclick="toggleTagFilter('${d.brand}')">${d.brand || "-"}</span>${mkTag(d.series, "badge")}${mkTag(d.platform, "badge")}</div><div class="badges badge-row-4" style="margin-top:4px">${srcSlots}</div><h3 class="hw-title">${d.name}</h3></div><button class="cmp-btn ${isSel ? "active" : ""}" onclick="toggleCmp(${idx})">${isSel ? "✓ 已選" : "+ 對比"}</button></div><div class="metrics-box"><div><div class="metric-lbl">${d.type === "CPU" ? "核心數與時脈" : "繪圖核心與時脈"}</div>${coreLines}${clkLines}</div><div class="cache-col"><div class="metric-lbl">快取層級</div><div class="metric-val tnum cache-row"><span class="cache-k">L1</span><span>${d.l1_cache || "-"}</span></div><div class="metric-val tnum cache-row"><span class="cache-k">L2</span><span>${d.l2_cache || "-"}</span></div><div class="metric-val tnum cache-row"><span class="cache-k">L3</span><span>${d.l3_cache || "-"}</span></div></div>${scoreCol}${igRow}</div><div class="meta-tags">${tagSlots.map(t => mkTag(t, "meta-tag")).join("")}</div></div><div class="ai-strip">${aiCell("Q3.5 9B", d.ai_q4_8b, "ai_q4_8b")}${aiCell("Q4 35BA3B", d.ai_q4_70b, "ai_q4_70b")}${aiCell("G 26B A4B", d.ai_q4_32b, "ai_q4_32b")}${aiCell("G 31B", d.ai_q4_14b, "ai_q4_14b")}</div></article>`;
+  return `<article class="hw-card ${isSel ? "selected" : ""}"><div><div class="card-top"><div style="flex:1;min-width:0;overflow:hidden"><div class="badges badge-row-4"><span class="badge clk-tag ${isOn(d.type)}" onclick="toggleTagFilter('${d.type}')">${d.type || "-"}</span><span class="badge clk-tag ${isOn(d.brand)}" style="${brandStyle(d.brand)}" onclick="toggleTagFilter('${d.brand}')">${d.brand || "-"}</span>${mkTag(d.series, "badge")}${mkTag(d.platform, "badge")}</div><div class="badges badge-row-4" style="margin-top:4px">${srcSlots}</div><h3 class="hw-title">${d.name}</h3></div><button class="cmp-btn ${isSel ? "active" : ""}" onclick="toggleCmp(${idx})">${isSel ? "✓ 已選" : "+ 對比"}</button></div><div class="metrics-box"><div><div class="metric-lbl">${isGpu ? "繪圖核心與時脈" : "核心數與時脈"}</div>${coreLines}${clkLines}</div><div class="cache-col"><div class="metric-lbl">快取層級</div><div class="metric-val tnum cache-row"><span class="cache-k">L1</span><span>${d.l1_cache || "-"}</span></div><div class="metric-val tnum cache-row"><span class="cache-k">L2</span><span>${d.l2_cache || "-"}</span></div><div class="metric-val tnum cache-row"><span class="cache-k">L3</span><span>${d.l3_cache || "-"}</span></div><div class="metric-val tnum cache-row"><span class="cache-k" style="width:auto;min-width:26px">PCIe</span><span>${laneTxt || "-"}</span></div></div>${scoreCol}${igRow}</div><div class="meta-tags">${tagSlots.map(t => mkTag(t, "meta-tag")).join("")}</div></div><div class="ai-strip">${aiCell("Q3.5 9B", d.ai_q4_8b, "ai_q4_8b")}${aiCell("Q4 35BA3B", d.ai_q4_70b, "ai_q4_70b")}${aiCell("G 26B A4B", d.ai_q4_32b, "ai_q4_32b")}${aiCell("G 31B", d.ai_q4_14b, "ai_q4_14b")}</div></article>`;
 }
 function renderCards() {
   const slice = FILTERED.slice(0, SHOWN);
@@ -311,7 +320,7 @@ function renderCards() {
 
 
 // ==================== [6/8] 比較艙 SCHEMA_58 獨立原子引擎與即時拖曳移動縮放 ====================
-let CMP_OPEN = true, CMP_DIFF = false, CMP_CAT = "all", cmpDial = null;
+let CMP_OPEN = false, CMP_DIFF = false, CMP_CAT = "all", cmpDial = null;
 const cmpScFmt = v => { const n = numVal(v); return n > 0 ? `<span class="tnum" style="${scoreTier(n)}">${fmtScore(v)}</span>` : `<span style="color:#475569">-</span>`; };
 const cmpAiFmt = v => { const s = String(v || "").trim(), n = numVal(s); if (n <= 0) return `<span style="color:#475569">-</span>`; const numTxt = s.startsWith("(") ? `(${n.toFixed(1)})` : n.toFixed(1), warn = s.includes("需分載") ? `<span style="font-size:10px;color:#FB7185;margin-left:3px">需分載RAM</span>` : ""; return `<span class="tnum" style="font-weight:700;color:${aiTier(n)}">${numTxt}</span><span style="font-size:10px;color:#64748b;margin-left:2px">t/s</span>${warn}`; };
 const CMP_GROUPS = {
@@ -352,31 +361,79 @@ CMP_GROUPS.all = [...CMP_GROUPS.score, ...CMP_GROUPS.arch, ...CMP_GROUPS.mem, ..
 function toggleCmp(idx) {
   const item = FILTERED[idx]; if (!item) return;
   const pos = SELECTED.findIndex(x => x.name === item.name);
-  if (pos >= 0) SELECTED.splice(pos, 1); else if (SELECTED.length < 4) { SELECTED.push(item); CMP_OPEN = true; }
+  if (pos >= 0) SELECTED.splice(pos, 1); else if (SELECTED.length < 4) SELECTED.push(item);
   applyFilter(); renderCompare();
 }
 function resetDockInlineRect(dock) {
   ["--dock-l", "--dock-r", "--dock-t", "--dock-w", "--dock-h"].forEach(k => dock.style.removeProperty(k));
 }
+function clampDockToViewport(dock) {
+  if (!dock || !CMP_OPEN || dock.style.display === "none") return;
+  if (window.innerWidth <= 768) { resetDockInlineRect(dock); return; }
+  const pad = 8, vw = window.innerWidth, vh = window.innerHeight, r = dock.getBoundingClientRect();
+  const w = Math.min(vw - pad * 2, Math.max(320, r.width)), h = Math.min(vh - pad * 2, Math.max(240, r.height));
+  if (r.width > vw - pad * 2) dock.style.setProperty("--dock-w", `${w}px`);
+  if (r.height > vh - pad * 2) dock.style.setProperty("--dock-h", `${h}px`);
+  if (dock.style.getPropertyValue("--dock-l") || r.left < pad || r.right > vw - pad) {
+    dock.style.setProperty("--dock-r", "auto");
+    dock.style.setProperty("--dock-l", `${Math.min(vw - w - pad, Math.max(pad, r.left))}px`);
+  }
+  if (dock.style.getPropertyValue("--dock-t") || r.top < pad || r.bottom > vh - pad) {
+    dock.style.setProperty("--dock-t", `${Math.min(vh - h - pad, Math.max(pad, r.top))}px`);
+  }
+}
+window.addEventListener("resize", () => clampDockToViewport(document.getElementById("compareDock")));
 function bindDockMoveResize(dock) {
   if (window.innerWidth <= 768) { resetDockInlineRect(dock); return; }
-  const hdr = dock.querySelector(".dock-header"), minW = Math.min(window.innerWidth - 16, 340), maxW = window.innerWidth - 16, minH = 260, maxH = window.innerHeight - 16;
+  clampDockToViewport(dock);
+  const hdr = dock.querySelector(".dock-header"), pad = 8;
   const startDrag = (e, mode, dir = "") => {
     if (e.pointerType === "touch" || window.innerWidth <= 768) return;
     if (mode === "move" && e.target.closest("button")) return;
-    e.preventDefault(); const r = dock.getBoundingClientRect(), ox = e.clientX - r.left, oy = e.clientY - r.top;
-    const onMove = ev => { dock.style.setProperty("--dock-r", "auto"); if (mode === "move") { dock.style.setProperty("--dock-l", `${Math.min(window.innerWidth - r.width - 8, Math.max(8, ev.clientX - ox))}px`); dock.style.setProperty("--dock-t", `${Math.min(window.innerHeight - 60, Math.max(8, ev.clientY - oy))}px`); } if (dir === "l") { const nl = Math.min(r.right - minW, Math.max(8, ev.clientX)); dock.style.setProperty("--dock-l", `${nl}px`); dock.style.setProperty("--dock-w", `${Math.min(maxW, r.right - nl)}px`); } if (dir === "r") { dock.style.setProperty("--dock-l", `${r.left}px`); dock.style.setProperty("--dock-w", `${Math.min(window.innerWidth - r.left - 8, Math.max(minW, ev.clientX - r.left))}px`); } if (dir === "t") { const nt = Math.min(r.bottom - minH, Math.max(8, ev.clientY)); dock.style.setProperty("--dock-t", `${nt}px`); dock.style.setProperty("--dock-h", `${Math.min(maxH, r.bottom - nt)}px`); } if (dir === "b") { dock.style.setProperty("--dock-t", `${r.top}px`); dock.style.setProperty("--dock-h", `${Math.min(window.innerHeight - r.top - 8, Math.max(minH, ev.clientY - r.top))}px`); } };
-    const onUp = () => { window.removeEventListener("pointermove", onMove); window.removeEventListener("pointerup", onUp); };
+    e.preventDefault();
+    const r = dock.getBoundingClientRect(), ox = e.clientX - r.left, oy = e.clientY - r.top;
+    const minW = Math.min(window.innerWidth - pad * 2, 340), minH = Math.min(window.innerHeight - pad * 2, 260);
+    const onMove = ev => {
+      const vw = window.innerWidth, vh = window.innerHeight;
+      dock.style.setProperty("--dock-r", "auto");
+      if (mode === "move") {
+        const curW = dock.offsetWidth || r.width, curH = dock.offsetHeight || r.height;
+        dock.style.setProperty("--dock-l", `${Math.min(Math.max(pad, vw - curW - pad), Math.max(pad, ev.clientX - ox))}px`);
+        dock.style.setProperty("--dock-t", `${Math.min(Math.max(pad, vh - curH - pad), Math.max(pad, ev.clientY - oy))}px`);
+      }
+      if (dir === "l") {
+        const rightEdge = Math.min(vw - pad, r.right), nl = Math.min(rightEdge - minW, Math.max(pad, ev.clientX));
+        dock.style.setProperty("--dock-l", `${nl}px`);
+        dock.style.setProperty("--dock-w", `${rightEdge - nl}px`);
+      }
+      if (dir === "r") {
+        const leftEdge = Math.max(pad, r.left), nw = Math.min(vw - leftEdge - pad, Math.max(minW, ev.clientX - leftEdge));
+        dock.style.setProperty("--dock-l", `${leftEdge}px`);
+        dock.style.setProperty("--dock-w", `${nw}px`);
+      }
+      if (dir === "t") {
+        const bottomEdge = Math.min(vh - pad, r.bottom), nt = Math.min(bottomEdge - minH, Math.max(pad, ev.clientY));
+        dock.style.setProperty("--dock-t", `${nt}px`);
+        dock.style.setProperty("--dock-h", `${bottomEdge - nt}px`);
+      }
+      if (dir === "b") {
+        const topEdge = Math.max(pad, r.top), nh = Math.min(vh - topEdge - pad, Math.max(minH, ev.clientY - topEdge));
+        dock.style.setProperty("--dock-t", `${topEdge}px`);
+        dock.style.setProperty("--dock-h", `${nh}px`);
+      }
+    };
+    const onUp = () => { window.removeEventListener("pointermove", onMove); window.removeEventListener("pointerup", onUp); clampDockToViewport(dock); };
     window.addEventListener("pointermove", onMove); window.addEventListener("pointerup", onUp);
   };
-  if (hdr) hdr.onpointerdown = e => startDrag(e, "move"); dock.querySelectorAll(".rz").forEach(el => el.onpointerdown = e => startDrag(e, "rz", el.dataset.dir));
+  if (hdr) hdr.onpointerdown = e => startDrag(e, "move");
+  dock.querySelectorAll(".rz").forEach(el => el.onpointerdown = e => startDrag(e, "rz", el.dataset.dir));
 }
 // ==================== [6/8] 比較艙引擎結束 ====================
 
 // ==================== [7/8] 右側收合比較艙渲染與純粹升降序按鈕綁定 ====================
 function renderCompare() {
   const dock = document.getElementById("compareDock"); if (!dock) return;
-  if (!SELECTED.length) { dock.style.display = "none"; resetDockInlineRect(dock); return; }
+  if (!SELECTED.length) { dock.style.display = "none"; CMP_OPEN = false; resetDockInlineRect(dock); return; }
   dock.style.display = "flex"; dock.className = CMP_OPEN ? "expanded" : "mini";
   if (!CMP_OPEN || window.innerWidth <= 768) resetDockInlineRect(dock);
   if (!CMP_OPEN) {

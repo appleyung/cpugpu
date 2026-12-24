@@ -5,7 +5,35 @@ from spec_utils import (
     parse_int, build_core_layout, merge_item
 )
 
-def load_ai_benchmarks_cache(store):
+def build_match_keys(raw_name, hw_type=""):
+    base = re.sub(r"^(?:nvidia|amd|intel|apple)\s+(?:nvidia|amd|intel|apple)\b", lambda m: m.group(0).split()[0], str(raw_name or ""), flags=re.I)
+    base = re.sub(r"\b(?:processor|cpu|apu|graphics|gpu)\b", " ", base, flags=re.I)
+    k0 = norm_key(base)
+    if not k0:
+        return []
+    k1 = re.sub(r"^(?:nvidia|amd|intel|apple)", "", k0)
+    k2 = re.sub(r"^(?:geforce|radeon|arc|quadro|tesla|ryzen|core)", "", k1)
+    k3 = re.sub(r"^(?:rtx|gtx|gt|rx|pro)", "", k2)
+    tp = str(hw_type or "").lower()
+    raw_keys = [k0, k1, k2] + ([k3] if len(k3) >= 4 else [])
+    out = []
+    for rk in raw_keys:
+        if rk:
+            tag = f"{tp}:{rk}" if tp else rk
+            if tag not in out:
+                out.append(tag)
+    return out
+
+def resolve_store_key(store, alias_idx, raw_name, hw_type=""):
+    keys = build_match_keys(raw_name, hw_type)
+    if not keys:
+        return None
+    primary = next((alias_idx[k] for k in keys if k in alias_idx), keys[0])
+    for k in keys:
+        alias_idx[k] = primary
+    return primary
+
+def load_ai_benchmarks_cache(store, alias_idx):
     if not os.path.exists("cache_ai_benchmarks.json"):
         return
     try:
@@ -15,17 +43,20 @@ def load_ai_benchmarks_cache(store):
             for entry in (entries or []):
                 hw_key, slot = entry.get("hardware_key"), entry.get("slot")
                 tps = safe_float(entry.get("tps"))
-                if not hw_key or hw_key not in store or not slot or tps <= 0:
+                if not hw_key or not slot or tps <= 0:
                     continue
-                store[hw_key].setdefault("ai_sources", {}).setdefault(src_id, {})[slot] = f"{tps:.1f} t/s"
-                cur = store[hw_key].get(slot)
+                target_k = next((alias_idx[k] for k in build_match_keys(hw_key, "CPU") + build_match_keys(hw_key, "GPU") if k in alias_idx), None)
+                if not target_k or target_k not in store:
+                    continue
+                store[target_k].setdefault("ai_sources", {}).setdefault(src_id, {})[slot] = f"{tps:.1f} t/s"
+                cur = store[target_k].get(slot)
                 if cur is None or str(cur).startswith("("):
-                    store[hw_key][slot] = f"{tps:.1f} t/s"
+                    store[target_k][slot] = f"{tps:.1f} t/s"
     except Exception as e:
         print(f"⚠️ 載入 AI 基準快取失敗: {e}")
 
 def load_all_caches():
-    store, ob_cpu, bl_gpu, bl_norm = {}, {}, {}, {}
+    store, alias_idx, ob_cpu, bl_gpu, bl_norm = {}, {}, {}, {}, {}
     files = [
         ("cache_cpu_intel.json", "GitHub"), ("cache_cpu_amd.json", "GitHub"),
         ("cache_cpu_nvidia.json", "GitHub"), ("cache_apple.json", "GitHub"),
@@ -38,18 +69,39 @@ def load_all_caches():
         with open(fn, "r", encoding="utf-8") as f:
             raw = json.load(f)
         items = (raw.get("cpu", []) + raw.get("gpu", [])) if isinstance(raw, dict) else raw
-        for it in items:
+        for it in (items or []):
             if not isinstance(it, dict) or not it.get("name"):
                 continue
             if it.get("type") == "GPU" and any(x in it["name"].lower() for x in ["spark", "n1x", "gb10", "grace"]):
                 continue
-            merge_item(store, norm_key(it["name"]), it, source=it.get("source") or src)
-    load_ai_benchmarks_cache(store)
+            k = resolve_store_key(store, alias_idx, it["name"], it.get("type") or "")
+            if not k:
+                continue
+            prev_name = store[k].get("name") or "" if k in store else ""
+            merge_item(store, k, it, source=it.get("source") or src)
+            if len(it["name"]) > len(prev_name):
+                store[k]["name"] = it["name"]
+            if it.get("source_wikipedia"):
+                store[k]["source_wikipedia"] = True
+            if it.get("source_github"):
+                store[k]["source_github"] = True
+    load_ai_benchmarks_cache(store, alias_idx)
     if os.path.exists("cache_opensource_bench.json"):
         with open("cache_opensource_bench.json", "r", encoding="utf-8") as f:
             b = json.load(f)
-            ob_cpu, bl_gpu = b.get("cpu", {}), b.get("gpu", {})
-            bl_norm = {re.sub(r"\b(amd|intel|nvidia|graphics|gpu)\b|[^a-z0-9]", "", k.lower()): v for k, v in bl_gpu.items()}
+            raw_cpu, raw_gpu = b.get("cpu", {}), b.get("gpu", {})
+            for cname, cval in raw_cpu.items():
+                tk = next((alias_idx[k] for k in build_match_keys(cname, "CPU") if k in alias_idx), None)
+                if tk:
+                    ob_cpu[tk] = cval
+            for gname, gval in raw_gpu.items():
+                sc = gval.get("score") if isinstance(gval, dict) else gval
+                tk = next((alias_idx[k] for k in build_match_keys(gname, "GPU") if k in alias_idx), None)
+                if tk and safe_float(sc) > 0:
+                    bl_gpu[tk] = max(bl_gpu.get(tk, 0), int(round(safe_float(sc))))
+                nk = re.sub(r"\b(amd|intel|nvidia|graphics|gpu|eligible|capable|ready)\b|[^a-z0-9]", "", gname.lower())
+                if nk and safe_float(sc) > 0:
+                    bl_norm[nk] = max(bl_norm.get(nk, 0), int(round(safe_float(sc))))
     return store, ob_cpu, bl_gpu, bl_norm
 # ==================== [1/4] merge_and_build.py 結束 ====================
 
@@ -114,7 +166,7 @@ def inherit_oem_specs(item, cmap):
 def clean_igpu_model(raw):
     if not raw:
         return None
-    s = re.sub(r"\s*\b(eligible|capable|ready)\b.*$", "", str(raw), flags=re.I)
+    s = re.sub(r"\s*\b(eligible|capable|ready)\b", "", str(raw), flags=re.I)
     return re.sub(r"\s+", " ", s).strip() or None
 
 def lookup_igpu_score(item, bl_norm):
@@ -128,7 +180,6 @@ def lookup_igpu_score(item, bl_norm):
     cands = [sc for k, sc in bl_norm.items() if all(t in k for t in toks) and (any(c.isdigit() for c in exact) or "irisxe" in exact)]
     return max(cands) if cands else None
 # ==================== [3/4] merge_and_build.py 結束 ====================
-
 
 # ==================== [4/4] merge_and_build.py: 品牌清理與 SCHEMA_58 多格式匯出 ====================
 def detect_brand(name):
@@ -147,6 +198,7 @@ def clean_display_name(raw):
     br = detect_brand(s)
     if br in ("AMD", "NVIDIA", "Intel", "Apple") and not s.lower().startswith(br.lower()):
         s = f"{br} {s}"
+    s = re.sub(r"^(NVIDIA|AMD|Intel|Apple)\s+\1\b", r"\1", s, flags=re.I)
     return re.sub(r"\s+", " ", s).strip()
 
 def apply_ai_with_fallback(item):
@@ -159,22 +211,22 @@ def apply_ai_with_fallback(item):
 
 def run_build():
     store, ob_cpu, bl_gpu, bl_norm = load_all_caches()
-    for pm_name, sc_obj in ob_cpu.items():
-        k = norm_key(pm_name)
-        if not k or k not in store:
+    for k, sc_obj in ob_cpu.items():
+        if k not in store:
             continue
         mc = sc_obj.get("multi", 0) if isinstance(sc_obj, dict) else int(sc_obj)
         sc = sc_obj.get("single", 0) if isinstance(sc_obj, dict) else 0
-        merge_item(store, k, new_item(type="CPU", brand=detect_brand(pm_name), name=clean_display_name(pm_name), cpu_score=mc or None, cpu_single_score=sc or None), source="OpenBenchmarking")
-    for gpu_name, sc in bl_gpu.items():
-        k = norm_key(gpu_name)
-        if not k or k not in store:
+        merge_item(store, k, new_item(type="CPU", brand=store[k].get("brand"), name=store[k].get("name"), cpu_score=mc or None, cpu_single_score=sc or None), source="Blender")
+    for k, val in bl_gpu.items():
+        if k not in store or safe_float(val) <= 0:
             continue
-        merge_item(store, k, new_item(type="GPU", brand=detect_brand(gpu_name), name=clean_display_name(gpu_name), gpu_score=int(sc)), source="Blender")
+        merge_item(store, k, new_item(type="GPU", brand=store[k].get("brand"), name=store[k].get("name"), gpu_score=int(round(safe_float(val)))), source="Blender")
     cmap = {k: v for k, v in store.items() if v.get("cores") or v.get("boost_clock") or v.get("igpu_cores")}
-    final_items = []
+    merged_final, final_alias = {}, {}
     for k, item in store.items():
         inherit_oem_specs(item, cmap)
+        disp = clean_display_name(item.get("name"))
+        item["name"] = disp
         if item.get("igpu_model"):
             item["igpu_model"] = clean_igpu_model(item["igpu_model"])
         if item["type"] == "CPU" and not item.get("gpu_score"):
@@ -182,7 +234,21 @@ def run_build():
         apply_ai_with_fallback(item)
         if not item.get("core_layout"):
             item["core_layout"] = build_core_layout(item.get("p_cores"), item.get("e_cores"), item.get("lp_cores"))
-        final_items.append({col: item.get(col) for col in SCHEMA_58})
+        mkeys = build_match_keys(disp, item.get("type") or "")
+        fk = next((final_alias[mk] for mk in mkeys if mk in final_alias), mkeys[0] if mkeys else k)
+        for mk in mkeys:
+            final_alias[mk] = fk
+        if fk in merged_final:
+            prev_n = merged_final[fk].get("name") or ""
+            merge_item(merged_final, fk, item)
+            if len(disp) > len(prev_n):
+                merged_final[fk]["name"] = disp
+            for bcol in BOOL_FIELDS:
+                if item.get(bcol):
+                    merged_final[fk][bcol] = True
+        else:
+            merged_final[fk] = item
+    final_items = [{col: it.get(col) for col in SCHEMA_58} for it in merged_final.values()]
     final_items.sort(key=lambda x: (-(safe_float(x.get("cpu_score")) or safe_float(x.get("gpu_score"))), x.get("name") or ""))
     with open("data.json", "w", encoding="utf-8") as f:
         json.dump(final_items, f, ensure_ascii=False, indent=2)
