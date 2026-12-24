@@ -23,11 +23,12 @@ document.head.insertAdjacentHTML("beforeend", `<style>${SB_CSS_A.join("")}</styl
 
 // ==================== [1B/8] 滾輪、搜尋泡泡、連動按鈕與手機工具列初始化 ====================
 const SB_CSS_B = [
-  ".dial-wheel{position:relative;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;min-height:28px;height:28px;flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 82%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 82%,transparent 100%)}.dial-center-frame{position:absolute;top:2px;bottom:2px;width:78%;min-width:44px;border:1px solid #3B82F6;background:rgba(59,130,246,.14);border-radius:7px;pointer-events:none}.dial-track{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center}.dial-item{position:absolute;white-space:nowrap;font-size:.74rem;font-weight:600;display:inline-flex;align-items:center;gap:4px;will-change:transform,opacity;padding:2px 4px}",
+  ".dial-wheel{position:relative;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;min-height:28px;height:28px;flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 82%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 82%,transparent 100%)}.dial-center-frame{position:absolute;top:2px;bottom:2px;width:78%;min-width:44px;border:1px solid #3B82F6;background:rgba(59,130,246,.14);border-radius:7px;pointer-events:none}.dial-track{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center}.dial-item{position:absolute;white-space:nowrap;font-size:.74rem;font-weight:600;display:inline-flex;align-items:center;gap:4px;will-change:transform,opacity;padding:4px 6px;cursor:pointer}",
   ".sb-top-row{display:flex!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:6px!important;width:100%}.sb-search-wrap{position:relative;flex:1 1 auto!important;min-width:0!important;display:flex;flex-wrap:wrap;align-items:center;align-content:flex-start;gap:4px;background:rgba(15,23,42,.85);border:1px solid rgba(51,65,85,.9);border-radius:10px;padding:4px 8px;min-height:36px;max-height:92px;overflow-y:auto;-webkit-overflow-scrolling:touch;box-sizing:border-box}.sb-search-wrap:focus-within{border-color:#3B82F6}.sb-search-wrap #searchInput{flex:1 1 90px!important;width:auto!important;min-width:70px!important;height:24px!important;border:none!important;background:transparent!important;padding:1px 2px!important;outline:none!important;box-shadow:none!important}.q-chip{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 7px;border-radius:999px;font-size:.74rem;font-weight:600;background:rgba(59,130,246,.2);border:1px solid rgba(59,130,246,.5);color:#93C5FD;white-space:nowrap;box-sizing:border-box}.q-chip button{border:none;background:none;color:#93C5FD;cursor:pointer;padding:0 1px;font-size:.78rem;line-height:1}.q-chip button:hover{color:#FFF}",
   ".sb-top-row .dial-group{flex:0 0 118px!important;width:118px!important;min-width:0!important;max-width:118px!important;padding:3px 6px!important;gap:3px!important;display:flex!important;align-items:center!important}.sb-top-row .dial-group .dial-center-frame{min-width:0!important;width:94%!important}.sb-top-row #sortDirBtn,#mobileFilterToggle,#clearFilterBtn,#cascadeToggleBtn{flex:0 0 auto!important;white-space:nowrap!important;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;font-size:.74rem;font-weight:600;padding:4px 9px;cursor:pointer;transition:.15s}#cascadeToggleBtn{background:rgba(30,41,59,.85);border:1px solid rgba(148,163,184,.3);color:#94A3B8}#cascadeToggleBtn.active{background:rgba(59,130,246,.22);border-color:#3B82F6;color:#93C5FD;box-shadow:0 0 10px rgba(59,130,246,.2)}.pop-chip.disabled-opt{opacity:.26!important;pointer-events:none!important;filter:grayscale(1)}#mobileFilterToggle{display:none}",
+  "#compareDock{overscroll-behavior:contain;box-sizing:border-box}#compareDock .cmp-scroll{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-x pan-y;margin-top:6px}#compareDock #cmpTable{width:100%;border-collapse:separate;border-spacing:0}#compareDock #cmpTable th:first-child,#compareDock #cmpTable td:first-child{position:sticky;left:0;z-index:2;background:#0f172a;box-shadow:2px 0 6px rgba(2,6,23,.45)}#compareDock #cmpTable thead th{position:sticky;top:0;z-index:3;background:#0f172a}#compareDock #cmpTable thead th:first-child{z-index:4}",
   "@media(min-width:769px){.sb-drawer-grid{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px!important;align-items:stretch!important}.sb-drawer-grid .dial-group{display:flex!important;align-items:center!important;gap:4px!important;padding:4px 8px!important;height:38px!important;box-sizing:border-box!important;overflow:hidden!important}.sb-drawer-grid .dial-label,.sb-drawer-grid .dial-group>span:first-child{width:auto!important;min-width:42px!important;flex:0 0 auto!important;text-align:left!important;white-space:nowrap!important}}",
-  "@media(max-width:768px){.sb-sticky-bar{position:sticky;top:0;z-index:40;transition:transform .25s ease;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}.toolbar-hidden{transform:translateY(-105%)}.sb-top-row{flex-wrap:wrap!important}.sb-search-wrap{flex:1 1 100%!important;width:100%!important;max-height:92px!important}.sb-search-wrap #searchInput{font-size:16px!important}.sb-top-row .dial-group{flex:1 1 88px!important;width:auto!important;min-width:76px!important;max-width:none!important;min-height:32px!important;padding:2px 4px!important}.sb-top-row .dial-wheel{mask-image:none!important;-webkit-mask-image:none!important}.sb-top-row .dial-label,.sb-top-row .dial-group>span:first-child{display:none!important}.sb-top-row #sortDirBtn,.sb-top-row #clearFilterBtn,.sb-top-row #cascadeToggleBtn{min-height:32px!important;padding:4px 8px!important;font-size:.74rem!important}#mobileFilterToggle{display:inline-flex!important;align-items:center;gap:3px;min-height:32px!important;padding:4px 9px;border-radius:10px;font-size:.74rem;font-weight:600;background:rgba(30,41,59,.9);border:1px solid rgba(148,163,184,.3);color:#E2E8F0}#mobileFilterToggle.has-active{border-color:#3B82F6;background:rgba(59,130,246,.22);color:#93C5FD}.sb-drawer-closed{display:none!important}.sb-drawer-open{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;padding-top:6px}.sb-drawer-open .dial-group{flex-direction:column!important;align-items:center!important;justify-content:center!important;min-height:54px!important;padding:5px 4px!important;gap:2px!important;min-width:0!important;overflow:hidden!important}.sb-drawer-open .dial-wheel{width:100%!important;height:28px!important;min-height:28px!important;flex:none!important}.sb-drawer-open .dial-center-frame{width:88%!important}.sb-drawer-open .dial-label,.sb-drawer-open .dial-group>span:first-child{font-size:.68rem!important;line-height:1.1!important;margin:0!important;text-align:center!important}#compareDock.expanded{left:8px!important;right:8px!important;width:auto!important;max-width:calc(100vw - 16px)!important}}"
+  "@media(max-width:768px){.sb-sticky-bar{position:sticky;top:0;z-index:40;transition:transform .25s ease;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}.toolbar-hidden{transform:translateY(-105%)}.sb-top-row{flex-wrap:wrap!important}.sb-search-wrap{flex:1 1 100%!important;width:100%!important;max-height:92px!important}.sb-search-wrap #searchInput{font-size:16px!important}.sb-top-row .dial-group{flex:1 1 88px!important;width:auto!important;min-width:76px!important;max-width:none!important;min-height:32px!important;padding:2px 4px!important}.sb-top-row .dial-wheel{mask-image:none!important;-webkit-mask-image:none!important}.sb-top-row .dial-label,.sb-top-row .dial-group>span:first-child{display:none!important}.sb-top-row #sortDirBtn,.sb-top-row #clearFilterBtn,.sb-top-row #cascadeToggleBtn{min-height:32px!important;padding:4px 8px!important;font-size:.74rem!important}#mobileFilterToggle{display:inline-flex!important;align-items:center;gap:3px;min-height:32px!important;padding:4px 9px;border-radius:10px;font-size:.74rem;font-weight:600;background:rgba(30,41,59,.9);border:1px solid rgba(148,163,184,.3);color:#E2E8F0}#mobileFilterToggle.has-active{border-color:#3B82F6;background:rgba(59,130,246,.22);color:#93C5FD}.sb-drawer-closed{display:none!important}.sb-drawer-open{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;padding-top:6px}.sb-drawer-open .dial-group{flex-direction:column!important;align-items:center!important;justify-content:center!important;min-height:54px!important;padding:5px 4px!important;gap:2px!important;min-width:0!important;overflow:hidden!important}.sb-drawer-open .dial-wheel{width:100%!important;height:28px!important;min-height:28px!important;flex:none!important}.sb-drawer-open .dial-center-frame{width:88%!important}.sb-drawer-open .dial-label,.sb-drawer-open .dial-group>span:first-child{font-size:.68rem!important;line-height:1.1!important;margin:0!important;text-align:center!important}#compareDock.expanded{left:6px!important;right:6px!important;top:auto!important;bottom:max(6px,env(safe-area-inset-bottom))!important;width:calc(100vw - 12px)!important;max-width:calc(100vw - 12px)!important;height:min(76dvh,560px)!important;max-height:82dvh!important;padding:10px!important;border-radius:14px!important}#compareDock.mini{left:auto!important;right:10px!important;top:auto!important;bottom:max(12px,env(safe-area-inset-bottom))!important;width:auto!important;height:auto!important}#compareDock .rz{display:none!important}#compareDock .dock-header{cursor:default!important;padding:2px 0 4px!important}#compareDock .dock-header button,#compareDock .th-del{min-height:30px;padding:4px 9px!important}#compareDock .dial-center-frame{width:118px!important;max-width:44%!important}#compareDock #cmpTable th:first-child,#compareDock #cmpTable td:first-child{min-width:96px;max-width:108px;font-size:.72rem}#compareDock #cmpTable th:not(:first-child),#compareDock #cmpTable td:not(:first-child){min-width:138px;font-size:.75rem}}"
 ];
 document.head.insertAdjacentHTML("beforeend", `<style>${SB_CSS_B.join("")}</style>`);
 window.addEventListener("DOMContentLoaded", () => {
@@ -60,7 +61,7 @@ class DialWheel {
     if (!el) return;
     this.el = el; this.items = items; this.multi = !!opts.multi; this.selected = opts.selected || new Set(); this.userEmpty = false;
     this.idx = opts.idx || 0; this.onChange = opts.onChange || (() => {}); this.pos = this.idx; this.dragging = false; this.moved = false; this.raf = null;
-    this.validVals = null;
+    this.validVals = null; this.compactStep = !!opts.compactStep;
     const lbl = this.el.closest(".dial-group")?.querySelector(".dial-label, label, span");
     if (lbl) { this.lblEl = lbl; this.baseTitle = lbl.textContent.replace(/\s*\d+$/, "").trim(); }
     this.bind(); this.render();
@@ -72,7 +73,7 @@ class DialWheel {
     return sub.length > 1 ? sub : this.items;
   }
   setEmpty(flag) { this.userEmpty = flag; if (this.el?.id) flag ? state.empty.add(this.el.id) : state.empty.delete(this.el.id); }
-  getStep() { return Math.max(52, Math.round((this.el?.clientWidth || 100) * 0.54)); }
+  getStep() { const w = this.el?.clientWidth || 100; return this.compactStep ? Math.min(92, Math.max(66, Math.round(w * 0.34))) : Math.max(52, Math.round(w * 0.54)); }
   isAllSelected() { const list = this.getActiveItems(); return this.multi && !this.userEmpty && (this.selected.size === 0 || this.selected.size >= list.length - 1); }
   commitIndex(targetIdx) {
     const list = this.getActiveItems(), n = list.length; this.idx = ((Math.round(targetIdx) % n) + n) % n;
@@ -83,15 +84,21 @@ class DialWheel {
   }
   animateTo(targetPos) {
     cancelAnimationFrame(this.raf);
-    const tick = () => { const d = targetPos - this.pos; if (Math.abs(d) < 0.005) { this.pos = targetPos; this.renderFrames(); this.commitIndex(this.pos); return; } this.pos += d * 0.22; this.renderFrames(); this.raf = requestAnimationFrame(tick); };
+    const tick = () => { const d = targetPos - this.pos; if (Math.abs(d) < 0.005) { this.pos = targetPos; this.renderFrames(); this.commitIndex(this.pos); return; } this.pos += d * 0.24; this.renderFrames(); this.raf = requestAnimationFrame(tick); };
     this.raf = requestAnimationFrame(tick);
   }
   bind() {
-    const g = this.el.closest(".dial-group") || this.el; let sx = 0, lx = 0, lt = 0, vel = 0;
-    g.addEventListener("pointerdown", e => { cancelAnimationFrame(this.raf); this.dragging = true; this.moved = false; sx = lx = e.clientX; lt = performance.now(); vel = 0; });
-    window.addEventListener("pointermove", e => { if (!this.dragging) return; const now = performance.now(), dx = e.clientX - lx, dt = Math.max(1, now - lt), st = this.getStep(); if (Math.abs(e.clientX - sx) > 6) this.moved = true; this.pos -= dx / st; vel = (dx / dt) / st; lx = e.clientX; lt = now; this.renderFrames(); });
-    window.addEventListener("pointerup", e => { if (!this.dragging) return; this.dragging = false; if (!this.moved) { const it = e.target?.closest?.(".dial-item"); if (it && it.dataset.offset !== "0") this.animateTo(Math.round(this.pos) + Number(it.dataset.offset)); else openDialPopover(this); return; } this.animateTo(Math.round(this.pos + Math.max(-2.5, Math.min(2.5, -vel * 140)))); });
-    window.addEventListener("pointercancel", () => { if (this.dragging) { this.dragging = false; this.animateTo(Math.round(this.pos)); } });
+    const g = this.el.closest(".dial-group") || this.el; let sx = 0, lx = 0, lt = 0, vel = 0, pid = null;
+    g.addEventListener("pointerdown", e => { if (e.button && e.button !== 0) return; cancelAnimationFrame(this.raf); this.dragging = true; this.moved = false; pid = e.pointerId; sx = lx = e.clientX; lt = performance.now(); vel = 0; });
+    window.addEventListener("pointermove", e => { if (!this.dragging || (pid !== null && e.pointerId !== pid)) return; const now = performance.now(), dx = e.clientX - lx, dt = Math.max(1, now - lt), st = this.getStep(); if (Math.abs(e.clientX - sx) > 5) this.moved = true; this.pos -= dx / st; vel = (dx / dt) / st; lx = e.clientX; lt = now; this.renderFrames(); });
+    const endDrag = e => {
+      if (!this.dragging || (pid !== null && e.pointerId !== undefined && e.pointerId !== pid)) return;
+      this.dragging = false; pid = null;
+      if (!this.moved) { const it = e.target?.closest?.(".dial-item"); if (it && it.dataset.offset !== "0") this.animateTo(Math.round(this.pos) + Number(it.dataset.offset)); else openDialPopover(this); return; }
+      this.animateTo(Math.round(this.pos + Math.max(-2.5, Math.min(2.5, -vel * 120))));
+    };
+    window.addEventListener("pointerup", endDrag);
+    window.addEventListener("pointercancel", () => { if (this.dragging) { this.dragging = false; pid = null; this.animateTo(Math.round(this.pos)); } });
   }
   render() {
     const list = this.getActiveItems();
@@ -104,16 +111,18 @@ class DialWheel {
   renderFrames() {
     if (!this.el) return;
     if (this.userEmpty) { this.el.innerHTML = `<div class="dial-center-frame"></div><div class="dial-track"><div class="dial-item" data-offset="0" style="opacity:.45;color:#94A3B8">-</div></div>`; return; }
-    const list = this.getActiveItems(), n = list.length, cIdx = Math.round(this.pos), frac = this.pos - cIdx, st = this.getStep(); let html = `<div class="dial-center-frame"></div><div class="dial-track">`;
-    for (let o = -2; o <= 2; o++) {
+    const list = this.getActiveItems(), n = list.length, cIdx = Math.round(this.pos), frac = this.pos - cIdx, st = this.getStep(), span = this.compactStep ? 3 : 2; let html = `<div class="dial-center-frame"></div><div class="dial-track">`;
+    for (let o = -span; o <= span; o++) {
       const it = list[(((cIdx + o) % n) + n) % n], dist = o - frac, absD = Math.abs(dist), isC = absD < 0.35;
       const dot = it.color ? `<span class="dot" style="background:${it.color}"></span>` : "", extra = (this.multi && this.selected.size > 1 && isC) ? `<span class="multi-dot"></span>` : "";
-      html += `<div class="dial-item" data-offset="${o}" style="transform:translate3d(${(dist * st).toFixed(1)}px,0,0) scale(${Math.max(0.75, 1 - absD * 0.16).toFixed(3)});opacity:${(isC ? 1 : Math.max(0, 0.22 - absD * 0.14)).toFixed(2)};color:${isC ? "#F8FAFC" : "#64748b"}">${dot}${it.label}${extra}</div>`;
+      const op = isC ? 1 : (this.compactStep ? Math.max(0.28, 0.72 - absD * 0.16) : Math.max(0, 0.22 - absD * 0.14));
+      html += `<div class="dial-item" data-offset="${o}" style="transform:translate3d(${(dist * st).toFixed(1)}px,0,0) scale(${Math.max(0.78, 1 - absD * 0.12).toFixed(3)});opacity:${op.toFixed(2)};color:${isC ? "#F8FAFC" : "#94A3B8"}">${dot}${it.label}${extra}</div>`;
     }
     this.el.innerHTML = html + `</div>`;
   }
 }
 // ==================== [2/8] 1:1 跟手滾輪引擎結束 ====================
+
 
 // ==================== [3/8] 毛玻璃多選浮層與 SCHEMA_58 全 58 欄分類排序滾輪 ====================
 const popEl = document.getElementById("dialPopover");
@@ -275,8 +284,6 @@ function renderCards() {
 }
 // ==================== [5/8] 儀錶盤卡片渲染結束 ====================
 
-
-
 // ==================== [6/8] 比較艙 SCHEMA_58 獨立原子引擎與即時拖曳移動縮放 ====================
 let CMP_OPEN = true, CMP_DIFF = false, CMP_CAT = "all", cmpDial = null;
 const cmpScFmt = v => { const n = numVal(v); return n > 0 ? `<span class="tnum" style="${scoreTier(n)}">${fmtScore(v)}</span>` : `<span style="color:#475569">-</span>`; };
@@ -322,9 +329,14 @@ function toggleCmp(idx) {
   if (pos >= 0) SELECTED.splice(pos, 1); else if (SELECTED.length < 4) { SELECTED.push(item); CMP_OPEN = true; }
   renderCards(); renderCompare();
 }
+function resetDockInlineRect(dock) {
+  ["--dock-l", "--dock-r", "--dock-t", "--dock-w", "--dock-h"].forEach(k => dock.style.removeProperty(k));
+}
 function bindDockMoveResize(dock) {
+  if (window.innerWidth <= 768) { resetDockInlineRect(dock); return; }
   const hdr = dock.querySelector(".dock-header"), minW = Math.min(window.innerWidth - 16, 340), maxW = window.innerWidth - 16, minH = 260, maxH = window.innerHeight - 16;
   const startDrag = (e, mode, dir = "") => {
+    if (e.pointerType === "touch" || window.innerWidth <= 768) return;
     if (mode === "move" && e.target.closest("button")) return;
     e.preventDefault(); const r = dock.getBoundingClientRect(), ox = e.clientX - r.left, oy = e.clientY - r.top;
     const onMove = ev => { dock.style.setProperty("--dock-r", "auto"); if (mode === "move") { dock.style.setProperty("--dock-l", `${Math.min(window.innerWidth - r.width - 8, Math.max(8, ev.clientX - ox))}px`); dock.style.setProperty("--dock-t", `${Math.min(window.innerHeight - 60, Math.max(8, ev.clientY - oy))}px`); } if (dir === "l") { const nl = Math.min(r.right - minW, Math.max(8, ev.clientX)); dock.style.setProperty("--dock-l", `${nl}px`); dock.style.setProperty("--dock-w", `${Math.min(maxW, r.right - nl)}px`); } if (dir === "r") { dock.style.setProperty("--dock-l", `${r.left}px`); dock.style.setProperty("--dock-w", `${Math.min(window.innerWidth - r.left - 8, Math.max(minW, ev.clientX - r.left))}px`); } if (dir === "t") { const nt = Math.min(r.bottom - minH, Math.max(8, ev.clientY)); dock.style.setProperty("--dock-t", `${nt}px`); dock.style.setProperty("--dock-h", `${Math.min(maxH, r.bottom - nt)}px`); } if (dir === "b") { dock.style.setProperty("--dock-t", `${r.top}px`); dock.style.setProperty("--dock-h", `${Math.min(window.innerHeight - r.top - 8, Math.max(minH, ev.clientY - r.top))}px`); } };
@@ -338,8 +350,9 @@ function bindDockMoveResize(dock) {
 // ==================== [7/8] 右側收合比較艙渲染與純粹升降序按鈕綁定 ====================
 function renderCompare() {
   const dock = document.getElementById("compareDock"); if (!dock) return;
-  if (!SELECTED.length) { dock.style.display = "none"; return; }
+  if (!SELECTED.length) { dock.style.display = "none"; resetDockInlineRect(dock); return; }
   dock.style.display = "flex"; dock.className = CMP_OPEN ? "expanded" : "mini";
+  if (!CMP_OPEN || window.innerWidth <= 768) resetDockInlineRect(dock);
   if (!CMP_OPEN) {
     dock.innerHTML = `<div style="display:flex;align-items:center;gap:8px"><button class="cmp-btn active" onclick="CMP_OPEN=true;renderCompare()">◀ 展開對比 (${SELECTED.length}/4)</button><button class="cmp-btn" onclick="SELECTED=[];renderCards();renderCompare()">清空</button></div>`;
     return;
@@ -352,7 +365,7 @@ function renderCompare() {
   const thCols = SELECTED.map((s, i) => `<th><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:4px"><span>${s.name.replace(/\s+with\s+.*$/i, "")}</span><button type="button" class="th-del" onclick="SELECTED.splice(${i},1);renderCards();renderCompare()">✕</button></div></th>`).join("");
   dock.innerHTML = `<div class="rz l" data-dir="l"></div><div class="rz r" data-dir="r"></div><div class="rz t" data-dir="t"></div><div class="rz b" data-dir="b"></div><div class="dock-header" title="按住即時拖曳移動視窗"><span style="font-size:.75rem;color:#94a3b8;font-weight:700">☰ 已選 ${SELECTED.length}/4 項對比</span><div style="display:flex;gap:5px;align-items:center"><button class="cmp-btn ${CMP_DIFF ? "active" : ""}" onclick="CMP_DIFF=!CMP_DIFF;renderCompare()">只看差異</button><button class="cmp-btn" onclick="SELECTED=[];renderCards();renderCompare()">清空</button><button class="th-del" style="padding:3px 7px;font-size:.75rem" title="收起為右側浮動條" onclick="CMP_OPEN=false;renderCompare()">✕</button></div></div><div class="dial-group" style="margin-top:6px"><span class="dial-label">維度</span><div class="dial-wheel" id="cmpTabDial"></div></div><div class="cmp-scroll"><table id="cmpTable"><thead><tr><th>項目</th>${thCols}</tr></thead><tbody>${body || `<tr><td colspan="5">所有項目規格完全相同</td></tr>`}</tbody></table></div>`;
   const tabs = [{ val: "all", label: "全部規格" }, { val: "score", label: "核心跑分" }, { val: "arch", label: "運算架構" }, { val: "mem", label: "記憶體介面" }, { val: "power", label: "功耗與繪圖" }];
-  cmpDial = new DialWheel(document.getElementById("cmpTabDial"), tabs, { idx: Math.max(0, tabs.findIndex(t => t.val === CMP_CAT)), onChange: it => { CMP_CAT = it.val; renderCompare(); } });
+  cmpDial = new DialWheel(document.getElementById("cmpTabDial"), tabs, { compactStep: true, idx: Math.max(0, tabs.findIndex(t => t.val === CMP_CAT)), onChange: it => { CMP_CAT = it.val; renderCompare(); } });
   bindDockMoveResize(dock);
 }
 function syncSortBubble() {
