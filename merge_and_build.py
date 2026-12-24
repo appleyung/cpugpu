@@ -94,7 +94,6 @@ def fill_ai_metrics(item):
             item[col] = f"({(bw * eff / wt_gb):.1f} t/s{warn})"
 # ==================== [2/4] merge_and_build.py 結束 ====================
 
-
 # ==================== [3/4] merge_and_build.py: OEM 規格繼承與內顯子集對齊 ====================
 def inherit_oem_specs(item, cmap):
     has_core = item.get("cores") or item.get("boost_clock") or item.get("igpu_cores")
@@ -112,15 +111,21 @@ def inherit_oem_specs(item, cmap):
                     item[col] = src[col]
             break
 
+def clean_igpu_model(raw):
+    if not raw:
+        return None
+    s = re.sub(r"\s*\b(eligible|capable|ready)\b.*$", "", str(raw), flags=re.I)
+    return re.sub(r"\s+", " ", s).strip() or None
+
 def lookup_igpu_score(item, bl_norm):
-    ig = re.sub(r"\b(amd|intel|nvidia|graphics|gpu)\b", "", str(item.get("igpu_model") or ""), flags=re.I)
+    ig = re.sub(r"\b(amd|intel|nvidia|graphics|gpu|eligible|capable|ready)\b", "", str(item.get("igpu_model") or ""), flags=re.I)
     toks = [t for t in re.sub(r"[^a-z0-9]+", " ", ig.lower()).split() if t]
     if not toks:
         return None
     exact = "".join(toks)
     if exact in bl_norm:
         return bl_norm[exact]
-    cands = [sc for k, sc in bl_norm.items() if all(t in k for t in toks) and any(c.isdigit() for c in "".join(toks))]
+    cands = [sc for k, sc in bl_norm.items() if all(t in k for t in toks) and (any(c.isdigit() for c in exact) or "irisxe" in exact)]
     return max(cands) if cands else None
 # ==================== [3/4] merge_and_build.py 結束 ====================
 
@@ -170,6 +175,8 @@ def run_build():
     final_items = []
     for k, item in store.items():
         inherit_oem_specs(item, cmap)
+        if item.get("igpu_model"):
+            item["igpu_model"] = clean_igpu_model(item["igpu_model"])
         if item["type"] == "CPU" and not item.get("gpu_score"):
             item["gpu_score"] = lookup_igpu_score(item, bl_norm)
         apply_ai_with_fallback(item)
