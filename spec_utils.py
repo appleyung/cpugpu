@@ -175,8 +175,13 @@ def pick(d, *keys):
 
 def classify_platform(name, hint="", socket=""):
     blob = f"{name or ''} {hint or ''} {socket or ''}".lower()
+    has_mobile = any(k in blob for k in ("mobile", "laptop", "notebook", "max-q", "handheld"))
     if any(k in blob for k in ("xeon", "epyc", "threadripper", "opteron", "quadro", "tesla",
-                               "rtx pro", "radeon pro", "instinct", "sp3", "sp5", "sp6", "str5", "lga4677", "server", "workstation")):
+                               "rtx pro", "radeon pro", "instinct", "sp3", "sp5", "sp6", "str5", "lga4677", "server")):
+        return "伺服器及工作站"
+    if "workstation" in blob and has_mobile:
+        return "移動平台 / 伺服器及工作站"
+    if "workstation" in blob:
         return "伺服器及工作站"
     if any(k in blob for k in ("mobile", "laptop", "notebook", "max-q", "apple m1", "apple m2", "apple m3", "apple m4")):
         if not re.search(r"\b(desktop|k|kf|ks|x|xt|x3d)\b", (name or "").lower()):

@@ -228,6 +228,15 @@ def run_build():
             k = re.sub(r"\b(amd|intel|radeon|graphics|iris|xe|uhd|eligible|capable|ready)\b|[^a-z0-9]", "", str(it["igpu_model"]).lower())
             if k:
                 igpu_plat.setdefault(k, []).append(it.get("platform") or "")
+    # 計算每個內顯型號的「多數平台」：出現次數最多的平台類別
+    igpu_majority = {}
+    for k, plats in igpu_plat.items():
+        if not plats:
+            continue
+        from collections import Counter
+        cnt = Counter(plats)
+        # 取出現次數最多的平台（若有並列則取第一個）
+        igpu_majority[k] = cnt.most_common(1)[0][0]
     merged_final, final_alias = {}, {}
     for k, item in store.items():
         inherit_oem_specs(item, cmap)
@@ -239,10 +248,13 @@ def run_build():
             sc = lookup_igpu_score(item, bl_norm)
             if sc:
                 k = re.sub(r"\b(amd|intel|radeon|graphics|iris|xe|uhd|eligible|capable|ready)\b|[^a-z0-9]", "", str(item.get("igpu_model") or "").lower())
-                plats = [p for p in igpu_plat.get(k, []) if p]
-                own = item.get("platform") or ""
-                if plats and own and plats.count(own) * 2 < len(plats):
-                    sc = f"[{sc}]"
+                # 以「內顯型號本身」的多數平台為準，而非 CPU 卡片的平台
+                majority_plat = igpu_majority.get(k)
+                if majority_plat:
+                    own_parts = [p for p in (item.get("platform") or "").split(" / ") if p]
+                    # 若卡片平台不包含該內顯的多數平台，則加 [ ]
+                    if not any(p == majority_plat for p in own_parts):
+                        sc = f"[{sc}]"
             item["gpu_score"] = sc
         apply_ai_with_fallback(item)
         if not item.get("core_layout"):

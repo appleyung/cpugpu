@@ -1,5 +1,5 @@
 // ==================== [1A/8] 全域狀態、工具函數與卡片/中欄三區塊樣式 ====================
-let ALL_DATA = [], FILTERED = [], SHOWN = 36, SELECTED = [], ACTIVE_DIAL = null, SCORE_SCALE = { cpuHi: 72000, cpuMax: 182000, gpuHi: 14000, gpuMax: 21000 };
+let ALL_DATA = [], FILTERED = [], SHOWN = 36, SELECTED = [], ACTIVE_DIAL = null, SCORE_SCALE = { cpuMultiMax: 7058, cpuSingleMax: 4500, gpuMax: 21000 };
 const state = { q: "", chips: [], sort: "cpu", dir: -1, type: new Set(), brand: new Set(), plat: new Set(), src: new Set(), ram: new Set(), socket: new Set(), igpu: new Set(), isa: new Set(), aiSource: new Set(), empty: new Set(), cascade: true };
 const fmtScore = v => { if (!v) return "-"; const s = String(v).trim(), n = Number(s.replace(/[()\[\]]/g, "")); if (!(n > 0)) return "-"; const num = n.toLocaleString(); return s.startsWith("(") ? `(${num})` : (s.startsWith("[") ? `[${num}]` : num); };
 const numVal = s => { const m = String(s || "").match(/\d+(?:\.\d+)?/); return m ? parseFloat(m[0]) : 0; };
@@ -8,14 +8,25 @@ const fmtCapStr = v => { if (!v) return null; const s = String(v).trim(); return
 const estBW = d => { const t = numVal(d.ai_q4_8b); return t > 0 ? t * 5.5 / (d.type === "GPU" ? 0.8 : 0.65) : 0; };
 const brandStyle = b => ({ AMD: "background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.4);color:#F87171", NVIDIA: "background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.4);color:#4ADE80", Intel: "background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.4);color:#60A5FA", Apple: "background:rgba(226,232,240,.15);border:1px solid rgba(226,232,240,.4);color:#F1F5F9" }[b] || "background:rgba(148,163,184,.15);border:1px solid rgba(148,163,184,.35);color:#CBD5E1");
 const updateScoreScale = list => {
-  const cpus = list.map(d => numVal(d.cpu_score)).filter(v => v > 0).sort((a, b) => a - b);
-  const gpus = list.map(d => numVal(d.gpu_score)).filter(v => v > 0).sort((a, b) => a - b);
-  if (cpus.length) { const cMax = cpus[cpus.length - 1]; SCORE_SCALE.cpuHi = Math.min(72000, Math.round(cMax * 0.45)); SCORE_SCALE.cpuMax = Math.max(SCORE_SCALE.cpuHi + 10000, cMax); }
-  if (gpus.length) { const gMax = gpus[gpus.length - 1]; SCORE_SCALE.gpuHi = Math.max(8000, Math.round(gMax * 0.68)); SCORE_SCALE.gpuMax = Math.max(SCORE_SCALE.gpuHi + 2000, gMax); }
+  const cpus = list.map(d => numVal(d.cpu_score)).filter(v => v > 0);
+  const singles = list.map(d => numVal(d.cpu_single_score)).filter(v => v > 0);
+  const gpus = list.map(d => numVal(d.gpu_score)).filter(v => v > 0);
+  if (cpus.length) SCORE_SCALE.cpuMultiMax = Math.max(...cpus);
+  if (singles.length) SCORE_SCALE.cpuSingleMax = Math.max(...singles);
+  if (gpus.length) SCORE_SCALE.gpuMax = Math.max(...gpus);
 };
-const isTopTier = (n, kind = "cpu") => n > (kind === "gpu" ? SCORE_SCALE.gpuHi : SCORE_SCALE.cpuHi);
-const scoreTier = (n, kind = "cpu") => { const hi = kind === "gpu" ? SCORE_SCALE.gpuHi : SCORE_SCALE.cpuHi, mid = kind === "gpu" ? Math.round(hi * 0.45) : 40000; return n <= 0 ? "color:#475569" : (n > hi ? "color:#F59E0B;text-shadow:0 0 10px rgba(245,158,11,.3)" : (n >= mid ? "color:#38BDF8" : "color:#E2E8F0")); };
-const scorePct = (n, kind = "cpu") => { const hi = kind === "gpu" ? SCORE_SCALE.gpuHi : SCORE_SCALE.cpuHi, mx = kind === "gpu" ? SCORE_SCALE.gpuMax : SCORE_SCALE.cpuMax; return n <= 0 ? 0 : (n <= hi ? Math.round(n / hi * 75) : Math.min(100, 75 + Math.round((n - hi) / Math.max(1, mx - hi) * 25))); };
+const scorePct = (n, kind = "cpu") => {
+  const maxVal = kind === "gpu" ? SCORE_SCALE.gpuMax : (kind === "single" ? SCORE_SCALE.cpuSingleMax : SCORE_SCALE.cpuMultiMax);
+  return n <= 0 || maxVal <= 0 ? 0 : Math.min(100, Math.round(n / maxVal * 100));
+};
+const scoreTier = (n, kind = "cpu") => {
+  const pct = scorePct(n, kind);
+  if (n <= 0) return "color:#475569";
+  if (pct >= 75) return "color:#F59E0B;text-shadow:0 0 10px rgba(245,158,11,.3)";
+  if (pct >= 40) return "color:#A78BFA";
+  if (pct >= 25) return "color:#38BDF8";
+  return "color:#FB7185";
+};
 const aiTier = n => n <= 0 ? "#475569" : (n > 60 ? "#34D399" : (n >= 10 ? "#60A5FA" : "#FB7185"));
 const SB_CSS_A = [
   ".tnum{font-variant-numeric:tabular-nums}.clk-tag{cursor:pointer;transition:.15s}.clk-tag:hover{border-color:#38BDF8!important;color:#38BDF8!important}.clk-tag.on{border-color:#3B82F6!important;background:rgba(59,130,246,.22)!important;color:#93C5FD!important}",
@@ -303,11 +314,11 @@ function cardHTML(d, idx) {
     capTag, memTypeTag, memSpdTag, chBusTag,
     pwrStr, thermOc, d.npu_ai, d.bandwidth
   ];
-  const cN = numVal(d.cpu_score), sN = numVal(d.cpu_single_score), gN = numVal(d.gpu_score), barM = scorePct(cN, "cpu"), barS = Math.min(100, Math.round(sN / 4500 * 100)), barG = scorePct(gN, "gpu");
-  const mkBar = (w, hi) => `<div style="width:100%;height:2.5px;background:#1e293b;border-radius:2px;margin:3px 0 4px;overflow:hidden"><div style="height:100%;width:${w}%;background:${hi ? "#F59E0B" : "#38BDF8"}"></div></div>`;
+  const cN = numVal(d.cpu_score), sN = numVal(d.cpu_single_score), gN = numVal(d.gpu_score), barM = scorePct(cN, "cpu"), barS = scorePct(sN, "single"), barG = scorePct(gN, "gpu");
+  const mkBar = (w) => { const col = w >= 75 ? "#F59E0B" : (w >= 40 ? "#A78BFA" : (w >= 25 ? "#38BDF8" : "#FB7185")); return `<div style="width:100%;height:2.5px;background:#1e293b;border-radius:2px;margin:3px 0 4px;overflow:hidden"><div style="height:100%;width:${w}%;background:${col}"></div></div>`; };
   const scoreCol = isGpu
-    ? `<div class="score-col"><div class="metric-lbl" style="text-align:left">GPU 分數</div><div class="metric-val tnum score-line" style="color:#475569"><span>CPU:</span><span>-</span></div><div class="metric-val tnum score-line" style="margin-top:4px;${scoreTier(gN, "gpu")}"><span>GPU:</span><span>${fmtScore(d.gpu_score)}</span></div>${gN > 0 ? mkBar(barG, isTopTier(gN, "gpu")) : ""}</div>`
-    : `<div class="score-col"><div class="metric-lbl" style="text-align:left">CPU 分數</div><div class="metric-val tnum score-line" style="${scoreTier(cN, "cpu")}"><span>多核:</span><span>${fmtScore(d.cpu_score)}</span></div>${cN > 0 ? mkBar(barM, isTopTier(cN, "cpu")) : ""}<div class="metric-val tnum score-line" style="${sN > 3200 ? "color:#38BDF8" : (sN > 0 ? "color:#CBD5E1" : "color:#475569")}"><span>單核:</span><span>${fmtScore(d.cpu_single_score)}</span></div>${sN > 0 ? mkBar(barS, sN > 3800) : ""}</div>`;
+    ? `<div class="score-col"><div class="metric-lbl" style="text-align:left">GPU 分數</div><div class="metric-val tnum score-line" style="color:#475569"><span>CPU:</span><span>-</span></div><div class="metric-val tnum score-line" style="margin-top:4px;${scoreTier(gN, "gpu")}"><span>GPU:</span><span>${fmtScore(d.gpu_score)}</span></div>${gN > 0 ? mkBar(barG) : ""}</div>`
+    : `<div class="score-col"><div class="metric-lbl" style="text-align:left">CPU 分數</div><div class="metric-val tnum score-line" style="${scoreTier(cN, "cpu")}"><span>多核:</span><span>${fmtScore(d.cpu_score)}</span></div>${cN > 0 ? mkBar(barM) : ""}<div class="metric-val tnum score-line" style="${scoreTier(sN, "single")}"><span>單核:</span><span>${fmtScore(d.cpu_single_score)}</span></div>${sN > 0 ? mkBar(barS) : ""}</div>`;
   const hasCpuIgpu = !isGpu && Boolean(d.has_igpu || d.igpu_model);
   const igRow = isGpu ? "" : `<div class="ig-box"><div class="ig-left"><div class="ig-head"><span class="metric-lbl">內顯:</span><div class="ig-col"><div class="metric-val tnum" style="font-weight:600;color:${hasCpuIgpu ? "#CBD5E1" : "#64748b"}">${hasCpuIgpu ? (d.igpu_model || "有") : "無"}</div>${hasCpuIgpu && d.igpu_cores ? `<div class="metric-val tnum">${d.igpu_cores}</div>` : ""}</div></div>${hasCpuIgpu ? igClkLines : ""}</div><div class="score-col"><div class="metric-val tnum score-line" style="font-size:12px;font-weight:600;${scoreTier(gN, "gpu")}"><span>GPU:</span><span>${fmtScore(d.gpu_score)}</span></div>${gN > 0 ? mkBar(barG, isTopTier(gN, "gpu")) : ""}</div></div>`;
   const aiCell = (lbl, raw, slotKey) => {
