@@ -525,8 +525,8 @@ if (searchEl) {
   clrBtn.style.cssText = "display:none;white-space:nowrap;border-color:rgba(244,63,94,.45);background:rgba(244,63,94,.14);color:#FDA4AF;padding:6px 10px;border-radius:10px;font-weight:600";
   clrBtn.onclick = resetAllFilters; (searchEl.closest(".sb-search-wrap") || searchEl).insertAdjacentElement("afterend", clrBtn);
   
-  // 保存原始 applyFilter 引用
-  const originalApplyFilter = window.applyFilter || applyFilter;
+  // 保存原始 applyFilter 引用（使用函數宣告的 hoisting 特性）
+  const originalApplyFilter = applyFilter;
   
   // 重新定義全域 applyFilter
   window.applyFilter = function() {
