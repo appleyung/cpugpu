@@ -505,6 +505,6 @@ const moreEl = document.getElementById("moreBtn");
 if (moreEl) { moreEl.onclick = () => { SHOWN += 36; renderCards(); }; new IntersectionObserver(e => { if (e[0].isIntersecting && SHOWN < FILTERED.length) { SHOWN += 36; renderCards(); } }, { rootMargin: "300px" }).observe(moreEl); }
 function bootData(data) { ALL_DATA = data; updateScoreScale(data); applyFilter(); }
 function bootFail(err) { const p = document.getElementById("statusPill"); if (p) p.textContent = "資料載入失敗: " + err.message; }
-if (location.protocol === "file:") { const s = document.createElement("script"); s.src = "data.js?t=" + Date.now(); s.onload = () => window.SILICONBENCH_DATA ? bootData(window.SILICONBENCH_DATA) : bootFail(new Error("data.js 未定義資料")); s.onerror = () => bootFail(new Error("找不到 data.js")); document.head.appendChild(s); }
+if (location.protocol === "file:") { const s = document.createElement("script"); s.src = "data.js?t=" + Date.now(); s.onload = () => { const d = window.__SILICONBENCH_DATA__ || window.SILICONBENCH_DATA; d ? bootData(d) : bootFail(new Error("data.js 未定義資料")); }; s.onerror = () => bootFail(new Error("找不到 data.js")); document.head.appendChild(s); }
 else fetch("data.json?t=" + Date.now()).then(r => r.json()).then(bootData).catch(bootFail);
 // ==================== [8/8] 全部初始化結束 ====================

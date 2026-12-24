@@ -99,7 +99,7 @@ def load_all_caches():
                 tk = next((alias_idx[k] for k in build_match_keys(gname, "GPU") if k in alias_idx), None)
                 if tk and safe_float(sc) > 0:
                     bl_gpu[tk] = max(bl_gpu.get(tk, 0), int(round(safe_float(sc))))
-                nk = re.sub(r"\b(amd|intel|nvidia|graphics|gpu|eligible|capable|ready)\b|[^a-z0-9]", "", gname.lower())
+                nk = re.sub(r"\b(amd|intel|nvidia|graphics|gpu|eligible|capable|ready|tm)\b|[^a-z0-9]", "", gname.lower())
                 if nk and safe_float(sc) > 0:
                     bl_norm[nk] = max(bl_norm.get(nk, 0), int(round(safe_float(sc))))
     return store, ob_cpu, bl_gpu, bl_norm
@@ -170,7 +170,7 @@ def clean_igpu_model(raw):
     return re.sub(r"\s+", " ", s).strip() or None
 
 def lookup_igpu_score(item, bl_norm):
-    ig = re.sub(r"\b(amd|intel|nvidia|graphics|gpu|eligible|capable|ready)\b", "", str(item.get("igpu_model") or ""), flags=re.I)
+    ig = re.sub(r"\b(amd|intel|nvidia|graphics|gpu|eligible|capable|ready|tm)\b", "", str(item.get("igpu_model") or ""), flags=re.I)
     toks = [t for t in re.sub(r"[^a-z0-9]+", " ", ig.lower()).split() if t]
     if not toks:
         return None
@@ -225,7 +225,7 @@ def run_build():
     igpu_plat = {}
     for it in store.values():
         if it.get("type") == "CPU" and it.get("igpu_model"):
-            k = re.sub(r"\b(amd|intel|radeon|graphics|iris|xe|uhd|eligible|capable|ready)\b|[^a-z0-9]", "", str(it["igpu_model"]).lower())
+            k = re.sub(r"\b(amd|intel|radeon|graphics|iris|xe|uhd|eligible|capable|ready|tm)\b|[^a-z0-9]", "", str(it["igpu_model"]).lower())
             if k:
                 igpu_plat.setdefault(k, []).append(it.get("platform") or "")
     # 計算每個內顯型號的「多數平台」：出現次數最多的平台類別
@@ -247,7 +247,7 @@ def run_build():
         if item["type"] == "CPU" and not item.get("gpu_score"):
             sc = lookup_igpu_score(item, bl_norm)
             if sc:
-                k = re.sub(r"\b(amd|intel|radeon|graphics|iris|xe|uhd|eligible|capable|ready)\b|[^a-z0-9]", "", str(item.get("igpu_model") or "").lower())
+                k = re.sub(r"\b(amd|intel|radeon|graphics|iris|xe|uhd|eligible|capable|ready|tm)\b|[^a-z0-9]", "", str(item.get("igpu_model") or "").lower())
                 # 以「內顯型號本身」的多數平台為準，而非 CPU 卡片的平台
                 majority_plat = igpu_majority.get(k)
                 if majority_plat:
