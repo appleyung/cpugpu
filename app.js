@@ -1,14 +1,21 @@
 // ==================== [1A/8] 全域狀態、工具函數與卡片/中欄三區塊樣式 ====================
-let ALL_DATA = [], FILTERED = [], SHOWN = 36, SELECTED = [], ACTIVE_DIAL = null;
-const state = { q: "", chips: [], sort: "cpu", dir: -1, type: new Set(), brand: new Set(), plat: new Set(), src: new Set(), ram: new Set(), socket: new Set(), igpu: new Set(), isa: new Set(), aiSource: new Set(), empty: new Set() };
+let ALL_DATA = [], FILTERED = [], SHOWN = 36, SELECTED = [], ACTIVE_DIAL = null, SCORE_SCALE = { cpuHi: 72000, cpuMax: 182000, gpuHi: 14000, gpuMax: 21000 };
+const state = { q: "", chips: [], sort: "cpu", dir: -1, type: new Set(), brand: new Set(), plat: new Set(), src: new Set(), ram: new Set(), socket: new Set(), igpu: new Set(), isa: new Set(), aiSource: new Set(), empty: new Set(), cascade: true };
 const fmtScore = v => { if (!v) return "-"; const s = String(v).trim(), n = Number(s.replace(/[()]/g, "")); return n > 0 ? (s.startsWith("(") ? `(${n.toLocaleString()})` : n.toLocaleString()) : "-"; };
 const numVal = s => { const m = String(s || "").match(/\d+(?:\.\d+)?/); return m ? parseFloat(m[0]) : 0; };
 const cacheMB = s => { const v = numVal(s); return /kb/i.test(s || "") ? v / 1024 : (/tb/i.test(s || "") ? v * 1048576 : (/gb/i.test(s || "") ? v * 1024 : v)); };
 const fmtCapStr = v => { if (!v) return null; const s = String(v).trim(); return /[a-z]/i.test(s) ? s : (Number(s) >= 1024 ? `${(Number(s) / 1024).toFixed(1).replace(/\.0$/, "")}TB` : `${s}GB`); };
 const estBW = d => { const t = numVal(d.ai_q4_8b); return t > 0 ? t * 5.5 / (d.type === "GPU" ? 0.8 : 0.65) : 0; };
 const brandStyle = b => ({ AMD: "background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.4);color:#F87171", NVIDIA: "background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.4);color:#4ADE80", Intel: "background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.4);color:#60A5FA", Apple: "background:rgba(226,232,240,.15);border:1px solid rgba(226,232,240,.4);color:#F1F5F9" }[b] || "background:rgba(148,163,184,.15);border:1px solid rgba(148,163,184,.35);color:#CBD5E1");
-const scoreTier = n => n <= 0 ? "color:#475569" : (n > 72000 ? "color:#F59E0B;text-shadow:0 0 10px rgba(245,158,11,.3)" : (n >= 40000 ? "color:#38BDF8" : "color:#E2E8F0"));
-const scorePct = n => n <= 0 ? 0 : (n <= 72000 ? Math.round(n / 72000 * 75) : Math.min(100, 75 + Math.round((n - 72000) / 110000 * 25)));
+const updateScoreScale = list => {
+  const cpus = list.map(d => numVal(d.cpu_score)).filter(v => v > 0).sort((a, b) => a - b);
+  const gpus = list.map(d => numVal(d.gpu_score)).filter(v => v > 0).sort((a, b) => a - b);
+  if (cpus.length) { const cMax = cpus[cpus.length - 1]; SCORE_SCALE.cpuHi = Math.min(72000, Math.round(cMax * 0.45)); SCORE_SCALE.cpuMax = Math.max(SCORE_SCALE.cpuHi + 10000, cMax); }
+  if (gpus.length) { const gMax = gpus[gpus.length - 1]; SCORE_SCALE.gpuHi = Math.max(8000, Math.round(gMax * 0.68)); SCORE_SCALE.gpuMax = Math.max(SCORE_SCALE.gpuHi + 2000, gMax); }
+};
+const isTopTier = (n, kind = "cpu") => n > (kind === "gpu" ? SCORE_SCALE.gpuHi : SCORE_SCALE.cpuHi);
+const scoreTier = (n, kind = "cpu") => { const hi = kind === "gpu" ? SCORE_SCALE.gpuHi : SCORE_SCALE.cpuHi, mid = kind === "gpu" ? Math.round(hi * 0.45) : 40000; return n <= 0 ? "color:#475569" : (n > hi ? "color:#F59E0B;text-shadow:0 0 10px rgba(245,158,11,.3)" : (n >= mid ? "color:#38BDF8" : "color:#E2E8F0")); };
+const scorePct = (n, kind = "cpu") => { const hi = kind === "gpu" ? SCORE_SCALE.gpuHi : SCORE_SCALE.cpuHi, mx = kind === "gpu" ? SCORE_SCALE.gpuMax : SCORE_SCALE.cpuMax; return n <= 0 ? 0 : (n <= hi ? Math.round(n / hi * 75) : Math.min(100, 75 + Math.round((n - hi) / Math.max(1, mx - hi) * 25))); };
 const aiTier = n => n <= 0 ? "#475569" : (n > 60 ? "#34D399" : (n >= 10 ? "#60A5FA" : "#FB7185"));
 const SB_CSS_A = [
   ".tnum{font-variant-numeric:tabular-nums}.clk-tag{cursor:pointer;transition:.15s}.clk-tag:hover{border-color:#38BDF8!important;color:#38BDF8!important}.clk-tag.on{border-color:#3B82F6!important;background:rgba(59,130,246,.22)!important;color:#93C5FD!important}",
@@ -20,6 +27,7 @@ const SB_CSS_A = [
 ];
 document.head.insertAdjacentHTML("beforeend", `<style>${SB_CSS_A.join("")}</style>`);
 // ==================== [1A/8] 全域狀態與卡片樣式結束 ====================
+
 
 // ==================== [1B/8] 滾輪、搜尋泡泡、連動按鈕與手機工具列初始化 ====================
 const SB_CSS_B = [
@@ -239,7 +247,6 @@ function applyFilter() {
 }
 // ==================== [4/8] 複合條件過濾與動態連動引擎結束 ====================
 
-
 // ==================== [5/8] 儀錶盤卡片渲染（SCHEMA_58 16格獨立原子標籤與雙端對齊） ====================
 function cardHTML(d, idx) {
   const isSel = SELECTED.some(x => x.name === d.name), noSpec = !d.cores && !d.boost_clock && !d.base_clock && !d.igpu_cores && !d.igpu_maxclock, qParts = state.q.toLowerCase().split(".").map(s => s.trim());
@@ -263,10 +270,10 @@ function cardHTML(d, idx) {
     capTag, memTypeTag, memSpdTag, chBusTag,
     d.bandwidth, pwrStr, thermOc, d.npu_ai
   ];
-  const cN = numVal(d.cpu_score), sN = numVal(d.cpu_single_score), gN = numVal(d.gpu_score), barM = scorePct(cN), barS = Math.min(100, Math.round(sN / 4500 * 100)), barG = scorePct(gN);
+  const cN = numVal(d.cpu_score), sN = numVal(d.cpu_single_score), gN = numVal(d.gpu_score), barM = scorePct(cN, "cpu"), barS = Math.min(100, Math.round(sN / 4500 * 100)), barG = scorePct(gN, "gpu");
   const mkBar = (w, hi) => `<div style="width:100%;height:2.5px;background:#1e293b;border-radius:2px;margin:3px 0 4px;overflow:hidden"><div style="height:100%;width:${w}%;background:${hi ? "#F59E0B" : "#38BDF8"}"></div></div>`;
-  const scoreCol = d.type === "CPU" ? `<div class="score-col"><div class="metric-lbl" style="text-align:left">CPU 分數</div><div class="metric-val tnum score-line" style="${scoreTier(cN)}"><span>多核:</span><span>${fmtScore(d.cpu_score)}</span></div>${mkBar(barM, cN > 72000)}<div class="metric-val tnum score-line" style="${sN > 3200 ? "color:#38BDF8" : "color:#CBD5E1"}"><span>單核:</span><span>${fmtScore(d.cpu_single_score)}</span></div>${mkBar(barS, sN > 3800)}</div>` : `<div class="score-col"><div class="metric-lbl" style="text-align:left">GPU 分數</div><div class="metric-val tnum score-line" style="${scoreTier(gN)}"><span>渲染:</span><span>${fmtScore(d.gpu_score)}</span></div>${mkBar(barG, gN > 72000)}</div>`;
-  const igRow = d.type === "CPU" ? `<div style="grid-column:1/-1;border-top:1px solid rgba(30,41,59,.85);padding-top:6px;margin-top:2px;display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:6px;align-items:start"><div style="min-width:0"><div style="display:flex;align-items:baseline;gap:6px"><span class="metric-lbl">內顯:</span><span class="tnum" style="font-size:12px;font-weight:600;color:#CBD5E1;word-break:break-word">${(d.has_igpu || d.igpu_model) ? (d.igpu_model || "有") : "無"}</span></div>${igSub ? `<div class="ig-line" style="font-size:11px;color:#94a3b8;margin-top:2px">${igSub}</div>` : ""}</div><div class="tnum score-line" style="font-size:12px;font-weight:600;${scoreTier(gN)}"><span>GPU:</span><span>${fmtScore(d.gpu_score)}</span></div></div>` : "";
+  const scoreCol = d.type === "CPU" ? `<div class="score-col"><div class="metric-lbl" style="text-align:left">CPU 分數</div><div class="metric-val tnum score-line" style="${scoreTier(cN, "cpu")}"><span>多核:</span><span>${fmtScore(d.cpu_score)}</span></div>${mkBar(barM, isTopTier(cN, "cpu"))}<div class="metric-val tnum score-line" style="${sN > 3200 ? "color:#38BDF8" : "color:#CBD5E1"}"><span>單核:</span><span>${fmtScore(d.cpu_single_score)}</span></div>${mkBar(barS, sN > 3800)}</div>` : `<div class="score-col"><div class="metric-lbl" style="text-align:left">GPU 分數</div><div class="metric-val tnum score-line" style="${scoreTier(gN, "gpu")}"><span>渲染:</span><span>${fmtScore(d.gpu_score)}</span></div>${mkBar(barG, isTopTier(gN, "gpu"))}</div>`;
+  const igRow = d.type === "CPU" ? `<div style="grid-column:1/-1;border-top:1px solid rgba(30,41,59,.85);padding-top:6px;margin-top:2px;display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:6px;align-items:start"><div style="min-width:0"><div style="display:flex;align-items:baseline;gap:6px"><span class="metric-lbl">內顯:</span><span class="tnum" style="font-size:12px;font-weight:600;color:#CBD5E1;word-break:break-word">${(d.has_igpu || d.igpu_model) ? (d.igpu_model || "有") : "無"}</span></div>${igSub ? `<div class="ig-line" style="font-size:11px;color:#94a3b8;margin-top:2px">${igSub}</div>` : ""}</div><div class="tnum score-line" style="font-size:12px;font-weight:600;${scoreTier(gN, "gpu")}"><span>GPU:</span><span>${fmtScore(d.gpu_score)}</span></div></div>` : "";
   const aiCell = (lbl, raw, slotKey) => {
     let displayVal = raw || (d.ai_sources && Object.values(d.ai_sources).find(x => x?.[slotKey])?.[slotKey]);
     if (state.aiSource.size > 0 && d.ai_sources) { for (const k of state.aiSource) if (d.ai_sources[k]?.[slotKey]) { displayVal = d.ai_sources[k][slotKey]; break; } }
@@ -283,6 +290,7 @@ function renderCards() {
   document.getElementById("statusPill").textContent = `顯示 ${slice.length} / ${FILTERED.length} 筆 (總庫 ${ALL_DATA.length})`;
 }
 // ==================== [5/8] 儀錶盤卡片渲染結束 ====================
+
 
 // ==================== [6/8] 比較艙 SCHEMA_58 獨立原子引擎與即時拖曳移動縮放 ====================
 let CMP_OPEN = true, CMP_DIFF = false, CMP_CAT = "all", cmpDial = null;
@@ -359,8 +367,8 @@ function renderCompare() {
   }
   const rows = (CMP_GROUPS[CMP_CAT] || CMP_GROUPS.all).filter(r => !CMP_DIFF || SELECTED.length < 2 || new Set(SELECTED.map(s => r[1](s))).size > 1);
   const body = rows.map(([k, fn, numFn, dir, bar]) => {
-    const vals = numFn ? SELECTED.map(numFn) : [], best = numFn && SELECTED.length > 1 ? (dir === -1 ? Math.min(...vals.filter(v => v > 0)) : Math.max(...vals)) : 0, maxV = bar ? Math.max(...vals, 1) : 1;
-    return `<tr><td>${k}</td>${SELECTED.map((s, idx) => { const txt = fn(s), v = numFn ? vals[idx] : 0, win = best > 0 && v === best, pct = bar === "sc" ? scorePct(v) : Math.round(v / maxV * 100), bCol = bar === "sc" && v > 72000 ? "background:#F59E0B" : ""; return `<td class="${win ? "win-val" : ""}">${txt}${bar && v > 0 ? `<div class="prog-bg"><div class="prog-fill" style="width:${pct}%;${bCol}"></div></div>` : ""}</td>`; }).join("")}</tr>`;
+    const vals = numFn ? SELECTED.map(numFn) : [], best = numFn && SELECTED.length > 1 ? (dir === -1 ? Math.min(...vals.filter(v => v > 0)) : Math.max(...vals)) : 0, maxV = bar ? Math.max(...vals, 1) : 1, isGpuRow = k.includes("Blender");
+    return `<tr><td>${k}</td>${SELECTED.map((s, idx) => { const txt = fn(s), v = numFn ? vals[idx] : 0, win = best > 0 && v === best, kind = isGpuRow ? "gpu" : "cpu", pct = bar === "sc" ? scorePct(v, kind) : Math.round(v / maxV * 100), bCol = bar === "sc" && isTopTier(v, kind) ? "background:#F59E0B" : ""; return `<td class="${win ? "win-val" : ""}">${txt}${bar && v > 0 ? `<div class="prog-bg"><div class="prog-fill" style="width:${pct}%;${bCol}"></div></div>` : ""}</td>`; }).join("")}</tr>`;
   }).join("");
   const thCols = SELECTED.map((s, i) => `<th><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:4px"><span>${s.name.replace(/\s+with\s+.*$/i, "")}</span><button type="button" class="th-del" onclick="SELECTED.splice(${i},1);renderCards();renderCompare()">✕</button></div></th>`).join("");
   dock.innerHTML = `<div class="rz l" data-dir="l"></div><div class="rz r" data-dir="r"></div><div class="rz t" data-dir="t"></div><div class="rz b" data-dir="b"></div><div class="dock-header" title="按住即時拖曳移動視窗"><span style="font-size:.75rem;color:#94a3b8;font-weight:700">☰ 已選 ${SELECTED.length}/4 項對比</span><div style="display:flex;gap:5px;align-items:center"><button class="cmp-btn ${CMP_DIFF ? "active" : ""}" onclick="CMP_DIFF=!CMP_DIFF;renderCompare()">只看差異</button><button class="cmp-btn" onclick="SELECTED=[];renderCards();renderCompare()">清空</button><button class="th-del" style="padding:3px 7px;font-size:.75rem" title="收起為右側浮動條" onclick="CMP_OPEN=false;renderCompare()">✕</button></div></div><div class="dial-group" style="margin-top:6px"><span class="dial-label">維度</span><div class="dial-wheel" id="cmpTabDial"></div></div><div class="cmp-scroll"><table id="cmpTable"><thead><tr><th>項目</th>${thCols}</tr></thead><tbody>${body || `<tr><td colspan="5">所有項目規格完全相同</td></tr>`}</tbody></table></div>`;
@@ -383,6 +391,7 @@ if (document.getElementById("sortDirBtn")) document.getElementById("sortDirBtn")
   state.dir = state.dir === -1 ? 1 : -1; syncSortBubble(); applyFilter();
 };
 // ==================== [7/8] 比較艙渲染與排序按鈕綁定結束 ====================
+
 
 
 // ==================== [8/8] 搜尋泡泡生成引擎、無限滾動與雙模式資料載入 ====================
@@ -420,7 +429,7 @@ if (searchEl) {
 }
 const moreEl = document.getElementById("moreBtn");
 if (moreEl) { moreEl.onclick = () => { SHOWN += 36; renderCards(); }; new IntersectionObserver(e => { if (e[0].isIntersecting && SHOWN < FILTERED.length) { SHOWN += 36; renderCards(); } }, { rootMargin: "300px" }).observe(moreEl); }
-function bootData(data) { ALL_DATA = data; applyFilter(); }
+function bootData(data) { ALL_DATA = data; updateScoreScale(data); applyFilter(); }
 function bootFail(err) { const p = document.getElementById("statusPill"); if (p) p.textContent = "資料載入失敗: " + err.message; }
 if (location.protocol === "file:") { const s = document.createElement("script"); s.src = "data.js?t=" + Date.now(); s.onload = () => window.SILICONBENCH_DATA ? bootData(window.SILICONBENCH_DATA) : bootFail(new Error("data.js 未定義資料")); s.onerror = () => bootFail(new Error("找不到 data.js")); document.head.appendChild(s); }
 else fetch("data.json?t=" + Date.now()).then(r => r.json()).then(bootData).catch(bootFail);
