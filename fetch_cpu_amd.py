@@ -235,9 +235,9 @@ def load_github_amd_cpus(base_dir):
         k = norm_key(name)
         if k:
             merge_item(store, k, it, source="GitHub")
-        print(f"✓ 已從 GitHub AMD CSV 載入 {len(store)} 筆基礎資料")
-        return store
-    #==================== [1/3] fetch_cpu_amd.py 結束 ====================
+    print(f"✓ 已從 GitHub AMD CSV 載入 {len(store)} 筆基礎資料")
+    return store
+# ==================== [1/3] fetch_cpu_amd.py 結束 ====================
 
 
 # ==================== [2/3] fetch_cpu_amd.py: 動態抓取 Wikipedia 規格表並補全缺漏欄位 ====================
