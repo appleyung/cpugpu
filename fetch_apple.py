@@ -7,7 +7,7 @@ from spec_utils import (
 
 def build_apple_cpu(name, cores=None, gpu_cores=None, bw=None, mem_txt=None, proc=None, clk=None, p_c=None, e_c=None):
     nl = name.lower()
-    m_gen = re.search(r"\bm(\d)\b", nl)
+    m_gen = re.search(r"\bm(\d+)\b", nl)
     gen = m_gen.group(1) if m_gen else "1"
     plat = "伺服器及工作站" if "ultra" in nl else "移動平台"
     m1_t, m1_s, m2_t, m2_s = parse_dual_memory(mem_txt or "LPDDR5")
