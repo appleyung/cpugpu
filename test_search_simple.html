@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>搜尋功能測試</title>
+    <style>
+        body { font-family: system-ui; padding: 20px; background: #0f172a; color: #e2e8f0; }
+        input { width: 100%; padding: 10px; font-size: 16px; margin-bottom: 20px; }
+        .result { background: #1e293b; padding: 15px; border-radius: 8px; margin-bottom: 10px; }
+        .match { border-left: 4px solid #10b981; }
+        .no-match { border-left: 4px solid #ef4444; }
+    </style>
+</head>
+<body>
+    <h1>搜尋功能測試</h1>
+    <input type="text" id="searchInput" placeholder="輸入 570 測試搜尋">
+    <div id="results"></div>
+
+    <script>
+        // 模擬 state
+        const state = { q: "", chips: [] };
+        
+        const searchInput = document.getElementById('searchInput');
+        const resultsDiv = document.getElementById('results');
+        
+        // 載入資料
+        fetch('data.json')
+            .then(r => r.json())
+            .then(data => {
+                window.ALL_DATA = data;
+                console.log(`載入 ${data.length} 筆資料`);
+                
+                searchInput.oninput = e => {
+                    state.q = e.target.value;
+                    filterAndDisplay();
+                };
+            });
+        
+        function filterAndDisplay() {
+            const query = state.q.toLowerCase().trim();
+            if (!query) {
+                resultsDiv.innerHTML = '<div class="result">請輸入搜尋詞</div>';
+                return;
+            }
+            
+            const matches = window.ALL_DATA.filter(d => {
+                const nameStr = String(d.name || '').toLowerCase();
+                return nameStr.includes(query);
+            });
+            
+            resultsDiv.innerHTML = `
+                <div class="result">
+                    <strong>搜尋 "${query}" 找到 ${matches.length} 個結果</strong>
+                </div>
+            `;
+            
+            matches.slice(0, 20).forEach(d => {
+                const div = document.createElement('div');
+                div.className = 'result match';
+                div.innerHTML = `<strong>${d.name}</strong><br><small>${d.brand} - ${d.type}</small>`;
+                resultsDiv.appendChild(div);
+            });
+            
+            if (matches.length > 20) {
+                const more = document.createElement('div');
+                more.className = 'result';
+                more.textContent = `... 還有 ${matches.length - 20} 個結果`;
+                resultsDiv.appendChild(more);
+            }
+        }
+    </script>
+</body>
+</html>

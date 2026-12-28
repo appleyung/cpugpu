@@ -273,7 +273,10 @@ function applyFilter() {
     const va = fn(a), vb = fn(b);
     return (typeof va === "string" || typeof vb === "string") ? state.dir * String(va || "zzz").localeCompare(String(vb || "zzz")) : (state.dir === -1 ? vb - va : va - vb);
   });
-  FILTERED = [...SELECTED, ...matched];
+  // 修復：避免 SELECTED 卡片重複顯示（已選卡片應該只出現一次）
+  const selectedNames = new Set(SELECTED.map(x => x.name));
+  const uniqueMatched = matched.filter(d => !selectedNames.has(d.name));
+  FILTERED = [...SELECTED, ...uniqueMatched];
   SHOWN = 36; renderCards();
 }
 // ==================== [4/8] 複合條件過濾與動態連動引擎結束 ====================
@@ -331,7 +334,7 @@ function cardHTML(d, idx) {
     ? `<div class="score-col"><div class="metric-lbl" style="text-align:left">GPU 分數</div><div class="metric-val tnum score-line" style="color:#475569"><span>CPU:</span><span>-</span></div><div class="metric-val tnum score-line" style="margin-top:4px;${scoreTier(gN, "gpu_score")}"><span>GPU:</span><span>${fmtScore(d.gpu_score)}</span></div>${gN > 0 ? mkBar(barG, gN, gpuRange.min, gpuRange.max) : ""}</div>`
     : `<div class="score-col"><div class="metric-lbl" style="text-align:left">CPU 分數</div><div class="metric-val tnum score-line" style="${scoreTier(cN, "cpu_score")}"><span>多核:</span><span>${fmtScore(d.cpu_score)}</span></div>${cN > 0 ? mkBar(barM, cN, cpuRange.min, cpuRange.max) : ""}<div class="metric-val tnum score-line" style="${scoreTier(sN, "cpu_single_score")}"><span>單核:</span><span>${fmtScore(d.cpu_single_score)}</span></div>${sN > 0 ? mkBar(barS, sN, singleRange.min, singleRange.max) : ""}</div>`;
   const hasCpuIgpu = !isGpu && Boolean(d.has_igpu || d.igpu_model);
-  const igRow = isGpu ? "" : `<div class="ig-box"><div class="ig-left"><div class="ig-head"><span class="metric-lbl">內顯:</span><div class="ig-col"><div class="metric-val tnum" style="font-weight:600;color:${hasCpuIgpu ? "#CBD5E1" : "#64748b"}">${hasCpuIgpu ? (d.igpu_model || "有") : "無"}</div>${hasCpuIgpu && d.igpu_cores ? `<div class="metric-val tnum">${d.igpu_cores}</div>` : ""}</div></div>${hasCpuIgpu ? igClkLines : ""}</div><div class="score-col"><div class="metric-val tnum score-line" style="font-size:12px;font-weight:600;${scoreTier(gN, "gpu_score")}"><span>GPU:</span><span>${fmtScore(d.gpu_score)}</span></div>${gN > 0 ? mkBar(barG, gN, gpuRange.min, gpuRange.max) : ""}</div></div>`;
+  const igRow = isGpu ? "" : `<div class="ig-box"><div class="ig-left"><div class="ig-head"><span class="metric-lbl">內顯:</span><div class="ig-col"><div class="metric-val tnum" style="font-weight:600;color:${hasCpuIgpu ? "#CBD5E1" : "#64748b"};white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${d.igpu_model || ""}">${hasCpuIgpu ? (d.igpu_model || "有") : "無"}</div>${hasCpuIgpu && d.igpu_cores ? `<div class="metric-val tnum">${d.igpu_cores}</div>` : ""}</div></div>${hasCpuIgpu ? igClkLines : ""}</div><div class="score-col"><div class="metric-val tnum score-line" style="font-size:12px;font-weight:600;${scoreTier(gN, "gpu_score")}"><span>GPU:</span><span>${fmtScore(d.gpu_score)}</span></div>${gN > 0 ? mkBar(barG, gN, gpuRange.min, gpuRange.max) : ""}</div></div>`;
   const aiCell = (lbl, raw, slotKey) => {
     let displayVal = raw || (d.ai_sources && Object.values(d.ai_sources).find(x => x?.[slotKey])?.[slotKey]);
     if (state.aiSource.size > 0 && d.ai_sources) { for (const k of state.aiSource) if (d.ai_sources[k]?.[slotKey]) { displayVal = d.ai_sources[k][slotKey]; break; } }
@@ -523,6 +526,8 @@ if (searchEl) {
   clrBtn.onclick = resetAllFilters; (searchEl.closest(".sb-search-wrap") || searchEl).insertAdjacentElement("afterend", clrBtn);
   const origApply = applyFilter;
   applyFilter = () => { origApply(); const cnt = state.chips.length + (state.q.trim() ? 1 : 0) + [state.type, state.brand, state.plat, state.src, state.ram, state.socket, state.igpu, state.isa, state.aiSource, state.empty].reduce((a, s) => a + s.size, 0); clrBtn.style.display = cnt > 0 ? "inline-flex" : "none"; clrBtn.textContent = window.innerWidth <= 768 ? `✕ 清除 (${cnt})` : `✕ 清除篩選 (${cnt})`; };
+  // 修復：加入 debounce 機制減少搜尋 LAG
+  let searchDebounceTimer = null;
   searchEl.oninput = e => {
     const val = e.target.value;
     if (/[,，、]/.test(val)) {
@@ -530,7 +535,9 @@ if (searchEl) {
       parts.map(s => s.trim()).filter(Boolean).forEach(t => { if (!state.chips.includes(t)) state.chips.push(t); });
       searchEl.value = state.q = tail; renderSearchChips();
     } else state.q = val;
-    applyFilter();
+    // Debounce：延遲 150ms 執行，避免每次按鍵都觸發過濾
+    clearTimeout(searchDebounceTimer);
+    searchDebounceTimer = setTimeout(() => applyFilter(), 150);
   };
   searchEl.onkeydown = e => {
     if (e.key === "Enter" && searchEl.value.trim()) { e.preventDefault(); const t = searchEl.value.trim(); if (!state.chips.includes(t)) state.chips.push(t); searchEl.value = state.q = ""; renderSearchChips(); applyFilter(); }

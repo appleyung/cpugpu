@@ -1,0 +1,281 @@
+CpuId,241070
+CpuName,Intel® Core™ Ultra 5 Processor 225
+# of AVX-512 FMA Units,
+# of Displays Supported ‡,4
+# of Displays Supported‡,
+# of Efficient-cores,4
+# of Low Power Efficient-cores,0
+# of Performance-cores,6
+# of Processing Die Transistors,
+# of QPI Links,
+# of USB Ports,
+4G WiMAX Wireless Technology,
+4K Support,
+Additional Information,
+AI Datatype Support on CPU,
+AI Datatype Support on GPU,
+AI Datatype Support on NPU,
+AI Software Frameworks Supported by CPU,OpenVINO™. WindowsML. DirectML. ONNX RT. WebNN
+AI Software Frameworks Supported by GPU,OpenVINO™. WindowsML. DirectML. ONNX RT. WebGPU
+AI Software Frameworks Supported by NPU,OpenVINO™. WindowsML. DirectML. ONNX RT. WebNN
+All Core Turbo Frequency,
+Anti-Theft Technology,
+AV1 Encode/Decode,Yes
+Baseband Functions,
+Burst Frequency,
+Bus Speed,
+Cache,20 MB Intel® Smart Cache
+Chipset / PCH PCIe Revision,
+Code Name,Products formerly Arrow Lake
+Compute Units,
+Configurable TDP-down,
+Configurable TDP-down Base Frequency,
+Configurable TDP-up,
+Configurable TDP-up Base Frequency,
+CPU Lithography,TSMC N3B
+Datasheet,View now
+Default Maximum Enclave Page Cache (EPC) Size for Intel® SGX,
+Description,
+Device ID,0x7D67
+Direct Media Interface (DMI) Revision,4
+DirectX* Support,12
+DTS Max,
+ECC Memory Supported ‡,No
+eDRAM,
+Efficient-core Base Frequency,2.7 GHz
+Efficient-core Max Turbo Frequency,4.4 GHz
+Embedded Options Available,Yes
+End of Interactive Support Date,
+End of Servicing Updates Date,
+Enhanced Intel SpeedStep® Technology,Yes
+Execute Disable Bit ‡,Yes
+Execution Units,
+Expected Discontinuance,
+Extended Temperature Options,
+FSB Parity,
+Functional Safety (FuSa) Documentation Available,
+General Purpose IO,
+GPU Name‡,Intel® Graphics
+GPU Peak TOPS (Int8),4
+Graphics Base Clock,
+Graphics Base Frequency,300 MHz
+Graphics Burst Frequency,
+Graphics Max Dynamic Clock,
+Graphics Max Dynamic Frequency,1.8 GHz
+Graphics Memory Bandwidth,
+Graphics Memory Interface,
+Graphics Name‡,
+Graphics Output,eDP1.4b. DP 2.1 UHBR20. HDMI 2.1 FRL
+Graphics Output‡,
+Graphics Video Max Memory,
+H.264 Hardware Encode/Decode,Yes
+H.265 (HEVC) Hardware Encode/Decode,Yes
+H.266 (VVC) Hardware Encode/Decode,
+High Priority Core Frequency,
+High Priority Cores,
+Idle States,Yes
+Included Items,
+Instruction Set,64-bit
+Instruction Set Extensions,Intel® SSE4.1. Intel® SSE4.2. Intel® AVX2
+Integrated IDE,
+Integrated Intel® Omni-Path Architecture (Intel® OPA),
+Integrated Intel® QuickAssist Technology,
+Integrated LAN,
+Integrated Wireless‡,
+Intel SpeedStep® Max Frequency,
+Intel vPro® Eligibility ‡,
+Intel® 64 ‡,Yes
+Intel® AC97 Technology,
+Intel® Active Management Technology (AMT) ‡,No
+Intel® Adaptive Boost Technology,
+Intel® Adaptix™ Technology,
+Intel® Advanced Matrix Extensions (AMX),
+Intel® AES New Instructions,Yes
+Intel® Boot Guard,Yes
+Intel® Clear Video HD Technology,
+Intel® Clear Video Technology,
+Intel® Control-Flow Enforcement Technology,Yes
+Intel® Crypto Acceleration,
+Intel® Data Streaming Accelerator (DSA),
+Intel® Deep Learning Boost (Intel® DL Boost) on CPU,Yes
+Intel® Deep Learning Boost (Intel® DL Boost) on GPU,Yes
+Intel® Demand Based Switching,
+Intel® Dynamic Load Balancer (DLB),
+Intel® Fast Memory Access,
+Intel® Flex Memory Access,
+Intel® Flexible Display Interface (Intel® FDI),
+Intel® Gaussian & Neural Accelerator,3.5
+Intel® Hardware Shield Eligibility ‡,
+Intel® HD Audio Technology,
+Intel® High Definition Audio,
+Intel® Hyper-Threading Technology ‡,No
+Intel® I/O Acceleration Technology,
+Intel® Identity Protection Technology ‡,
+Intel® Image Processing Unit,
+Intel® In-memory Analytics Accelerator (IAA),
+Intel® Instruction Replay Technology,
+Intel® InTru™ 3D Technology,
+Intel® Matrix Storage Technology,
+Intel® ME Firmware Version,
+Intel® Memory Protection Extensions (Intel® MPX),
+Intel® My WiFi Technology,
+Intel® On Demand Activation Model,
+Intel® One-Click Recovery ‡,No
+Intel® Optane™ Memory Supported ‡,
+Intel® Optane™ Persistent Memory Supported,
+Intel® OS Guard,Yes
+Intel® Partner Security Engine ‡,
+Intel® Platform Firmware Resilience Support,
+Intel® Quick Resume Technology,
+Intel® Quick Sync Video,Yes
+Intel® QuickAssist Software Acceleration,
+Intel® QuickAssist Technology (QAT),
+Intel® Quiet System Technology,
+Intel® Rapid Storage Technology,
+Intel® Remote Platform Erase (RPE) ‡,No
+Intel® Resource Director Technology (Intel® RDT),
+Intel® Run Sure Technology,
+Intel® Smart Connect Technology,
+Intel® Smart Idle Technology,
+Intel® Smart Response Technology,
+Intel® Smart Sound Technology,
+Intel® Software Guard Extensions (Intel® SGX),
+Intel® Speed Select Technology - Base Frequency,
+Intel® Speed Select Technology - Performance Profile,
+Intel® Speed Select Technology – Core Power,
+Intel® Speed Select Technology – Turbo Frequency,
+Intel® Speed Shift Technology,Yes
+Intel® Stable IT Platform Program (SIPP),No
+Intel® Standard Manageability (ISM) ‡,Yes
+Intel® Thermal Velocity Boost,
+Intel® Thermal Velocity Boost Frequency,
+Intel® Thermal Velocity Boost Temperature,
+Intel® Thread Director,Yes
+Intel® Threat Detection Technology (TDT),Yes
+Intel® Thunderbolt™ 4,Yes
+Intel® Time Coordinated Computing (Intel® TCC)‡,
+Intel® Total Memory Encryption,
+Intel® Total Memory Encryption - Multi Key,No
+Intel® Transactional Synchronization Extensions,
+Intel® Trust Domain Extensions (Intel® TDX),
+Intel® Trusted Execution Technology ‡,Yes
+Intel® Turbo Boost Max Technology 3.0 Frequency ‡,
+Intel® Turbo Boost Max Technology 3.0 ‡,
+Intel® Turbo Boost Technology 2.0 Frequency‡,
+Intel® Turbo Boost Technology ‡,2
+Intel® UPI Speed,
+Intel® Virtual RAID on CPU (Intel® VROC) Activation Options,
+Intel® Virtual RAID on CPU (Intel® VROC) Available,
+Intel® Virtualization Technology (VT-x) ‡,Yes
+Intel® Virtualization Technology for Directed I/O (VT-d) ‡,Yes
+Intel® Virtualization Technology for Itanium (VT-i),
+Intel® Virtualization Technology with Redirect Protection (VT-rp) ‡,No
+Intel® Volume Management Device (VMD),Yes
+Intel® vRAN Boost,
+Intel® VT-x with Extended Page Tables (EPT) ‡,Yes
+Intel® Wake on Voice,
+Interfaces Supported,
+Launch Date,Q1'25
+Lithography,
+Low Power Efficient-core Base Frequency,
+Low Power Efficient-core Max Turbo Frequency,
+Low Priority Core Frequency,
+Low Priority Cores,
+Macrovision* License Required,
+Marketing Status,Launched
+Max # of DMI Lanes,8
+Max # of Memory Channels,2
+Max # of PCI Express Lanes,24
+Max # of SATA 6.0 Gb/s Ports,
+Max # of UPI Links,
+Max CPU Configuration,
+Max Frequency,
+Max Memory Bandwidth,
+Max Memory Size (dependent on memory type),256 GB
+Max Operating Temperature,105 °C
+Max Refresh Rate,
+Max Resolution (DP)‡,7680 x 4320 @ 60Hz
+Max Resolution (eDP - Integrated Flat Panel)‡,3840 x 2400 @ 120Hz
+Max Resolution (HDMI)‡,4096 x 2304 @ 60Hz (HDMI 2.1 TMDS) 7680 x 4320 @ 60Hz (HDMI 2.1 FRL)
+Max Resolution (VGA)‡,
+Max Turbo Frequency,4.9 GHz
+Maximum Assured Frequency,
+Maximum Assured Power,
+Maximum High Bandwidth Memory (HBM)†,
+Maximum Memory Speed,
+Maximum Turbo Power,121 W
+Memory Types,Up to DDR5 6400 MT/s
+Microprocessor PCIe Revision,
+Minimum Assured Frequency,
+Minimum Assured Power,
+Minimum Operating Temperature,
+MIPI SoundWire*,
+Mode-based Execute Control (MBEC),Yes
+Multi-Format Codec Engines,
+NPU Name‡,Intel® AI Boost
+NPU Peak TOPS (Int8),13
+OpenCL* Support,3
+OpenGL* Support,4.5
+Overall Peak TOPS (Int8),23
+Package Carrier,
+Package Size,45 mm x 37.5 mm
+PCI Express Configurations ‡,Up to 1x16+2x4. 2x8+2x4. 1x8+4x4
+PCI Express Revision,5.0 and 4.0
+PCI Support,
+Performance-core Base Frequency,3.3 GHz
+Performance-core Max Turbo Frequency,4.9 GHz
+Physical Address Extensions,
+Processing Die Size,
+Processor Base Frequency,
+Processor Base Power,65 W
+Processor Number,225
+Product Brief,
+Product Collection,Intel® Core™ Ultra Processors (Series 2)
+Product Tuning (Embedded Uses),
+Protocol Stack,
+Ray Tracing,
+Recommended Customer Price,$183.00-$236.00
+RF Transceiver,
+RF Transceiver Functions,
+Scalability,1S Only
+Scenario Design Power (SDP),
+Secure Boot,
+Secure Key,
+Servicing Status,
+Sockets Supported,FCLGA1851
+Sparsity Support,Yes
+Supply Status,
+Supported FSBs,
+TCASE,
+TDP,
+Thermal Monitoring Technologies,Yes
+Thermal Solution Specification,PCG 2022C
+TJUNCTION,
+Total # of SATA Ports,
+Total Cores,10
+Total L2 Cache,22 MB
+Total Threads,10
+UART,
+USB Configuration,
+USB Revision,
+Use Conditions,PC/Client/Tablet
+Vertical Segment,Desktop
+VID Voltage Range,
+VP9 Bitstream & Decoding,
+Vulkan* Support,
+Warranty Period,
+Windows Studio Effects Support,Yes
+Xe-cores,2
+SourceUrl,https://intel.com/content/www/us/en/products/sku/241070/intel-core-ultra-5-processor-225-20m-cache-up-to-4-90-ghz/specifications.html
+# of MIPI Lanes & Ports,
+Brief Document,
+Configurable TDP Range,
+GPU Lithography,
+Intel® Image Processing Unit Version,
+Intel® Media Transcode Accelerator,
+Intel® Secure Key,Yes
+Max Resolution (IPU),
+Mobile Industry Processor Interface (MIPI),
+Priority Core Turbo (PCT) Technology – Max PCT core frequency,
+Priority Core Turbo (PCT) Technology – Max PCT cores,
+Column_280,

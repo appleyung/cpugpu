@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>直接測試搜尋</title>
+    <style>
+        body { font-family: monospace; padding: 20px; background: #1a1a1a; color: #fff; }
+        input { width: 100%; padding: 10px; font-size: 18px; margin-bottom: 20px; }
+        .log { background: #2a2a2a; padding: 10px; margin-bottom: 10px; border-left: 3px solid #0f0; }
+    </style>
+</head>
+<body>
+    <h1>直接測試搜尋邏輯</h1>
+    <input type="text" id="testInput" placeholder="輸入 570 測試">
+    <div id="log"></div>
+
+    <script>
+        const state = { q: "", chips: [] };
+        const testInput = document.getElementById('testInput');
+        const logDiv = document.getElementById('log');
+        
+        function addLog(msg) {
+            const div = document.createElement('div');
+            div.className = 'log';
+            div.textContent = msg;
+            logDiv.appendChild(div);
+            console.log(msg);
+        }
+        
+        testInput.oninput = e => {
+            const val = e.target.value;
+            state.q = val;
+            addLog(`輸入: "${val}" → state.q = "${state.q}"`);
+            
+            // 模擬過濾
+            if (val) {
+                const query = val.toLowerCase();
+                addLog(`搜尋條件: "${query}"`);
+                
+                // 載入資料並測試
+                fetch('data.json')
+                    .then(r => r.json())
+                    .then(data => {
+                        const matches = data.filter(d => {
+                            const name = String(d.name || '').toLowerCase();
+                            return name.includes(query);
+                        });
+                        addLog(`找到 ${matches.length} 個結果`);
+                        
+                        if (matches.length > 0 && matches.length <= 10) {
+                            matches.forEach(m => {
+                                addLog(`  - ${m.name}`);
+                            });
+                        } else if (matches.length > 10) {
+                            matches.slice(0, 5).forEach(m => {
+                                addLog(`  - ${m.name}`);
+                            });
+                            addLog(`  ... 還有 ${matches.length - 5} 個`);
+                        }
+                    });
+            }
+        };
+        
+        addLog('測試頁面已載入，請在上方輸入框測試');
+    </script>
+</body>
+</html>

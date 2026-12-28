@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>搜尋測試</title>
+</head>
+<body>
+<input type="text" id="testInput" placeholder="輸入 5700g 測試">
+<div id="output"></div>
+
+<script>
+// 模擬 state
+const state = { chips: [], q: "" };
+
+const testInput = document.getElementById('testInput');
+const output = document.getElementById('output');
+
+testInput.oninput = e => {
+    const val = e.target.value;
+    output.textContent = `輸入值: "${val}", state.q: "${state.q}", chips: ${JSON.stringify(state.chips)}`;
+    
+    // 模擬搜尋邏輯
+    if (/[,，、]/.test(val)) {
+        const parts = val.split(/[,，、]/);
+        const tail = parts.pop();
+        parts.map(s => s.trim()).filter(Boolean).forEach(t => {
+            if (!state.chips.includes(t)) state.chips.push(t);
+        });
+        testInput.value = state.q = tail;
+        output.textContent += ` → 建立泡泡: ${JSON.stringify(state.chips)}, 剩餘搜尋: "${state.q}"`;
+    } else {
+        state.q = val;
+    }
+};
+</script>
+</body>
+</html>

@@ -94,6 +94,7 @@ def load_all_caches():
                 tk = next((alias_idx[k] for k in build_match_keys(cname, "CPU") if k in alias_idx), None)
                 if tk:
                     ob_cpu[tk] = cval
+            # 修復：GPU 分數污染問題 - 只採用純 GPU 測試結果（無 CPU 負載）
             for gname, gval in raw_gpu.items():
                 sc = gval.get("score") if isinstance(gval, dict) else gval
                 tk = next((alias_idx[k] for k in build_match_keys(gname, "GPU") if k in alias_idx), None)

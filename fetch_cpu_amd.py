@@ -177,7 +177,9 @@ def load_github_amd_cpus(base_dir):
             row.get("# of CPU Cores"),
             row.get("Core Configuration") or row.get("Core Topology")
         )
-        pcie1, pcie2, pcie_lanes = unpack_pcie_safe(row.get("PCI Express® Version") or row.get("PCI Express Version"))
+        # 修復：PCIe 欄位缺失問題 - 確保正確解析所有可能嘅欄位名稱
+        pcie_raw = row.get("PCI Express® Version") or row.get("PCI Express Version") or row.get("PCIe Version") or row.get("PCI Express")
+        pcie1, pcie2, pcie_lanes = unpack_pcie_safe(pcie_raw)
         m_type1, m_spd1, m_type2, m_spd2 = parse_dual_memory(
             row.get("System Memory Type"),
             row.get("System Memory Specification")
