@@ -321,8 +321,8 @@
       "single": 22.9
     },
     "ryzen55600x": {
-      "multi": 182,
-      "single": 30.4
+      "multi": 186,
+      "single": 31.0
     },
     "corei510500": {
       "multi": 134,
@@ -885,8 +885,8 @@
       "single": 8.9
     },
     "rcoretmi58259u": {
-      "multi": 71.7,
-      "single": 16.0
+      "multi": 44.3,
+      "single": 9.9
     },
     "rcoretmi58257u": {
       "multi": 61.0,
@@ -1045,8 +1045,8 @@
       "single": 5.5
     },
     "11thgencorei71165g7": {
-      "multi": 40.1,
-      "single": 9.0
+      "multi": 35.8,
+      "single": 8.0
     },
     "corei57400": {
       "multi": 42.1,
@@ -2041,8 +2041,8 @@
       "single": 4.4
     },
     "ryzen75800x3d": {
-      "multi": 232,
-      "single": 31.5
+      "multi": 214,
+      "single": 29.0
     },
     "corei56300hq": {
       "multi": 25.1,
@@ -2321,8 +2321,8 @@
       "single": 34.9
     },
     "corei76920hq": {
-      "multi": 33.7,
-      "single": 7.5
+      "multi": 63.0,
+      "single": 14.1
     },
     "corei54310u": {
       "multi": 25.1,
@@ -2377,8 +2377,8 @@
       "single": 5.7
     },
     "12thgencorei512450h": {
-      "multi": 53.1,
-      "single": 8.9
+      "multi": 145,
+      "single": 24.3
     },
     "11thgencorei511320h": {
       "multi": 78.0,
@@ -2593,8 +2593,8 @@
       "single": 13.2
     },
     "ryzen54500": {
-      "multi": 128,
-      "single": 21.5
+      "multi": 125,
+      "single": 20.8
     },
     "12thgencorei712650h": {
       "multi": 103,
@@ -3549,8 +3549,8 @@
       "single": 14.6
     },
     "12thgencorei51235u": {
-      "multi": 81.4,
-      "single": 13.6
+      "multi": 78.1,
+      "single": 13.1
     },
     "corei72630qm": {
       "multi": 35.0,
@@ -4645,16 +4645,16 @@
       "single": 40.9
     },
     "ryzen77700": {
-      "multi": 269,
-      "single": 36.5
+      "multi": 254,
+      "single": 34.6
     },
     "xeonsilver4108": {
       "multi": 184,
       "single": 15.1
     },
     "ryzen57600": {
-      "multi": 202,
-      "single": 33.7
+      "multi": 185,
+      "single": 30.9
     },
     "corei33110m": {
       "multi": 8.9,
@@ -4949,8 +4949,8 @@
       "single": 26.1
     },
     "13thgencorei313100f": {
-      "multi": 107,
-      "single": 23.9
+      "multi": 110,
+      "single": 24.7
     },
     "xeone31225v2": {
       "multi": 33.2,
@@ -4989,8 +4989,8 @@
       "single": 7.2
     },
     "ryzen97950x3d": {
-      "multi": 405,
-      "single": 33.4
+      "multi": 503,
+      "single": 41.5
     },
     "13thgencorei71360p": {
       "multi": 88.1,
@@ -5065,8 +5065,8 @@
       "single": 7.7
     },
     "13thgencorei913900hx": {
-      "multi": 379,
-      "single": 31.2
+      "multi": 365,
+      "single": 30.1
     },
     "ryzen97900x3d": {
       "multi": 410,
@@ -5685,8 +5685,8 @@
       "single": 5.5
     },
     "ryzenz1extreme": {
-      "multi": 204,
-      "single": 27.7
+      "multi": 117,
+      "single": 15.9
     },
     "xeongold6430": {
       "multi": 653,
@@ -6045,8 +6045,8 @@
       "single": 26.7
     },
     "ryzen57500f": {
-      "multi": 205,
-      "single": 34.3
+      "multi": 215,
+      "single": 35.9
     },
     "13thgencorei71370p": {
       "multi": 183,
@@ -6177,8 +6177,8 @@
       "single": 25.7
     },
     "corei914900k": {
-      "multi": 461,
-      "single": 38.0
+      "multi": 482,
+      "single": 39.7
     },
     "rcoretmi58600k": {
       "multi": 92.6,
@@ -7417,8 +7417,8 @@
       "single": 19.9
     },
     "ryzen59600x": {
-      "multi": 253,
-      "single": 42.3
+      "multi": 226,
+      "single": 37.7
     },
     "ryzen99900x": {
       "multi": 510,
@@ -7469,8 +7469,8 @@
       "single": 7.0
     },
     "ryzen99950x": {
-      "multi": 533,
-      "single": 44.0
+      "multi": 539,
+      "single": 44.5
     },
     "athlontmx4870kquadcore": {
       "multi": 18.6,
@@ -7657,8 +7657,8 @@
       "single": 2.4
     },
     "coreultra7265k": {
-      "multi": 411,
-      "single": 47.5
+      "multi": 459,
+      "single": 53.1
     },
     "phenomtmiix61035t": {
       "multi": 29.8,
@@ -7781,8 +7781,8 @@
       "single": 388
     },
     "m4": {
-      "multi": 1289,
-      "single": 246
+      "multi": 1364,
+      "single": 260
     },
     "m4max": {
       "multi": 5886,
@@ -8085,8 +8085,8 @@
       "single": 22.8
     },
     "ryzen99950x3d": {
-      "multi": 749,
-      "single": 61.8
+      "multi": 714,
+      "single": 58.9
     },
     "epyc9755": {
       "multi": 3669,
@@ -8361,8 +8361,8 @@
       "single": 46.3
     },
     "ryzen78700g": {
-      "multi": 252,
-      "single": 34.2
+      "multi": 266,
+      "single": 36.1
     },
     "engsample10000000051420y": {
       "multi": 535,
@@ -8481,8 +8481,8 @@
       "single": 56.3
     },
     "ryzen99900x3d": {
-      "multi": 523,
-      "single": 53.0
+      "multi": 150,
+      "single": 15.2
     },
     "xeon6768p": {
       "multi": 2971,
@@ -8569,8 +8569,8 @@
       "single": 28.8
     },
     "ryzen99955hx3d": {
-      "multi": 525,
-      "single": 43.3
+      "multi": 630,
+      "single": 51.9
     },
     "microsoftsq3": {
       "multi": 23.5,
@@ -8937,8 +8937,8 @@
       "single": 4.8
     },
     "m5max": {
-      "multi": 6646,
-      "single": 829
+      "multi": 7681,
+      "single": 958
     },
     "ryzenaiz2extreme": {
       "multi": 194,
@@ -9241,8 +9241,8 @@
       "single": 54.1
     },
     "m6": {
-      "multi": 328,
-      "single": 54.7
+      "multi": 310,
+      "single": 51.9
     },
     "xeonplatinum8370c": {
       "multi": 81.0,
@@ -9913,8 +9913,8 @@
       "single": 12.5
     },
     "ryzen7pro7840u": {
-      "multi": 201,
-      "single": 27.3
+      "multi": 189,
+      "single": 25.6
     },
     "ryzenai5pro340": {
       "multi": 119,
@@ -10032,11 +10032,11 @@
   "gpu": {
     "Quadro RTX 5000": 1497,
     "Quadro RTX 6000": 3298,
-    "NVIDIA GeForce RTX 3050": 1300,
+    "NVIDIA GeForce RTX 3050": 1366,
     "NVIDIA RTX A5000": 4402,
     "Radeon RX 5500 XT": 354,
     "NVIDIA GeForce RTX 3060 Ti": 3034,
-    "NVIDIA GeForce RTX 3080": 4114,
+    "NVIDIA GeForce RTX 3080": 4712,
     "NVIDIA GeForce GTX 1080": 578,
     "AMD Radeon PRO W6400": 295,
     "AMD Radeon RX 6900 XT": 2755,
@@ -10045,7 +10045,7 @@
     "NVIDIA RTX A3000 Laptop GPU": 1828,
     "NVIDIA GeForce RTX 3080 Ti": 5577,
     "AMD Radeon RX 5700 XT": 907,
-    "AMD Radeon RX 6800 XT": 2658,
+    "AMD Radeon RX 6800 XT": 2579,
     "Quadro RTX 8000": 2492,
     "NVIDIA GeForce GTX 1660": 594,
     "NVIDIA GeForce GTX 1070": 463,
@@ -10053,31 +10053,31 @@
     "NVIDIA GeForce RTX 2070 SUPER": 131,
     "GeForce RTX 3090": 3458,
     "NVIDIA GeForce RTX 2080 SUPER": 2402,
-    "NVIDIA GeForce GTX 1660 SUPER": 70,
+    "NVIDIA GeForce GTX 1660 SUPER": 639,
     "NVIDIA GeForce RTX 3070 Ti": 2971,
     "NVIDIA GeForce RTX 2060": 1534,
     "NVIDIA GeForce RTX 3070 Ti Laptop GPU": 2934,
     "GeForce RTX 3060 Laptop GPU": 1367,
-    "NVIDIA GeForce RTX 3070 Laptop GPU": 164,
+    "NVIDIA GeForce RTX 3070 Laptop GPU": 3170,
     "GeForce GTX 1080": 513,
     "AMD Radeon PRO W6800": 1855,
     "NVIDIA GeForce RTX 3060 Laptop GPU": 2393,
-    "NVIDIA GeForce RTX 3090": 5521,
-    "NVIDIA GeForce RTX 3080 Laptop GPU": 3040,
+    "NVIDIA GeForce RTX 3090": 5211,
+    "NVIDIA GeForce RTX 3080 Laptop GPU": 3340,
     "GeForce RTX 2060": 988,
     "AMD Radeon RX 5600 XT": 771,
     "GeForce RTX 3080 Laptop GPU": 1891,
-    "NVIDIA GeForce GTX 1650": 373,
+    "NVIDIA GeForce GTX 1650": 266,
     "NVIDIA GeForce RTX 2070": 1285,
     "NVIDIA GeForce GTX 980": 279,
     "NVIDIA GeForce RTX 2060 SUPER": 2111,
-    "NVIDIA GeForce RTX 3070": 3338,
+    "NVIDIA GeForce RTX 3070": 2931,
     "AMD Radeon RX 6800": 2172,
     "NVIDIA GeForce RTX 2080 Ti": 3370,
     "NVIDIA GeForce GTX 1060": 291,
     "GeForce RTX 3050 Ti Laptop GPU": 890,
     "NVIDIA GeForce RTX 2070 with Max-Q Design": 1695,
-    "NVIDIA GeForce RTX 3050 Ti Laptop GPU": 121,
+    "NVIDIA GeForce RTX 3050 Ti Laptop GPU": 1306,
     "AMD Radeon RX 6700 XT": 1570,
     "Quadro M3000M": 150,
     "GeForce RTX 2080": 1737,
@@ -10360,7 +10360,7 @@
     "NVIDIA TITAN Xp COLLECTORS EDITION": 781,
     "AMD Radeon R9 M390": 45,
     "GeForce GTX 670": 232,
-    "Tesla V100-SXM2-16GB": 2022,
+    "Tesla V100-SXM2-16GB": 1512,
     "AMD Radeon HD Pitcairn Unknown Prototype": 108,
     "GeForce GTX 780 Ti": 285,
     "NVIDIA RTXA6000-48Q": 3855,
@@ -10397,7 +10397,7 @@
     "NVIDIA GeForce MX570 A": 570,
     "Radeon Vega Frontier Edition": 742,
     "GeForce GTX 660": 116,
-    "NVIDIA GeForce RTX 4090": 14021,
+    "NVIDIA GeForce RTX 4090": 11948,
     "Intel(R) Arc(TM) A770 Graphics": 2160,
     "Intel(R) Arc(TM) A750 Graphics": 2044,
     "EIZO Quadro MED-XN92": 2025,
@@ -10424,7 +10424,7 @@
     "Intel(R) Graphics [0x56a5]": 451,
     "AMD Radeon Pro W6600X": 1039,
     "NVIDIA GeForce 940M": 48,
-    "NVIDIA GeForce RTX 4080": 8251,
+    "NVIDIA GeForce RTX 4080": 9747,
     "Tesla V100-SXM2-32GB": 2032,
     "GRID K2": 168,
     "AMD Radeon HD Tahiti XT Prototype": 176,
@@ -10472,19 +10472,19 @@
     "NVIDIA A16-16Q": 834,
     "Quadro K4000M": 106,
     "AMD Radeon Graphics": 288,
-    "NVIDIA GeForce MX330": 57,
+    "NVIDIA GeForce MX330": 58,
     "NVIDIA CMP 90HX": 642,
     "NVIDIA RTX 6000 Ada Generation": 12804,
     "Tesla M10": 85,
     "Tesla K40c": 320,
     "NVIDIA GeForce GTX 760 Ti OEM": 189,
-    "NVIDIA GeForce RTX 4080 Laptop GPU": 5698,
+    "NVIDIA GeForce RTX 4080 Laptop GPU": 6316,
     "NVIDIA GeForce RTX 4060 Laptop GPU": 3344,
     "Radeon Pro SSG": 651,
     "AMD Radeon(TM) RX 7600S": 1129,
     "GeForce RTX 2070 Super": 1525,
     "NVIDIA GeForce RTX 3050 6GB Laptop GPU": 1123,
-    "NVIDIA GeForce RTX 4050 Laptop GPU": 2428,
+    "NVIDIA GeForce RTX 4050 Laptop GPU": 2848,
     "Intel(R) Graphics [0x56a0]": 1635,
     "Quadro P2000 with Max-Q Design": 187,
     "NVIDIA GeForce RTX 4070 Laptop GPU": 3797,
@@ -10534,7 +10534,7 @@
     "AMD Radeon PRO W7900": 4162,
     "AMD Radeon PRO W7800": 3060,
     "NVIDIA RTX 2000 Ada Generation Laptop GPU": 2199,
-    "AMD Radeon RX 7600": 1222,
+    "AMD Radeon RX 7600": 857,
     "NVIDIA RTX 5000 Ada Generation Laptop GPU": 5643,
     "NVIDIA GeForce RTX 4060": 3266,
     "NVIDIA L40": 11482,
@@ -10546,7 +10546,7 @@
     "AMD Radeon PRO W7500": 859,
     "NVIDIA GeForce RTX 3050 4GB Laptop GPU": 708,
     "AMD Radeon RX 7600M XT": 1092,
-    "Quadro M2000M": 122,
+    "Quadro M2000M": 63,
     "AMD Radeon(TM) RX 6850M XT": 1395,
     "Navi 23 [Radeon RX 6600/6600 XT/6600M]": 760,
     "NVIDIA GeForce GTX 745": 59,
@@ -10592,8 +10592,8 @@
     "Radeon (TM) PRO WX 8200": 670,
     "AMD Radeon RX 6750 GRE 12GB": 1747,
     "Quadro P520": 70,
-    "NVIDIA GeForce RTX 4070 Ti SUPER": 7792,
-    "NVIDIA GeForce RTX 4080 SUPER": 10035,
+    "NVIDIA GeForce RTX 4070 Ti SUPER": 8330,
+    "NVIDIA GeForce RTX 4080 SUPER": 9793,
     "Unknown AMD GPU": 1330,
     "AMD Radeon RX 7600 XT": 1207,
     "AMD Radeon RX6500 XT": 402,
@@ -10712,24 +10712,24 @@
     "Intel(R) Graphics [0xe20b]": 1884,
     "Intel(R) Arc(TM) B570 Graphics": 667,
     "AMD Radeon TM Graphics": 166,
-    "NVIDIA GeForce RTX 5090": 18688,
+    "NVIDIA GeForce RTX 5090": 19005,
     "NVIDIA GeForce RTX 5090 D": 19207,
     "Radeon Pro V340": 627,
     "Intel(R) Arc(TM) 130T GPU (8GB)": 678,
-    "NVIDIA GeForce RTX 5080": 11017,
+    "NVIDIA GeForce RTX 5080": 8121,
     "AMD Radeon(TM) RX Vega 10 Graphics [ZLUDA]": 86,
     "Intel(R) Arc(TM) 140T GPU (16GB)": 751,
     "AMD Radeon RX 5500M": 469,
-    "NVIDIA GeForce RTX 5070 Ti": 8882,
+    "NVIDIA GeForce RTX 5070 Ti": 7987,
     "NVIDIA H200 NVL": 5009,
-    "NVIDIA GeForce RTX 5070": 6472,
+    "NVIDIA GeForce RTX 5070": 6441,
     "AMD Radeon(TM) 8060S Graphics": 1211,
     "AMD Radeon(TM) 8050S Graphics": 1294,
     "Intel(R) Arc(TM) 140T GPU (12GB)": 633,
     "AMD Radeon Pro W7800": 2473,
     "Intel(R) Arc(TM) 130V GPU (8GB)": 665,
-    "AMD Radeon RX 9070 XT": 3251,
-    "AMD Radeon RX 9070": 2851,
+    "AMD Radeon RX 9070 XT": 3131,
+    "AMD Radeon RX 9070": 2804,
     "NVIDIA RTX PRO 6000 X Blackwell Generation": 15950,
     "Radeon RX 5300": 90,
     "GRID P40-8Q": 743,
@@ -10737,17 +10737,17 @@
     "AMD Radeon(TM) 860M Graphics": 236,
     "AMD Radeon(TM) 8040S Graphics": 376,
     "NVIDIA GeForce RTX 5080 Laptop GPU": 5857,
-    "NVIDIA GeForce RTX 5090 Laptop GPU": 8901,
+    "NVIDIA GeForce RTX 5090 Laptop GPU": 9626,
     "AMD Radeon™ RX 7700S": 785,
     "AMD Radeon 610M": 42,
     "NVIDIA RTX6000-Ada-12Q": 7578,
     "NVIDIA L4-12Q": 3362,
-    "NVIDIA GeForce RTX 5070 Ti Laptop GPU": 5172,
+    "NVIDIA GeForce RTX 5070 Ti Laptop GPU": 5355,
     "Tesla T10": 1897,
-    "NVIDIA GeForce RTX 5060 Ti": 4654,
+    "NVIDIA GeForce RTX 5060 Ti": 4662,
     "Quadro K600": 14,
     "AMD Radeon(TM) 780M Graphics": 269,
-    "NVIDIA GeForce RTX 5070 Laptop GPU": 2602,
+    "NVIDIA GeForce RTX 5070 Laptop GPU": 3837,
     "NVIDIA H100 NVL": 5130,
     "AMD Radeon RX 7600M": 1060,
     "AMD Radeon(TM) 840M Graphics": 106,
@@ -10756,7 +10756,7 @@
     "NVIDIA GeForce RTX 5060": 3807,
     "Quadro P400": 33,
     "AMD Radeon RX 9060 XT": 1621,
-    "NVIDIA GeForce RTX 5060 Laptop GPU": 3561,
+    "NVIDIA GeForce RTX 5060 Laptop GPU": 3532,
     "NVIDIA RTX PRO 6000 Blackwell Server Edition": 19570,
     "NVIDIA RTXA5000-8Q": 2265,
     "Radeon RX 5700": 852,
@@ -10811,7 +10811,7 @@
     "AMD Radeon RX 5300": 399,
     "Apple M6 (GPU - 12 cores)": 2470,
     "NVIDIA RTX PRO 4000 Blackwell Generation Laptop GPU": 3963,
-    "NVIDIA RTX Spark N1X (6144-core Blackwell RTX GPU)": 4278,
+    "NVIDIA RTX Spark N1X (6144-core Blackwell RTX GPU)": 4435,
     "NVIDIA GeForce RTX 5090 D v2": 13855,
     "NVIDIA RTX PRO 2000 Blackwell": 3636,
     "Intel(R) Arc(TM) Pro 140T GPU (16GB)": 757,

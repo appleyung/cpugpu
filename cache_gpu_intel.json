@@ -606,7 +606,7 @@
     "name": "Intel Arc A770",
     "platform": "個人電腦",
     "source_github": true,
-    "source_wikipedia": true,
+    "source_wikipedia": false,
     "source_openbenchmarking": false,
     "source_blender": false,
     "architecture": "Xe-HPG",
